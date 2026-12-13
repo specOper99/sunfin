@@ -1,0 +1,41 @@
+# Sunfin • The Lost Current
+
+**[Play Sunfin in your browser](https://sunfin.soft-y.org/)**
+
+A storm has silenced the nursery shells. Then Pip hears his little sister Dot calling from inside one. Follow her trail through kelp forests, sunken ruins and a river that runs upside down beneath the ice.
+
+Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dodge bigger fish and grow until the hunters become lunch.
+
+## Pick a dive
+
+- **Story** follows eight swimmers across 40 dives in eight habitats. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
+- **High Tide** gives you one life. The habitat changes every 22 seconds, and the hunters get faster.
+- **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
+- **Reef Gallery** lets you inspect all 24 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
+
+## Controls
+
+| Action | Keyboard | Mouse | Touch |
+| --- | --- | --- | --- |
+| Swim | WASD or arrow keys | Move the pointer | Drag |
+| Dash | Space | Left-click | Tap Dash |
+| Burp a decoy | Shift or B | Right-click | Tap Burp |
+| Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume |
+
+## Your first meal
+
+Check **Eat now** for fish you can swallow. Swim into them headfirst to bite automatically. The green growth bar shows how many bites you need for the next size. Tap it to see which prey unlock at each of the seven sizes.
+
+After four bites, **Burp** releases a bubble that draws hunters away. A jellyfish reverses your steering for three seconds. Use **Dash** to clear the sting immediately.
+
+On pearl dives, wait for a clam to open, swim inside and get out before it snaps shut. Its rim and closed shell are safe to touch.
+
+## Play offline
+
+Download [index.html](https://raw.githubusercontent.com/specOper99/sunfin/main/index.html) and open it in a browser. The game, artwork and audio are all in that file. No installation or build step is required.
+
+WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. Online and offline copies keep separate saves.
+
+## Sound credits
+
+Sunfin uses CC0 recordings by Brian MacIntosh, Peludo and transitking from [OpenGameArt](https://opengameart.org/).
