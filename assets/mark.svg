@@ -1,6 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 48">
- <defs><linearGradient id="f" x2=".3" y2="1"><stop stop-color="#fff786"/><stop offset=".62" stop-color="#ffca31"/><stop offset="1" stop-color="#ff8c08"/></linearGradient></defs>
- <path fill="url(#f)" d="M20 18C26 15 27 6 44 5l-4 6c9 1 17 6 19 13-7 11-24 17-39 8L6 41c-4 1-3-4-2-7l3-9-4-9c-2-5 0-7 4-5z"/>
- <path fill="#023557" d="M33 12Q18 27 34 36Q25 24 40 11z"/><circle cx="47" cy="21.5" r="3.1" fill="#002841"/>
- <path fill="#87efff" d="M5 46c13-15 26 1 47-11C35 52 19 36 5 46Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 52">
+  <defs>
+    <linearGradient id="fin" x2="0.15" y2="1">
+      <stop stop-color="#fff887"/><stop offset=".33" stop-color="#ffce31"/><stop offset=".78" stop-color="#ff8b05"/><stop offset="1" stop-color="#fa570a"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-10 32 27)">
+    <path fill="url(#fin)" d="M17 25C22 21 26 18 29 14Q34 7 47 10L44 14Q56 16 61 28C54 41 34 47 17 32L6 38Q1 40 3 34L6 27L3 18Q2 13 7 16Z"/>
+    <path fill="#fffdf2" d="M37 14Q27 26 37 41L44 40Q35 27 44 14ZM18 24Q15 28 18 33L23 36Q19 30 24 19Z"/>
+    <circle cx="51" cy="25" r="3.7" fill="#02234a"/>
+    <circle cx="52" cy="23.8" r="1.1" fill="white"/>
+  </g>
+  <path fill="#63f3fd" d="M6 51C22 34 38 55 59 34C46 56 24 41 6 51Z"/>
+  <circle cx="52" cy="4" r="3.5" fill="#9bfbff"/>
 </svg>

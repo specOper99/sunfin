@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs><linearGradient id="sea" x2=".15" y2="1">
+ <stop stop-color="#007ca9"/><stop offset=".6" stop-color="#003668"/><stop offset="1" stop-color="#00132e"/>
+ </linearGradient></defs>
+ <rect width="64" height="64" rx="14" fill="url(#sea)"/>
+ <g transform="translate(32 32) scale(1) translate(-32 -26)"><defs>
+    <linearGradient id="fin" x2="0.15" y2="1">
+      <stop stop-color="#fff887"/><stop offset=".33" stop-color="#ffce31"/><stop offset=".78" stop-color="#ff8b05"/><stop offset="1" stop-color="#fa570a"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-10 32 27)">
+    <path fill="url(#fin)" d="M17 25C22 21 26 18 29 14Q34 7 47 10L44 14Q56 16 61 28C54 41 34 47 17 32L6 38Q1 40 3 34L6 27L3 18Q2 13 7 16Z"/>
+    <path fill="#fffdf2" d="M37 14Q27 26 37 41L44 40Q35 27 44 14ZM18 24Q15 28 18 33L23 36Q19 30 24 19Z"/>
+    <circle cx="51" cy="25" r="3.7" fill="#02234a"/>
+    <circle cx="52" cy="23.8" r="1.1" fill="white"/>
+  </g>
+  <path fill="#63f3fd" d="M6 51C22 34 38 55 59 34C46 56 24 41 6 51Z"/>
+  <circle cx="52" cy="4" r="3.5" fill="#9bfbff"/>
+</g>
+</svg>

@@ -1,5 +1,7 @@
 # Sunfin • The Lost Current
 
+[![Sunfin • The Lost Current — Pip above a sunlit reef](assets/sunfin-share.jpg)](https://sunfin.soft-y.org/)
+
 **[Play Sunfin in your browser](https://sunfin.soft-y.org/)**
 
 A storm has silenced the nursery shells. Then Pip hears his little sister Dot calling from inside one. Follow her trail through kelp forests, sunken ruins and a river that runs upside down beneath the ice.
