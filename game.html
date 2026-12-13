@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=contain">
   <title>Sunfin • The Lost Current</title>
   <meta name="description" content="Help Pip find his sister across 40 underwater dives. Play Sunfin in your browser with a keyboard, mouse or touchscreen.">
   <meta name="application-name" content="Sunfin">
@@ -374,6 +374,70 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
  #diveIn svg{animation:swimIn 1.7s ease-in-out infinite}
  @keyframes swimIn{50%{transform:translateY(-7px) rotate(4deg)}}
 }
+#burst.cooldown,.touch #burst.cooldown{opacity:.6}
+/* Leave the reef clear above the thumbs on tall screens. */
+html,body{overscroll-behavior:none}
+button{touch-action:manipulation}
+#pad{display:none}
+#deck{visibility:hidden}
+.touch #heads:not([hidden])~#deck{visibility:visible}
+.touch{
+ --dock:0px;--stick:clamp(78px,23vh,112px);--button:clamp(54px,15vh,74px);
+ --gutter:clamp(16px,4vw,48px);--bottom:max(12px,env(safe-area-inset-bottom))
+}
+.touch #heads:not([hidden])~#pad{display:grid}
+#deck{position:absolute;bottom:0;width:100%;height:var(--dock,0px);background:linear-gradient(#073f52,#021e31);box-shadow:0 -1px #8fffff63}
+#pad,.touch #burst,.touch #belch{
+ position:absolute;place-items:center;touch-action:none;-webkit-touch-callout:none;
+ border-radius:50%;border:2px solid #bfffffbf;box-shadow:inset 0 2px 6px #fff3,0 3px 8px #001f3c55;
+ transition:opacity .1s;transform:none
+}
+#pad{
+ left:var(--gutter);bottom:var(--bottom);width:var(--stick);height:var(--stick);
+ background:radial-gradient(#082a41bf 35%,#0344639e 70%);color:#cbffff
+}
+#pad svg{position:absolute;width:94%;height:94%;fill:currentColor}
+#pad i{
+ width:52%;aspect-ratio:1;border-radius:50%;border:1px solid #bcfffa;
+ box-shadow:0 3px 0 #00637c,0 5px 12px #001c39a6;
+ background:radial-gradient(circle at 40% 18%,#d7ffff,#47dcd6 43%,#0886a4 82%)
+}
+.touch #burst,.touch #belch{
+ display:grid;bottom:calc(var(--bottom) + (var(--stick) - var(--button)) / 2);
+ width:var(--button);height:var(--button);right:var(--gutter);left:auto;
+ align-content:center;gap:2px;font-size:clamp(10px,1.55vh,12px);line-height:1.05
+}
+.touch #burst{background:linear-gradient(#fff69b,#ffb42d);color:#413118;border-color:#fff9bc}
+.touch #belch{right:calc(var(--gutter) + var(--button) + 12px);color:#caffff;font-size:clamp(10px,1.4vh,12px);white-space:pre-line;gap:1px}
+.touch #burst:active,.touch #belch:active{transform:scale(.94)}
+.touch #burst:before,.touch #belch:before{content:"";display:block;width:calc(var(--button)*.4);aspect-ratio:1;background:center/contain no-repeat}
+.touch #burst:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M4 5l8 8-8 8M14 5l8 8-8 8' fill='none' stroke='%23563610' stroke-linecap='round' stroke-linejoin='round' stroke-width='4'/%3E%3C/svg%3E")}
+.touch #belch:before{width:calc(var(--button)*.32);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cg fill='%2340c8bc' stroke='%23bafff8' stroke-width='2'%3E%3Ccircle cx='9' cy='16' r='7'/%3E%3Ccircle cx='18' cy='6' r='4'/%3E%3Ccircle cx='21' cy='18' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+.touch #sound:after,.touch #pause:after{content:"";position:absolute;inset:-6px}
+@media(orientation:portrait){
+ .touch{--stick:clamp(86px,22vw,116px);--button:clamp(60px,17vw,78px);--dock:calc(var(--stick) + var(--bottom) + 12px);--gutter:clamp(18px,6vw,56px)}
+}
+@media(orientation:landscape){
+ .touch #pad,.touch #belch,.touch #burst{opacity:.78}
+ .touch #pad:active,.touch #belch:active,.touch #burst:active{opacity:1}
+ .touch #deck{display:none}
+ .touch #pad.near,.touch #burst.near,.touch #belch.near{opacity:.28}
+}
+@media(max-height:500px) and (max-width:760px){
+ .touch #heads:not([hidden])~#sound,.touch #heads:not([hidden])~#pause{width:32px;height:32px;top:1px}
+}
+
+#tip{display:none}
+.touch #heads:not([hidden])~#tip:not(:empty){
+ display:block;position:absolute;pointer-events:none;bottom:calc(var(--dock) + 6px);
+ left:50%;transform:translateX(-50%);width:max-content;max-width:94%;text-wrap:balance;
+ color:white;background:#01263bcd;border:1px solid #a3ffff45;border-radius:14px;
+ padding:5px 10px;font:800 clamp(12px,1.7vh,15px)/1.25 system-ui
+}
+.touch #heads:not([hidden])~#tip.above{top:calc(var(--bar) + 6px);bottom:auto}
+@media(orientation:landscape){
+ .touch #heads:not([hidden])~#tip:not(.above){max-width:calc(100% - 2 * (var(--gutter) + var(--button) * 2 + 16px))}
+}
 </style></head>
 <body>
 <div id="diveIn" role="status">
@@ -413,8 +477,14 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
   <span class="info">i</span>
  </button>
 </header>
-<button id=belch hidden>BURP</button>
-<button id=sound aria-label="Toggle sound"></button><button id=pause aria-label="Pause" hidden>Ⅱ</button><button id=burst hidden>DASH</button>
+<div id="tip"></div>
+<div id="deck" aria-hidden="true"></div>
+<div id="pad" role="group" aria-label="Drag to swim">
+ <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M42 15l8-8 8 8ZM42 85l8 8 8-8ZM15 42l-8 8 8 8ZM85 42l8 8-8 8Z"/></svg>
+ <i></i>
+</div>
+<button id=belch aria-label="Burp" hidden>BURP</button>
+<button id=sound aria-label="Toggle sound"></button><button id=pause aria-label="Pause" hidden>Ⅱ</button><button id=burst aria-label="Dash" hidden>DASH</button>
 <script>
 const $=s=>document.querySelector(s), canvas=$('canvas'),c=canvas.getContext('2d'),menu=$('main'),pause=$('#pause'),burst=$('#burst'),sound=$('#sound')
 const rand=Math.random,sin=Math.sin,cos=Math.cos,pi=Math.PI,clamp=(x,l,h)=>Math.max(l,Math.min(x,h))
@@ -452,15 +522,65 @@ function reefGuide(){
  label(right?what+'  ›':'‹  '+what,x,y+5,14,'#ffe598')
  c.restore()
 }
+const touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches
+document.documentElement.classList.toggle('touch',touch)
+const pad=$('#pad'),knob=$('#pad i'),deck=$('#deck'),tip=$('#tip')
+let stickId=null,swipeId=null,stickX=0,stickY=0,centerX,centerY,travel
+function releaseStick(){
+ stickId=null;stickX=stickY=0
+ knob.style.transform=''
+}
+function resetSteering(){
+ releaseStick();swipeId=null;target=mirror=null
+}
+function moveStick(e){
+ if(e.pointerId!==stickId)return
+ const x=e.clientX-centerX,y=e.clientY-centerY
+ const scale=1/Math.max(travel,Math.hypot(x,y))
+ stickX=x*scale;stickY=y*scale
+ knob.style.transform='translate('+stickX*travel+'px,'+stickY*travel+'px)'
+}
+pad.onpointerdown=e=>{
+ if(mode!=='play'||drop||stickId!==null)return
+ resetSteering()
+ const box=pad.getBoundingClientRect()
+ centerX=box.left+box.width/2;centerY=box.top+box.height/2;travel=box.width*.32
+ stickId=e.pointerId;pad.setPointerCapture(stickId);moveStick(e)
+}
+pad.onpointermove=moveStick
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
+ if(e.pointerId===stickId)releaseStick()
+}
+pad.oncontextmenu=e=>e.preventDefault()
 function resize(){
- barHeight=innerWidth<=760?(innerHeight<=500?74:102):(innerHeight<=500?58:76)
+ const oldW=W,oldH=H,oldCam=camX
+ const width=innerWidth,height=innerHeight-deck.offsetHeight
+ barHeight=width<=760?(innerHeight<=500?74:102):(innerHeight<=500?58:76)
  document.documentElement.style.setProperty('--bar',barHeight+'px')
- S=Math.max(innerWidth/1380,innerHeight/800,Math.min(innerWidth/660,innerHeight/640))
- viewW=W=innerWidth/S;H=(innerHeight-barHeight)/S;camX=0
- if(hero)frameReef()
- let d=Math.min(1.6,devicePixelRatio)
- canvas.width=innerWidth*d;canvas.height=innerHeight*d;c.setTransform(S*d,0,0,S*d,0,0)
- if(hero){bait=spa=null;hero.x=W/2;hero.y=H/2;hero.vx=hero.vy=0;target=null;fish=[];populate();if(clams.length)arrangeClams();if(boss)resetBoss();jellies=makeJellies(jellies.length);if(fly){moveFly();gull.x=clamp(gull.x,0,W)}puff=null;air=null;decoy=null}
+ S=Math.max(width/1380,height/800,Math.min(width/660,height/(touch&&height<=500?520:640)))
+ viewW=W=width/S;H=(height-barHeight)/S;camX=0
+ const d=Math.min(touch?1.5:1.6,devicePixelRatio)
+ canvas.width=width*d;canvas.height=innerHeight*d;c.setTransform(S*d,0,0,S*d,0,0)
+ if(!hero)return
+ // Rotation and browser toolbar changes should never reroll the reef.
+ frameReef()
+ const sx=W/oldW,sy=H/oldH
+ camX=clamp(oldCam*sx,0,W-viewW)
+ for(const obj of [hero,...fish,...jellies,...particles,boss,fly,gull,bait,puff,decoy]){
+ if(obj?.x!=null)obj.x*=sx
+ if(obj?.y!=null)obj.y*=sy
+ }
+ for(const point of trail){point[0]*=sx;point[1]*=sy}
+ if(spa?.spots){
+ const r=Math.min(92,viewW*.26,H*.22)
+ for(const p of spa.spots){
+ p.x=spa.x*sx+(p.x-spa.x)*r/spa.r
+ p.y=spa.y*sy+(p.y-spa.y)*r/spa.r
+ }
+ spa.x*=sx;spa.y*=sy;spa.r=r
+ }
+ if(clams.length)arrangeClams()
+ resetSteering()
 }
 resize();addEventListener('resize',resize)
 function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
@@ -1716,7 +1836,7 @@ const back=()=>button('home','Home','textlink')
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n)
 function screen(state,style,html){
  mode=state;heads.hidden=true;menu.hidden=false;pause.hidden=burst.hidden=burp.hidden=true
- keys={};target=null;volume()
+ keys={};resetSteering();volume()
  menu.innerHTML='<section class="'+style+'">'+html+'</section>';menu.scrollTop=0;thumbs()
 }
 // Cast IDs 0–7 belong to the playable crew. The last three are Dot, Ferry and Miss Ray.
@@ -1914,7 +2034,7 @@ function landing(){
 }
 function helpScreen(){
  screen('help','panel help',`<div class="tag">Field notes</div><h2>How to play</h2>
- <p><em>Swim</em> with the mouse, arrow keys, WASD or a finger. Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.</p>
+ <p><em>Swim</em> ${touch?'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'with the mouse, arrow keys or WASD.'} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.</p>
  <p><em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.</p>
  <p><em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.</p>
  <p><em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.</p>
@@ -2449,7 +2569,7 @@ function arrangeClams(reset=false){
  const inset=Math.max(W*.18,(W-viewW)/2+80/S+width*.52)
  clams=Array.from({length:count},(_,i)=>{
  const shell=(!reset&&clams[i])||{age:PERIOD*(i+.22)/count,inside:false,over:false,taken:false}
- shell.inside=shell.over=false;shell.w=width;shell.x=inset+(W-2*inset)*i/(count-1)
+ shell.w=width;shell.x=inset+(W-2*inset)*i/(count-1)
  shell.y=H-width*.34-8
  return shell
  })
@@ -2516,6 +2636,7 @@ function resetBoss(){
 function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  pilot=as;bait=spa=null;crossingHint=0;lostHearts=0;energy=0;cargo=false;trail=[];pulse=markerTime=0
 
+ resetSteering()
  drop=null;shield=jellyContact=false;mirror=null;stingGrace=0
  level=preview=i;frameReef();mode='play';heads.hidden=false;menu.hidden=true;pause.hidden=burst.hidden=burp.hidden=false;volume()
  hero={x:W/2,y:H/2,r:bodySize[0],hp:i===SURV?1:expert?2:3,dir:1,vx:0,vy:0,heading:0,bank:0}
@@ -3019,6 +3140,7 @@ const SHIELD_TIME=3.5,STING_TIME=3,shieldTime=()=>freeSwim()?7:SHIELD_TIME
 let drop=null,shield=false,jellyContact=false,stingGrace=0,mirror=null
 function entryHeight(){return Math.max(topEdge()+58,H*.315)}
 function beginDrop(){
+ resetSteering()
  for(let shell of clams)shell.inside=shell.over=false
  releaseHunter()
  const hazards=[...fish.filter(f=>f.r>hero.r),...jellies,...clams,boss,puff].filter(Boolean)
@@ -3108,9 +3230,14 @@ function pointAt(e){
  }else target={x,y,edge:Math.abs((x-camX)/viewW-.5)>.435}
 }
 function endPan(){if(target)target.edge=false}
-canvas.addEventListener('pointerleave',endPan)
-canvas.addEventListener('pointercancel',endPan)
-canvas.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')endPan()})
+canvas.onpointerleave=e=>{if(e.pointerType==='mouse')endPan()}
+canvas.onpointerup=e=>{
+ if(e.pointerId!==swipeId)return
+ swipeId=null;endPan()
+}
+canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+ if(e.pointerId===swipeId)resetSteering()
+}
 function effectHUD(a,r){
  if(!drop&&!shield&&sting<=0)return
  let reversed=sting>0
@@ -3133,6 +3260,7 @@ function effectHUD(a,r){
 }
 function steer(){
  let dx=+(keys.ArrowRight||keys.d||0)-(keys.ArrowLeft||keys.a||0),dy=+(keys.ArrowDown||keys.s||0)-(keys.ArrowUp||keys.w||0)
+ if(stickId!==null){dx=stickX;dy=stickY}
  if(dx||dy){target=mirror=null;if(sting>0){dx=-dx;dy=-dy}}
  if(target){dx=target.x-hero.x;dy=target.y-hero.y}
  let d=Math.hypot(dx,dy)
@@ -3155,7 +3283,7 @@ function swimStroke(a,dt){
  }else{
  const d=steer(),moving=d>.2,top=crew[pilot][5]
  const mass=clamp((giant>0?90:a.r)/21,1,3)
- const speed=moving?(target?Math.min(top,d*40):top):0
+ const speed=moving?(target?Math.min(top,d*40):top*Math.min(1,d)):0
  // Catch a change of heading quickly. Larger swimmers glide a little farther.
  const braking=a.vx*aimX+a.vy*aimY<0
  const tau=(braking?.011:moving?.023:.036)*(1+(mass-1)*.12)
@@ -3447,14 +3575,22 @@ function render(){
  if(flash>0){c.fillStyle='#ff333336';c.fillRect(0,0,W,H)}
  updateBar()
  let help=noticeTime>0?notice:targetHint()
- if(help){
+ if(touch){
+ put('#tip',help||'')
+ // Keep the player visible even at the bottom of a short landscape screen.
+ const low=(H-hero.y-hero.r)*S<115,x=(hero.x-camX)*S
+ tip.classList.toggle('above',low||clams.length>0&&hero.y>H*.28)
+ pad.classList.toggle('near',low&&x<155)
+ burst.classList.toggle('near',low&&x>viewW*S-125)
+ burp.classList.toggle('near',low&&x>viewW*S-220)
+ }else if(help){
  let y=clams.length?28:H-(viewW<660?102:37)
  label(help,camX+viewW/2,y,Math.min(17,(viewW-(clams.length||viewW<660?30:205))/help.length*1.6))
  }
- let msg=charge===4?'BURP!':'BURP '+charge+'/4'
+ let msg=charge===4?'BURP!':'BURP'+(touch?'\n':' ')+charge+'/4'
  if(burp.textContent!==msg)burp.textContent=msg
  burp.style.background=charge===4?'#077660':'#00364ce0'
- burst.textContent=sting>0?'TAP!':cool>0?cool.toFixed(1):primed?'GIANT!':'DASH';burst.style.opacity=cool>0&&sting<=0?.6:1
+ put('#burst',sting>0?'TAP!':cool>0?cool.toFixed(1):primed?'GIANT!':'DASH');burst.classList.toggle('cooldown',cool>0&&sting<=0)
 }
 let spa=null
 function swimSpa(dt){
@@ -3518,8 +3654,15 @@ function frame(now){
 }
 pause.onclick=()=>stop('paused');burst.onpointerdown=dash;burp.onpointerdown=belch
 sound.onclick=()=>{reefAudio=!reefAudio;try{localStorage.sunfinSound=reefAudio?'on':'off'}catch{}unlockAudio();updateSoundIcon();sample(1,1.3)}
-canvas.onpointermove=pointAt
-canvas.onpointerdown=e=>{canvas.onpointermove(e);if(e.pointerType==='mouse')e.button===2?belch():dash()}
+canvas.onpointermove=e=>{
+ if(stickId===null&&(e.pointerId===swipeId||e.pointerType==='mouse'&&swipeId===null))pointAt(e)
+}
+canvas.onpointerdown=e=>{
+ if(mode!=='play'||drop||stickId!==null||swipeId!==null)return
+ pointAt(e)
+ if(e.pointerType==='mouse'){e.button===2?belch():dash();return}
+ swipeId=e.pointerId;canvas.setPointerCapture(swipeId)
+}
 canvas.oncontextmenu=e=>e.preventDefault()
 addEventListener('keydown',e=>{
  if(e.target.closest?.('a'))return

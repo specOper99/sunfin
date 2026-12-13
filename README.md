@@ -19,10 +19,12 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 
 | Action | Keyboard | Mouse | Touch |
 | --- | --- | --- | --- |
-| Swim | WASD or arrow keys | Move the pointer | Drag |
+| Swim | WASD or arrow keys | Move the pointer | Use the left stick, tap or drag |
 | Dash | Space | Left-click | Tap Dash |
 | Burp a decoy | Shift or B | Right-click | Tap Burp |
 | Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume |
+
+On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
 ## Your first meal
 
