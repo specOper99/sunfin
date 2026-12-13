@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 596 203" role="img" aria-label="Sunfin">
+ <defs>
+  <linearGradient id="sun" x2="0" y2="1">
+   <stop stop-color="#fffab4"/><stop offset=".24" stop-color="#ffe85d"/><stop offset=".68" stop-color="#ffca22"/><stop offset="1" stop-color="#ffad13"/>
+  </linearGradient>
+  <path id="n" d="M0 129V47Q0 37 9 37H30Q39 37 39 47V52C54 31 101 23 101 68V128Q101 138 92 138H72Q62 138 62 128V82Q62 68 53 68Q39 68 39 89V128Q39 138 30 138H10Q0 138 0 129Z"/>
+  <g id="name">
+   <path d="M109 21Q117 27 111 35L101 49Q96 55 89 50C74 39 50 37 50 49C50 62 114 55 114 96C114 149 36 154 4 125Q-3 119 3 111L14 95Q19 88 27 94C42 106 71 113 71 100C71 85 8 95 8 51C8 6 73 -4 109 21Z"/>
+   <use xlink:href="#n" transform="translate(222 175) rotate(180)"/>
+   <use xlink:href="#n" x="233"/>
+   <path d="M349 129V68H344Q336 68 336 59V46Q336 37 345 37H349C351 8 370 -6 414 1Q415 3 413 11L410 26Q409 32 404 30Q388 27 388 37H438Q448 37 448 47V128Q448 138 438 138H418Q408 138 408 128V68H388V128Q388 138 378 138H359Q349 138 349 129Z"/>
+   <circle cx="440" cy="10" r="17"/>
+   <use xlink:href="#n" x="459"/>
+  </g>
+ </defs>
+ <g transform="translate(46 36) rotate(-3 268 76) skewX(-10)" stroke-linejoin="round">
+  <use xlink:href="#name" y="10" stroke="#00214e" stroke-width="16" fill="#00214e"/>
+  <use xlink:href="#name" stroke="#00214e" stroke-width="16"/>
+  <use xlink:href="#name" y="7" fill="#e7650c" stroke="#e7650c" stroke-width="5"/>
+  <use xlink:href="#name" y="3" fill="#ff8c0d" stroke="#ff8c0d" stroke-width="5"/>
+  <use xlink:href="#name" fill="url(#sun)" stroke="#ffeb6d" stroke-width="3"/>
+  <g fill="none" stroke="#fffbd1" stroke-width="4.8" stroke-linecap="round">
+   <path d="M26 29Q45 11 78 17M128 53V48Q128 44 132 44H141M240 56V47Q240 44 246 44H253M359 27Q368 5 398 7M433 6Q436 1 442 1M466 55V48Q466 44 471 44H480"/>
+  </g>
+ </g>
+</svg>
