@@ -1,4 +1,4 @@
-@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;src:url("assets/nunito.woff") format("woff");font-display:swap}
+@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;src:url("assets/nunito.woff?v=a0e1d4a6d") format("woff");font-display:swap}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--sky:#7befff;--page:#02162e;--inset:clamp(28px,6.2vw,132px)}
 body,h1,h2,h3,ul,p,dl,dd{margin:0}
@@ -9,7 +9,7 @@ a:focus-visible{outline:3px solid white;outline-offset:5px}
 svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hero{min-height:max(100svh,660px);isolation:isolate;position:relative;display:flex;flex-direction:column;background:#043265;overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
-.hero:before{background:url(assets/reef.webp) 57% center/cover no-repeat}
+.hero:before{background:url(assets/reef.webp?v=091f82fb5) 57% center/cover no-repeat}
 .hero:after{background:linear-gradient(180deg,#001e41a3,transparent 19%,transparent 65%,#00142d4a 83%,var(--page)),linear-gradient(90deg,#00153455,transparent 58%)}
 header,.heading,footer,nav,.actions,.stats,.stats li,.cards h3{display:flex;align-items:center}
 header,.heading,footer,.cards h3{justify-content:space-between}
