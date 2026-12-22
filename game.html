@@ -5847,8 +5847,8 @@ function drawTask(){
 
  }
  if(cargo||isFinal()&&progress>=6)for(let i=0;i<(cargo?1:7);i++){
- let [u,v,d]=trail[Math.min(trail.length-1,12+i*13)]||[hero.x,hero.y,hero.dir]
- (cargo?drawFish(u-d*(hero.r+18+i*4),v+sin(t*5+i)*9,11,d,14,0,i):drawHero([0,.4,.15,0],u-d*(hero.r+18+i*4),v+sin(t*5+i)*9,11,d,crew[i][2],0,i))
+ let [u,v,d]=trail[Math.min(trail.length-1,12+i*13)]||[hero.x,hero.y,hero.dir],at=[u-d*(hero.r+18+i*4),v+sin(t*5+i)*9]
+ cargo?drawFish(...at,11,d,14,0,i):drawHero([0,.4,.15,0],...at,11,d,crew[i][2],0,i)
  }
 }
 function crossing(){
