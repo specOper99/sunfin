@@ -86,6 +86,7 @@
       <h2>How to play</h2>
       <p>Check <b>Eat now</b> for prey you can swallow. Swim into them headfirst to bite. Tap the green growth bar to see what you can eat next.</p>
       <p>Jellyfish reverse your controls for three seconds. Dash to shake it off, or send a hungry hunter chasing a bubble with Burp.</p>
+      <p>Open the game once and it’s saved on your device, ready to play without internet.</p>
       <a href="game.html" class="play">Open game menu <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <dl>
@@ -104,5 +105,14 @@
     <a href="https://github.com/specOper99/sunfin" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>Star on GitHub</a>
   </nav>
 </footer>
+<script>
+// Save the site for offline visits. The game itself is saved when it is first
+// opened, or right away in the installed app.
+navigator.serviceWorker?.register('sw.js?v=7bcaf1994',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(({active})=>{
+  const save=()=>active.postMessage('check')
+  if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)save()
+  addEventListener('appinstalled',save)
+}).catch(()=>{})
+</script>
 </body>
 </html>

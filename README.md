@@ -12,17 +12,28 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 
 - **Story** follows eight swimmers across 40 dives in eight habitats. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
 - **High Tide** gives you one life. The habitat changes every 22 seconds, and the hunters get faster.
+- **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. Retry as often as you like, then share your result card.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
+- **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
+- **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
 - **Reef Gallery** lets you inspect all 24 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
+
+New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. Tap **Standard** on the title screen to change the pace of Story: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
+
+Four dives have a boss, each with its own weakness: Old Silver (9), the Leviathan (20), the Captain (24) and Cinder (35).
+
+Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, from 4 stars up to all 120. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
 
 ## Controls
 
-| Action | Keyboard | Mouse | Touch |
-| --- | --- | --- | --- |
-| Swim | WASD or arrow keys | Move the pointer | Use the left stick, tap or drag |
-| Dash | Space | Left-click | Tap Dash |
-| Burp a decoy | Shift or B | Right-click | Tap Burp |
-| Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume |
+| Action | Keyboard | Mouse | Touch | Controller |
+| --- | --- | --- | --- | --- |
+| Swim | WASD or arrow keys | Move the pointer | Use the left stick, tap or drag | Left stick or D-pad |
+| Dash | Space | Left-click | Tap Dash | A or right trigger |
+| Burp a decoy | Shift or B | Right-click | Tap Burp | X or left trigger |
+| Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume | Menu |
+
+Controller buttons use Xbox names. PlayStation and Nintendo controllers use the same positions, and the game shows their own names. Move through menus with the stick or D-pad, **A** to select and **B** to go back.
 
 On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
@@ -36,9 +47,13 @@ On pearl dives, wait for a clam to open, swim inside and get out before it snaps
 
 ## Play offline
 
-Download [game.html](https://raw.githubusercontent.com/specOper99/sunfin/main/game.html) and open it in a browser. The game, artwork and audio are all in that file. No installation or build step is required.
+Open the game once on the [website](https://sunfin.soft-y.org/) and it is saved on your device. After that, the site and the game open without internet, with the same saved progress. When a newer version is ready, the title screen offers it.
 
-WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. Online and offline copies keep separate saves.
+You can also download [game.html](https://raw.githubusercontent.com/specOper99/sunfin/main/game.html) and open it in a browser. The game, artwork and audio are all in that file. No installation or build step is required.
+
+If you host Sunfin yourself, publish `sw.js` next to `index.html` and `game.html`. It finds new files on its own. If you edit `sw.js` itself, change its `?v=` tag in both pages.
+
+WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. A downloaded `game.html` keeps its own saves, separate from the website.
 
 ## Sound credits
 
