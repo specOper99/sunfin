@@ -113,6 +113,20 @@ navigator.serviceWorker?.register('sw.js?v=7bcaf1994',{updateViaCache:'none'}).t
   if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)save()
   addEventListener('appinstalled',save)
 }).catch(()=>{})
+// Anonymous play counts, sent to our own Umami. Off until both values are set,
+// and always off in a downloaded copy. Keep the same values in game.html.
+// src: the tracker's address, such as https://stats.example.com/script.js
+const STATS={src:'',site:''}
+{
+  let off=navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true
+  try{off||=localStorage.sunfinStats==='off'}catch{}
+  if(STATS.src&&STATS.site&&!off&&location.hostname==='sunfin.soft-y.org'){
+    const el=document.createElement('script')
+    Object.assign(el,{src:STATS.src,defer:true})
+    Object.assign(el.dataset,{websiteId:STATS.site,domains:'sunfin.soft-y.org',excludeSearch:'true',excludeHash:'true',doNotTrack:'true'})
+    document.head.append(el)
+  }
+}
 </script>
 </body>
 </html>

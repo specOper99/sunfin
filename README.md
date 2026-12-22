@@ -10,7 +10,7 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 
 ## Pick a dive
 
-- **Story** follows eight swimmers across 40 dives in eight habitats. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
+- **Story** follows eight swimmers across 40 dives in eight habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
 - **High Tide** gives you one life. The habitat changes every 22 seconds, and the hunters get faster.
 - **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. Retry as often as you like, then share your result card.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
@@ -54,6 +54,12 @@ You can also download [game.html](https://raw.githubusercontent.com/specOper99/s
 If you host Sunfin yourself, publish `sw.js` next to `index.html` and `game.html`. It finds new files on its own. If you edit `sw.js` itself, change its `?v=` tag in both pages.
 
 WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. A downloaded `game.html` keeps its own saves, separate from the website.
+
+## Play counts
+
+The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
+
+It is off until you set `STATS` in both `game.html` and `index.html`. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`.
 
 ## Sound credits
 
