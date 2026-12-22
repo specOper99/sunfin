@@ -442,6 +442,7 @@ body.pad #burst::after,body.pad #belch::after{position:absolute;top:-7px;right:-
 .tankNav p{font-size:clamp(14px,2.1vh,17px);line-height:1.35;margin:3px auto 2px;max-width:44ch}
 .tankNav small{color:#ffe490;font-size:13px;line-height:1.35;display:block;white-space:pre-line}
 .newFish{display:block;margin-top:5px}
+.counts{display:block;margin:7px 0 0;padding:7px 15px;font-size:13px}
 @media(max-width:640px){.pages{grid-template-columns:repeat(4,1fr);gap:6px}.pages canvas{height:38px}.pages small{font-size:11px}}
 @media(max-height:500px){
  .journalTip{margin:0 0 6px;font-size:12px}.pages{gap:5px}.pages button{padding:4px 3px 7px}.pages canvas{height:30px}.pages small{font-size:11px}
@@ -2732,6 +2733,49 @@ function pickBadge(id){
  menu.querySelectorAll('[data-badge]').forEach(el=>el.classList.toggle('shown',el.dataset.badge===id))
  aboutBadge(badges.find(b=>b.id===id));sample(1,.4,1.3)
 }
+// Anonymous play counts, sent to our own Umami. Off until both values are set,
+// and always off in a downloaded copy. Keep the same values in index.html.
+// src: the tracker's address, such as https://stats.example.com/script.js
+const STATS={src:'',site:''}
+const statsHost=location.hostname==='sunfin.soft-y.org'
+const statsReady=()=>!!(STATS.src&&STATS.site&&statsHost)
+let statsOff=false,statsQueue=[]
+try{statsOff=localStorage.sunfinStats==='off'}catch{}
+const browserSaysNo=()=>navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true
+const askedNot=()=>statsOff||browserSaysNo()
+const countsLabel=()=>statsOff?'Turn on':'Turn off'
+function loadStats(){
+ if(!statsReady()||askedNot()||$('#stats'))return
+ const el=document.createElement('script')
+ Object.assign(el,{id:'stats',src:STATS.src,defer:true})
+ Object.assign(el.dataset,{websiteId:STATS.site,domains:'sunfin.soft-y.org',excludeSearch:'true',excludeHash:'true',doNotTrack:'true'})
+ el.onload=()=>{const waiting=statsQueue;statsQueue=null;waiting.forEach(v=>note(...v))}
+ // No connection or a blocker: carry on without counting.
+ el.onerror=()=>statsQueue=[]
+ document.head.append(el)
+}
+// Only what happened in the game. Never a name, a save or anything typed.
+function note(name,data){
+ if(!statsReady()||askedNot())return
+ if(statsQueue){if(statsQueue.length<40)statsQueue.push([name,data]);return}
+ try{Promise.resolve(window.umami?.track(name,data)).catch(()=>{})}catch{}
+}
+const paceName=()=>expert?'Expert':easy?'Relaxed':'Standard'
+const playedWith=()=>padOn?'Controller':touch?'Touch':'Mouse or keys'
+const diveName=i=>'Dive '+String(i+1).padStart(2,'0')
+const tideName=()=>daily?'Daily Tide':'High Tide'
+const quarter=v=>{const a=Math.floor(v/15)*15;return a>=180?'180s or more':a+'-'+(a+14)+'s'}
+function noteStart(){
+ if(freeSwim())note('free_swim',{habitat:chapters[freeHabitat][0],with:playedWith()})
+ else if(level===SURV)note('tide_start',{mode:tideName(),with:playedWith()})
+ else note('dive_start',{dive:diveName(level),pace:paceName(),with:playedWith()})
+}
+function noteEnd(state){
+ if(state==='paused'||freeSwim())return
+ if(level===SURV)note('tide_end',{mode:tideName(),lasted:quarter(elapsed)})
+ else if(state==='lost')note('dive_lost',{dive:diveName(level),pace:paceName(),why:reason.startsWith('Out of time')?'Time':reason.startsWith('Three embers')?'Embers':'Hearts'})
+ else note('dive_won',{dive:diveName(level),pace:paceName(),stars:runStars+' of 3',time:quarter(elapsed)})
+}
 function saveJournal(){
  saveBadges()
  if(!journalDirty)return
@@ -2943,6 +2987,7 @@ function helpScreen(){
  <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
   ${location.protocol==='file:'?'':'<p><em>Play offline</em> · '+(kept?'The game is saved on this device, so it opens without internet.':'After your first visit, the game opens without internet.')+'</p>'}
   <p><em>Daily Tide</em> · One High Tide a day with the same swimmer, twist and habitats for everyone. Try as often as you like, then share your best card.</p>
+ ${statsReady()?'<p><em>Play counts</em> · Sunfin counts dives started, won and lost to find the unfair ones. No names, no cookies. '+(browserSaysNo()?'Your browser asks us not to, so this is off.':button('counts',countsLabel(),'counts'))+'</p>':''}
  ${button('go','Got it')}`)
 }
 function chart(z=zoneOf(unlocked)){
@@ -3064,6 +3109,7 @@ function stopDaily(state){
  if(state==='paused')return screen('paused','panel result',`${tag}<h2>Paused</h2>${guide()}
  <p class="talent">${crew[pilot][0]} · ${daily.twist.name} · ${daily.twist.text}</p>
  <div class="actions">${back()}${button('go','Resume')}</div>`)
+ noteEnd(state)
  const log=openLog(daily.day),old=log.best
  const run={time:Math.floor(elapsed),bites:kills,size:sizeIndex()+1,score,tides:wave+1,attempt:Math.max(1,log.tries)}
  const top=!old||run.time>old.time||run.time===old.time&&run.score>old.score
@@ -3183,6 +3229,7 @@ function stop(state){
  let next=win&&level<END?'<div class="pair">'+(handoff?portrait(zoneOf(level+1)):'')+'<p><em>Next · '+stages[level+1][0]+' with '+crew[zoneOf(level+1)][0]+'</em></p></div>':''
  const ahead=win?rewards.find(v=>v.need>starSum()):null
  const prizes=won?`<div class="gift"><span>★ New star reward</span><b>${won.name}</b>${button('wear','Wear it')}</div>`:ahead?`<small class="ahead">★ ${ahead.need-starSum()} more to unlock ${ahead.name}</small>`:''
+ noteEnd(state)
  const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?name:'Dive '+(level+1)+' · '+name}</div><h2>${title}</h2>
  ${detail}<p>${line}</p>${prizes}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">New in your journal · '+(freshFish.length>3?freshFish.length+' fish':freshFish.map(k=>fishNames[k]).join(', '))+'</small>':''}${state!=='paused'?badgeLine():''}${passing}${next}
  ${state==='paused'?'<div class="talent">'+crew[pilot][0]+' · '+crew[pilot][4]+'</div>':''}
@@ -3240,6 +3287,11 @@ menu.onclick=e=>{
  case 'skip':skipScene();break
  case 'home':landing();break
  case 'help':helpScreen();break
+ case 'counts':{
+  if(statsOff){statsOff=false;loadStats()}else statsOff=true
+  try{localStorage.sunfinStats=statsOff?'off':'on'}catch{}
+  b.textContent=countsLabel();break
+ }
  case 'update':history.replaceState(null,'',location.pathname+location.search);location.reload();break
  case 'skill':setPace(expert?'easy':easy?'no':'yes');landing();$('#skill').focus({preventScroll:true});break
   case 'ease':setPace('easy');play();break
@@ -3976,7 +4028,7 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  if(mission()==='Flies'){moveFly();gull={x:0,dir:1}}
  if(mission()==='Giant hits')resetBoss()
  jellies=makeJellies(stages[i][6])
- setupAct();callRival()
+ setupAct();callRival();noteStart()
  if(freeSwim()){
  jellies=[];nextPuff=Infinity;immune=4;huntDelay=8
  tell('Even the sharks are on a lunch break.',3.7)
@@ -5391,7 +5443,7 @@ addEventListener('hashchange',()=>{
  if(mode!=='play'&&mode!=='paused')openEntry()
 })
 frame(0)
-const ready=()=>{document.getElementById('diveIn')?.remove();keepOffline()}
+const ready=()=>{document.getElementById('diveIn')?.remove();keepOffline();loadStats()}
 if(document.readyState==='complete')ready()
 else window.addEventListener('load',ready,{once:true})
 </script></body></html>

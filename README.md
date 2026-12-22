@@ -55,6 +55,12 @@ If you host Sunfin yourself, publish `sw.js` next to `index.html` and `game.html
 
 WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. A downloaded `game.html` keeps its own saves, separate from the website.
 
+## Play counts
+
+The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
+
+It is off until you set `STATS` in both `game.html` and `index.html`. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`.
+
 ## Sound credits
 
 Sunfin uses CC0 recordings by Brian MacIntosh, Peludo and transitking from [OpenGameArt](https://opengameart.org/).
