@@ -17,6 +17,8 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 
 New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. Tap **Standard** on the title screen to change the pace of Story: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
 
+Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, from 4 stars up to all 120. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
+
 ## Controls
 
 | Action | Keyboard | Mouse | Touch |
