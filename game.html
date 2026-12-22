@@ -735,7 +735,7 @@ function hazy(x,y,w,h,zone,haze,alpha,paint){
  g.setTransform(k,0,0,k,w*k/2,h*k/2);paint(g)
  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=haze
  g.fillStyle=waters[zone][0];g.fillRect(0,0,w*k,h*k)
- c.save();c.globalAlpha=alpha;c.drawImage(stageArt,0,0,w*k,h*k,x-w/2,y-h/2,w,h);c.restore()
+ c.save();c.globalAlpha=alpha*emptyWater();c.drawImage(stageArt,0,0,w*k,h*k,x-w/2,y-h/2,w,h);c.restore()
 }
 function paintTurtle(g,s,beat){
  const flip=(x,y,a,len,w,col)=>{
@@ -1551,6 +1551,7 @@ function background(){
  let bob=sin(t*.42)*3
  c.drawImage(img,x+(762-w)*(zone===4?.18:.5),y+(506-h)*(mode==='play'&&clams.length?1:.5),w,h,camX*depth-6+bob,-5+cos(t*.65)*2,pano+12,H+10)
  shallowLight(zone,mode==='play'?camX:0)
+ flatGuests(zone)
  }
  c.fillStyle=['#00344e0d','#002c3b25','#00284319'][level%3];c.fillRect(0,0,W,H)
  sceneLife(zone)
@@ -1585,6 +1586,7 @@ function background(){
  }
  }
  c.restore()
+ nightWater()
 }
 function bedShade(x,y,r,heading){
  const gap=H-y
@@ -1893,6 +1895,541 @@ function reefMotion(dt){
  reefLook+=((play?clamp((hero.x-camX)/viewW-.5,-.5,.5):.08*sin(t*.31))-reefLook)*ease
  reefLift+=((play?clamp(hero.y/H-.5,-.5,.5):.08*cos(t*.27))-reefLift)*ease
 }
+// Reef events: once in a while something rare passes through an ordinary dive. They are
+// scenery on their own clock. High Tide, the Daily Tide and challenges never have them, so
+// those runs stay the same for everyone. Only the sardine run adds fish that can be eaten.
+const sights={
+ whale:{zones:[0,1,2,7],tasks:['Bites','Pearls','Hunters','Streaks','Rings','Shells','Rescues','Flies','Sparks','Locks','Rides','Sponges'],line:'A humpback whale! Everyone act natural.'},
+ run:{zones:[0,2,4,5],tasks:['Bites','Pearls','Hunters','Streaks','Rings','Shells','Flies','Locks'],line:'Sardine run! Snap up the strays.'},
+ night:{zones:[0,1,2,7],tasks:['Bites','Pearls','Hunters','Streaks','Rings','Shells','Rescues','Rides','Sponges'],line:'Night falls. Swim, and the water glows!'}
+}
+let sight=null,sightLog={last:'',gap:0}
+try{
+ const kept=JSON.parse(localStorage.sunfinSights||'null')
+ if(Object.keys(sights).includes(kept?.last))sightLog.last=kept.last
+ if(Number.isInteger(kept?.gap))sightLog.gap=clamp(kept.gap,0,99)
+}catch{}
+const saveSights=()=>{try{localStorage.sunfinSights=JSON.stringify(sightLog)}catch{}}
+// Which events suit this dive. None in lessons, boss dives, chapter turning points or the finale.
+function sightsFor(i=level){
+ const zone=zoneOf(i),free=freeSwim()
+ if(tideSeed!==null||!free&&(i===SURV||i===END||point(i)||bossDive(i)||lesson<4||newcomer))return []
+ return Object.keys(sights).filter(k=>sights[k].zones.includes(zone)&&(free||sights[k].tasks.includes(stages[i][1]))&&
+  (k!=='run'||diet[0]===0&&swimmerKind()!==0))
+}
+// Decide at the start of a dive. The longer the wait has been, the likelier an event gets.
+// Under half the Story dives suit one, so those that do get a better chance than Free Swim.
+function planSight(){
+ sight=null
+ if(tideSeed!==null||unlocked<4)return
+ sightLog.gap=Math.min(99,sightLog.gap+1);saveSights()
+ const fit=sightsFor().filter(k=>k!==sightLog.last)
+ if(fit.length&&rand()<clamp((sightLog.gap-2)*(freeSwim()?.15:.5),0,1))sight={kind:fit[Math.floor(rand()*fit.length)],at:7+rand()*9,age:-1}
+}
+const sightOn=kind=>mode==='play'&&sight?.age>=0&&sight.kind===kind
+// Passing turtles and seals make way for the whale and the sardines.
+const emptyWater=()=>sightOn('whale')||sightOn('run')?1-clamp(Math.min(sight.age,sight.end-sight.age)/1.5,0,1):1
+function sightQuiet(){
+ const limit=limitFor(stages[level])
+ return !drop&&!air&&!hunter&&!(giant>0)&&!primed&&!(sting>0)&&!(immune>0)&&!(flash>0)&&!(noticeTime>0)&&$('#toast').hidden&&!waiting()&&
+  progress<stages[level][2]&&(!limit||limit-elapsed>14)
+}
+// Also lets tests start an event at once.
+function startSight(kind){
+ const aspect=viewW/H,dir=rand()<.5?1:-1
+ sight={kind,age:0,dir,pan:(camX-(W-viewW)*.5)/H,seed:rand()*9,sparks:[],owed:0}
+ if(kind==='whale'){
+  // Seen from here the whale is most of a reef high in length, and it swims a body length in under seven seconds.
+  sight.long=Math.min(.84,aspect*.76)*3.75
+  sight.reach=aspect*2.4+sight.long*.62
+  sight.end=sight.reach*2/(sight.long*.152)
+ }else if(kind==='run'){
+  sight.reach=aspect*1.22+.35;sight.turns=calm.matches?0:3
+  sight.end=(sight.reach*2+sight.turns*2*pi*RUN_TURN)/RUN_PACE+RUN_LONG
+ }else sight.end=calm.matches?24:28
+ sightLog={last:kind,gap:0};saveSights()
+ tell(sights[kind].line,2.8)
+ if(reefAudio&&audio&&!document.hidden){
+  // Only moving water: a deep swell for the whale, a bright rush for the sardines.
+  if(kind==='whale')for(const [at,rate] of [[.12,.34],[.4,.42]])waterSlice(6,at,1.5,rate,.34,430,-.6*dir,effectBus)
+  if(kind==='run')waterSlice(6,.2,1.4,.8,.16,2600,-.7*dir,effectBus)
+ }
+}
+function endSight(){sight=null}
+function tickSight(dt){
+ if(!sight)return
+ if(sight.age<0){
+  if(elapsed>sight.at+20)sight=null
+  else if(elapsed>=sight.at&&sightQuiet())startSight(sight.kind)
+  return
+ }
+ sight.age+=dt
+ if(sight.age>=sight.end)return endSight()
+ if(sight.kind==='run')leadStrays()
+ if(sight.kind==='night')stirPlankton(dt)
+}
+// Two small groups leave the run and cross the water you swim in. They are ordinary sardines:
+// they count as bites, help you grow and feed the bigger fish too.
+function leadStrays(){
+ const due=[1.6,6.5][sight.sent||0]
+ if(due===undefined||sight.age<due||drop)return
+ sight.sent=(sight.sent||0)+1
+ const {dir}=sight,swarmId=++swarmSerial,y=clamp(H*(.36+.2*rand()),topEdge()+50,H-90),phase=rand()*6
+ for(let i=0;i<4;i++)fish.push({x:(dir>0?-28:W+28)-dir*i*33,y:y+sin(i*2.4)*24,r:fishSizes[0],kind:diet[0],v:dir*(112+rand()*14),swarmId,phase:phase+i*.3,stun:0,turn:0,lock:null,full:0,jaw:0})
+}
+
+// The whale is a humpback. Its size, side view and fins follow the real animal: a flat knobbly
+// head, throat grooves back to the navel, flippers a third of its length, and flat tail flukes
+// that beat up and down. Rows: place along the body, height above the spine, depth below it, half width.
+const whaleRibs=[
+ [0,.002,.006,.006],[.012,.011,.02,.022],[.04,.019,.035,.037],[.09,.029,.053,.05],[.14,.04,.069,.061],[.18,.05,.081,.069],[.25,.063,.096,.081],
+ [.33,.076,.104,.09],[.42,.082,.101,.09],[.52,.079,.087,.08],[.6,.073,.071,.066],[.66,.066,.059,.055],[.74,.049,.046,.04],[.83,.035,.036,.025],[.91,.027,.029,.016],[1,.016,.016,.012]
+]
+const flipperChord=[[0,.05],[.12,.066],[.4,.066],[.7,.053],[.9,.034],[.97,.02],[1,.004]]
+const flukeFront=[[0,-.4],[.12,-.408],[.35,-.43],[.65,-.468],[.88,-.504],[1,-.532]],flukeBack=[[0,-.484],[.05,-.495],[.22,-.513],[.5,-.511],[.78,-.516],[.93,-.526],[1,-.533]]
+let whaleModel=null
+function buildWhale(){
+ if(whaleModel)return whaleModel
+ const rest=[],tags=[],grids=[],links=[]
+ // Each part is a sheet of rows. Tags: part, place along it, place across it, side.
+ const sheet=(rows,cols,part,at)=>{
+  const start=rest.length/3
+  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+   const [x,y,z,u,v,side=0]=at(i/rows,j/cols);rest.push(x,y,z);tags.push(part,u,v,side)
+   if(i&&j){const b=start+i*(cols+1)+j;links.push(b-cols-2,b-cols-1,b,b-cols-2,b,b-1)}
+  }
+  grids.push([start,rows,cols,part])
+ }
+ sheet(70,40,0,(f,g)=>{
+  const s=f**1.18,a=g*2*pi,up=cos(a),[top,low,wide]=[1,2,3].map(n=>curveAt(whaleRibs,s,n)*(1+.1*sin(pi*Math.min(1,s*1.15))))
+  const jaw=1-.3*clamp(1-s/.2,0,1)*Math.max(0,up)
+  const hump=.007*Math.exp(-(((s-.665)/.045)**2))*Math.max(0,up)**4
+  return [.5-s*.93,up>0?top*up+hump:low*up,wide*Math.sign(sin(a))*Math.abs(sin(a))**.9*jaw,s,g<.5?g*2:2-g*2]
+ })
+ const loop=(g,lead,trail,thick)=>{const b=g*2*pi,w=.5-.5*cos(b);return [lead+(trail-lead)*w,thick*sin(b)*(1.25-.75*w),w]}
+ for(const side of [1,-1]){
+  sheet(26,14,1,(v,g)=>{
+   const [x,y,w]=loop(g,curveAt(flukeFront,v),curveAt(flukeBack,v)+.0022*sin(v*83)*sin(v*pi),.0125*(1-v)**.8+.0008)
+   return [x,y,side*.176*v,v,w,side]
+  })
+  // Span, chord and thickness directions of a flipper at rest: down, back and away from the body.
+  const n=Math.hypot(.56,.66,.42),D=[-.56/n,-.66/n,side*.42/n],k=D[0],q=Math.sqrt(1-k*k),C=[-(1-k*k)/q,k*D[1]/q,k*D[2]/q]
+  const N=[D[1]*C[2]-D[2]*C[1],D[2]*C[0]-D[0]*C[2],D[0]*C[1]-D[1]*C[0]]
+  sheet(40,14,2,(v,g)=>{
+   const chord=curveAt(flipperChord,v),knob=.0042*Math.abs(sin(v*pi*9.5))*(1-v*.5)
+   const [c,h,w]=loop(g,-chord*.42-knob,chord*.58,.0105*(1-v*.72)),bend=.045*v*v
+   return [...[.215,-.052,side*.07].map((o,i)=>o+D[i]*.3*v+C[i]*(c+bend)+N[i]*h),v,w,side]
+  })
+ }
+ sheet(8,12,3,(v,g)=>{const [x,z,w]=loop(g,-.088-.062*v**.8,-.158-.012*v+.016*sin(v*pi),.0065*(1-v)+.0006);return [x,.056+.036*v,z,v,w]})
+ return whaleModel={rest:new Float32Array(rest),tags:new Float32Array(tags),links:new Uint32Array(links),grids,now:new Float32Array(rest.length*2)}
+}
+// Where the whale is, how it is turned, and every point of it bent by the current tail beat.
+function poseWhale(){
+ const m=buildWhale(),{age,end,dir,long,reach,seed}=sight,{rest,tags,now,grids}=m
+ const u=age/end,along=u*2-1,near=cos(along*1.25),beat=age*2*pi/4.3+seed
+ const x=dir*along*reach+sight.pan,z=4.9-1.02*near,y=(.17+.035*sin(age*.33+seed)+.03*along)*z
+ // It swims a gentle curve, a little towards the reef and then away again.
+ const yaw=Math.atan2(1.02*1.25*sin(along*1.25),reach)+.13,tilt=.045*sin(age*.33+seed+1.6)+.02,roll=.10+.05*sin(age*.41)
+ const cy=cos(yaw),sy=sin(yaw),cp=cos(tilt),sp=sin(tilt),cr=cos(roll),sr=sin(roll),power=calm.matches?.6:1
+ for(let i=0,n=rest.length/3;i<n;i++){
+  let a=rest[i*3],b=rest[i*3+1],e=rest[i*3+2];const part=tags[i*4],v=tags[i*4+1]
+  if(part===2){
+   // Flippers scull slowly, and their tips trail behind the stroke.
+   const side=tags[i*4+3],f=(.16*sin(beat*.5-v*.9)+.05)*v*.3*power;b+=f*.75;e+=side*f*.62;a+=.05*v*v*cos(beat*.5)*power
+  }
+  const q=.5-a,w=q>0?q**2.3:0,lift=(.084*w*sin(beat-1.9*q)-.009*(1-q)*sin(beat-.4))*power
+  const slope=(-.084*(2.3*(q>0?q**1.3:0)*sin(beat-1.9*q)-1.9*w*cos(beat-1.9*q))-.009*sin(beat-.4))*power
+  if(q>.78){
+   // The flukes pitch around the end of the tail, and the thin tips flex last.
+   const h=q-.78;b-=1.25*h*h*(1+h)*cos(beat-2)*power
+   if(part===1)b-=.03*v*v*cos(beat-2.5)*power
+  }
+  const X=a-slope*b,Y=b*(1-slope*slope*.5)+lift,Y2=Y*cr-e*sr,Z2=Y*sr+e*cr,X3=X*cp-Y2*sp,Y3=X*sp+Y2*cp
+  now[i*6]=x+dir*long*(X3*cy+Z2*sy);now[i*6+1]=y+long*Y3;now[i*6+2]=z+long*(X3*sy-Z2*cy)
+ }
+ for(const [start,rows,cols] of grids){
+  const wide=cols+1,at=(i,j)=>(start+i*wide+j)*6
+  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+   const p=at(Math.max(0,i-1),j),q=at(Math.min(rows,i+1),j),r=at(i,j?j-1:cols-1),s=at(i,j<cols?j+1:1),o=at(i,j)
+   const ax=now[q]-now[p],ay=now[q+1]-now[p+1],az=now[q+2]-now[p+2],bx=now[s]-now[r],by=now[s+1]-now[r+1],bz=now[s+2]-now[r+2]
+   let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const l=Math.hypot(nx,ny,nz)||1
+   now[o+3]=nx/l;now[o+4]=ny/l;now[o+5]=nz/l
+  }
+ }
+ return m
+}
+
+// The sardines follow one leader along a path, each with its own delay and its own place around it.
+// On a straight they make a river. When the path coils, the river winds up into a ball.
+const RUN_TURN=.31,RUN_PACE=.62,RUN_LONG=3.3,RUN_DEEP=1.72,RUN_COUNT=1300
+let school=null
+function runPath(time,out){
+ const {reach,turns}=sight,s=time*RUN_PACE,coil=turns*2*pi*RUN_TURN
+ let x,z,a=0,ball=0
+ if(s<reach){x=s-reach;z=RUN_DEEP+RUN_TURN}
+ else if(s<reach+coil){
+  const f=s-reach;a=f/RUN_TURN;ball=clamp(Math.min(f,coil-f)/1.1,0,1);ball*=ball*(3-2*ball)
+  x=RUN_TURN*sin(a);z=RUN_DEEP+RUN_TURN*cos(a)
+ }else{x=s-reach-coil;z=RUN_DEEP+RUN_TURN}
+ out[0]=x;out[1]=z;out[2]=a;out[3]=ball
+}
+function poseRun(eye){
+ const count=calm.matches?500:touch?900:RUN_COUNT
+ school??={at:new Float32Array(RUN_COUNT*4),turn:new Float32Array(RUN_COUNT*4),own:Array.from({length:RUN_COUNT},(_,i)=>{
+  const r=n=>{const v=sin(i*n+n*n)*43758.5453;return v-Math.floor(v)}
+  return [.5+((i+.5)*.618034%1-.5)*(.62+.38*r(51.7)),Math.sqrt(r(12.9898)),r(78.233)*2*pi,r(39.425),r(94.673)]
+ })}
+ const {at,turn,own}=school,{age,dir,pan,seed}=sight,p=[0,0,0,0],now=[0,0,0],next=[0,0,0]
+ // The school opens around the swimmer and around every hunter that comes by.
+ const scare=[hero,...fish.filter(f=>f.r>=fishSizes[5])].filter(f=>f.x>camX-160&&f.x<camX+viewW+160).map(f=>[(f.x-camX-viewW*.5)/H,.5-f.y/H,.06+f.r*1.05/H])
+ const place=(q,time,o)=>{
+  const [lag,ring,spin,odd,odd2]=q
+  runPath(time-lag*RUN_LONG,p)
+  const ball=p[3],a=p[2],turnBy=spin+time*(.5+.5*odd),thin=(.12+.88*sin(pi*clamp(.03+lag*.95,0,1))**.7)*(.86+.2*sin(lag*19+seed+time*.7))
+  const side=ring*cos(turnBy)*(.15+.07*ball)*(ball?1:thin),up=ring*sin(turnBy)*(.115+.17*ball*(1-.25*ring*Math.abs(cos(turnBy))))*(ball>.5?1:thin+(1-thin)*ball*2)
+  const wave=.05*sin(time*1.3-lag*4+seed)*(1-ball*.6)
+  // Out from the middle of the coil, or simply sideways on a straight.
+  o[0]=p[0]+side*sin(a)+.012*sin(time*3+odd*40);o[1]=.05+up+wave-.16*(p[1]-RUN_DEEP-RUN_TURN*(1-ball))*ball+.01*sin(time*3.7+odd2*50);o[2]=p[1]+side*cos(a)
+ }
+ for(let i=0;i<count;i++){
+  const q=own[i],n=i*4
+  place(q,age,now);place(q,age+.05,next)
+  let dx=next[0]-now[0],dy=next[1]-now[1],dz=next[2]-now[2],x=dir*now[0]+pan,y=now[1]*RUN_DEEP*.5,z=now[2]
+  dx*=dir
+  for(const [hx,hy,reach] of scare){
+   const u=(x-eye[1])/z-hx,v=(y+eye[2])/z-hy,d=Math.hypot(u,v*1.15)
+   if(d<reach*2.4&&d>.0001){const f=1-d/(reach*2.4),push=f*f*reach*(.8+.5*q[4])*z/d;x+=u*push;y+=v*push}
+  }
+  // Every couple of seconds a turn runs down the school, and the flanks flash as it passes.
+  const phase=(age*.55-q[0]*.9+seed+q[3]*.05)%1,flick=calm.matches?0:Math.exp(-(((phase-.5)/.075)**2))
+  at[n]=x;at[n+1]=y;at[n+2]=z;at[n+3]=.07*(.84+.32*q[4])
+  turn[n]=Math.atan2(dz,dx)+.16*sin(age*2.3+q[3]*30)+flick*.35;turn[n+1]=Math.atan2(dy,Math.hypot(dx,dz))
+  turn[n+2]=.12*sin(age*1.7+q[4]*40)+p[3]*.32+flick*.75;turn[n+3]=age*(17+5*q[3])+q[4]*30
+ }
+ return count
+}
+// Little fish in the whale's way. They hang in loose groups and slip aside as the great head comes.
+function poseScatter(){
+ const n=54,at=new Float32Array(n*4),turn=new Float32Array(n*4),{age,end,dir,long,reach,pan,seed}=sight
+ const head=dir*((age/end*2-1)*reach+long*.42)+pan
+ for(let i=0;i<n;i++){
+  const g=i%3,r=k=>{const v=sin(i*k+k)*43758.5453;return v-Math.floor(v)}
+  const cx=dir*(-.42+g*.42)*reach*.9+pan,z=3.72+.25*r(3.1),near=sin(age*.5+g*2)*.1
+  let x=cx+(r(12.9)-.5)*long*.34+near,y=(.17+.05*sin(g*3+seed))*4+(r(78.2)-.5)*long*.26
+  // Open water as the head arrives, closing again behind the tail.
+  const gap=(x-head)*dir/long,push=gap<.5?1-clamp((-gap-.9)/.9,0,1):clamp(1-(gap-.12)/.5,0,1),ease=push*push*(3-2*push),up=r(5.7)<.5?-1:1
+  y+=up*ease*long*(.17+.1*r(9.1));x+=dir*ease*long*.10*(1-2*clamp(-gap,0,1))
+  const flee=clamp(1-Math.abs(gap-.2)/.35,0,1)
+  at.set([x,y,z,.085+.035*r(4.4)],i*4)
+  turn.set([(r(7.3)<.5?0:pi)*(1-flee)+(dir>0?0:pi)*flee+.3*sin(age+i),up*flee*.8+.1*sin(age*1.1+i),.2*sin(age*2+i),age*(9+14*flee)+i],i*4)
+ }
+ return {at,turn,n}
+}
+
+// The 3D painter for both. It shares the reef's camera, light and depth, so they pass behind the coral.
+function paintGuests(gl,program,pass,light){
+ const crop='uniform vec4 crop;vec4 framed(vec4 p){return vec4((p.xy+vec2(1.-2.*crop.x,2.*crop.y-1.)*p.w)/crop.zw+vec2(-1.,1.)*p.w,p.zw);}\nvec4 scene(vec3 v){return framed(vec4((v.x-eye.y)*2./eye.x,(v.y+eye.z)*2.,.99*v.z-1.42,v.z));}\n'
+ // Photo mode asks for one part of the view at a time.
+ const frame=()=>typeof lens!=='undefined'&&lens?[lens.x/viewW,lens.y/H,lens.w/viewW,lens.h/H]:[0,0,1,1]
+ const use=(mat,z,eye)=>{pass(mat,z,eye);gl.uniform4f(mat.crop??=gl.getUniformLocation(mat.p,'crop'),...frame())}
+ const buffer=(slot,size,data,each=0,use=gl.STATIC_DRAW)=>{
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,use)
+  gl.enableVertexAttribArray(slot);gl.vertexAttribPointer(slot,size,gl.FLOAT,false,0,0);if(each)gl.vertexAttribDivisor(slot,1)
+  return b
+ }
+ const fill=(b,data)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferSubData(gl.ARRAY_BUFFER,0,data)}
+ const links=data=>{gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,data,gl.STATIC_DRAW)}
+ let whale,shoal
+ function readyWhale(){
+  if(whale)return whale
+  const mat=program(light+crop+`
+ layout(location=0) in vec3 position;layout(location=1) in vec3 facing;layout(location=2) in vec4 tag;layout(location=3) in vec3 rest;
+ out vec3 pt,normal,home;out vec4 mark;
+ void main(){pt=position;normal=facing;mark=tag;home=rest;gl_Position=scene(position);}`,light+`
+ in vec3 pt,normal,home;in vec4 mark;out vec4 pixel;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.55);}
+ float cloud(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+ // Wave light: soft bright threads that drift, meet and part.
+ float dapple(vec2 p){
+ float t=T()*.9,sum=0.;
+ for(int i=0;i<2;i++){
+ p+=vec2(.62*sin(p.y*1.25+t)+.3*sin(p.y*2.7-t*1.3),.58*cos(p.x*1.1-t*.8)+.26*sin(p.x*2.3+t));
+ float d=abs(sin(p.x*1.1)+cos(p.y*1.05+.4));sum+=pow(max(0.,1.-d*1.15),2.2);p=p*1.45+3.1;
+ }
+ return min(1.,sum*.75);
+ }
+ float mottle(vec2 p){return .55*cloud(p)+.3*cloud(p*2.3+7.)+.15*cloud(p*5.1+3.);}
+ void main(){
+ vec3 n=normalize(normal),view=normalize(vec3(eye.y,-eye.z,0)-pt);if(dot(n,view)<0.)n=-n;
+ float s=mark.y,v=mark.z,pale=0.,dark=1.,wet=1.;int part=int(mark.x+.5);
+ if(part==0){
+ // White throat and belly with a ragged edge, then loose patches towards the tail.
+ float ragged=mottle(vec2(s*22.,v*7.)),edge=.62+.05*sin(s*9.)+.20*smoothstep(.42,.66,s);
+ pale=smoothstep(-.05,.06,v-edge+(ragged-.5)*.22)*smoothstep(.86,.6,s);
+ // Throat grooves run from the chin to the navel.
+ float reach=smoothstep(.012,.04,s)*smoothstep(.60,.52,s+.05*(v-.8))*smoothstep(.53,.58,v);
+ float f=v*21.,w=fwidth(f),line=abs(fract(f)-.5)*2.;
+ float groove=(1.-smoothstep(.10,.42+w,line))*reach*(1.-smoothstep(.45,1.1,w));
+ dark*=1.-.62*groove;n=normalize(n+vec3(0.,.35*reach*(fract(f)-.5)*(1.-smoothstep(.3,.8,w)),0.));
+ // The mouth bends down at its corner, right below the eye.
+ float lip=.395+.16*smoothstep(.165,.232,s),at=1.-smoothstep(.0,.011+fwidth(v),abs(v-lip));
+ dark*=1.-.8*at*smoothstep(.236,.222,s);
+ pale=mix(pale,max(pale,.16),smoothstep(.0,.05,v-lip)*smoothstep(.12,.05,v-lip)*step(s,.22));
+ vec2 e=vec2((s-.226)*.93,(v-.468)*.235);float d=length(e*vec2(1.,1.2));
+ dark*=mix(.12,1.,smoothstep(.0042,.0062,d));pale=max(pale,.34*smoothstep(.0135,.009,d)*smoothstep(.0062,.0078,d));
+ // Knobs on the snout and along the jaw, each with a pale rim.
+ vec2 g=vec2(s*48.,v*11.+.5*mod(floor(s*48.),2.)),c=fract(g)-.5;float knob=smoothstep(.34,.12,length(c))*smoothstep(.185,.15,s)*(smoothstep(.36,.30,v)+smoothstep(.43,.46,v)*smoothstep(.56,.52,v))*step(.35,hash(floor(g)));
+ pale=max(pale,.22*knob);n=normalize(n+vec3(-c.x,c.y*-1.,0.)*knob*.9);
+ // Old scratches.
+ pale=max(pale,.18*smoothstep(.80,.9,cloud(vec2(s*9.+v*6.,v*60.-s*30.)))*smoothstep(.2,.4,s));
+ }else if(part==1){
+ float spot=mottle(vec2(s*6.+mark.w,v*4.));pale=n.y<0.?smoothstep(.35,.55,spot+.25*(1.-abs(v-.5)*2.)-.18*smoothstep(.75,1.,v)):.05*spot;
+ }else if(part==2){
+ // Flippers are white below and along the front edge, and patchy above.
+ float spot=mottle(vec2(s*9.+mark.w*3.,v*3.));pale=max(smoothstep(.36,.56,spot+.14*s),.85*smoothstep(.22,.05,v));pale=mix(pale,.95,n.y<0.?.55:.0);
+ }
+ vec3 skin=mix(vec3(.075,.10,.135),vec3(.60,.69,.72),pale)*(.86+.28*mottle(home.xy*46.))*dark;
+ vec3 sunward=normalize(vec3(.22,.94,-.26));
+ float diffuse=max(0.,dot(n,sunward)),sky=.5+.5*n.y;
+ vec3 lit=skin*(mix(mist*.62+.02,glint*.62+.10,sky*sky)+(glint*.62+sun.rgb*.42)*diffuse);
+ // Light from the waves slides along its back.
+ float ripple=dapple(vec2(pt.x*7.5,pt.z*7.+pt.y*6.)),glance=smoothstep(-.02,.8,n.y);
+ lit+=glint*.10*sky*sky+(glint*.62+sun.rgb*.26)*ripple*glance*(.72-.25*pale);
+ float shine=max(0.,dot(n,normalize(sunward+view)));lit+=glint*.17*pow(shine,14.);
+ float rim=pow(1.-max(0.,dot(n,view)),3.);lit+=glint*rim*.10*sky;
+ // Far water takes the red and the contrast away.
+ float up=clamp((pt.y+eye.z)/pt.z+.5,0.,1.);
+ vec3 haze=mist*(.84+.27*up)+.14*glint*up;
+ float far=1.-exp(-.235*(pt.z-.9));
+ pixel=vec4(mix(lit*vec3(.62,.92,1.05),haze,far),1.);
+ // Near the sides the painted reef stands in front.
+ pixel*=mix(.95,.5,smoothstep(.31,.5,abs((pt.x-eye.y)/pt.z/eye.x)));
+ }`)
+  const m=buildWhale(),vao=gl.createVertexArray();gl.bindVertexArray(vao)
+  const live=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,live);gl.bufferData(gl.ARRAY_BUFFER,m.now.byteLength,gl.DYNAMIC_DRAW)
+  for(const i of [0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12)}
+  buffer(2,4,m.tags);buffer(3,3,m.rest);links(m.links);gl.bindVertexArray(null)
+  return whale={mat,vao,live,count:m.links.length}
+ }
+ function readyShoal(){
+  if(shoal)return shoal
+  const mat=program(light+crop+`
+ layout(location=0) in vec3 position;layout(location=1) in vec2 uv;layout(location=2) in vec4 place;layout(location=3) in vec4 pose;
+ out vec2 tex;out vec3 pt,normal;flat out float odd;
+ vec3 turned(vec3 p){
+ float r=pose.z,b=pose.y,a=pose.x;
+ p.yz=mat2(cos(r),sin(r),-sin(r),cos(r))*p.yz;p.xy=mat2(cos(b),sin(b),-sin(b),cos(b))*p.xy;
+ return vec3(p.x*cos(a)-p.z*sin(a),p.y,p.x*sin(a)+p.z*cos(a));
+ }
+ void main(){
+ vec3 p=position;float back=.5-p.x;
+ p.z+=.11*back*back*sin(pose.w-back*4.2);
+ tex=uv;odd=fract(pose.w*.013);normal=turned(vec3(.25*back*cos(pose.w-back*4.2),position.y*2.6,sign(position.z+1e-5)*.9));
+ pt=place.xyz+turned(p)*place.w;gl_Position=scene(pt);
+ }`,light+`
+ in vec2 tex;in vec3 pt,normal;flat in float odd;uniform sampler2D sheet;uniform vec2 look;out vec4 pixel;
+ void main(){
+ vec4 skin=texture(sheet,tex);if(skin.a<.34)discard;
+ vec3 n=normalize(normal),view=normalize(vec3(eye.y,-eye.z,0)-pt);if(dot(n,view)<0.)n=-n;
+ vec3 sunward=normalize(vec3(.30,.90,-.42)),base=skin.rgb/skin.a;
+ float sky=.5+.5*n.y,diffuse=max(0.,dot(n,sunward)),tone=dot(base,vec3(.3,.55,.15));
+ vec3 lit=base*(mix(mist*.9+.12,glint*.75+.2,sky)+(glint*.4+sun.rgb*.3)*diffuse);
+ // A flank is a mirror: it flashes when it leans between the light and the eye.
+ float mirror=max(0.,dot(n,normalize(sunward+view))),flash=(pow(mirror,26.)+.16*pow(mirror,5.))*look.y;
+ lit+=mix(vec3(.5,.56,.6),mist*.5+glint*.42,.5)*smoothstep(.10,.5,tone)*abs(n.z)*.62*look.y;
+ lit+=(glint*.3+.85)*flash*smoothstep(.08,.4,tone)*1.9;
+ float haze=1.-exp(-.52*max(0.,pt.z-.9));
+ lit=mix(lit,lit*mix(mist*1.2,vec3(.5),.35),look.x);
+ pixel=vec4(mix(lit,mist*1.05+.05*glint,haze*.72),1.)*smoothstep(.34,.62,skin.a);
+ }`)
+  // One low model of the painted sardine, drawn hundreds of times in a single call.
+  const pos=[],uv=[],idx=[],[sx,sy,sw,sh,,axis]=forms[0],N=8
+  for(const side of [1,-1])for(let i=0;i<=N;i++)for(let j=0;j<3;j++){
+   const u=i/N,mid=axis;pos.push(u-.5,(axis-(j===0?0:j===1?mid:1))*sh/sw,j===1?side*.05*sin(pi*Math.min(1,.12+u*.86)):side*1e-4);uv.push(u,j===0?0:j===1?mid:1)
+   if(i&&j){const b=pos.length/3-1;idx.push(b-4,b-3,b,b-4,b,b-1)}
+  }
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);buffer(0,3,new Float32Array(pos));buffer(1,2,new Float32Array(uv))
+  const at=buffer(2,4,RUN_COUNT*16,1,gl.DYNAMIC_DRAW),turn=buffer(3,4,RUN_COUNT*16,1,gl.DYNAMIC_DRAW);links(new Uint32Array(idx));gl.bindVertexArray(null)
+  const art=gl.createTexture(),small=document.createElement('canvas');small.width=256;small.height=82
+  const g=small.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(skin,sx,sy,sw,sh,2,1,252,80)
+  gl.bindTexture(gl.TEXTURE_2D,art);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,small);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)
+  gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+  for(const v of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,v,gl.CLAMP_TO_EDGE)
+  return shoal={mat,vao,at,turn,art,count:idx.length,look:gl.getUniformLocation(mat.p,'look')}
+ }
+ function drawShoal(z,eye,at,turn,n,shade,flash){
+  const m=readyShoal();gl.bindVertexArray(m.vao);fill(m.at,at.subarray(0,n*4));fill(m.turn,turn.subarray(0,n*4))
+  use(m.mat,z,eye);gl.uniform2f(m.look,shade,flash);gl.bindTexture(gl.TEXTURE_2D,m.art)
+  gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.drawElementsInstanced(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0,n);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE)
+ }
+ let broken=false
+ const show=(z,eye)=>{
+  // Get ready while the dive begins, so nothing stutters when the moment comes.
+  if(sight.kind==='whale')readyWhale()
+  readyShoal()
+  if(sightOn('whale')){
+   const m=readyWhale(),pose=poseWhale(),few=poseScatter()
+   gl.bindVertexArray(m.vao);fill(m.live,pose.now);use(m.mat,z,eye)
+   gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0)
+   drawShoal(z,eye,few.at,few.turn,few.n,.8,.3)
+  }else if(sightOn('run')){const n=poseRun(eye);drawShoal(z,eye,school.at,school.turn,n,.12,1)}
+ }
+ return (z,eye)=>{
+  if(broken||!sight||sight.kind==='night')return
+  try{show(z,eye)}catch(e){broken=true;console.error(e)}
+  gl.bindVertexArray(null)
+ }
+}
+// Without WebGL the same whale and sardines are drawn flat, from the same shapes.
+const flatFlank=[]
+function flatGuests(zone){
+ if(!sightOn('whale')&&!sightOn('run'))return
+ const origin=camX,offset=(origin-(W-viewW)*.5)/H,eye=[viewW/H,offset+.164*reefLook+.016*sin(t*.52),.085*reefLift+.009*cos(t*.61)]
+ const X=(x,z)=>origin+viewW*.5+(x-eye[1])/z*H,Y=(y,z)=>(.5-(y+eye[2])/z)*H
+ const mist=hexes(waters[zone][0]),glint=hexes(waters[zone][1])
+ const small=(at,turn,n,dim)=>{
+  if(!skin.naturalWidth)return
+  const [sx,sy,w,h,,axis]=forms[0]
+  // Two small sardines, one in shade and one with the light on its flank.
+  if(flatFlank.zone!==zone)for(const bright of [0,1]){
+   flatFlank.zone=zone
+   const el=document.createElement('canvas');el.width=96;el.height=32;const g=el.getContext('2d')
+   g.imageSmoothingQuality='high';g.drawImage(skin,sx,sy,w,h,0,0,96,31)
+   g.globalCompositeOperation='source-atop';g.globalAlpha=bright?.72:.66;g.fillStyle='rgb('+mist.map((v,i)=>Math.round(bright?170+glint[i]*.33:v*.55+glint[i]*.3))+')';g.fillRect(0,0,96,32);flatFlank[bright]=el
+  }
+  c.save();c.imageSmoothingQuality='low'
+  for(let i=0;i<n;i++){
+   const k=i*4,z=at[k+2],x=X(at[k],z),y=Y(at[k+1],z),a=cos(turn[k]),long=at[k+3]/z*H
+   if(x<origin-20||x>origin+viewW+20)continue
+   const lit=!dim&&Math.abs(turn[k+2])>.62
+   c.globalAlpha=dim?.55:clamp(1.25-(z-1.5)*.42,.45,1)
+   c.save();c.translate(x,y);c.scale((Math.abs(a)<.3?.3*(Math.sign(a)||1):a)*long,long);c.rotate(-turn[k+1]);c.drawImage(flatFlank[+lit],-.5,-axis*.32,1,.32);c.restore()
+  }
+  c.restore()
+ }
+ if(sightOn('run')){const n=poseRun(eye);return small(school.at,school.turn,Math.min(n,300),false)}
+ const few=poseScatter(),{now,tags,grids}=poseWhale()
+ const g=hazyWhale.getContext('2d'),wide=Math.min(touch?560:1000,Math.round(viewW*1.02)),k=wide/(viewW*1.02)
+ hazyWhale.width=wide;hazyWhale.height=Math.ceil(H*k)
+ const quads=[]
+ for(const [start,rows,cols,part] of grids){
+  const ri=2,rj=part===0?2:part===3?4:7
+  for(let i=0;i<rows;i+=ri)for(let j=0;j<cols;j+=rj){
+   const v=[start+i*(cols+1)+j,start+(i+ri)*(cols+1)+j,start+(i+ri)*(cols+1)+j+rj,start+i*(cols+1)+j+rj],z=now[v[0]*6+2]
+   if(part===0&&z>now[(start+i*(cols+1))*6+2]+.03)continue // the far flank
+   quads.push([v,z+(part===2&&tags[v[0]*4+3]<0?.3:0),part,j/rj&1])
+  }
+ }
+ quads.sort((a,b)=>b[1]-a[1])
+ for(const [v,,part,odd] of quads){
+  const p=v.map(n=>[(X(now[n*6],now[n*6+2])-origin)*k,Y(now[n*6+1],now[n*6+2])*k]),n=v[0]*6,up=now[n+4],s=tags[v[0]*4+1],round=tags[v[0]*4+2]
+  const sign=now[n+5]>0?-1:1,sky=.5+.5*up*sign
+  const groove=part===0&&round>.58&&s<.56&&s>.02&&odd?.72:1
+  const pale=part===0?clamp((round-.6-(s>.45?(s-.45)*.9:0))*9,0,1):part===2?.8:part===1?.25:0
+  const wave=.8+.2*sin(now[n]*21+now[n+2]*9+t*1.4)*Math.max(0,up*sign)
+  const tone=[0,1,2].map(j=>{const skinTone=[.09,.13,.17][j]*(1-pale)+[.58,.8,.86][j]*pale;return Math.round(mist[j]*.5+glint[j]*.17+255*skinTone*groove*wave*(mist[j]*.5+glint[j]*(.12+.75*sky*sky))/255*1.05)})
+  g.fillStyle=g.strokeStyle='rgb('+tone+')';g.lineWidth=.8;g.beginPath();for(const q of p)g.lineTo(...q);g.closePath();g.fill();g.stroke()
+ }
+ c.save();c.globalAlpha=.94;c.imageSmoothingQuality='high';c.drawImage(hazyWhale,origin,0,viewW*1.02,hazyWhale.height/k);c.restore()
+ small(few.at,few.turn,few.n,true)
+}
+const hazyWhale=document.createElement('canvas')
+
+// Dusk, night and dawn over the reef: first the light turns warm, then deep blue.
+function nightLevel(){
+ if(!sightOn('night'))return 0
+ const u=clamp(Math.min(sight.age/6,(sight.end-sight.age)/5.5),0,1)
+ return u*u*(3-2*u)
+}
+const nightTint=(d,warm,deep)=>{
+ const mix=(a,b,f)=>a.map((v,i)=>v+(b[i]-v)*f)
+ return 'rgb('+(d<.4?mix([255,255,255],warm,d/.4):mix(warm,deep,(d-.4)/.6)).map(Math.round)+')'
+}
+// The water and the reef go dark. Everything that swims is painted after this, so it stays clear.
+function nightWater(){
+ const d=nightLevel()
+ if(!d)return
+ c.save();c.globalCompositeOperation='multiply'
+ c.fillStyle=grad(0,H,nightTint(d,[255,196,158],[74,98,176]),nightTint(d,[226,150,158],[34,50,112]),nightTint(d,[176,128,160],[24,34,84]))
+ c.fillRect(camX,0,viewW,H)
+ // A little moonlight under the surface.
+ const x=camX+viewW*waters[zoneOf(level)][3],r=H*.62,moon=c.createRadialGradient(x,-H*.05,0,x,-H*.05,r)
+ moon.addColorStop(0,'#7fa6ff');moon.addColorStop(.35,'#3a5cc070');moon.addColorStop(1,'#1c2f7a00')
+ c.globalCompositeOperation='screen';c.globalAlpha=.42*clamp((d-.5)*2,0,1);c.fillStyle=moon;c.fillRect(camX,0,viewW,r)
+ c.restore()
+}
+// The corals nearest the camera are painted after the fish, so they get a dark copy of their own.
+function nightCopy(art){
+ sight.dark??=new Map
+ let el=sight.dark.get(art)
+ if(!el){
+  el=document.createElement('canvas');el.width=art.width;el.height=art.height;const g=el.getContext('2d')
+  g.drawImage(art,0,0);g.globalCompositeOperation='multiply';g.fillStyle='#3a4a86';g.fillRect(0,0,el.width,el.height)
+  g.globalCompositeOperation='destination-in';g.drawImage(art,0,0);sight.dark.set(art,el)
+ }
+ return el
+}
+// One soft glow and one bright spark, drawn small many times over.
+let glowArt=null
+function glowSprites(){
+ if(glowArt)return glowArt
+ return glowArt=[[[0,'#8ffcff'],[.12,'#4fd8ffc0'],[.4,'#1f8fff38'],[1,'#0a4bff00']],[[0,'#4cc4ff70'],[.4,'#1f86ff30'],[1,'#0a4bff00']]].map(stops=>{
+  const el=document.createElement('canvas');el.width=el.height=48;const g=el.getContext('2d'),tone=g.createRadialGradient(24,24,0,24,24,24)
+  for(const [at,color] of stops)tone.addColorStop(at,color);g.fillStyle=tone;g.fillRect(0,0,48,48);return el
+ })
+}
+const PLANKTON=170,SPARKS=520
+function stirPlankton(dt){
+ const d=nightLevel(),{sparks}=sight
+ sight.stir??=new Float32Array(PLANKTON)
+ for(let i=0;i<PLANKTON;i++)sight.stir[i]*=Math.exp(-dt*1.5)
+ for(let i=sparks.length-1;i>=0;i--){
+  const p=sparks[i];p.life-=dt/p.last
+  if(p.life<=0){sparks[i]=sparks[sparks.length-1];sparks.pop();continue}
+  p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=1-dt*2.2;p.vy*=1-dt*2.2
+ }
+ if(d<.35)return
+ const shed=(x,y,r,vx,vy,rate)=>{
+  const speed=Math.hypot(vx,vy)
+  if(speed<25||x<camX-60||x>camX+viewW+60)return
+  // Water lights up where it is pushed aside: along the body and behind the tail.
+  for(let n=rate*dt*clamp(speed/150,.3,1.6)*(calm.matches?.5:1);n>0&&sparks.length<SPARKS;n--){
+   if(n<1&&rand()>n)break
+   const back=rand()**.6*2.3-1,side=(rand()+rand()-1)*(back<.8?.62:.34),soft=rand()<.3
+   sparks.push({x:x-vx/speed*r*back-vy/speed*r*side,y:y-vy/speed*r*back+vx/speed*r*side,vx:vx*.10+(rand()-.5)*20,vy:vy*.10+(rand()-.5)*20,
+    size:soft?r*(.35+.35*rand())+5:1.6+rand()*2.6,soft,last:soft?.55+rand()*.5:.7+rand()*1.3,life:1,odd:rand()*9})
+  }
+ }
+ for(const f of fish)shed(f.x,f.y,f.r,f.v,f.vy||0,10+f.r*.75)
+ if(!drop&&!air)shed(hero.x,hero.y,giant>0?90:hero.r,hero.vx,hero.vy,120)
+}
+// Laid over the finished scene, under the markers and words.
+function nightGlow(){
+ const d=nightLevel()
+ if(!d)return
+ c.save();c.globalCompositeOperation='multiply'
+ c.fillStyle=nightTint(d,[255,222,200],[150,172,226]);c.fillRect(camX,0,viewW,H)
+ const lit=clamp((d-.3)/.7,0,1)
+ if(lit){
+  const [spark,mist]=glowSprites(),near=[hero,...fish]
+  c.globalCompositeOperation='lighter'
+  const dot=(art,x,y,r,a)=>{c.globalAlpha=Math.min(1,a);c.drawImage(art,x-r,y-r,r*2,r*2)}
+  // Plankton hangs everywhere, almost dark until something swims past.
+  for(let i=0;i<PLANKTON;i++){
+   const layer=(i%5)/5,x=((i*.754878%1)*W+t*(3+layer*6)+14*sin(t*.4+i))%W,y=((i*.569840%1)*H+9*sin(t*.55+i*2.1)+H)%H
+   if(x<camX-9||x>camX+viewW+9)continue
+   let stir=sight.stir?.[i]||0
+   if(layer>.3)for(const f of near){const dx=f.x-x,dy=f.y-y,r=f.r*1.5+22;if(dx*dx+dy*dy<r*r){stir=1;break}}
+   if(sight.stir)sight.stir[i]=stir
+   const twinkle=calm.matches?.5:(.5+.5*sin(t*(.8+layer)+i*4.7))**3
+   dot(spark,x,y,(3.2+layer*3.4)*(1+stir*.8),lit*(.20+.34*twinkle+.6*stir))
+  }
+  for(const p of sight.sparks)dot(p.soft?mist:spark,p.x,p.y,p.soft?p.size*(1.5-.5*p.life):p.size*(1.2+1.4*p.life),lit*p.life**1.3*(p.soft?.62:calm.matches?.8:.75+.35*sin(t*11+p.odd)))
+ }
+ c.restore()
+}
+
 function buildHabitat(gl){
  function program(vertex,frag){
  const p=gl.createProgram()
@@ -2311,6 +2848,8 @@ function buildHabitat(gl){
  gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
  for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,[3,4,2,4][i],[gl.FLOAT,gl.UNSIGNED_BYTE,gl.FLOAT,gl.BYTE][i],i%2===1,28,[0,12,16,24][i])}
  gl.bindVertexArray(null)
+ let guests=null
+ try{guests=paintGuests(gl,program,pass,light)}catch(e){console.error(e)}
  const sheets=[]
  let lastKey='',count=0,solid=0,sources=[]
  function pass(mat,z,eye){
@@ -2363,6 +2902,7 @@ function buildHabitat(gl){
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
  gl.drawElements(gl.TRIANGLES,count-solid,gl.UNSIGNED_INT,solid*4)
  gl.disable(gl.BLEND);gl.depthFunc(gl.LESS)
+ if(playing)guests?.(z,eye)
  gl.bindVertexArray(null)
  layDown(origin)
  if(playing)reefStreams(z,origin,sources,eye)
@@ -3718,6 +4258,7 @@ function finale(){
  [0,dot?'Only if I get a ribbon, Captain Dot.':'Of course. Goodnight, little sister.']]
 }
 function playScene(lines,done){
+ endSight()
  reel=lines;beat=2;afterScene=done;sceneAt=t;showLine()
 }
 function showLine(){
@@ -4273,7 +4814,7 @@ async function copyCode(){
 const sendCode=()=>navigator.share({text:'My Sunfin save code. In the game, open Back up or restore and paste it.\n\n'+$('#myCode').value}).catch(()=>{})
 
 function landing(){
- leaveDare()
+ leaveDare();endSight()
  freeHabitat=visitor=daily=dare=null
  preview=bookmark??unlocked
  let i=preview,atEnd=finished&&bookmark===null
@@ -4360,6 +4901,7 @@ function helpScreen(){
  <p><em>Burp</em> after four bites with Shift, B, right-click or the Burp button. Hunters follow the bubble. Ten quick bites make you giant. Marble Gate and The Leviathan need six. Wait for the blue bar before your next chain.</p>
  <p><em>Controller</em> · Left stick to swim, ${padName(0)} or the right trigger to dash, ${padName(2)} or the left trigger to burp, ${padName(3)} to pause.</p>
  <p><em>Fish journal</em> · Every new fish you bite, or that bites you, earns a page. Keep biting to finish it. The Badges tab shows 24 goals across every mode.</p>
+ <p><em>Rare sights</em> · Once in a while a great whale passes, night falls or a sardine run sweeps by. The stray sardines are good to eat while you’re small.</p>
  <p><em>Bosses</em> wait in dives 9, 20, 24 and 35. Each one has a different weakness.</p>
  <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
   ${location.protocol==='file:'?'':'<p><em>Play offline</em> · '+(kept?'The game is saved on this device, so it opens without internet.':'After your first visit, the game opens without internet.')+'</p>'}
@@ -4656,6 +5198,7 @@ function holdDare(){
  toastTimer=setTimeout(clearToasts,4000)
 }
 function stop(state){
+ if(state!=='paused')endSight()
  if(state==='clear'||state==='won'){
   logFish('swum',swimmerKind())
   if(level===19)logBoss('ferry')
@@ -5573,6 +6116,7 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  jellies=[];nextPuff=Infinity;immune=4;huntDelay=8
  tell('Even the sharks are on a lunch break.',3.7)
  }else if(lesson>3)tell(storyHint(i),3.7);else noticeTime=0
+ planSight()
  sample(4,.75,1.3)
 }
 function tell(msg,length=1.25){notice=msg;noticeTime=length}
@@ -6363,6 +6907,7 @@ function leap(dt){
  if(a.y>=seam&&air.v>0){air=null;a.y=seam+37;sample(5,.95,1.1);splash(a.x,seam);target=null}
 }
 function update(dt){
+ tickSight(dt)
  if(drop){descend(dt);return}
  if(sting>0)recoverSting(dt)
  stingGrace-=dt
@@ -6843,7 +7388,7 @@ function makeShore(zone){
  return {zone,bed,corners}
 }
 function drawForeground(){
- const z=shore.zone,rock=z===5||z===6
+ const z=shore.zone,rock=z===5||z===6,night=nightLevel()
  const size=Math.min(viewW*.36,H*(rock ? .37 : .49))
  const pan=(camX-(W-viewW)*.5)*.32+reefLook*size*.26
  for(let side=0;side<2;side++){
@@ -6869,6 +7414,7 @@ function drawForeground(){
  c.translate(edge,H+h*.08-reefLift*h*.08);c.scale(dir,1)
  c.transform(1,0,drift,1+(rock?0:.023*sin(t*1.33+layer+side)),0,0)
  c.drawImage(shore.corners[side][layer],x*h,-h,h,h)
+ if(night){c.globalAlpha*=night;c.drawImage(nightCopy(shore.corners[side][layer]),x*h,-h,h,h)}
  c.restore()
  }
  }
@@ -7035,7 +7581,7 @@ function render(){
  // During the hold, keep the swimmer where the hit landed, then let it vanish.
  if(impact&&impact.life>FLASH_TIME-.2)drawHero([0,0,.55,0],impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind(),0,0,0,0,impact.dir>0?0:pi,0,worn('look'))
  flushFish()
- drawForeground();if(!lens)drawLesson()
+ drawForeground();nightGlow();if(!lens)drawLesson()
  if(rival)drawRivalFront()
  if(clams.length&&!lens)clamTimers()
  if(boss&&!lens){

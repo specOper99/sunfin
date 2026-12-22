@@ -49,6 +49,8 @@ Check **Eat now** for fish you can swallow. Swim into them headfirst to bite aut
 
 After four bites, **Burp** releases a bubble that draws hunters away. A jellyfish reverses your steering for three seconds. Use **Dash** to clear the sting immediately.
 
+Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
+
 On pearl dives, wait for a clam to open, swim inside and get out before it snaps shut. Its rim and closed shell are safe to touch.
 
 ## Play offline
