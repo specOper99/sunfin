@@ -395,6 +395,7 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
 #shareNote{-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
 #toast .plain{padding:3px 0 3px 10px}
 .actions:has(#dare){row-gap:14px}
+.result h2+.actions{margin:12px 0 16px}
 #heads #starTime.dare{display:inline}
 #cardSpot canvas{display:block;width:min(100%,82vh,500px);height:auto;margin:10px auto;border-radius:14px;border:1px solid #ffdb6a99}
 #shareNote{display:block;min-height:1.5em;margin-top:8px}
@@ -4488,9 +4489,10 @@ function startDaily(){
 function stopDaily(state){
  preview=SURV
  const tag=`<div class="tag">Daily Tide #${daily.number} · ${tideDate(daily.day)}</div>`
- if(state==='paused')return screen('paused','panel result',`${tag}<h2>Paused</h2>${guide()}
+ if(state==='paused')return screen('paused','panel result',`${tag}<h2>Paused</h2>
+ <div class="actions">${back()}${button('go','Resume')}${photoButton()}</div>${guide()}
  <p class="talent">${crew[pilot][0]} · ${daily.twist.name} · ${daily.twist.text}</p>
- <div class="actions">${back()}${button('go','Resume')}${photoButton()}</div>${mixer()+markerSwitch()}`)
+ ${mixer()+markerSwitch()}`)
  noteEnd(state)
  const log=openLog(daily.day),old=log.best
  const run={time:Math.floor(elapsed),bites:kills,size:sizeIndex()+1,score,tides:wave+1,attempt:Math.max(1,log.tries)}
@@ -4663,8 +4665,8 @@ function stop(state){
  if(daily&&level===SURV)return stopDaily(state)
  if(freeSwim()&&state==='paused'){
  screen('paused','panel result',`<div class="tag">Free swim · ${chapters[freeHabitat][0]}</div><h2>Paused</h2>
- ${guide()}<p class="talent">${visitor===null?crew[pilot][0]:fishNames[visitor]} · ${crew[pilot][4]}</p>
- <div class="actions">${back()}${button('go','Resume')}${button('swap','Change swim','textlink')}${photoButton()}</div>${mixer()+markerSwitch()}`)
+ <div class="actions">${back()}${button('go','Resume')}${button('swap','Change swim','textlink')}${photoButton()}</div>${guide()}<p class="talent">${visitor===null?crew[pilot][0]:fishNames[visitor]} · ${crew[pilot][4]}</p>
+ ${mixer()+markerSwitch()}`)
  return
  }
  preview=level
@@ -4697,10 +4699,12 @@ function stop(state){
  const prizes=won?`<div class="gift"><span>★ New star reward</span><b>${won.name}</b>${button('wear','Wear it')}</div>`:ahead?`<small class="ahead">★ ${ahead.need-starSum()} more to unlock ${ahead.name}</small>`:''
  noteEnd(state)
  const tip=markTip(state)
+ // On a pause the buttons come first, so Resume is in sight on any screen.
+ const actions=`<div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?dare?'':button('swap','Switch fish','textlink'):button('route','Map','textlink')}${survive&&state==='lost'?dareButton():state==='paused'?photoButton():''}</div>`
  const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?dare?'Challenge · '+dare.time+'s to beat':name:'Dive '+(level+1)+' · '+name}</div><h2>${title}</h2>
- ${detail}<p>${line}</p>${survive?perkLine():''}${prizes}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">New in your journal · '+(freshFish.length>3?freshFish.length+' fish':freshFish.map(k=>fishNames[k]).join(', '))+'</small>':''}${state!=='paused'?badgeLine():''}${passing}${next}
+ ${state==='paused'?actions:''}${detail}<p>${line}</p>${survive?perkLine():''}${prizes}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">New in your journal · '+(freshFish.length>3?freshFish.length+' fish':freshFish.map(k=>fishNames[k]).join(', '))+'</small>':''}${state!=='paused'?badgeLine():''}${passing}${next}
  ${state==='paused'?'<div class="talent">'+crew[pilot][0]+' · '+crew[pilot][4]+'</div>':''}
- <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?dare?'':button('swap','Switch fish','textlink'):button('route','Map','textlink')}${survive&&state==='lost'?dareButton():state==='paused'?photoButton():''}</div>${state==='paused'?mixer()+markerSwitch():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}${tip}
+ ${state==='paused'?'':actions}${state==='paused'?mixer()+markerSwitch():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}${tip}
  ${state==='lost'&&!tip&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
   if(won)$('#wear').onclick=e=>{
    e.stopPropagation();wear(won);sample(1,.8,1.2)
