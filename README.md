@@ -11,8 +11,8 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 ## Pick a dive
 
 - **Story** follows eight swimmers across 40 dives in eight habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
-- **High Tide** gives you one life. The habitat changes every 22 seconds, and the hunters get faster.
-- **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. Retry as often as you like, then share your result card.
+- **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run.
+- **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. There are no boosts here, so every score is fair. Retry as often as you like, then share your result card.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
 - **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
@@ -37,6 +37,8 @@ Controller buttons use Xbox names. PlayStation and Nintendo controllers use the 
 
 On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
+The water and the effects each have a volume slider. Find them under **Sound** on the title screen, or pause a dive. The speaker button turns both on or off.
+
 ## Your first meal
 
 Check **Eat now** for fish you can swallow. Swim into them headfirst to bite automatically. The green growth bar shows how many bites you need for the next size. Tap it to see which prey unlock at each of the seven sizes.
@@ -54,6 +56,14 @@ You can also download [game.html](https://raw.githubusercontent.com/specOper99/s
 If you host Sunfin yourself, publish `sw.js` next to `index.html` and `game.html`. It finds new files on its own. If you edit `sw.js` itself, change its `?v=` tag in both pages.
 
 WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. A downloaded `game.html` keeps its own saves, separate from the website.
+
+## Back up your progress
+
+Choose **Back up or restore** on the title screen to get a save code. It holds your stars, scores, journal, badges, Daily Tide streak and rewards. Copy it somewhere safe, then paste it on another device or in a downloaded copy. There is no account, and nothing is sent anywhere unless you share the code.
+
+Restoring never removes progress. If both devices have played, the better result stays for each dive, fish and badge.
+
+Codes store positions, so when you edit the game, add new fish, bosses, badges, tallies and rewards at the end of their lists. For any other change to what a code holds, raise `CODE_VERSION` and keep reading the older layout.
 
 ## Play counts
 
