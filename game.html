@@ -686,7 +686,7 @@ function sample(i,gain=1,rate=1,loop=false,delay=0){
 // Bite foley uses only short grains of the recorded splash and wet sand.
 // A quick intake, a pair of overlapping crunches and a low, damped release.
 let nextReefBite=0
-function wetBite(r,gain){
+function wetBite(r,gain,step=0){
  if(!reefAudio||!audio||!bus||!samples[4]||!samples[5])return
  const sr=audio.sampleRate,size=clamp((r-10)/60,0,1)
  const buf=audio.createBuffer(1,Math.ceil(sr*.195),sr),out=buf.getChannelData(0)
@@ -708,11 +708,89 @@ function wetBite(r,gain){
  let peak=.12
  for(let i=0;i<out.length;i++)peak=Math.max(peak,Math.abs(out[i]))
  const src=audio.createBufferSource(),g=audio.createGain()
- src.buffer=buf;src.playbackRate.value=1.1-.39*size+rand()*.12
+ src.buffer=buf;src.playbackRate.value=(1.1-.39*size+rand()*(step?.04:.12))*(1+.04*Math.min(step,10))
  g.gain.value=(.41+.12*size)*gain/peak
  src.connect(g);g.connect(bus);src.start()
 }
-function gulp(r){wetBite(r,1)}
+function gulp(r,step=0){wetBite(r,1,step)}
+// Impact: a brief hold, a camera kick and a short buzz. The hold stops the dive
+// clock too, so it never costs time. Reduced motion keeps the camera still.
+const calm=matchMedia('(prefers-reduced-motion:reduce)')
+let hold=0,sinceHold=1,kickX=0,kickY=0,kickPower=0,kickAge=1,surge=0,bulk=0,bulkSpeed=0,impact=null
+const SURGE_TIME=.65,FLASH_TIME=.5
+function resetFeel(){
+ hold=kickPower=surge=bulk=bulkSpeed=0;sinceHold=kickAge=1;impact=null
+}
+function buzz(pattern){
+ if(touch)try{navigator.vibrate?.(pattern)}catch{}
+}
+function punch(time,dx,dy,power){
+ if(sinceHold>.3){hold=time;sinceHold=0}
+ if(calm.matches||power<kickPower*Math.exp(-13*kickAge))return
+ const d=Math.hypot(dx,dy)||1
+ kickX=dx/d;kickY=dy/d;kickPower=power;kickAge=0
+}
+// Small fish only tick. Bites from barracuda size up get the hold and the kick.
+function crunch(r,step=0){
+ gulp(r,step)
+ buzz(r<28?8:Math.min(30,Math.round(r*.45)))
+ if(r>=28)punch(r<45?.03:.055,aimX,aimY,r<45?3:6)
+}
+function goGiant(){
+ giant=giantLength();recovery=giantRecovery();surge=SURGE_TIME
+ sinceHold=1;punch(.12,0,-1,8);buzz([25,30,60])
+ sample(4,1.15,.5)
+}
+function feelMotion(dt){
+ sinceHold+=dt;kickAge+=dt;surge=Math.max(0,surge-dt)
+ if(impact&&(impact.life-=dt)<=0)impact=null
+ // The fish swells past Giant size and settles. Bite reach is unchanged.
+ const goal=Number(giant>0)
+ if(calm.matches){bulk=goal;bulkSpeed=0;return}
+ for(let left=dt;left>0;left-=.01){
+  const step=Math.min(left,.01)
+  bulkSpeed+=((goal-bulk)*520-bulkSpeed*(goal?25:46))*step
+  bulk=Math.max(0,bulk+bulkSpeed*step)
+ }
+}
+function cameraKick(){
+ const power=kickPower*Math.exp(-13*kickAge)
+ if(power<.15)return
+ // Zoom just enough that the reef still covers the view while it moves.
+ const swing=power*cos(kickAge*42),zoom=1+2*power/Math.min(viewW,H)
+ c.beginPath();c.rect(0,0,viewW,H);c.clip()
+ c.translate(viewW/2+kickX*swing,H/2+kickY*swing);c.scale(zoom,zoom);c.translate(-viewW/2,-H/2)
+}
+function drawSurge(a,r){
+ if(!surge)return
+ const u=1-surge/SURGE_TIME,fade=(1-u)**1.5
+ if(!calm.matches){
+  c.save();c.translate(a.x,a.y);c.rotate(u*.5);c.globalAlpha=fade*.55;c.fillStyle='#ffe684'
+  for(let i=0;i<12;i++){
+   const near=r*(.9+u*.5),far=r*(1.5+u*(i%2?1.9:1.2)),w=.075*(1-u*.5)
+   c.rotate(pi/6);c.beginPath();c.moveTo(near*cos(w),near*sin(w));c.lineTo(far,0);c.lineTo(near*cos(w),-near*sin(w));c.fill()
+  }
+  c.restore()
+ }
+ for(let i=0;i<2;i++)ring(a.x,a.y,calm.matches?90*(1.3+i*.25):Math.max(1,90*(.5+(1-(1-u)**2)*(1.5+i*.8))),i?'#fff3b0':'#ffc93c',5-i*2,fade)
+}
+function drawImpact(){
+ if(!impact)return
+ const {x,y,r,dir,life}=impact,u=1-life/FLASH_TIME
+ ring(x,y,calm.matches?r*2:r*(1+u*3.2),'#ff8f80',4*(1-u)+1,1-u)
+ if(calm.matches)return
+ for(let i=0;i<9;i++){
+  const v=i*2*pi/9+.3,from=r*(1.1+u*2.4),to=from+r*(1.1-u)
+  line(x+cos(v)*from,y+sin(v)*from,x+cos(v)*to,y+sin(v)*to,3.5*(1-u),'#ffd9c9d9')
+ }
+}
+function drawFlash(){
+ if(flash<=0)return
+ const u=clamp(flash/FLASH_TIME,0,1),x=camX+viewW/2,y=H/2
+ const g=c.createRadialGradient(x,y,Math.min(viewW,H)*.22,x,y,Math.hypot(viewW,H)*.52)
+ g.addColorStop(0,'#ff2e3a0c');g.addColorStop(1,'#e0122c94')
+ c.save();c.globalAlpha=calm.matches?u*.6:u;c.fillStyle=g;c.fillRect(camX,0,viewW,H);c.restore()
+}
 function npcChomp(r,x){
  if(!audio||!reefAudio||audio.currentTime<nextReefBite||x<camX||x>camX+viewW)return
  const center=1-Math.abs((x-camX)/viewW*2-1)
@@ -2824,7 +2902,7 @@ function updateClams(dt){
  }
  // Crossing the lip while open is required. Waiting on a closed shell never arms it.
  if(open&&!q.over&&over&&!q.taken&&q.age<OPEN_TIME){
- q.inside=true;bite=.16;gulp(12)
+ q.inside=true;bite=.16;crunch(12)
  }
  q.over=over
  if(q.inside&&!over){
@@ -2891,7 +2969,7 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  drop=null;shield=jellyContact=false;mirror=null;stingGrace=0
  level=preview=i;frameReef();mode='play';heads.hidden=false;menu.hidden=true;pause.hidden=burst.hidden=burp.hidden=false;volume()
  hero={x:W/2,y:H/2,r:bodySize[0],hp:i===SURV?1:expert?2:3,dir:1,vx:0,vy:0,heading:0,bank:0}
- score=boost=cool=chain=timer=giant=progress=elapsed=flash=spawnClock=wave=0
+ score=boost=cool=chain=timer=giant=progress=elapsed=flash=spawnClock=wave=0;resetFeel()
  puff=null;nextPuff=level===0?10:6;primed=false;tilt=charge=kills=bite=recovery=sting=0;light=1;reason=''
  decoy=air=boss=fly=gull=null;diet=foodKinds();glow=0;clams=[]
  immune=1.35;target=null;fish=[];particles=[];keys={};aimX=1;aimY=0
@@ -3083,7 +3161,7 @@ function stageProps(dt=0){
  for(let j=0;j<5;j++)drawFish(W*(.3+.1*j),H*.89+cos(t*3+j)*7,13,1,14,0,j)
  }else{
  a.hint='Intercept the ember · '+(3-a.miss)+' misses left'
- if(dist(x,y)<42){bite=.16;gulp(14);prize(x,y,'Caught!');a.round++;a.age=0}
+ if(dist(x,y)<42){bite=.16;crunch(14);prize(x,y,'Caught!');a.round++;a.age=0}
  else if(y>=H*.86){a.miss++;a.round++;a.age=0;tell('Dot · Watch the orange trail!',1.4)
  if(a.miss>=3){reason='Three embers reached the nest. Watch for the orange trail.';stop('lost')}}
  }
@@ -3413,6 +3491,10 @@ function descend(dt){
  drop.age+=dt;flash-=dt;noticeTime-=dt
  particles=particles.filter(p=>(p.life-=dt)>0)
  swimSchool(dt,0)
+ if(drop.lost){
+  if(drop.age>.42){drop=null;stop('lost')}
+  return
+ }
  let u=clamp((drop.age-.24)/.78,0,1)
  let from=-a.r*2
  a.x=drop.lane*W+sin(pi*u)*12
@@ -3490,7 +3572,7 @@ canvas.onpointercancel=canvas.onlostpointercapture=e=>{
  if(e.pointerId===swipeId)resetSteering()
 }
 function effectHUD(a,r){
- if(!drop&&!shield&&sting<=0)return
+ if(drop?.lost||!drop&&!shield&&sting<=0)return
  let reversed=sting>0
  let hue=reversed?'#ffb0ef':'#8df9ff'
  let duration=reversed?sting:immune
@@ -3560,7 +3642,7 @@ function dash(){
  if(mode!=='play'||air||drop)return
  if(sting>0){recoverSting(STING_TIME);sample(1,.64,1.22);return}
  if(cool>0)return
- if(boss&&primed){primed=false;giant=giantLength();recovery=giantRecovery();wash();tell('Ram the leviathan!')}
+ if(boss&&primed){primed=false;goGiant();wash();tell('Ram the leviathan!')}
  steer();boost=.15;cool=pilot===1?1:1.95;target=null
  if(pilot===4){
  pulse=.48
@@ -3587,9 +3669,16 @@ function damage(why='Lunch has been promoted to dinner.',hard=false){
  beginDrop()
  return
  }
- releaseHunter();lostHearts++;hero.hp--;chain=giant=timer=0;flash=.25;splash(hero.x,hero.y,"−1 ♥")
+ releaseHunter();lostHearts++;hero.hp--;chain=giant=timer=0;flash=FLASH_TIME;splash(hero.x,hero.y,"−1 ♥")
+ impact={x:hero.x,y:hero.y,r:hero.r,dir:hero.dir,life:FLASH_TIME}
+ sinceHold=1;punch(.11,-hero.dir,.35,11);buzz(hero.hp>0?[70,40,90]:[90,40,160])
+ if(!calm.matches)$('#hearts').animate([{transform:'none'},{transform:'translateX(-5px) scale(1.25)'},{transform:'translateX(5px) scale(1.15)'},{transform:'none'}],{duration:380})
  sample(4,1.25,.62)
- if(hero.hp<=0){reason=why;stop('lost')}else{tell(why,1.8);beginDrop()}
+ if(hero.hp<=0){
+  // Let the last hit land before the result covers it.
+  reason=why;air=null;immune=1;drop={age:0,lane:hero.x/W,lost:true};hero.y=-hero.r*2
+  resetSteering()
+ }else{tell(why,1.8);beginDrop()}
 }
 function splash(x,y,s){
  if(s&&!(freeSwim()&&/^\+\d+$/.test(s)))particles.push({x,y,s,life:.74})
@@ -3606,7 +3695,7 @@ function leap(dt){
  air.v+=1280*dt;a.y+=air.v*dt;a.vy=air.v
  if(Math.hypot(a.x-gull.x,a.y-gull.y)<42)damage('The gull ordered takeout.',true)
  if(drop||mode!=='play')return
- if(Math.hypot(a.x-fly.x,a.y-fly.y)<41){bite=.16;progress++;score+=750;gulp(12);splash(a.x,a.y,'Crunch!');moveFly()}
+ if(Math.hypot(a.x-fly.x,a.y-fly.y)<41){bite=.16;progress++;score+=750;crunch(12);splash(a.x,a.y,'Crunch!');moveFly()}
  if(a.y>=seam&&air.v>0){air=null;a.y=seam+37;sample(5,.95,1.1);splash(a.x,seam);target=null}
 }
 function update(dt){
@@ -3648,20 +3737,23 @@ function update(dt){
  let mx=dx+a.dir*r*.72*cos(tilt),my=dy+r*.72*sin(tilt)
  if(bite>.026||Math.hypot(mx,my*1.18)>r*.53+f.r*.94||-dx*a.dir< -r*.09)continue
  if(f===hunter)releaseHunter();fish.splice(i,1);let pts=f.r*10*(1+chain);score+=pts
- if(giant>0)tickGiant(.15);kills++;charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16
+ const wasGiant=giant>0
+  let step=0
+  if(wasGiant)tickGiant(.15);kills++;charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16
  storyBite(f);growFish()
  if(objective()==='Shells')energy=Math.min(3,energy+1)
  if(objective()==='Tags')energy=Math.min(2,energy+1)
  if(objective()==='Bites'||objective()==='Hunters'&&f.r>=fishSizes[5])progress++
  if(!primed&&giant<=0&&recovery<=0){
- chain++;timer=windowTime()
+ chain++;step=chain;timer=windowTime()
  if(chain===giantTarget()){
  chain=0;wash()
  if(boss){primed=true;tell('Dash to go giant!',2)}
- else{giant=giantLength();recovery=giantRecovery();if(goal==='Streaks')progress++;if(!freeSwim())tell('Big fish energy!')}
+ else{goGiant();if(goal==='Streaks')progress++;if(!freeSwim())tell('Big fish energy!')}
  }
  }
- gulp(f.r);splash(f.x,f.y,'+'+pts)
+ if(giant<=0||wasGiant)crunch(f.r,step);else gulp(f.r,step)
+  splash(f.x,f.y,'+'+pts)
  if(!freeSwim()&&kills===5&&charge===4&&noticeTime<=0)tell('Shift or BURP to distract hunters!',2)
  }
  if(clams.length){updateClams(dt);if(drop||mode!=='play')return}
@@ -3677,7 +3769,7 @@ function update(dt){
  const jawX=boss.x+boss.dir*99
  const nearMouth=p=>(p.x-boss.x)*boss.dir>0&&Math.hypot(p.x-jawX,(p.y-boss.y)*1.62)<38+p.r*.74
  if(giant>0&&Math.hypot(a.x-boss.x,(a.y-boss.y)*1.75)<184){
- progress++;giant=0;immune=Math.max(1,immune);score+=2500;sample(4,1.4,.61);splash(a.x,a.y,'+2500');resetBoss()
+ progress++;giant=0;immune=Math.max(1,immune);score+=2500;sample(4,1.4,.61);splash(a.x,a.y,'+2500');sinceHold=1;punch(.12,a.x-boss.x,a.y-boss.y,11);buzz([50,30,80]);resetBoss()
  }else if(!boss.chew){
  const victim=fish.find(nearMouth)
  if(victim){
@@ -3711,7 +3803,7 @@ function puffUpdate(dt){
  if(q.x< -64||q.x>W+64){puff=null;nextPuff=elapsed+8;return}
  if(Math.hypot(hero.x-q.x,hero.y-q.y)>hero.r*.74+18+q.size*24)return
  if(q.size>.4){damage('You hugged a cactus.',true);return}
- bite=.16;score+=1500;charge=4;gulp(18)
+ bite=.16;score+=1500;charge=4;crunch(18)
  if(level!==SURV&&hero.hp<(expert?2:3)){hero.hp++;splash(q.x,q.y,'+1 heart!')}
  else splash(q.x,q.y,'+1500')
  tell('Complimentary burp!',1.5);puff=null;nextPuff=elapsed+11
@@ -3916,7 +4008,7 @@ function feedingJaw(a,r){
 function render(){
  const zone=zoneOf(level)
  if(shore?.zone!==zone)shore=makeShore(zone)
- let a=hero,r=giant>0?90:a.r,[name,goal,n]=stages[level],limit=limitFor(stages[level])
+ let a=hero,r=a.r+(90-a.r)*bulk,[name,goal,n]=stages[level],limit=limitFor(stages[level])
  for(const f of fish)bedShade(f.x,f.y,f.r,f.heading)
  if(!drop)bedShade(a.x,a.y,r,a.heading)
  drawWater();drawSpecial();drawBait()
@@ -3938,6 +4030,8 @@ function render(){
  halo.addColorStop(0,giant>0?'#ffe849ba':'#ffffdb77');halo.addColorStop(1,'#fffada00')
  oval(a.x,a.y,1.8*r,1.8*r,halo)
  drawFish(a.x,a.y,r,a.dir,swimmerKind(),tilt,0,0,feedingJaw(a,r),a.heading,a.bank)
+ // During the hold, keep the swimmer where the hit landed, then let it vanish.
+ if(impact&&impact.life>FLASH_TIME-.2)drawFish(impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind())
  flushFish()
  drawForeground()
  if(clams.length)clamTimers()
@@ -3954,6 +4048,7 @@ function render(){
  c.save();c.shadowColor=giant>0?'#ffcd07':'#fffbd9';c.shadowBlur=giant>0?22:7
  if(!shield&&(immune>0||boost>0)){oval(a.x,a.y,r*1.47,r*1.14,'#bbffff13');c.strokeStyle='#cfffffd1';c.lineWidth=1.5;c.stroke()}
  c.restore()
+ drawSurge(a,r);drawImpact()
  if(glow>0)ring(a.x,a.y,r*1.25+(1.35-glow)*38,'#9bffca',3,glow/1.35)
  effectHUD(a,r)
  if(primed&&!drop)label('DASH TO GROW',clamp(a.x,62,W-62),Math.min(H-15,a.y+r+16),13,'#fff479')
@@ -3973,7 +4068,7 @@ function render(){
  oval(px,py,p.r,p.r,'#b1f5ff3d');c.strokeStyle='#e3ffff99';c.lineWidth=.85;c.stroke()
  oval(px-p.r*.37,py-p.r*.43,p.r*.34,p.r*.31,'#fff');c.restore()
  }
- if(flash>0){c.fillStyle='#ff333336';c.fillRect(0,0,W,H)}
+ drawFlash()
  updateBar()
  let help=noticeTime>0?notice:targetHint()
  if(touch){
@@ -4028,10 +4123,15 @@ function drawSpa(){
  }
 }
 function frame(now){
- let dt=Math.min(.07,(now-last)/1000);last=now;t+=dt;reefMotion(dt);tailTime+=dt*(mode==='play'?7+swim*8:6)
+ let dt=Math.min(.07,(now-last)/1000);last=now
+ if(mode==='play'){
+  const held=Math.min(hold,dt)
+  feelMotion(dt);hold-=held;dt-=held
+ }
+ t+=dt;reefMotion(dt);tailTime+=dt*(mode==='play'?7+swim*8:6)
  while(mode==='play'&&dt>0){let sub=Math.min(dt,1/100);update(sub);if(mode==='play')trackReef(sub);dt-=sub}
  if(mode==='play'){
- c.save();c.translate(-camX,barHeight/S);background();render();reefGuide();c.restore()
+ c.save();c.translate(0,barHeight/S);cameraKick();c.translate(-camX,0);background();render();reefGuide();c.restore()
  }else{
  let playHeight=H,worldWidth=W;W=viewW;H=innerHeight/S; background()
  const z=backdrop(),home=mode==='menu',large=W>680,compact=H<470
