@@ -387,6 +387,31 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
  .title .row{gap:6px}.title .row button{padding:9px 11px;font-size:13px}
  .tides{margin:5px auto}.tides canvas{width:30px}#shareNote{margin-top:2px}
 }
+.journal{width:min(980px,100%);margin:auto;text-shadow:0 2px 6px #002334}
+.journal h2{font-size:clamp(23px,4.6vh,42px)}
+.journalTip{margin:4px 0 12px;font-size:14px;color:#dcfeff}
+.pages{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.pages button{position:relative;padding:7px 4px 9px;border-radius:14px;background:#052f45d9;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;overflow:hidden}
+.pages canvas{width:100%;height:clamp(34px,8.4vh,66px);object-fit:contain}
+.pages small{font-size:12px;line-height:1.2;color:#e3fdff}
+.pages i{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff1c}
+.pages i b{display:block;height:100%;background:#7bf0cf}
+.pages .unmet canvas{filter:brightness(0);opacity:.55}
+.pages .unmet small{color:#a9d3dc}
+.pages .full{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.pages .full i b{background:var(--gold)}
+.bossRow{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:13px auto 4px;font-size:13px}
+.bossRow em{align-self:center;margin-right:3px}
+.bossRow span{padding:6px 12px;border-radius:14px;background:#052f45d9;color:#a9d3dc}
+.bossRow .won{color:#ffe07a;box-shadow:inset 0 0 0 1px #ffdb6a}
+.tankNav p{font-size:clamp(14px,2.1vh,17px);line-height:1.35;margin:3px auto 2px;max-width:44ch}
+.tankNav small{color:#ffe490;font-size:13px;line-height:1.35;display:block;white-space:pre-line}
+.newFish{display:block;margin-top:5px}
+@media(max-width:640px){.pages{grid-template-columns:repeat(4,1fr);gap:6px}.pages canvas{height:38px}.pages small{font-size:11px}}
+@media(max-height:500px){
+ .journalTip{margin:0 0 6px;font-size:12px}.pages{gap:5px}.pages button{padding:4px 3px 7px}.pages canvas{height:30px}.pages small{font-size:11px}
+ .bossRow{margin-top:8px}.tankNav p{font-size:12px;margin:0 auto}.tankNav small{font-size:11px}
+}
 .gifts{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;width:min(860px,94vw);margin:10px auto 16px}
 .gifts button{padding:5px 2px 4px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#052f45d9;min-width:0}
 .gifts canvas,.gifts svg{width:100%;height:clamp(24px,5vh,42px);object-fit:contain}
@@ -2493,6 +2518,111 @@ function storyHint(i){
  }
 }
 
+// Dot's journal. A fish is met once either of you has bitten the other, or once
+// it has cleared a story dive as your swimmer. Kept on this device only.
+// Each entry holds the bites that finish its page, then Dot's note.
+const fieldNotes=[
+ [100,'Sardines bunch into a tight ball, so a hunter can’t pick just one.'],
+ [60,'Every anthias starts life as a female. The biggest can turn into a male.'],
+ [40,'A blue tang has a sharp spine on each side of its tail. Don’t tailgate.'],
+ [15,'A barracuda hunts by surprise, with one short burst of speed.'],
+ [25,'Clownfish live among stinging anemone arms. Their slimy coat keeps them safe.'],
+ [10,'A shark can feel the tiny electric signals that other animals make.'],
+ [40,'Many butterflyfish wear a false eye near the tail to fool hunters.'],
+ [10,'A puffer gulps water to swell up. Most kinds are poisonous too.'],
+ [40,'Royal grammas often swim upside down under ledges.'],
+ [25,'A lionfish carries venom in the spines of its fins.'],
+ [25,'No other freshwater fish lives as far north as the Arctic char.'],
+ [25,'Parrotfish crunch coral rock and poop it out as fine white sand.'],
+ [15,'Mahi-mahi grow very fast and rarely live past five years.'],
+ [40,'Goldfish can remember things for months, not seconds.'],
+ [60,'At night, chromis tuck themselves in between coral branches.'],
+ [15,'An Atlantic mackerel has no swim bladder. If it stops swimming, it sinks.'],
+ [60,'A neon tetra’s bright stripe fades while it rests at night.'],
+ [60,'A basslet stays close to its own little cave and darts inside at the first scare.'],
+ [40,'Sergeant major fathers guard the eggs until they hatch.'],
+ [40,'The copperband’s long snout reaches food deep inside cracks.'],
+ [15,'A trout’s spots help it vanish against a stony riverbed.'],
+ [15,'Bluefin trevally follow other hunters and snatch whatever gets away.'],
+ [15,'A yellowfin tuna keeps its muscles warmer than the sea around it.'],
+ [5,'A tiger shark’s stripes fade as it grows up.']
+]
+const bossNotes=[[8,'silver','Old Silver'],[19,'ferry','The Leviathan'],[23,'captain','The Captain'],[34,'cinder','Cinder']]
+const CLEARS=5
+const journal={bites:Array(24).fill(0),caught:Array(24).fill(0),swum:Array(24).fill(0),bosses:[]}
+let freshFish=[],journalDirty=false
+function readJournal(){
+ let kept=null
+ try{kept=JSON.parse(localStorage.sunfinJournal||'null')}catch{}
+ const whole=v=>Math.min(1e6,Math.max(0,Math.trunc(Number(v))||0))
+ for(const key of ['bites','caught','swum'])for(let k=0;k<24;k++)journal[key][k]=whole(kept?.[key]?.[k])
+ journal.bosses=bossNotes.map(v=>v[1]).filter(id=>Array.isArray(kept?.bosses)&&kept.bosses.includes(id))
+ // Voyages from before the journal still count for their swimmers and the leviathan.
+ if(!kept)crew.forEach((who,z)=>journal.swum[who[2]]=marks.slice(z*5,z*5+5).filter(Boolean).length)
+ if(marks[19]&&!journal.bosses.includes('ferry'))journal.bosses.push('ferry')
+}
+function saveJournal(){
+ if(!journalDirty)return
+ journalDirty=false
+ try{localStorage.sunfinJournal=JSON.stringify(journal)}catch{}
+}
+const metFish=k=>journal.bites[k]+journal.caught[k]+journal.swum[k]>0
+const pageDone=k=>journal.bites[k]>=fieldNotes[k][0]||journal.swum[k]>=CLEARS
+const metCount=()=>fieldNotes.filter((_,k)=>metFish(k)).length
+const doneCount=()=>fieldNotes.filter((_,k)=>pageDone(k)).length
+// Returns true the first time, so the bite can announce a new page.
+function logFish(key,k){
+ const first=!metFish(k)
+ journal[key][k]++;journalDirty=true
+ if(first){freshFish.push(k);saveJournal()}
+ return first
+}
+function logBoss(id){
+ if(!journal.bosses.includes(id)){journal.bosses.push(id);journalDirty=true}
+}
+const fishHomes=k=>chapters.map((v,z)=>z).filter(z=>schoolKinds[z].includes(k))
+function fishClue(k){
+ const who=crew.findIndex(v=>v[2]===k),homes=fishHomes(k).slice(0,2).map(z=>chapters[z][0])
+ if(k===7)return 'Bite a puffer while it’s small. They drift through most dives.'
+ if(homes.length)return 'Look in '+homes.join(' and ')+'.'
+ return 'Clear a story dive as '+crew[who][0]+'.'
+}
+const times=n=>n===1?'once':n===2?'twice':n+' times'
+function fishRecord(k){
+ const who=crew.findIndex(v=>v[2]===k),parts=[]
+ if(journal.bites[k])parts.push('You bit it '+times(journal.bites[k]))
+ if(journal.caught[k])parts.push((parts.length?'it':'It')+' caught you '+times(journal.caught[k]))
+ if(journal.swum[k])parts.push(journal.swum[k]+(journal.swum[k]===1?' dive':' dives')+' cleared as '+(crew[who]?.[0]??fishNames[k]))
+ return parts.join(' · ')
+}
+function fishGoal(k){
+ if(pageDone(k))return '★ Page complete'
+ const left=fieldNotes[k][0]-journal.bites[k],who=crew.findIndex(v=>v[2]===k),dives=CLEARS-journal.swum[k]
+ const bites=left+(left===1?' more bite':' more bites'),clears=dives+(dives===1?' more dive':' more dives')+' as '+(crew[who]?.[0])
+ const biteable=k===7||fishHomes(k).length>0
+ return (who<0?bites:biteable?bites+' or '+clears:clears)+' to finish this page'
+}
+function openJournal(focus=null){
+ unlockAudio();saveJournal();preview=bookmark??unlocked
+ const met=metCount(),done=doneCount()
+ const cards=fishNames.map((name,k)=>{
+  const seen=metFish(k),full=pageDone(k),who=crew.findIndex(v=>v[2]===k)
+  const share=Math.min(1,Math.max(journal.bites[k]/fieldNotes[k][0],who<0?0:journal.swum[k]/CLEARS))
+  return `<button data-page="${k}" class="${full?'full':seen?'':'unmet'}" aria-label="${seen?name+(full?', page complete':', met'):'Fish '+(k+1)+', not met yet'}"><canvas width="320" height="160" data-kind="${k}"></canvas><small>${seen?name:'?'}</small><i aria-hidden="true"><b style="width:${Math.round(share*100)}%"></b></i></button>`
+ }).join('')
+ const bosses=bossNotes.map(([dive,id,name])=>`<span class="${journal.bosses.includes(id)?'won':''}">${journal.bosses.includes(id)?'★ '+name:'Dive '+(dive+1)+' · ?'}</span>`).join('')
+ screen('journal','journal',`<header><div class="tag">Dot’s fish journal</div><h2>${met===24?done===24?'Every page complete!':'You’ve met them all!':met+' of 24 fish met'}</h2></header>
+ <button id="home" class="exitTank">‹ Home</button>
+ <p class="journalTip">${met?done+(done===1?' page':' pages')+' complete · Tap a fish to read Dot’s note':'Bite a fish, or get bitten, to add it. Tap any fish for a clue.'}</p>
+ <div class="pages">${cards}</div>
+ <div class="bossRow"><em>Bosses</em>${bosses}</div>`)
+ if(focus!==null)menu.querySelector('[data-page="'+focus+'"]').focus({preventScroll:false})
+}
+// A fish opens in the gallery tank, in one of the habitats where it lives.
+function openPage(k){
+ gallery.index=k;gallery.zone=fishHomes(k)[0]??Math.max(0,crew.findIndex(v=>v[2]===k))
+ openGallery()
+}
 const gallery={index:4,zone:0,turn:.48,pitch:0,drag:null,spin:0}
 function openGallery(reset=true){
  unlockAudio()
@@ -2500,11 +2630,11 @@ function openGallery(reset=true){
  const z=gallery.zone
  const tabs=chapters.map(([name],i)=>`<button data-reef="${i}" aria-label="${name}" title="${name}" aria-pressed="${z===i}" class="${z===i?'selected':''}"><canvas data-zone="${i}" width=128 height=128></canvas></button>`).join('')
  screen('gallery','tank',`<header><div class="tag">Reef gallery</div><h2>${chapters[z][0]}</h2></header>
- <button id="home" class="exitTank">‹ Home</button>
+ <button id="journal" class="exitTank">‹ Journal</button>
  <div id="turnFish" aria-label="Turn the fish"></div>
  <div class="tankNav">
  <button id="prevFish" aria-label="Previous fish">‹</button>
- <div aria-live="polite"><div id="ordinal" class="tag"></div><h2 id="fishName"></h2></div>
+ <div aria-live="polite"><div id="ordinal" class="tag"></div><h2 id="fishName"></h2><p id="fishNote"></p><small id="fishLog"></small></div>
  <button id="nextFish" aria-label="Next fish">›</button>
  </div>
  <footer><small id="spinHint">${renderer?'Drag to rotate':'Use the arrows to browse'} · Choose a reef below</small>
@@ -2529,7 +2659,10 @@ function openGallery(reset=true){
 }
 function galleryCaption(){
  put('#ordinal',String(gallery.index+1).padStart(2,'0')+' / '+fishNames.length)
- put('#fishName',fishNames[gallery.index])
+ const k=gallery.index,seen=metFish(k)
+ put('#fishName',fishNames[k])
+ put('#fishNote',seen?fieldNotes[k][1]:'Not in your journal yet. '+fishClue(k))
+ put('#fishLog',seen?fishRecord(k)+'\n'+fishGoal(k):'')
 }
 function selectGallery(step){
  gallery.index=(gallery.index+step+fishNames.length)%fishNames.length
@@ -2553,7 +2686,7 @@ function landing(){
  preview=bookmark??unlocked
  let i=preview,atEnd=finished&&bookmark===null
  screen('menu','title',`
- <div class="utility">${button("gallery","Reef gallery")}${button('help','How to play')}${button('skill',expert?'Expert ▾':easy?'Relaxed ▾':'Standard ▾')}</div>
+ <div class="utility">${button('journal','Fish journal')}${button('help','How to play')}${button('skill',expert?'Expert ▾':easy?'Relaxed ▾':'Standard ▾')}</div>
  <div><h1><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 596 203" role="img" aria-label="Sunfin">
  <defs>
   <linearGradient id="sun" x2="0" y2="1">
@@ -2598,6 +2731,7 @@ function helpScreen(){
  <p><em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.</p>
  <p><em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.</p>
  <p><em>Burp</em> after four bites with Shift, B, right-click or the Burp button. Hunters follow the bubble. Ten quick bites make you giant. Marble Gate and The Leviathan need six. Wait for the blue bar before your next chain.</p>
+ <p><em>Fish journal</em> · Every new fish you bite, or that bites you, earns a page. Keep biting to finish it.</p>
  <p><em>Bosses</em> wait in dives 9, 20, 24 and 35. Each one has a different weakness.</p>
  <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
   <p><em>Daily Tide</em> · One High Tide a day with the same swimmer, twist and habitats for everyone. Try as often as you like, then share your best card.</p>
@@ -2800,6 +2934,11 @@ async function shareCard(){
  note(copied?'Card saved. Text copied, ready to paste.':'Card saved to your downloads.')
 }
 function stop(state){
+ if(state==='clear'||state==='won'){
+  logFish('swum',swimmerKind())
+  if(level===19)logBoss('ferry')
+ }
+ saveJournal()
  if(daily&&level===SURV)return stopDaily(state)
  if(freeSwim()&&state==='paused'){
  screen('paused','panel result',`<div class="tag">Free swim · ${chapters[freeHabitat][0]}</div><h2>Paused</h2>
@@ -2829,7 +2968,7 @@ function stop(state){
  const ahead=win?rewards.find(v=>v.need>starSum()):null
  const prizes=won?`<div class="gift"><span>★ New star reward</span><b>${won.name}</b>${button('wear','Wear it')}</div>`:ahead?`<small class="ahead">★ ${ahead.need-starSum()} more to unlock ${ahead.name}</small>`:''
  const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?name:'Dive '+(level+1)+' · '+name}</div><h2>${title}</h2>
- ${detail}<p>${line}</p>${prizes}${passing}${next}
+ ${detail}<p>${line}</p>${prizes}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">New in your journal · '+(freshFish.length>3?freshFish.length+' fish':freshFish.map(k=>fishNames[k]).join(', '))+'</small>':''}${passing}${next}
  ${state==='paused'?'<div class="talent">'+crew[pilot][0]+' · '+crew[pilot][4]+'</div>':''}
  <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?button('swap','Switch fish','textlink'):button('route','Map','textlink')}</div>
  ${state==='lost'&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
@@ -2861,6 +3000,7 @@ menu.onclick=e=>{
  if(d.reef!==undefined){gallery.zone=+d.reef;gallery.drag=null;openGallery(false);return}
  if(d.part!==undefined)return chart(+d.part)
  if(d.gift!==undefined)return pickGift(d.gift)
+ if(d.page!==undefined)return openPage(+d.page)
  if(d.answer!==undefined)return advanceScene(+d.answer)
  if(d.dive!==undefined)return openDive(+d.dive)
  if(d.cove!==undefined){freeHabitat=+d.cove;return chooseCrew(SURV,picked)}
@@ -2869,7 +3009,7 @@ menu.onclick=e=>{
  case 'gifts':openRewards();break
   case 'daily':openDaily();break
   case 'share':shareCard();break
-  case 'gallery':gallery.zone=zoneOf(bookmark??unlocked);gallery.index=crew[gallery.zone][2];openGallery();break
+  case 'journal':openJournal(mode==='gallery'?gallery.index:null);break
  case 'nextFish':selectGallery(1);break
  case 'prevFish':selectGallery(-1);break
  case 'swimHere':{
@@ -3386,6 +3526,7 @@ function rivalHit(x,y,lines){
  sinceHold=1;punch(.12,hero.x-q.x,hero.y-q.y,11);buzz([50,30,80])
  immune=Math.max(immune,1.1);tell(lines[Math.min(done,lines.length)-1],1.9)
  const over=done>=rivalTotal()
+ if(over)logBoss(q.kind)
  if(over)wash()
  setRival(over?'leave':q.kind==='captain'?'shut':'flee')
 }
@@ -3394,7 +3535,7 @@ function rivalBite(why){
  const q=rival,x=q.x+q.dir*RIVAL_SIZE*.94
  if((hero.x-q.x)*q.dir<0||Math.hypot(hero.x-x,(hero.y-q.y)*1.62)>36+hero.r*.74)return
  if(immune>0||boost>0||giant>0)return
- q.jaw=1;gulp(hero.r);damage(why)
+ q.jaw=1;gulp(hero.r);logFish('caught',q.kind==='silver'?3:23);damage(why)
  // A bite ends the lunge, so a hurt player never gets the vent for free.
  if(q.kind==='cinder')setRival('stalk')
 }
@@ -3593,6 +3734,7 @@ function drawRivalFront(){
  }
 }
 function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
+ freshFish=[]
  if(i!==SURV)daily=null
  luck=daily?dice(daily.seed):Math.random;arrivals=0
  pilot=as;bait=spa=null;crossingHint=0;lostHearts=0;energy=0;cargo=false;trail=[];pulse=markerTime=0
@@ -4406,7 +4548,7 @@ function update(dt){
  if(air)continue
  if(!canEat(f)){
  if(immune<=0&&boost<=0&&giant<=0&&!waiting()&&jawContact(f,a)){
- takeMeal(f,a);damage('A bigger fish caught you. Slip behind its tail!')
+ takeMeal(f,a);logFish('caught',f.kind);damage('A bigger fish caught you. Slip behind its tail!')
  huntDelay=Math.max(huntDelay,3.25)
  return
  }
@@ -4417,6 +4559,7 @@ function update(dt){
  if(f===hunter)releaseHunter();fish.splice(i,1);let pts=f.r*10*(1+chain);score+=pts
  const wasGiant=giant>0
   let step=0
+  const newPage=logFish('bites',f.kind)
   if(wasGiant)tickGiant(.15);kills++;if(waiting()&&swam>40)firstBite();charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16
  storyBite(f);growFish()
  if(objective()==='Shells')energy=Math.min(3,energy+1)
@@ -4431,7 +4574,7 @@ function update(dt){
  }
  }
  if(giant<=0||wasGiant)crunch(f.r,step);else gulp(f.r,step)
-  splash(f.x,f.y,'+'+pts)
+  splash(f.x,f.y,newPage?'New! '+fishNames[f.kind]:'+'+pts)
  if(!freeSwim()&&kills===5&&charge===4&&noticeTime<=0&&lesson>3)tell('Shift or BURP to distract hunters!',2)
  }
  if(clams.length){updateClams(dt);if(drop||mode!=='play')return}
@@ -4455,7 +4598,7 @@ function update(dt){
  fish.splice(fish.indexOf(victim),1);boss.chew=.38;mealCount++
  npcChomp(victim.r,jawX);splash(victim.x,victim.y,'')
  }else if(nearMouth(a)&&immune<=0&&boost<=0){
- boss.chew=.38;gulp(a.r);damage('Dodge his mouth or dash when Giant is ready.')
+ boss.chew=.38;gulp(a.r);logFish('caught',5);damage('Dodge his mouth or dash when Giant is ready.')
  if(drop||mode!=='play')return
  }
  }
@@ -4482,7 +4625,7 @@ function puffUpdate(dt){
  if(q.x< -64||q.x>W+64){puff=null;nextPuff=elapsed+8*(twist('puffers')?.4:1);return}
  if(Math.hypot(hero.x-q.x,hero.y-q.y)>hero.r*.74+18+q.size*24)return
  if(q.size>.4){damage('You hugged a cactus.',true);return}
- bite=.16;score+=1500;charge=4;crunch(18)
+ bite=.16;score+=1500;charge=4;crunch(18);logFish('bites',7)
  if(level!==SURV&&hero.hp<maxHearts()){hero.hp++;splash(q.x,q.y,'+1 heart!')}
  else splash(q.x,q.y,'+1500')
  tell('Complimentary burp!',1.5);puff=null;nextPuff=elapsed+11*(twist('puffers')?.4:1)
@@ -4820,6 +4963,7 @@ function frame(now){
  let k=crew[z][2]
  if(mode==='gallery')galleryFish()
   else if(mode==='rewards')rewardFish()
+  else if(mode==='journal'){}
  else if(mode==='scene')actors()
  else {
  if(home||large){
@@ -4862,6 +5006,7 @@ addEventListener('keydown',e=>{
  if(mode==='paused')play()
  else if(mode==='brief')chart(zoneOf(preview))
  else if(mode==='crew'&&preview!==SURV)briefing(preview,picked)
+ else if(mode==='gallery')openJournal(gallery.index)
  else landing()
  }else if(k==='Enter'||k===' '){
  if(document.activeElement?.tagName==='BUTTON'&&menu.contains(document.activeElement))document.activeElement.click()
@@ -4876,8 +5021,10 @@ function openEntry(){
  const entry=location.hash.slice(1)
  landing()
  if(entry==='story')openDive(preview)
- else if(['route','gallery','free','wild','daily'].includes(entry))document.getElementById(entry).click()
+ else if(entry==='gallery')openPage(crew[zoneOf(preview)][2])
+ else if(['route','journal','free','wild','daily'].includes(entry))document.getElementById(entry).click()
 }
+readJournal()
 openEntry()
 // A shortcut can reuse a window. Keep a dive in progress until the player exits.
 addEventListener('hashchange',()=>{
