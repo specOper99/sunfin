@@ -389,6 +389,13 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
 .tides{display:flex;justify-content:center;gap:clamp(4px,1vw,9px);margin:14px auto}
 .tides canvas{width:min(10%,52px);aspect-ratio:1;border-radius:50%;border:2px solid #86e3e899}
 .tides canvas:first-child{border-color:var(--gold);box-shadow:0 0 11px #ffcd525c}
+.tides.reached canvas{border-color:#86e3e8;box-shadow:none}
+.tides.reached .later{opacity:.42}
+.tides.reached .last{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 13px #ffcd5280}
+#shareNote{-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
+#toast .plain{padding:3px 0 3px 10px}
+.actions:has(#dare){row-gap:14px}
+#heads #starTime.dare{display:inline}
 #cardSpot canvas{display:block;width:min(100%,82vh,500px);height:auto;margin:10px auto;border-radius:14px;border:1px solid #ffdb6a99}
 #shareNote{display:block;min-height:1.5em;margin-top:8px}
 @media(max-height:500px){
@@ -1218,6 +1225,8 @@ const swimmerKind=()=>visitor??crew[pilot][2]
 // Daily Tide is High Tide with the swimmer, habitat order, twist and arrivals
 // drawn from the local date. Everyone playing that date gets the same ones.
 let daily=null,luck=Math.random,arrivals=0
+// Every High Tide run has a seed, so a challenge link can open the same run again.
+let dare=null,tideSeed=null
 const fate=()=>luck()
 function dice(seed){
  let a=seed>>>0
@@ -1270,7 +1279,7 @@ let perks=[],offer=null,offerAt=0
 const perk=id=>perks.includes(id)
 const twist=id=>daily?daily.twist.id===id:perk(id)
 const tideZone=n=>daily?daily.order[n%8]:n%8
-const hard=()=>expert&&!daily
+const hard=()=>dare?dare.hard:expert&&!daily
 let logbook={day:0,tries:0,best:null,streak:0,last:0}
 try{
  const kept=JSON.parse(localStorage.sunfinDaily||'null'),whole=v=>Math.max(0,Math.trunc(Number(v))||0)
@@ -3801,7 +3810,7 @@ function note(name,data){
 const paceName=()=>expert?'Expert':easy?'Relaxed':'Standard'
 const playedWith=()=>padOn?'Controller':touch?'Touch':'Mouse or keys'
 const diveName=i=>'Dive '+String(i+1).padStart(2,'0')
-const tideName=()=>daily?'Daily Tide':'High Tide'
+const tideName=()=>daily?'Daily Tide':dare?'Challenge':'High Tide'
 const quarter=v=>{const a=Math.floor(v/15)*15;return a>=180?'180s or more':a+'-'+(a+14)+'s'}
 function noteStart(){
  if(freeSwim())note('free_swim',{habitat:chapters[freeHabitat][0],with:playedWith()})
@@ -4108,7 +4117,8 @@ async function copyCode(){
 const sendCode=()=>navigator.share({text:'My Sunfin save code. In the game, open Back up or restore and paste it.\n\n'+$('#myCode').value}).catch(()=>{})
 
 function landing(){
- freeHabitat=visitor=daily=null
+ leaveDare()
+ freeHabitat=visitor=daily=dare=null
  preview=bookmark??unlocked
  let i=preview,atEnd=finished&&bookmark===null
  screen('menu','title',`
@@ -4139,7 +4149,7 @@ function landing(){
   </g>
  </g>
 </svg></h1><div class="tag sub">The Lost Current</div></div>
- <p class="blurb">${atEnd?'The school is home. Which dives can you perfect?':i?'Dive '+(i+1)+' · '+stages[i][0]:'A storm silenced the nursery shells.<br>Pip’s little sister is calling from inside a shell.'}</p>
+ <p class="blurb">${dareWord()||(atEnd?'The school is home. Which dives can you perfect?':i?'Dive '+(i+1)+' · '+stages[i][0]:'A storm silenced the nursery shells.<br>Pip’s little sister is calling from inside a shell.')}</p>
  ${button('go',atEnd?'Replay the finale':i?'Continue  ›':'Start story  ›')}
  <div class="row">${button('daily','Daily Tide'+(openLog(dayNumber()).best?' ✓':''),'dailyLink')}${button('route','Chapter map')}${button('wild','High Tide · Survival')}${button('free','Free swim')}${button('gifts','★ Star rewards')}</div>
  ${i?button('begin','Play from the beginning · keep progress','textlink'):''}
@@ -4200,6 +4210,7 @@ function helpScreen(){
   <p><em>Sound</em> · Set the water and the effects separately under Sound on the title screen, or when you pause. The speaker button turns both on or off.</p>
   <p><em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.</p>
   <p><em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.</p>
+  <p><em>Challenges</em> · After a High Tide run, choose Challenge a friend to send a link. It opens the same run, with your time to beat.</p>
   <p><em>Daily Tide</em> · One High Tide a day with the same swimmer, twist and habitats for everyone. Try as often as you like, then share your best card. No boosts here, so every score is fair.</p>
  ${statsReady()?'<p><em>Play counts</em> · Sunfin counts dives started, won and lost to find the unfair ones. No names, no cookies. '+(browserSaysNo()?'Your browser asks us not to, so this is off.':button('counts',countsLabel(),'counts'))+'</p>':''}
  ${button('go','Got it')}`)
@@ -4263,7 +4274,7 @@ function chart(z=zoneOf(unlocked)){
  <div class="actions">${back()}${button('go',(replay(next)?'Replay ':unlockedPilot(a)?'Dive ':'Continue · ')+(next+1)+'  ›')}${button('wild','Survival','textlink')}</div>`)
 }
 function briefing(i,choose=zoneOf(i)){
- daily=null
+ daily=dare=null
  preview=i;picked=choose
  let [name,goal,n,hint,sec,story]=stages[i],z=zoneOf(i),swimmer=crew[choose]
  hint=storyHint(i)
@@ -4277,7 +4288,7 @@ function briefing(i,choose=zoneOf(i)){
  <div class="actions">${button('route','Map','textlink')}${button('go','Dive in  ›')}${unlockedChoice?button('swap','Switch fish','textlink'):back()}</div>`)
 }
 function chooseCrew(i,sel){
- visitor=daily=null
+ visitor=daily=dare=null
  const relaxed=i===SURV&&freeHabitat!==null
  const available=j=>relaxed||unlockedPilot(j)
  const coves=relaxed?'<div class="path coves">'+chapters.map(([name],j)=>
@@ -4298,7 +4309,7 @@ function nextTide(){
  return left>=60?Math.floor(left/60)+'h':Math.max(1,Math.ceil(left))+'m'
 }
 function openDaily(){
- freeHabitat=visitor=null;daily=tideFor(dayNumber());preview=SURV;wave=0;card=null
+ freeHabitat=visitor=dare=null;daily=tideFor(dayNumber());preview=SURV;wave=0;card=null
  const {pilot:who,twist:rule,order}=daily,log=openLog(daily.day),best=log.best,streak=streakNow()
  screen('daily','panel result daily',`<div class="tag">Daily Tide #${daily.number} · ${tideDate(daily.day)}</div><h2>${rule.name}</h2>
  <p>${rule.text} ${rule.id==='heart'?'':'One life. '}A new habitat every 22 seconds.</p>
@@ -4396,6 +4407,95 @@ async function shareCard(){
  const copied=await copyText(made.text)
  note(copied?'Card saved. Text copied, ready to paste.':'Card saved to your downloads.')
 }
+// Challenge links. The code after #dare= holds a version letter, the seed, time,
+// pace and swimmer, then three letters that catch a damaged link. Later versions
+// must keep that first letter and those last three. Raise DARE_VERSION when a change
+// to swimmers, boosts, arrivals or habitat order would make old links open another run.
+const DARE_VERSION=1,DARE_LONGEST=9999
+let heldDare=null,dareNote='',dareBeaten=false
+function writeDare({seed,time,hard,pilot}){
+ let n=(seed*16384+time)*16+hard*8+pilot,text=''
+ for(let i=0;i<10;i++){text=codeLetters[n%32]+text;n=Math.floor(n/32)}
+ text=codeLetters[DARE_VERSION]+text
+ return text+codeCheck(text).slice(0,3)
+}
+// Returns the challenge, 'later' for one from a newer game, or null.
+function readDare(code){
+ code=code.toUpperCase()
+ const text=code.slice(0,-3)
+ if(code.length<5||code.length>60||[...code].some(v=>!codeLetters.includes(v))||codeCheck(text).slice(0,3)!==code.slice(-3))return null
+ const version=codeLetters.indexOf(text[0])
+ if(version!==DARE_VERSION||text.length!==11)return version>DARE_VERSION?'later':null
+ let n=0
+ for(const v of text.slice(1))n=n*32+codeLetters.indexOf(v)
+ const low=n%16,time=Math.floor(n/16)%16384
+ if(time<1||time>DARE_LONGEST)return null
+ return {seed:Math.floor(n/262144),time,hard:low>7,pilot:low%8}
+}
+function openDare(d){
+ freeHabitat=visitor=daily=heldDare=null;dare=d;preview=SURV;picked=d.pilot;wave=0
+ const [name,species,,,talent]=crew[d.pilot],tides=Math.floor(d.time/22),far=chapters[tideZone(tides)][0]
+ screen('dare','panel result daily',`<div class="tag">Challenge from a friend</div><h2>Beat ${seconds(d.time)}</h2>
+ <p>Same swimmer, same habitats, same boosts. One life.</p>
+ <div class="speaker">${portrait(d.pilot)}<div><em>${name} · ${species}</em><p>${talent}${unlockedPilot(d.pilot)?'':' You can borrow '+name+' for this challenge.'}</p></div></div>
+ <div class="tides reached" role="img" aria-label="Habitats in order: ${chapters.map((_,i)=>chapters[tideZone(i)][0]).join(', ')}">${chapters.map((_,i)=>`<canvas data-zone="${tideZone(i)}" width="128" height="128" class="${i===tides%8?'last':i>tides?'later':''}"></canvas>`).join('')}</div>
+ <p>${tides>7?'Your friend went all the way round and reached':'Your friend reached'} <em>${far}</em>.${d.hard?' Expert pace, so hunters are faster.':expert?' This one runs at Standard pace.':''}</p>
+ <div class="actions">${back()}${button('go','Dive in  ›')}</div>`)
+}
+function startDare(){
+ dareBeaten=false
+ start(SURV,dare.pilot);beginDrop()
+ tell('Beat '+seconds(dare.time)+'!',3.7)
+}
+// Once the player leaves, the same link can be opened again and a reload shows the title.
+function leaveDare(){
+ if(mode!=='menu')dareNote=''
+ if(dare&&location.hash.slice(6)===writeDare(dare))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+}
+const seconds=n=>n+(n===1?' second':' seconds')
+const dareWord=()=>dareNote||(heldDare?button('held','A friend’s challenge is waiting  ›','dailyLink'):'')
+const dareGap=()=>Math.floor(elapsed)-dare.time
+const dareGoal=()=>dareBeaten?'✓ +'+dareGap()+'s':'Beat '+dare.time+'s'
+function passDare(){
+ dareBeaten=true;glow=1.35
+ sample(1,.86,1.24);splash(hero.x,hero.y-hero.r-24,'In the lead!')
+ tell('You passed '+dare.time+'s! Keep going!',2.4)
+}
+const dareTitle=()=>dareGap()>0?'You beat it!':dareGap()===0?'It’s a tie!':dareGap()>-11?'So close!':'Tide’s out'
+function dareResult(){
+ const gap=dareGap(),time=Math.floor(elapsed)
+ return '<p>'+(gap>0?'<em>'+time+'s</em> beats your friend’s '+dare.time+'s by '+seconds(gap):gap?'<em>'+time+'s</em> is '+seconds(-gap)+' short of your friend’s '+dare.time+'s':'You both lasted <em>'+time+'s</em>. One more second wins it')+'.</p>'
+}
+const dareButton=()=>!dare?button('dare','Challenge a friend','dailyLink'):dareGap()>0?button('dare','Send it back','dailyLink'):''
+async function sendDare(){
+ const time=clamp(Math.floor(elapsed),1,DARE_LONGEST)
+ const link='https://sunfin.soft-y.org/game.html#dare='+writeDare({seed:tideSeed,time,hard:hard(),pilot})
+ const text=(dare?'I beat your '+seconds(dare.time)+' in Sunfin! I lasted '+time+'. Your turn!':'I lasted '+seconds(time)+' in Sunfin as '+crew[pilot][0]+'. Beat me!')+'\n'+link
+ if(navigator.share){
+  try{await navigator.share({text});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ const copied=await copyText(text)
+ if($('#shareNote'))put('#shareNote',copied?'Copied. Paste it in a message to your friend.':'Copy this link: '+link)
+}
+function readDareLink(entry){
+ const found=readDare(entry.slice(5))
+ dareNote=found==='later'?'That challenge needs a newer Sunfin.<br>Reload this page to try again.':found?'':'That challenge link didn’t work.<br>Ask your friend to send it again.'
+ return found==='later'?null:found
+}
+// A link that arrives during a dive waits on the title screen.
+function holdDare(){
+ const entry=location.hash.slice(1)
+ if(!entry.startsWith('dare='))return
+ const found=readDare(entry.slice(5))
+ if(!found||found==='later')return
+ heldDare=found
+ clearToasts()
+ const el=$('#toast')
+ el.innerHTML='<span class="plain"><small>New challenge</small>It’s waiting on the title screen</span>'
+ el.style.top=barHeight+10+'px';el.hidden=false
+ toastTimer=setTimeout(clearToasts,4000)
+}
 function stop(state){
  if(state==='clear'||state==='won'){
   logFish('swum',swimmerKind())
@@ -4430,17 +4530,19 @@ function stop(state){
  if(state!=='paused'){if(!survive)best=Math.max(score,best);saveVoyage()}
  let title=state==='paused'?'Paused':win?(level===END?'Everyone’s home!':handoff?'Chapter complete':'Dive complete'):survive?'Tide’s out':'Try again'
  let line=survive?'Survived '+Math.floor(elapsed)+'s &nbsp; · &nbsp; Best '+record+'s':win?'Score '+score+' &nbsp; · &nbsp; '+(easy?Math.ceil(elapsed)+'s':Math.ceil(limitFor(stages[level])-elapsed)+'s left')+' &nbsp; · &nbsp; '+starSum()+' / 120 ★':objective()+' '+(turns[level]?(act.second?(progress-turns[level][0])+' / '+turns[level][2]:progress+' / '+turns[level][0]):progress+' / '+n)+' &nbsp; · &nbsp; Score '+score
+ if(dare&&state==='lost'){title=dareTitle();line='Best High Tide '+record+'s'}
  let detail=win?`<div class="stars">${'★'.repeat(runStars)}<span>${'★'.repeat(3-runStars)}</span></div><small>${flawless?'✓':'○'} No hearts lost &nbsp; ${fast?'✓':'○'} Within ${parSeconds[level]}s</small>`:'<p>'+((state==='lost'&&reason)||hint)+'</p>'
  if(state==='paused')detail+=guide()
+ else if(dare)detail+=dareResult()
  let passing=win&&handoff?'<div class="handoff">'+chapters[chapter][2]+'</div>':''
  let next=win&&level<END?'<div class="pair">'+(handoff?portrait(zoneOf(level+1)):'')+'<p><em>Next · '+stages[level+1][0]+' with '+crew[zoneOf(level+1)][0]+'</em></p></div>':''
  const ahead=win?rewards.find(v=>v.need>starSum()):null
  const prizes=won?`<div class="gift"><span>★ New star reward</span><b>${won.name}</b>${button('wear','Wear it')}</div>`:ahead?`<small class="ahead">★ ${ahead.need-starSum()} more to unlock ${ahead.name}</small>`:''
  noteEnd(state)
- const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?name:'Dive '+(level+1)+' · '+name}</div><h2>${title}</h2>
+ const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?dare?'Challenge · '+dare.time+'s to beat':name:'Dive '+(level+1)+' · '+name}</div><h2>${title}</h2>
  ${detail}<p>${line}</p>${survive?perkLine():''}${prizes}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">New in your journal · '+(freshFish.length>3?freshFish.length+' fish':freshFish.map(k=>fishNames[k]).join(', '))+'</small>':''}${state!=='paused'?badgeLine():''}${passing}${next}
  ${state==='paused'?'<div class="talent">'+crew[pilot][0]+' · '+crew[pilot][4]+'</div>':''}
- <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?button('swap','Switch fish','textlink'):button('route','Map','textlink')}</div>${state==='paused'?mixer():''}
+ <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?dare?'':button('swap','Switch fish','textlink'):button('route','Map','textlink')}${survive&&state==='lost'?dareButton():''}</div>${state==='paused'?mixer():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}
  ${state==='lost'&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
   if(won)$('#wear').onclick=e=>{
    e.stopPropagation();wear(won);sample(1,.8,1.2)
@@ -4456,9 +4558,11 @@ const perkNames=()=>boosts.filter(b=>perk(b.id)).map(b=>b.name).join(', ')
 const perkLine=()=>perks.length?'<p class="talent">Boosts · '+perkNames()+'</p>':''
 function offerPerks(){
  if(daily)return false
- const left=boosts.filter(b=>b.owner!==pilot&&perks.filter(id=>id===b.id).length<(b.id==='heart'?2:1))
+ // The seed and the tide set the order, so how a player swims never changes the offer.
+ const left=shuffled(boosts.length,tideSeed^Math.imul(wave,0x9E3779B1)).map(i=>boosts[i])
+  .filter(b=>b.owner!==pilot&&perks.filter(id=>id===b.id).length<(b.id==='heart'?2:1))
  if(!left.length)return false
- offer=shuffled(left.length,Math.random()*2**32).slice(0,3).map(i=>left[i])
+ offer=left.slice(0,3)
  showOffer()
  return true
 }
@@ -4486,11 +4590,16 @@ function play(){
  if(mode==='help'||mode==='sound'||mode==='restored')return landing()
  if(mode==='rewards')return openDive(bookmark??unlocked)
  if(mode==='daily'||mode==='lost'&&daily)return startDaily()
+ if(mode==='dare'||mode==='lost'&&dare)return startDare()
  if(mode==='chart')return openDive(unlockedPilot(chapterView)?Math.min(unlocked,chapterView*5+4):unlocked)
  if(mode==='clear')return openDive(level+1)
  if(mode==='won')return chart(7)
  if(mode==='lost'){start(level,pilot);beginDrop();return}
- if(mode==='brief'||mode==='crew')start(preview,picked)
+ if(mode==='brief'||mode==='crew'){
+  start(preview,picked)
+  // A challenge drops in from above, so the run it copies has to as well.
+  if(tideSeed!==null)beginDrop()
+ }
 }
 menu.onclick=e=>{
  let b=e.target.closest('button')
@@ -4510,6 +4619,8 @@ menu.onclick=e=>{
  case 'gifts':openRewards();break
   case 'daily':openDaily();break
   case 'share':shareCard();break
+  case 'dare':sendDare();break
+  case 'held':openDare(heldDare);break
   case 'badges':openBadges();$('#badges').focus({preventScroll:true});break
   case 'journal':openJournal(mode==='gallery'?gallery.index:null);break
  case 'nextFish':selectGallery(1);break
@@ -4569,8 +4680,9 @@ function updateBar(){
  const relaxed=freeSwim()
  put('#hearts',relaxed?'∞':'♥'.repeat(hero.hp))
  put('#points',score.toLocaleString('en-US'))
- put('#starTime',!total&&clock<parSeconds[level]?'★ '+Math.ceil(parSeconds[level]-clock)+'s':'')
- put('#diveName',relaxed?'Free swim':total?daily?'Daily Tide':'High Tide':(level+1)+' · '+name)
+ $('#starTime').classList.toggle('dare',!!dare)
+ put('#starTime',dare?dareGoal():!total&&clock<parSeconds[level]?'★ '+Math.ceil(parSeconds[level]-clock)+'s':'')
+ put('#diveName',relaxed?'Free swim':total?tideName():(level+1)+' · '+name)
  put('#taskText',relaxed?(spa?.spots?'Ferry’s Spa · '+(3-spa.spots.length)+'/3':chapters[zoneOf(level)][0]):total?'Tide '+(wave+1)+' · '+kills+' bites':goal+' '+phase[0]+' / '+phase[1])
  put('#timeLeft',relaxed?'':total?Math.floor(elapsed)+'s':limit?time+'s':'')
  $('#timeLeft').classList.toggle('urgent',!total&&limit>0&&time<11)
@@ -4729,7 +4841,7 @@ function population(){
 function spawn(initial=false,school=false,entry=null){
  const quiet=quietWater(),targetCount=population(),space=targetCount-fish.length
  if(space<1)return
- if(daily)luck=dice(daily.seed+ ++arrivals*7919)
+ if(tideSeed!==null)luck=dice(tideSeed+ ++arrivals*7919)
  const large=fish.filter(f=>f.r>=fishSizes[5]),last=fishSizes.length-1
  const cap=quiet?(hard()?2:1):Math.max(2,Math.round(targetCount*.10))+(mission()==='Hunters'||level===SURV?1:0)
  const needSmall=fish.filter(f=>f.r<fishSizes[2]).length<Math.ceil(targetCount*(quiet?.64:.44))
@@ -5255,7 +5367,9 @@ function drawRivalFront(){
 function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  freshFish=[];freshBadges=[];clearToasts()
  if(i!==SURV)daily=null
- luck=daily?dice(daily.seed):Math.random;arrivals=0;perks=[];offer=null
+ if(i!==SURV||freeHabitat!==null)dare=null
+ tideSeed=i!==SURV||freeHabitat!==null?null:(daily||dare)?.seed??Math.floor(Math.random()*2**32)
+ luck=tideSeed===null?Math.random:dice(tideSeed);arrivals=0;perks=[];offer=null
  pilot=as;bait=spa=null;crossingHint=0;lostHearts=0;energy=0;cargo=false;trail=[];pulse=markerTime=0
 
  resetSteering()
@@ -6057,6 +6171,7 @@ function update(dt){
  let a=hero,[name,goal,n]=stages[level],limit=limitFor(stages[level]),pressure=intensity()
  if(limit&&!waiting()&&elapsed>=limit&&!rivalLeaving()){reason='Out of time. '+stages[level][3];stop('lost');return}
  if(level===SURV&&!freeSwim()&&Math.floor(elapsed/22)>wave){wave++;diet=foodKinds();for(let f of fish)f.kind=f.r===deepSize?deepKind():diet[fishSizes.indexOf(f.r)];if(offerPerks())return;tell('Tide '+(wave+1)+' · Faster hunters!',2)}
+ if(dare&&!dareBeaten&&dareGap()>0)passDare()
  swimStroke(a,dt);teach(dt)
  let [current,vertical]=currents()
  let beforeMove=a.x
@@ -6975,7 +7090,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='pl
 // Use the menu handlers so direct links respect unlocked dives and saved choices.
 function openEntry(){
  const entry=location.hash.slice(1)
- landing()
+ dare=null;landing()
+ if(entry.startsWith('dare=')){
+  const found=readDareLink(entry)
+  return found?openDare(found):landing()
+ }
  if(entry==='story')openDive(preview)
  else if(entry==='gallery')openPage(crew[zoneOf(preview)][2])
  else if(['route','journal','free','wild','daily'].includes(entry))document.getElementById(entry).click()
@@ -6986,7 +7105,9 @@ readBadges()
 openEntry()
 // A shortcut can reuse a window. Keep a dive in progress until the player exits.
 addEventListener('hashchange',()=>{
- if(!['play','paused','perk'].includes(mode))openEntry()
+ // The scene halfway through a boss dive is part of that dive.
+ if(['play','paused','perk'].includes(mode)||mode==='scene'&&reel===turns[level]?.[4])holdDare()
+ else openEntry()
 })
 frame(0)
 const ready=()=>{document.getElementById('diveIn')?.remove();keepOffline();loadStats()}

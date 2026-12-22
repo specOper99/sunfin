@@ -11,7 +11,7 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 ## Pick a dive
 
 - **Story** follows eight swimmers across 40 dives in eight habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
-- **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run.
+- **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run. Afterwards, choose **Challenge a friend** to send a link that opens the same run with your time to beat. They get the same swimmer, fish arrivals and boosts to pick from, even if they haven’t unlocked that swimmer yet.
 - **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. There are no boosts here, so every score is fair. Retry as often as you like, then share your result card.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
@@ -65,11 +65,13 @@ Restoring never removes progress. If both devices have played, the better result
 
 Codes store positions, so when you edit the game, add new fish, bosses, badges, tallies and rewards at the end of their lists. For any other change to what a code holds, raise `CODE_VERSION` and keep reading the older layout.
 
+A challenge link holds only a run number, a time, the pace and a swimmer. If you change swimmers, boosts, fish arrivals or habitat order, raise `DARE_VERSION` so older links don’t open a different run.
+
 ## Play counts
 
 The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
 
-It is off until you set `STATS` in both `game.html` and `index.html`. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`.
+It is off until you set `STATS` in both `game.html` and `index.html`. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge link is never sent.
 
 ## Sound credits
 
