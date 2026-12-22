@@ -605,7 +605,7 @@ function resize(){
  frameReef()
  const sx=W/oldW,sy=H/oldH
  camX=clamp(oldCam*sx,0,W-viewW)
- for(const obj of [hero,...fish,...jellies,...particles,boss,fly,gull,bait,puff,decoy]){
+ for(const obj of [hero,...fish,...jellies,...particles,boss,rival,fly,gull,bait,puff,decoy]){
  if(obj?.x!=null)obj.x*=sx
  if(obj?.y!=null)obj.y*=sy
  }
@@ -867,7 +867,7 @@ const stages=[
  ['Follow the Foam','Rings',9,'Swim through the gold rings. Pale rings come next.',45,'The shell hums when I point it at these circles. Kite is waiting on the other side.',0],
  ['Kelp Crossing','Bites',40,'Jellies reverse steering. Tap Dash to recover.',60,'Pip calls this a shortcut. Pip has never been inside a jellyfish.',1],
  ['The Green Maze','Pearls',8,'Grab a pearl and swim out. Closed shells are safe.',52,'A school badge is wedged in the kelp. I can make out a trail of pearls beyond it.',1],
- ['Barracuda Run','Hunters',5,'Eat five hunters. Grow to size 5 or go giant to start hunting.',75,'The long silver ones are circling the nursery. Time to grow some courage. And teeth.',1],
+ ['Barracuda Run','Hunters',3,'',82,'The long silver ones are circling the nursery. Time to grow some courage. And teeth.',1],
  ['Roll Call','Rescues',4,'Touch a lost fry, then lead it to the green shelter.',56,'Four small voices answer my call. One of them is pretending to be seaweed.',0,1],
  ['Marble Gate','Streaks',3,'Chain six quick bites three times. Wait for the blue bar to fill.',70,'This door opens to a chain of six bites. My education in competitive snacking is finally paying off.',0],
  ['Lost Treasury','Pearls',9,'Swim into open clams and out before they snap.',57,'The shell fits a carving on the wall. The missing pieces are behind nine very stubborn smiles.',1,1],
@@ -879,7 +879,7 @@ const stages=[
  ['The Leviathan','Giant hits',3,'Chain six bites. Dash to grow giant and ram the shark.',100,'Miss Ray’s scarf is stuck between Ferry’s teeth. Three good bumps should shake it loose. Sorry, big fellow!',0],
  ['The Sunken Class','Rescues',5,'Guide the little fish from the wreck to the green shelter.',62,'The teacher says nobody was left behind. A tiny voice from the captain’s hat disagrees.',1],
  ['Compass Spin','Rings',12,'Follow gold rings. Cross at the gap or dash through the wall.',53,'The compass needle is spinning. Good thing the bubbles still know which way is up.',1,2],
- ['Captain Clam','Pearls',10,'Grab pearls and dash out before the shell snaps.',58,'The captain’s log lists ten pearls, one float and a suspiciously well-fed clam.',1],
+ ['Captain Clam','Black pearls',3,'Grab pearls and dash out before the shell snaps.',58,'The captain’s log lists ten pearls, one float and a suspiciously well-fed clam.',1],
  ['The Engine Room','Shells',5,'Eat three fish per shell. Watch for sweeping currents.',70,'The old engine won’t turn. A rush of air might wake it up.',0,3],
  ['Blue Ice','Tags',8,'Eat two fish per tag. Intercept the courier on the ice drift.',56,'My old swimming coach is still here. Still fast. Still refusing to slow down for directions.',1,1],
  ['Under the Floes','Rescues',6,'Escort fry through the gap or dash across the ice drift.',68,'These fry have never seen snow. One just asked if the sky is shedding.',1,3],
@@ -888,7 +888,7 @@ const stages=[
  ['Hot Breakfast','Bites',50,'Feed between vents. Leave orange lanes before they erupt.',64,'I like my breakfast warm. The sea floor and I disagree about how warm.',0],
  ['Steam School','Rescues',6,'Escort the fry. Cross the vents between eruptions.',76,'The little ones are playing hide-and-seek in the bubbles. I’m counting to three.',0,1],
  ['Spark Chaser','Tags',9,'Eat two fish per tag. Dash past the erupting vents.',60,'The courier has Dot’s instructions. He’s also on fire. Oh, good. Just a reflection.',0,2],
- ['Rift Watch','Hunters',8,'Hunt the three largest kinds of fish between eruptions.',86,'The shell is buzzing. Everyone within half an ocean heard it, including the hungry ones.',0,1],
+ ['Rift Watch','Hunters',8,'Hunt the three largest kinds of fish between eruptions.',92,'The shell is buzzing. Everyone within half an ocean heard it, including the hungry ones.',0,1],
  ['Sunset Passage','Rings',16,'Race the gold route. Cross at the gap or dash through.',56,'Seven swimmers sent this shell around the ocean. I have one stretch of water left.',0,2],
  ['One More Count','Rescues',7,'Bring fry to the shelter. Dash through the moving wall.',74,'We’re short seven. The teacher just gave me the look. You know the one.',0,1],
  ['Wake the Reef','Shells',6,'Feed and light all six shells in the surging water.',77,'The arch is dark. One last flash should show the school where to go.',1,3],
@@ -931,16 +931,18 @@ const oldRead=i=>Math.floor(i/5)*4+Math.min(i%5,3)
 const turns={
  6:[3,'Tags',3,'Collect three pearls, then eat two fish per tag to catch the badge thief.',
  [1,8,[0,'I found three pearls. Where’s the school badge?'],[1,'That gold fish just put it on. He thinks he’s the new headmaster.'],[0,'I’ll call him over with food. Three tags should shake it loose.']]],
+ 8:[3,'Old Silver',3,'Eat three hunters from the largest three sizes. Then dodge Old Silver and bite his tail while he’s stuck.',
+ [1,11,[1,'You ate three of my best. You bite like a shark, little blue.'],[0,'You’re frightening the nursery. Please move along.'],[1,'Nobody outswims Old Silver. Not in a straight line.'],[0,'That’s fine. I’m very good at corners.']]],
  13:[3,'Rings',7,'Eat three hunters from the largest three sizes, then follow seven rings.',
  [2,8,[1,'Tess, wait! The guards are trying to keep you out of the wrong door.'],[0,'There’s another way in?'],[1,'The gold circles. They mark a tunnel big enough for a school, if we go one at a time.']]],
  15:[18,'Shells',2,'Eat 18 fish for light. Then charge two shells with three bites each.',
  [3,2,[0,'There’s a shell down here. Someone stuffed it with seaweed.'],[1,'Miss Ray does that when she has a headache. Pull it out and light both shells.'],[0,'I bet that’ll help her headache. Three bites per shell, here goes.']]],
- 23:[5,'Rescues',2,'Find five pearls. Follow the voices inside the hold to two more fry.',
- [4,8,[0,'The log says ten pearls. I found five and two very nervous pairs of eyes.'],[1,'The twins! They hide in the hold when they hear thunder.'],[0,'I’ll bring them out to the green shelter, one at a time.']]],
+ 23:[3,'Rescues',2,'Grab the Captain’s black pearl and dash out before he snaps. Win three, then lead two fry to the shelter.',
+ [4,8,[0,'Three black pearls. And two very nervous pairs of eyes behind the Captain.'],[1,'The twins! They hide in the hold when they hear thunder.'],[0,'I’ll bring them out to the green shelter, one at a time.']]],
  29:[2,'Tags',4,'Thaw two shells with three bites each. Then tag the courier four times.',
  [5,6,[0,'Two shells are glowing. The third one just swam off.'],[1,'Gold tail? That’s the postman. He carries letters in the shell.'],[0,'I’ll call him with two bites. Four letters, four tags.']]],
- 34:[3,'Shells',3,'Eat three hunters from the largest three sizes. Then light three warning shells.',
- [6,8,[0,'The big fish are gone. Why are you all coming back?'],[1,'We’ve been following the sound of the shell. It’s still down there with you!'],[0,'Three warning shells, then. Turn around when you hear them!']]]
+ 34:[3,'Cinder',3,'Eat three hunters from the largest three sizes. Then keep an erupting vent between you and Cinder.',
+ [6,12,[1,'That buzzing shell woke me. I do not wake up nicely.'],[0,'Sorry, ma’am. We only need to pass. Mind the vents, they’re about to …'],[1,'I have slept beside these vents for forty years. They don’t scare me.'],[0,'They should. That one’s orange.']]]
 }
 for(let [i,[n,g,m,hint]] of Object.entries(turns)){stages[i][2]=n+m;stages[i][3]=hint}
 function goalName(i){
@@ -949,14 +951,15 @@ function goalName(i){
 }
 function reveal(){
  const turn=turns[level]
- if(!turn||act.second||progress<turn[0])return
- act.second=true;progress=turn[0];clams=[];energy=0;markerTime=elapsed;act.said=true;boost=0
+ if(!turn||act.second||progress<turn[0]||rivalLeaving())return
+ act.second=true;progress=turn[0];clams=[];rival=null;energy=0;markerTime=elapsed;act.said=true;boost=0
  playScene(turn[4],()=>{
  mode='play';menu.hidden=true;heads.hidden=pause.hidden=burst.hidden=burp.hidden=false;volume()
- keys={};target=mirror=null;immune=Math.max(immune,1.8);releaseHunter()
+ keys={};target=mirror=null;immune=Math.max(immune,1.8);releaseHunter();callRival()
  tell(targetHint(),2)
  })
 }
+parSeconds[8]=46;parSeconds[23]=26;parSeconds[34]=52
 const END=stages.length-2,SURV=END+1
 let freeHabitat=null,visitor=null
 const swimmerKind=()=>visitor??crew[pilot][2]
@@ -996,6 +999,7 @@ function tideFor(day){
  const turn=(n,salt)=>shuffled(n,Math.floor(day/n)*n*31+salt)[(day%n+n)%n]
  return {day,number:Math.max(1,day-TIDE_ONE+1),seed:day*104729,pilot:turn(8,11),twist:twists[turn(twists.length,503)],order:shuffled(8,day*7907+5)}
 }
+const bossDive=i=>i===19||!!(rivals[stages[i]?.[1]]||rivals[turns[i]?.[1]])
 const twist=id=>daily?.twist.id===id
 const tideZone=n=>daily?daily.order[n%8]:n%8
 const hard=()=>expert&&!daily
@@ -2393,8 +2397,8 @@ function screen(state,style,html){
  keys={};resetSteering();volume()
  menu.innerHTML='<section class="'+style+'">'+html+'</section>';menu.scrollTop=0;thumbs()
 }
-// Cast IDs 0–7 belong to the playable crew. The last three are Dot, Ferry and Miss Ray.
-const cast=crew.map(a=>[a[0],a[2]]).concat([['Dot',14],['Ferry',5],['Miss Ray',13]])
+// Cast IDs 0–7 belong to the playable crew. Then come Dot, Ferry, Miss Ray, Old Silver and Cinder.
+const cast=crew.map(a=>[a[0],a[2]]).concat([['Dot',14],['Ferry',5],['Miss Ray',13],['Old Silver',3],['Cinder',23]])
 let reel,beat,sceneAt,afterScene
 function scriptFor(i){
  const knock=choices.signal!==1,friend=choices.ferry===1
@@ -2594,6 +2598,7 @@ function helpScreen(){
  <p><em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.</p>
  <p><em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.</p>
  <p><em>Burp</em> after four bites with Shift, B, right-click or the Burp button. Hunters follow the bubble. Ten quick bites make you giant. Marble Gate and The Leviathan need six. Wait for the blue bar before your next chain.</p>
+ <p><em>Bosses</em> wait in dives 9, 20, 24 and 35. Each one has a different weakness.</p>
  <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
   <p><em>Daily Tide</em> · One High Tide a day with the same swimmer, twist and habitats for everyone. Try as often as you like, then share your best card.</p>
  ${button('go','Got it')}`)
@@ -2618,7 +2623,7 @@ function chart(z=zoneOf(unlocked)){
  const dives=stages.slice(preview,preview+5).map(([name],j)=>{
  const i=preview+j,locked=i>unlocked,done=replay(i),state=locked?'Locked':done?'Cleared, '+marks[i]+' stars':goalName(i)
  return `<button data-dive="${i}" class="buoy ${locked?'closed':done?'cleared':'recent'}" ${locked?'disabled':''} title="${name} · ${state}" aria-label="Dive ${i+1}, ${name}, ${state}" style="--x:${wide[j][0]/10}%;--y:${wide[j][1]/4}%;--mx:${tall[j][0]/4}%;--my:${tall[j][1]/5}%">
- <i>${i+1}${locked?lock:done?'<b>✓</b>':portrait(a)}</i><span>${name}${done?'<em>'+stars(marks[i])+'</em>':''}</span></button>`
+ <i>${i+1}${locked?lock:done?'<b>✓</b>':portrait(a)}</i><span>${name}${done?'<em>'+stars(marks[i])+'</em>':!locked&&bossDive(i)?'<em>Boss</em>':''}</span></button>`
  }).join('')
  const palm=`<path fill="#915235" stroke="#653928" stroke-width="3" d="M-7 0Q15-36-3-78Q25-52 7 0Z"/><path fill="none" stroke="#edb65f" stroke-width="4" d="M0-5l7 2m-4-15l7 2m-5-16l7 2M5-47l6 1"/>
  <g fill="#4ab947" stroke="#106d52" stroke-width="3"><path d="M0-72Q-44-78-47-39L-32-53l-1 6Z M0-72Q40-85 50-46l-17-10 2 7Z"/><path fill="#9ad64f" d="M0-72Q-12-114-57-79l21-2-4 5Z M0-72Q19-112 52-83l-17 1 4 5Z M0-72Q-26-88-8-106Z"/></g><circle cy="-69" r="7" fill="#99512b"/><circle cx="9" cy="-69" r="5" fill="#cd742d"/>`
@@ -2662,7 +2667,7 @@ function briefing(i,choose=zoneOf(i)){
  let [name,goal,n,hint,sec,story]=stages[i],z=zoneOf(i),swimmer=crew[choose]
  hint=storyHint(i)
  let unlockedChoice=replay(i)
- screen('brief','panel brief',`<div class="tag">Chapter ${z+1} · ${chapters[z][0]} · Dive&nbsp;${i+1}</div>
+ screen('brief','panel brief',`<div class="tag">Chapter ${z+1} · ${chapters[z][0]} · Dive&nbsp;${i+1}${bossDive(i)?' · Boss':''}</div>
  <h2>${name}</h2>
  <div class="speaker">${portrait(z)}<div><em>${crew[z][0]} · ${crew[z][1]}</em><p>“${story}”</p></div></div>
  <div class="goal"><h3>${goalName(i)} · ${easy?'No timer':limitFor(stages[i])+'s'} &nbsp; | &nbsp; ★ ${parSeconds[i]}s</h3><p>${hint}</p></div>
@@ -3010,7 +3015,7 @@ function tickGiant(amount){
 let hunter=null,huntDelay=3,scanTime=0,mealCount=0
 let swarmSerial=0,apexAfter=0
 function quietWater(){
- return point(level)||['Wins','School','Rides','Giant hits'].includes(mission())
+ return point(level)||['Wins','School','Rides','Giant hits','Black pearls'].includes(mission())||!!rival
 }
 let bait=null
 function updateBait(dt){
@@ -3153,7 +3158,7 @@ function foodChain(dt){
  if(gap<reach){reach=gap;f.lock=prey}
  }
  // Nearby wild prey takes priority, even for the largest shark.
- if(freeSwim()||waiting()||f.lock||hunter||air||boss||decoy||giant>0||immune>0||huntDelay>0||f.turn>0||f.r<=hero.r)continue
+ if(freeSwim()||waiting()||f.lock||hunter||air||boss||rival||decoy||giant>0||immune>0||huntDelay>0||f.turn>0||f.r<=hero.r)continue
  let d=Math.hypot(dx,dy)
  if(dx*dir>100&&Math.abs(dy)<85&&d<Math.min(nearest,135+f.r*2.15+(hard()?35:0))){
  candidate=f;nearest=d
@@ -3345,6 +3350,248 @@ function resetBoss(){
  let dir=hero.x<W/2?-1:1
  boss={x:dir>0?-120:W+120,y:clamp(hero.y,90,H-75),dir,wait:1.28-progress*.16}
 }
+// Rivals are the three story bosses beside the leviathan. Each is beaten with
+// its own habitat: kelp that tangles, a shell that snaps, vents that erupt.
+const rivals={'Old Silver':'silver','Black pearls':'captain','Cinder':'cinder'}
+const rivalNames={silver:'OLD SILVER',captain:'THE CAPTAIN',cinder:'CINDER'}
+const RIVAL_SIZE=105
+let rival=null
+const rivalBase=()=>act.second?turns[level][0]:0
+const rivalTotal=()=>act.second?turns[level][2]:turns[level][0]
+const rivalLeaving=()=>rival?.state==='leave'&&rival.age<1.15
+const pace=()=>hard()?1.15:easy?.85:1
+function callRival(){
+ const kind=rivals[objective()]
+ rival=kind?{kind,state:'',age:0,x:W/2,y:H/2,dir:1,jaw:0,held:false,smoke:0,vx:0,vy:0}:null
+ if(!rival)return
+ if(kind==='captain')setRival('shut')
+ else{
+  rival.dir=hero.x<W/2?-1:1
+  if(kind==='cinder'){rival.x=rival.dir>0?-150:W+150;rival.y=H*.4;setRival('stalk')}
+  else setRival('aim')
+ }
+}
+function setRival(state){
+ const q=rival
+ q.state=state;q.age=0
+ if(state==='aim')q.y=clamp(hero.y,RIVAL_SIZE*.7,H-RIVAL_SIZE*.7)
+ if(state==='stalk')q.side=hero.x<W/2?1:-1
+ if(state==='charge'||state==='lunge')sample(4,.87,.72)
+ if(state==='inhale'){q.limit=(3.5-.3*(progress-rivalBase()))/pace();sample(6,.9,.62)}
+ if(q.kind==='cinder'&&(state==='flee'||state==='leave'))q.dir=q.x<W/2?-1:1
+}
+function rivalHit(x,y,lines){
+ const done=++progress-rivalBase(),q=rival
+ score+=2500;splash(x,y,'+2500');sample(4,1.4,.61)
+ sinceHold=1;punch(.12,hero.x-q.x,hero.y-q.y,11);buzz([50,30,80])
+ immune=Math.max(immune,1.1);tell(lines[Math.min(done,lines.length)-1],1.9)
+ const over=done>=rivalTotal()
+ if(over)wash()
+ setRival(over?'leave':q.kind==='captain'?'shut':'flee')
+}
+// The mouth sits ahead of the body centre. Only a moving head can bite.
+function rivalBite(why){
+ const q=rival,x=q.x+q.dir*RIVAL_SIZE*.94
+ if((hero.x-q.x)*q.dir<0||Math.hypot(hero.x-x,(hero.y-q.y)*1.62)>36+hero.r*.74)return
+ if(immune>0||boost>0||giant>0)return
+ q.jaw=1;gulp(hero.r);damage(why)
+ // A bite ends the lunge, so a hurt player never gets the vent for free.
+ if(q.kind==='cinder')setRival('stalk')
+}
+function captainShell(){
+ const w=Math.min(H*.62,viewW*.6,340),base=H-4
+ return {w,base,x:W/2,y:base-w*.34}
+}
+function updateRival(dt){
+ const q=rival,a=hero,hits=progress-rivalBase(),speed=pace()
+ q.age+=dt;q.jaw=Math.max(0,q.jaw-dt*2.4);q.smoke=Math.max(0,q.smoke-dt)
+ // The fight is already won, so the farewell costs no dive time.
+ if(q.state==='leave')elapsed-=dt
+ if(q.kind==='silver'){
+  if(q.state==='aim'){
+   const wait=(1.55-.15*hits)/speed,edge=q.dir>0?-48:W+48
+   q.x+=(edge-q.x)*Math.min(1,dt*9)
+   q.locked=q.age>wait-.38
+   if(!q.locked)q.y+=(clamp(a.y,RIVAL_SIZE*.7,H-RIVAL_SIZE*.7)-q.y)*Math.min(1,dt*9)
+   if(q.age>=wait)setRival('charge')
+  }else if(q.state==='charge'){
+   q.x+=q.dir*dt*(920+100*hits)*speed
+   rivalBite('Old Silver only swims straight. Leave his lane!')
+   if(drop||mode!=='play')return
+   if(q.dir>0?q.x>=W-92:q.x<=92){
+    q.x=q.dir>0?W-92:92
+    setRival('stuck');sample(5,1,.7);punch(0,q.dir,0,7);splash(q.x+q.dir*60,q.y,'')
+   }
+  }else if(q.state==='stuck'){
+   const tail=silverTail()
+   if(Math.hypot(a.x-tail.x,a.y-tail.y)<44+a.r*.6)
+    rivalHit(tail.x,tail.y,['Old Silver · My tail!','Old Silver · Stop doing that!','Old Silver · All right, all right! The nursery is yours.'])
+   else if(q.age>(2.9-.25*hits)/speed){q.dir*=-1;setRival('aim')}
+  }else{
+   q.x+=q.dir*dt*(q.state==='leave'?520:640)
+   if(q.state==='flee'&&q.age>.7){q.dir*=-1;q.x=q.dir>0?-170:W+170;setRival('aim')}
+  }
+ }else if(q.kind==='cinder'){
+  if(q.state==='stalk'){
+   const reach=clamp(viewW*.44,300,380)
+   const goalX=clamp(a.x+q.side*reach,40,W-40),goalY=clamp(a.y,90,H-80)
+   const dx=goalX-q.x,dy=goalY-q.y,d=Math.hypot(dx,dy)||1,step=Math.min(d,dt*430*speed)
+   q.x+=dx/d*step;q.y+=dy/d*step;q.dir=Math.sign(a.x-q.x)||1
+   // She waits for a rumbling vent, so every lunge can be turned against her.
+   if(q.age>1.1&&(d<70||q.age>3)){
+    const next=vents().findIndex(v=>v.beat>2.6&&v.beat<3.15)
+    if(next>=0){q.bait=next;setRival('warn')}
+   }
+  }else if(q.state==='warn'){
+   q.locked=q.age>.62
+   if(!q.locked){
+    const dx=a.x-q.x,dy=a.y-q.y,d=Math.hypot(dx,dy)||1
+    q.vx=dx/d;q.vy=dy/d;q.dir=Math.sign(dx)||1
+   }
+   // Backing up is the wind-up, and it leaves room for the vent on small screens.
+   if(Math.hypot(a.x-q.x,a.y-q.y)<310)q.x=clamp(q.x-q.dir*dt*300,-90,W+90)
+   q.jaw=.55
+   if(q.age>.9&&(vents()[q.bait]?.beat??4)>=3.6)setRival('lunge')
+  }else if(q.state==='lunge'){
+   const v=(790+60*hits)*speed
+   q.x+=q.vx*v*dt;q.y=clamp(q.y+q.vy*v*dt,60,H-50)
+   const vent=vents().find(v=>v.beat>=3.65&&v.beat<4.64&&q.y>v.y-14&&Math.abs(q.x+q.dir*34-v.x)<96)
+   if(vent){
+    q.smoke=2.2
+    rivalHit(vent.x,q.y,['Cinder · Hot! Hot! Hot!','Cinder · Who moved that vent?','Cinder · Fine. Pass. Quietly!'])
+    return
+   }
+   rivalBite('Keep an orange vent between you and Cinder.')
+   if(drop||mode!=='play')return
+   if(q.age>.8||q.x< -120||q.x>W+120)setRival('stalk')
+  }else{
+    q.x+=q.dir*dt*560;q.y+=(H*.3-q.y)*dt
+   if(q.state==='flee'&&q.age>1.3)setRival('stalk')
+  }
+ }else{
+  const {w,x,y}=captainShell(),dx=x-a.x,dy=y-a.y,d=Math.hypot(dx,dy)||1
+  const inMouth=(dx/(w*.25))**2+(dy/(w*.17))**2<1
+  q.x=x;q.y=y
+  if(q.state==='shut'){
+   if(q.age>(2.15-.15*hits)/speed)setRival('inhale')
+  }else if(q.state==='inhale'){
+   const reach=w*1.75
+   if(d<reach){
+    const pull=(70+(215+35*hits)*(1-d/reach))*speed*(pilot===5?.25:1)*Math.min(1,q.age*3),step=Math.min(d,pull*dt)
+    a.x=clamp(a.x+dx/d*step,18,W-18);a.y=clamp(a.y+dy/d*step,30,H-23)
+   }
+   for(let i=fish.length-1;i>=0;i--){
+    const f=fish[i],u=x-f.x,v=y-f.y,far=Math.hypot(u,v)||1
+    if(f.r>28||far>reach)continue
+    const step=Math.min(far,dt*(60+230*(1-far/reach)))
+    f.x+=u/far*step;f.y+=v/far*step
+    if(far<w*.12){if(f===hunter)releaseHunter();fish.splice(i,1);npcChomp(f.r,x)}
+   }
+   if(!q.held&&d<w*.13+a.r*.35){
+    q.held=true;q.limit=Math.min(q.limit,q.age+1.35/speed);bite=.16;crunch(16);tell('Dash out!',1.1)
+   }
+   if(q.held&&d>w*.37){
+    q.held=false
+    rivalHit(a.x,a.y,['Captain · That was my good one!','Captain · I counted those!','Captain · Keep it. Mind the twins on your way out.'])
+   }else if(q.age>=q.limit){
+    const trapped=inMouth
+    q.held=false;setRival('shut');sample(5,1,.8);punch(0,0,1,8)
+    if(trapped)damage('The Captain snapped. Grab the pearl and dash out!',true)
+   }
+  }
+ }
+}
+function silverTail(){return {x:rival.x-rival.dir*RIVAL_SIZE*1.02,y:rival.y+7*sin(rival.age*19)}}
+function rivalHint(){
+ const q=rival
+ if(q.state==='leave'||q.state==='flee')return ''
+ if(q.kind==='silver')return q.state==='stuck'?'He’s stuck! Bite his tail!':'Get out of the red lane!'
+ if(q.kind==='cinder')return q.state==='lunge'?'':'Keep an orange vent between you and Cinder'
+ return q.state==='shut'?'Wait for him to open':q.held?'Dash out!':'Grab the black pearl!'
+}
+function drawRival(){
+ const q=rival
+ if(q.kind==='captain'){
+  const {w,base,x,y}=captainShell(),open=q.state==='inhale'
+  c.save()
+  oval(x,base-1,w*.54,w*.06,'#081d2b99')
+  if(open){
+   for(let i=0;i<20;i++){
+    const u=(i*.137+q.age*1.15)%1,angle=pi+pi*((i*.618)%1),far=w*(.22+1.35*(1-u))
+    const px=x+cos(angle)*far,py=y+sin(angle)*far*.86
+    line(px,py,px+cos(angle)*22*(1-u),py+sin(angle)*19*(1-u),1.8,'#d9fffb'+(u<.25?'33':'88'))
+   }
+   c.drawImage(coast,20,412,588,429,x-w/2,base-w*.72,w,w*.73)
+   if(q.held)oval(x,y,w*.115,w*.105,grad(y-w*.12,w*.23,'#3c1d23','#8a585c','#c98479'))
+   else{
+    const s=w*.112,pearl=c.createRadialGradient(x-.35*s,y-.41*s,1,x,y,s)
+    pearl.addColorStop(0,'#f3fbff');pearl.addColorStop(.2,'#8fa9c9');pearl.addColorStop(.62,'#2b3556');pearl.addColorStop(1,'#5d5180')
+    c.shadowColor=q.limit-q.age<.8?'#ff873c':'#9fd0ff';c.shadowBlur=16+sin(q.age*7)*4
+    oval(x,y,s,s,pearl)
+   }
+  }else{
+   const shake=q.age>1.35?sin(q.age*46)*2.2:0
+   c.drawImage(coast,636,3,595,403,x-w*.47+shake,base-w*.625,w*.94,w*.638)
+  }
+  c.restore();return
+ }
+ if(q.kind==='silver'){
+  if(q.state==='aim'){
+   const hot=q.locked
+   c.fillStyle=hot?'#ff3b3750':'#ff5a4128';c.fillRect(0,q.y-39,W,78)
+   for(const v of [-39,39])line(0,q.y+v,W,q.y+v,2,hot?'#ff8a70':'#ff8a7088')
+   const mark=q.dir>0?'▶ ▶ ▶':'◀ ◀ ◀'
+   label(mark,camX+viewW*(q.dir>0?.34:.66),q.y+7,20,'#ffb199')
+  }
+  drawFish(q.x,q.y,RIVAL_SIZE,q.dir,3,q.state==='stuck'?.07*sin(q.age*19):0,0,0,q.state==='charge'?.85:Math.max(q.jaw,q.locked&&q.state==='aim'?.5:0))
+  return
+ }
+ if(q.state==='warn'){
+  const far=q.locked?640:480
+  const v=vents()[q.bait]
+  if(v){ring(v.x,v.y-26,17+2*sin(q.age*12),sun,3);label('BAIT',v.x,v.y-52,15,sun);label('▼',v.x,v.y-20,15,sun)}
+  line(q.x,q.y,q.x+q.vx*far,q.y+q.vy*far,q.locked?58:44,q.locked?'#ff3b3748':'#ff5a4128')
+ }
+ const pitch=q.state==='lunge'||q.state==='warn'?clamp(q.vy*q.dir,-.7,.7)*q.dir:0
+ drawFish(q.x,q.y,RIVAL_SIZE,q.dir,23,pitch,0,0,q.state==='lunge'?.9:q.jaw)
+}
+function drawRivalFront(){
+ const q=rival
+ if(q.kind==='silver'){
+  for(const side of [0,1]){
+   const caught=q.state==='stuck'&&(q.dir>0)===!!side,shake=caught?6*sin(q.age*19):0
+   for(let i=0;i<4;i++){
+    const root=side?W-6-i*17:6+i*17
+    let px=root,py=H+6
+    for(let j=1;j<=22;j++){
+     const ny=H+6-j*(H*.95/22)*(1-.05*i),nx=root+sin(j*.34+t*1.3+i*1.7)*(3+j*.45)+shake*sin(j*.3)
+     line(px,py,nx,ny,3.4-j*.06,'#2f6b34')
+     oval(nx+(j%2?8:-8),ny,5,15,(i+j)%3?'#4f8a33':'#93a03c',j%2?.62:-.62)
+     px=nx;py=ny
+    }
+   }
+  }
+  if(q.state==='stuck'){
+   const tail=silverTail()
+   ring(tail.x,tail.y,30+4*sin(q.age*9),sun,4);label(tail.x>camX+viewW-30?'BITE ▶':tail.x<camX+30?'◀ BITE':'BITE',clamp(tail.x,camX+44,camX+viewW-44),tail.y-42,15,sun)
+  }
+ }
+ if(q.smoke>0)for(let i=0;i<9;i++){
+  const u=(i*.13+q.smoke*.9)%1
+  oval(q.x-q.dir*u*90+sin(i*5)*26,q.y-30-u*42,7+u*11,6+u*9,'#ffd0a4'+(u<.6?'70':'34'))
+ }
+ if(q.kind==='captain'&&q.state==='inhale'){
+  const {w,x,base}=captainShell(),left=clamp((q.limit-q.age)/(q.held?1.35:3.5),0,1),color=q.held||left<.25?'#ff9b5c':'#86ffe4'
+  line(x-46,base-w*.8,x+46,base-w*.8,8,'#04202fd0');line(x-46,base-w*.8,x-46+92*left,base-w*.8,5,color)
+ }
+ const x=camX+viewW/2,total=rivalTotal(),done=progress-rivalBase()
+ // On touch screens the hint can sit at the top, so move below it.
+ const y=touch&&tip.classList.contains('above')?62:26
+ label(rivalNames[q.kind],x,y,16,'#ffd27a')
+ for(let i=0;i<total;i++){
+  oval(x+(i-(total-1)/2)*19,y+15,6.5,6.5,'#04202f');oval(x+(i-(total-1)/2)*19,y+15,4.6,4.6,i<total-done?'#ff7a5c':'#3b6170')
+ }
+}
 function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  if(i!==SURV)daily=null
  luck=daily?dice(daily.seed):Math.random;arrivals=0
@@ -3356,14 +3603,14 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  hero={x:W/2,y:H/2,r:bodySize[0],hp:i===SURV?(twist('heart')?2:1):maxHearts(),dir:1,vx:0,vy:0,heading:0,bank:0}
  score=boost=cool=chain=timer=giant=progress=elapsed=flash=spawnClock=wave=0;resetFeel();openLesson()
  puff=null;nextPuff=level===0?10:6;primed=false;tilt=charge=kills=bite=recovery=sting=0;light=1;reason=''
- decoy=air=boss=fly=gull=null;diet=foodKinds();glow=0;clams=[]
+ decoy=air=boss=rival=fly=gull=null;diet=foodKinds();glow=0;clams=[]
  immune=1.35;target=null;fish=[];particles=[];keys={};aimX=1;aimY=0
  populate()
  if(stages[i][1]==='Pearls')arrangeClams(true)
  if(mission()==='Flies'){moveFly();gull={x:0,dir:1}}
  if(mission()==='Giant hits')resetBoss()
  jellies=makeJellies(stages[i][6])
- setupAct()
+ setupAct();callRival()
  if(freeSwim()){
  jellies=[];nextPuff=Infinity;immune=4;huntDelay=8
  tell('Even the sharks are on a lunch break.',3.7)
@@ -3667,6 +3914,7 @@ function objective(){
  return progress<3?'Rescues':progress<6?'Shells':'Rings'
 }
 function targetHint(){
+ if(rival)return rivalHint()
  switch(objective()){
  case 'Rescues':return cargo?'Lead the fry to the green shelter':'Find the lost fry'
  case 'Shells':return energy<3?'Eat '+(3-energy)+' more to charge the shell':'Swim to the shell!'
@@ -3900,7 +4148,7 @@ function beginDrop(){
  resetSteering()
  for(let shell of clams)shell.inside=shell.over=false
  releaseHunter()
- const hazards=[...fish.filter(f=>f.r>hero.r),...jellies,...clams,boss,puff].filter(Boolean)
+ const hazards=[...fish.filter(f=>f.r>hero.r),...jellies,...clams,boss,rival,puff].filter(Boolean)
  const y=entryHeight()
  let x=W/2,best=-Infinity
  for(let ratio of [.5,.36,.64,.23,.77]){
@@ -4136,7 +4384,7 @@ function update(dt){
  light=Math.max(0,light-dt*.24)
  if(timer<=0)chain=0
  let a=hero,[name,goal,n]=stages[level],limit=limitFor(stages[level]),pressure=intensity()
- if(limit&&!waiting()&&elapsed>=limit){reason='Out of time. '+stages[level][3];stop('lost');return}
+ if(limit&&!waiting()&&elapsed>=limit&&!rivalLeaving()){reason='Out of time. '+stages[level][3];stop('lost');return}
  if(level===SURV&&!freeSwim()&&Math.floor(elapsed/22)>wave){wave++;diet=foodKinds();for(let f of fish)f.kind=f.r===deepSize?deepKind():diet[fishSizes.indexOf(f.r)];tell('Tide '+(wave+1)+' · Faster hunters!',2);}
  swimStroke(a,dt);teach(dt)
  let [current,vertical]=currents()
@@ -4214,11 +4462,12 @@ function update(dt){
  }
  if(boss.x>W+165||boss.x< -165)resetBoss()
  }
+ if(rival){updateRival(dt);if(drop||mode!=='play')return}
  particles=particles.filter(p=>(p.life-=dt)>0)
  if(progress<n)updateDive(dt)
  if(mode==='play'&&!drop)reveal()
  if(progress<n&&mode==='play'&&!drop){stageProps(dt);storyRadio(n)}
- if(progress>=n&&mode==='play'&&!drop)stop(level===END?'won':'clear')
+ if(progress>=n&&mode==='play'&&!drop&&!rivalLeaving())stop(level===END?'won':'clear')
 }
 let primed=false,puff=null,nextPuff=6
 function puffUpdate(dt){
@@ -4455,6 +4704,7 @@ function render(){
 
  }
  if(boss&&boss.wait<=0)drawFish(boss.x,boss.y,105,boss.dir,5,0,0,0,boss.chew?clamp((boss.chew-.21)*7,0,1):clamp(1.3-Math.hypot(a.x-boss.x-boss.dir*84,a.y-boss.y)/175,0,1))
+ if(rival)drawRival()
  drawTask();stageProps();if(freeSwim())drawSpa()
  let halo=c.createRadialGradient(a.x,a.y,r*.4,a.x,a.y,r*1.74)
  halo.addColorStop(0,giant>0?'#ffe849ba':'#ffffdb77');halo.addColorStop(1,'#fffada00')
@@ -4465,6 +4715,7 @@ function render(){
  if(impact&&impact.life>FLASH_TIME-.2)drawFish(impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind(),0,0,0,0,impact.dir>0?0:pi,0,worn('look'))
  flushFish()
  drawForeground();drawLesson()
+ if(rival)drawRivalFront()
  if(clams.length)clamTimers()
  if(boss){
  if(boss.wait>0){
@@ -4506,12 +4757,12 @@ function render(){
  put('#tip',help||'')
  // Keep the player visible even at the bottom of a short landscape screen.
  const low=(H-hero.y-hero.r)*S<115,x=(hero.x-camX)*S
- tip.classList.toggle('above',low||clams.length>0&&hero.y>H*.28)
+ tip.classList.toggle('above',low||(clams.length>0||rival?.kind==='captain')&&hero.y>H*.28)
  pad.classList.toggle('near',low&&x<155)
  burst.classList.toggle('near',low&&x>viewW*S-125)
  burp.classList.toggle('near',low&&x>viewW*S-220)
  }else if(help){
- let y=clams.length?28:H-(viewW<660?102:37)
+ let y=rival?.kind==='captain'?74:clams.length?28:H-(viewW<660?102:37)
  label(help,camX+viewW/2,y,Math.min(17,(viewW-(clams.length||viewW<660?30:205))/help.length*1.6))
  }
  let msg=charge===4?'BURP!':'BURP'+(touch?'\n':' ')+charge+'/4'
