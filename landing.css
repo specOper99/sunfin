@@ -144,3 +144,11 @@ footer nav{font-size:15px;flex-wrap:wrap;justify-content:center}
 @media(max-width:760px){.cards img.swimmer{width:36%;left:33%;top:8%}.cards a:nth-child(2) .swimmer{width:50%;left:25%}}
 @media(max-width:520px) and (orientation:portrait){.hero:before{background-position:91% top;height:min(64%,121vw)}}
 @media(max-width:360px) and (orientation:portrait){.hero{min-height:650px}h1 span{font-size:12px;letter-spacing:.23em}.actions a,.actions .play{padding:0 1.05em}.hero:before{height:58%}}
+.extras{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:0 auto 30px}
+.extras a{display:block;padding:18px 20px 20px;border-radius:20px;border:1px solid #8fdaf438;background:#00214a8c;transition:background .2s,border-color .2s}
+.extras a:hover{background:#06336b;border-color:#8fdaf98c}
+.extras h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(17px,1.35vw,21px);font-weight:900;letter-spacing:-.015em}
+.extras svg{width:18px;flex:none}
+.extras p{margin-top:5px;font-size:15px;color:#c4e2f7;font-weight:600}
+@media(max-width:970px){.extras{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:520px){.extras{grid-template-columns:1fr}}
