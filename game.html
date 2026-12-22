@@ -390,7 +390,10 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
 body.pad,body.pad *{cursor:none!important}
 body.pad button:focus,body.pad a:focus{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #ffd04e9c}
 #padBar{position:fixed;left:14px;bottom:12px;z-index:20;padding:7px 13px;border-radius:14px;background:#021f30d9;color:#e3fdff;font-size:13px;white-space:pre;pointer-events:none}
-#padBar[hidden]{display:none}
+#padBar[hidden],#kept[hidden]{display:none}
+#kept{position:fixed;right:14px;bottom:12px;z-index:20;max-width:calc(100vw - 130px);padding:8px 14px;border-radius:14px;background:#06523fe8;color:#e6fff4;font-size:13px;pointer-events:none}
+@media(max-height:520px){#kept{top:12px;bottom:auto;max-width:200px}}
+.gameLinks button{font:750 14px system-ui;color:#ffdf75;background:#00193299;border:1px solid #ffdf7599;border-radius:16px;padding:6px 12px;min-height:0;box-shadow:none}
 body.pad #burst::after,body.pad #belch::after{position:absolute;top:-7px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:#fff;color:#04324a;font:900 13px/22px system-ui;content:var(--key)}
 .journal{width:min(980px,100%);margin:auto;text-shadow:0 2px 6px #002334}
 .journal h2{font-size:clamp(23px,4.6vh,42px)}
@@ -544,6 +547,7 @@ button{touch-action:manipulation}
 <div id="tip"></div>
 <div id="deck" aria-hidden="true"></div>
 <div id="padBar" aria-hidden="true" hidden></div>
+<div id="kept" role="status" hidden>✓ Saved on this device. You can now play offline.</div>
 <div id="pad" role="group" aria-label="Drag to swim">
  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M42 15l8-8 8 8ZM42 85l8 8 8-8ZM15 42l-8 8 8 8ZM85 42l8 8-8 8Z"/></svg>
  <i></i>
@@ -2733,9 +2737,42 @@ function landing(){
 ${expert||easy?'<div class="note pace"><b>'+(easy?'Relaxed</b> · No timer and four hearts in Story':'Expert</b> · Two hearts and a shorter clock in Story')+'</div>':''}
  <div class="note">40 dives &nbsp;·&nbsp; ${saved?starSum()+' / 120 stars &nbsp;·&nbsp; '+(zoneOf(unlocked)+1)+' / 8 swimmers':'Progress is available for this session only'}</div>
  <nav aria-label="Game links" class="gameLinks">
+ ${newer?button('update','↻ New version ready'):''}
  ${location.protocol==='file:'?'':'<a href="./">‹ Back to site</a>'}
  <a href="https://github.com/specOper99/sunfin" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.67 1.65.25 2.87.13 3.18a4.6 4.6 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.47 5.92.43.38.82 1.11.82 2.24v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>GitHub ↗</a>
  </nav>`)
+ sayKept()
+}
+// On the website, sw.js saves a copy so the game opens without internet.
+// A downloaded game.html already has everything and skips this.
+let kept=false,newer=false,keptTimer
+function sayKept(){
+ let told=true
+ try{told=localStorage.sunfinOffline}catch{}
+ if(!kept||told||mode!=='menu')return
+ try{localStorage.sunfinOffline='yes'}catch{}
+ const note=$('#kept');note.hidden=false
+ clearTimeout(keptTimer);keptTimer=setTimeout(()=>note.hidden=true,7000)
+}
+function keepOffline(){
+ let worker
+ try{worker=navigator.serviceWorker}catch{}
+ if(!worker||!location.protocol.startsWith('http'))return
+ worker.addEventListener('message',({data})=>{
+  kept=!!data?.saved
+  const waiting=!!data?.newer
+  if(waiting!==newer){
+   newer=waiting
+   if(mode==='menu'){const at=document.activeElement?.id;landing();if(at)document.getElementById(at)?.focus({preventScroll:true})}
+  }
+  sayKept()
+ })
+ worker.register('sw.js',{updateViaCache:'none'}).then(()=>worker.ready).then(({active})=>{
+  let asked=0
+  // An installed game can stay open for days, so look again when the player returns.
+  const ask=()=>{if(!document.hidden&&Date.now()-asked>36e5){asked=Date.now();(worker.controller||active).postMessage('check')}}
+  ask();document.addEventListener('visibilitychange',ask)
+ }).catch(()=>{})
 }
 function helpScreen(){
  screen('help','panel help',`<div class="tag">Field notes</div><h2>How to play</h2>
@@ -2748,6 +2785,7 @@ function helpScreen(){
  <p><em>Fish journal</em> · Every new fish you bite, or that bites you, earns a page. Keep biting to finish it.</p>
  <p><em>Bosses</em> wait in dives 9, 20, 24 and 35. Each one has a different weakness.</p>
  <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
+  ${location.protocol==='file:'?'':'<p><em>Play offline</em> · '+(kept?'The game is saved on this device, so it opens without internet.':'After your first visit, the game opens without internet.')+'</p>'}
   <p><em>Daily Tide</em> · One High Tide a day with the same swimmer, twist and habitats for everyone. Try as often as you like, then share your best card.</p>
  ${button('go','Got it')}`)
 }
@@ -3036,6 +3074,7 @@ menu.onclick=e=>{
  case 'skip':skipScene();break
  case 'home':landing();break
  case 'help':helpScreen();break
+ case 'update':history.replaceState(null,'',location.pathname+location.search);location.reload();break
  case 'skill':setPace(expert?'easy':easy?'no':'yes');landing();$('#skill').focus({preventScroll:true});break
   case 'ease':setPace('easy');play();break
  case 'route':chart(preview===SURV?zoneOf(unlocked):zoneOf(preview));break
@@ -5174,7 +5213,7 @@ addEventListener('hashchange',()=>{
  if(mode!=='play'&&mode!=='paused')openEntry()
 })
 frame(0)
-const ready=()=>document.getElementById('diveIn')?.remove()
+const ready=()=>{document.getElementById('diveIn')?.remove();keepOffline()}
 if(document.readyState==='complete')ready()
 else window.addEventListener('load',ready,{once:true})
 </script></body></html>

@@ -46,9 +46,13 @@ On pearl dives, wait for a clam to open, swim inside and get out before it snaps
 
 ## Play offline
 
-Download [game.html](https://raw.githubusercontent.com/specOper99/sunfin/main/game.html) and open it in a browser. The game, artwork and audio are all in that file. No installation or build step is required.
+Open the game once on the [website](https://sunfin.soft-y.org/) and it is saved on your device. After that, the site and the game open without internet, with the same saved progress. When a newer version is ready, the title screen offers it.
 
-WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. Online and offline copies keep separate saves.
+You can also download [game.html](https://raw.githubusercontent.com/specOper99/sunfin/main/game.html) and open it in a browser. The game, artwork and audio are all in that file. No installation or build step is required.
+
+If you host Sunfin yourself, publish `sw.js` next to `index.html` and `game.html`. It finds new files on its own, so it needs no version number.
+
+WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. A downloaded `game.html` keeps its own saves, separate from the website.
 
 ## Sound credits
 
