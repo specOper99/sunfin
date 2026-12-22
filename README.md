@@ -12,6 +12,7 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 
 - **Story** follows eight swimmers across 40 dives in eight habitats. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
 - **High Tide** gives you one life. The habitat changes every 22 seconds, and the hunters get faster.
+- **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. Retry as often as you like, then share your result card.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
 - **Reef Gallery** lets you inspect all 24 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
 
