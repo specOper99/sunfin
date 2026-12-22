@@ -55,6 +55,14 @@ If you host Sunfin yourself, publish `sw.js` next to `index.html` and `game.html
 
 WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. A downloaded `game.html` keeps its own saves, separate from the website.
 
+## Back up your progress
+
+Choose **Back up or restore** on the title screen to get a save code. It holds your stars, scores, journal, badges, Daily Tide streak and rewards. Copy it somewhere safe, then paste it on another device or in a downloaded copy. There is no account, and nothing is sent anywhere unless you share the code.
+
+Restoring never removes progress. If both devices have played, the better result stays for each dive, fish and badge.
+
+Codes store positions, so when you edit the game, add new fish, bosses, badges, tallies and rewards at the end of their lists. For any other change to what a code holds, raise `CODE_VERSION` and keep reading the older layout.
+
 ## Play counts
 
 The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
