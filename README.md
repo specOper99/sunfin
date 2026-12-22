@@ -50,7 +50,7 @@ Open the game once on the [website](https://sunfin.soft-y.org/) and it is saved 
 
 You can also download [game.html](https://raw.githubusercontent.com/specOper99/sunfin/main/game.html) and open it in a browser. The game, artwork and audio are all in that file. No installation or build step is required.
 
-If you host Sunfin yourself, publish `sw.js` next to `index.html` and `game.html`. It finds new files on its own, so it needs no version number.
+If you host Sunfin yourself, publish `sw.js` next to `index.html` and `game.html`. It finds new files on its own. If you edit `sw.js` itself, change its `?v=` tag in both pages.
 
 WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playable without it. Progress is saved in the current browser when local storage is available. A downloaded `game.html` keeps its own saves, separate from the website.
 

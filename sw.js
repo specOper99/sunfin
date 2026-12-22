@@ -1,5 +1,6 @@
 // Keeps Sunfin on the player's device so the site and the game open without internet.
-// There is no version number to bump. Each visit looks for new files and saves them.
+// Each visit looks for new files and saves them, so other changes need nothing here.
+// If this file itself changes, change its ?v= in index.html and game.html too.
 const root=new URL('./',self.location).href
 const game=root+'game.html',next=game+'?next'
 const SITE='sunfin-site',GAME='sunfin-game'

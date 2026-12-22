@@ -2767,7 +2767,7 @@ function keepOffline(){
   }
   sayKept()
  })
- worker.register('sw.js',{updateViaCache:'none'}).then(()=>worker.ready).then(({active})=>{
+ worker.register('sw.js?v=7bcaf1994',{updateViaCache:'none'}).then(()=>worker.ready).then(({active})=>{
   let asked=0
   // An installed game can stay open for days, so look again when the player returns.
   const ask=()=>{if(!document.hidden&&Date.now()-asked>36e5){asked=Date.now();(worker.controller||active).postMessage('check')}}
