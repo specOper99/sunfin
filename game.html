@@ -1451,20 +1451,21 @@ const bodies={
  14:[[0,.42,.6],[.2,.43,.6],[.3,.4,.64],[.4,.28,.73],[.5,.2,.79],[.6,.165,.8],[.7,.175,.775],[.8,.245,.73],[.9,.39,.65],[.97,.48,.55]],
  15:[[.13,.475,.525],[.2,.44,.545],[.3,.365,.63],[.4,.295,.7],[.5,.24,.735],[.6,.235,.745],[.7,.24,.73],[.8,.305,.705],[.9,.4,.645],[.95,.45,.6],[.985,.49,.565]]
 }
-// donor, new outline, whether its own fins stay, where columns come from, eye (across, down, size, iris).
+// donor, new outline, whether its own fins stay, where columns come from, eye (across, down, size, donor).
 const redrawn=[
- {from:0,body:[[.17,.44,.575],[.24,.4,.62],[.32,.33,.69],[.4,.27,.745],[.5,.222,.79],[.6,.205,.805],[.7,.215,.795],[.8,.265,.745],[.9,.365,.66],[.985,.5,.56]],eye:[.875,.47,.043,'#dff6ff']},
- {from:8,body:[[.17,.4,.59],[.3,.33,.655],[.4,.285,.69],[.5,.255,.725],[.6,.24,.74],[.7,.25,.73],[.8,.29,.695],[.9,.37,.63],[.985,.49,.545]],eye:[.885,.45,.026,'#ffd45c']},
- {from:14,keep:true,body:[[0,.4,.61],[.2,.42,.61],[.3,.375,.665],[.4,.26,.76],[.5,.19,.795],[.6,.16,.805],[.7,.175,.785],[.8,.245,.735],[.9,.385,.66],[.985,.49,.55]],eye:[.886,.455,.031,'#fff3c4']},
+ {from:0,keep:true,body:[[0,.42,.6],[.17,.425,.595],[.24,.39,.63],[.32,.33,.69],[.4,.275,.74],[.5,.228,.785],[.6,.21,.8],[.7,.22,.79],[.8,.27,.74],[.9,.365,.655],[.985,.5,.55]],eye:[.878,.47,.05,0]},
+ {from:8,keep:true,body:[[0,.4,.6],[.2,.4,.6],[.3,.335,.655],[.4,.28,.7],[.5,.25,.73],[.6,.235,.745],[.7,.245,.735],[.8,.29,.7],[.9,.375,.635],[.985,.49,.545]],eye:[.893,.45,.029,8]},
+ {from:14,keep:true,body:[[0,.4,.61],[.2,.42,.61],[.3,.375,.665],[.4,.26,.76],[.5,.19,.795],[.6,.16,.805],[.7,.175,.785],[.8,.245,.735],[.9,.385,.66],[.985,.49,.55]],eye:[.886,.455,.036,14]},
  {from:6,keep:true,body:[[0,.42,.65],[.19,.44,.64],[.45,.055,.9],[.62,.1,.885],[.71,.24,.82],[.77,.42,.735],[.81,.53,.69],[.88,.593,.668],[.94,.61,.665],[.985,.625,.66]],
-  at:[[0,0],[.62,.7],[.71,.8],[.775,.87],[.81,.9],[1,1]],eye:[.768,.565,.021,'#f7a23c']},
- {from:10,keep:true,body:[[0,.39,.63],[.15,.4,.625],[.2,.395,.63],[.3,.34,.69],[.4,.275,.765],[.5,.23,.795],[.6,.215,.805],[.7,.235,.795],[.8,.295,.75],[.9,.385,.685],[.985,.505,.59]],eye:[.904,.492,.016,'#e8c25a']},
- {from:15,body:[[.12,.472,.51],[.2,.43,.55],[.3,.31,.67],[.4,.215,.765],[.5,.163,.815],[.6,.15,.83],[.7,.162,.822],[.8,.215,.775],[.88,.3,.7],[.94,.395,.635],[.985,.49,.57]],eye:[.885,.44,.022,'#f3e3a0']},
- {from:15,body:[[.12,.478,.522],[.2,.43,.57],[.3,.335,.665],[.4,.26,.74],[.5,.215,.785],[.6,.2,.8],[.7,.215,.785],[.8,.272,.728],[.9,.37,.645],[.95,.43,.6],[.985,.485,.555]],eye:[.9,.468,.019,'#d9e6ea']},
- {from:5,keep:true,body:[[0,.49,.61],[.18,.505,.62],[.25,.49,.655],[.35,.405,.715],[.45,.345,.77],[.55,.31,.785],[.65,.305,.785],[.75,.325,.775],[.85,.365,.745],[.91,.4,.71],[.95,.44,.675],[.972,.485,.64],[.985,.54,.59]],
-  at:[[0,0],[.7,.67],[.85,.84],[1,1]],eye:[.904,.53,.0135,'#c9d0b0']}
+  at:[[0,0],[.62,.7],[.71,.8],[.775,.87],[.81,.9],[1,1]],eye:[.768,.565,.0235,14]},
+ {from:10,keep:true,body:[[0,.39,.63],[.15,.4,.625],[.2,.395,.63],[.3,.34,.69],[.4,.275,.765],[.5,.23,.795],[.6,.215,.805],[.7,.235,.795],[.8,.295,.75],[.9,.385,.685],[.985,.505,.59]],eye:[.904,.492,.019,10]},
+ {from:14,body:[[.115,.468,.514],[.2,.42,.555],[.3,.305,.67],[.4,.215,.765],[.5,.163,.815],[.6,.148,.83],[.7,.158,.822],[.8,.205,.775],[.88,.285,.705],[.94,.38,.64],[.985,.49,.565]],
+  at:[[0,.2],[.115,.215],[.3,.35],[.5,.52],[1,.995]],eye:[.885,.435,.026,14]},
+ {from:0,body:[[.115,.48,.52],[.2,.43,.57],[.3,.335,.665],[.4,.26,.74],[.5,.215,.785],[.6,.2,.8],[.7,.213,.787],[.8,.262,.738],[.9,.355,.652],[.95,.425,.598],[.985,.49,.545]],
+  at:[[0,.15],[.115,.2],[.4,.4],[1,1]],eye:[.905,.478,.0205,0]},
+ {from:5,keep:true,body:[[0,.49,.61],[.18,.505,.62],[.25,.49,.655],[.35,.405,.72],[.45,.345,.775],[.55,.31,.79],[.65,.305,.79],[.75,.33,.778],[.85,.385,.74],[.91,.43,.7],[.95,.462,.668],[.97,.498,.64],[.985,.55,.6]],
+  at:[[0,0],[.7,.67],[.85,.835],[1,1]],eye:[.905,.545,.0145,5]}
 ]
-// How each species swims: tail beats, tail swing, waves along the body, roll.
 const gaits=[
  [15,.9,5.4,.6],[9,.95,5,1],[7,.62,4.4,1],[6,.6,6.6,.35],[9,1.05,4.2,2.1],[4.2,1.12,4,.7],[6.5,.55,4,1.2],[5,.42,3.4,2.2],
  [8.5,.95,5,1.1],[4,.6,4.4,1.5],[8,1.05,6,.8],[6.5,.8,4.6,1],[8,1,6.6,.6],[9,.95,5.2,.8],[11,.85,4.8,1],[11,.75,6.4,.35],
@@ -1484,153 +1485,188 @@ const curveAt=(list,u,n=1)=>{
  const a=list[i-2]??p,b=list[i+1]??q,run=q[0]-p[0],m=(q[n]-a[n])/(q[0]-a[0])*run,k=(b[n]-p[n])/(b[0]-p[0])*run
  return (2*f**3-3*f*f+1)*p[n]+(f**3-2*f*f+f)*m+(3*f*f-2*f**3)*q[n]+(f**3-f*f)*k
 }
-// A ray fin between its root and its edge. Points are [across, down] in the fish's cell.
-function finRays(g,root,rim,inner,outer,{n=26,sag=0,bone='#00000038',edge=null}={}){
- const along=(list,f)=>{
- const v=f*(list.length-1),i=Math.min(list.length-2,Math.floor(v)),p=list[i],q=list[i+1],w=v-i
+// Fins that can be lifted from a painted fish: donor, line along the body, line along the edge.
+const spareFins={
+ tail:[15,[[.155,.435],[.105,.5],[.155,.56]],[[.004,.105],[.05,.3],[.088,.5],[.05,.72],[.004,.95]]],
+ sickle:[15,[[.155,.435],[.125,.455],[.1,.47]],[[.004,.105],[.052,.31],[.08,.43]]],
+ low:[8,[[.45,.225],[.36,.29],[.28,.41]],[[.45,.12],[.34,.135],[.18,.2],[.18,.3]]],
+ front:[0,[[.56,.25],[.5,.24],[.43,.25]],[[.545,.17],[.47,.03],[.425,.24]]],
+ anal:[14,[[.5,.8],[.41,.74],[.33,.63]],[[.5,.84],[.38,.88],[.3,.86],[.28,.7]]],
+ belly:[14,[[.71,.78],[.62,.79]],[[.66,.9],[.575,.98],[.59,.84]]]
+}
+const walk=(list,f)=>{
+ const v=clamp(f,0,1)*(list.length-1),i=Math.min(list.length-2,Math.floor(v)),p=list[i],q=list[i+1],w=v-i
  const a=list[i-1]??[2*p[0]-q[0],2*p[1]-q[1]],b=list[i+2]??[2*q[0]-p[0],2*q[1]-p[1]]
  return [0,1].map(j=>.5*(2*p[j]+(q[j]-a[j])*w+(2*a[j]-5*p[j]+4*q[j]-b[j])*w*w+(3*p[j]-a[j]-3*q[j]+b[j])*w**3))
- }
- const rays=[]
- for(let i=0;i<=n;i++){
- const f=i/n,p=along(root,f),q=along(rim,f),bend=sag*Math.hypot(q[0]-p[0],q[1]-p[1])
- rays.push([p,[(p[0]+q[0])/2+bend*(q[1]>p[1]?-1:1)*.4,(p[1]+q[1])/2+bend],q])
- }
- for(let i=0;i<n;i++){
- const [p,m,q]=rays[i],[a,b,d]=rays[i+1],tone=g.createLinearGradient(...p,...q)
- tone.addColorStop(0,inner);tone.addColorStop(1,outer)
- g.beginPath();g.moveTo(...p);g.quadraticCurveTo(...m,...q);g.lineTo(...d);g.quadraticCurveTo(...b,...a);g.closePath()
- g.fillStyle=tone;g.fill();g.strokeStyle=tone;g.lineWidth=.8;g.stroke()
- }
- rays.forEach(([p,m,q],i)=>{
- g.beginPath();g.moveTo(...p);g.quadraticCurveTo(...m,...q)
- g.lineWidth=i%2?.8:1.5;g.strokeStyle=i%2?'#ffffff40':bone;g.stroke()
- })
- if(edge){g.beginPath();rays.forEach(v=>g.lineTo(...v[2]));g.lineWidth=3;g.lineCap='round';g.strokeStyle=edge;g.stroke()}
-}
-function paintEye(g,x,y,r,iris){
- const disc=(a,b,q,col)=>{g.beginPath();g.arc(x+a*r,y+b*r,r*q,0,2*pi);g.fillStyle=col;g.fill()}
- disc(0,0,1.12,'#0a141c8c');disc(0,0,1,'#101a20')
- const ring=g.createRadialGradient(x,y,r*.45,x,y,r*.94);ring.addColorStop(0,'#5a4a2c');ring.addColorStop(.35,iris);ring.addColorStop(1,iris)
- disc(0,0,.9,ring);disc(0,0,.6,'#05080b');disc(-.2,-.28,.19,'#ffffff');disc(.24,.26,.09,'#ffffff90')
 }
 function makeShoal(){
  if(shoalAtlas.ready)return
  shoalAtlas.width=skin.width;shoalAtlas.height=skin.height
  const g=shoalAtlas.getContext('2d')
- const work=document.createElement('canvas'),e=work.getContext('2d',{willReadFrequently:true})
- const edge=(x,a,b)=>clamp((x-a)/(b-a),0,1),mix=(p,q,f)=>p.map((v,i)=>v+(q[i]-v)*f)
+ const canvasOf=(w,h)=>{const el=document.createElement('canvas');el.width=w;el.height=h;return el}
+ const edge=(x,a,b)=>clamp((x-a)/(b-a),0,1),soft=(x,a,b)=>{const f=edge(x,a,b);return f*f*(3-2*f)},mix=(p,q,f)=>f?[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,p[2]+(q[2]-p[2])*f]:p
+ const table=Float32Array.from({length:8192},(_,i)=>{const v=Math.sin((i&127)*127.1+(i>>7)*311.7)*43758.55;return v-Math.floor(v)}),hash=(a,b)=>table[(b&63)<<7|a&127]
+ const cloud=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,q=y-j,u=f*f*(3-2*f),v=q*q*(3-2*q);return (hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v}
+ const cells={}
+ const cell=k=>cells[k]??=(()=>{const [x,y,w,h]=forms[k],el=canvasOf(w,h),e=el.getContext('2d',{willReadFrequently:true});e.drawImage(reefAtlas(k),x,y,w,h,0,0,w,h);return {w,h,el,data:e.getImageData(0,0,w,h).data}})()
+ const sample=({w,h,data},x,y)=>{
+ x=clamp(x,0,w-1.01);y=clamp(y,0,h-1.01)
+ const i=Math.floor(x),j=Math.floor(y),f=x-i,q=y-j,o=[0,0,0,0]
+ for(const [a,b,s] of [[0,0,(1-f)*(1-q)],[1,0,f*(1-q)],[0,1,(1-f)*q],[1,1,f*q]]){const n=((j+b)*w+i+a)*4,m=data[n+3]*s;o[3]+=m;for(let c=0;c<3;c++)o[c]+=data[n+c]*m}
+ if(o[3])for(let c=0;c<3;c++)o[c]/=o[3]
+ return o
+ }
  for(let j=0;j<8;j++){
  const {from,keep,body,at,eye}=redrawn[j],[sx,sy,sw,sh,,mid]=forms[from],[x,y,w,h,,axis]=forms[j+16]
- const base=reefAtlas(from),shape=bodies[from],origin=u=>at?curveAt(at,u):u
- work.width=w;work.height=h
+ const origin=u=>at?curveAt(at,u):u
+ const warp=(from,keep)=>{
+ const {w:sw,h:sh,el:base}=cell(from),shape=bodies[from],el=canvasOf(w,h),e=el.getContext('2d',{willReadFrequently:true})
  // Stretch each column of the donor from its own outline to the new one.
  for(let i=0;i<w;i++){
  const u=i/w
  if(!keep&&u<body[0][0])continue
  const v=origin(u),a=curveAt(shape,v),b=curveAt(shape,v,2),top=curveAt(body,u),low=curveAt(body,u,2)
  const k=(low-top)/(b-a),step=Math.max(.6,(origin(u+1/w)-v)*sw)
- if(keep)e.drawImage(base,sx+sw*v,sy,step,sh,i,h*(top-a*k),1,h*k)
- else if(low>top)e.drawImage(base,sx+sw*v,sy+sh*(a+.004),step,sh*(b-a-.008),i,h*top,1,h*(low-top))
+ if(keep)e.drawImage(base,sw*v,0,step,sh,i,h*(top-a*k),1,h*k)
+ else if(low>top)e.drawImage(base,sw*v,sh*(a-.004),step,sh*(b-a+.008),i,h*top,1,h*(low-top))
  }
+ return el
+ }
+ // Fine relief of the donor's skin, without its colours or its shading.
+ const relief=(el,size=9)=>{
+ const small=canvasOf(Math.ceil(w/size),Math.ceil(h/size)),wide=canvasOf(w,h),b=wide.getContext('2d')
+ const s=small.getContext('2d');s.imageSmoothingQuality='high';s.drawImage(el,0,0,small.width,small.height)
+ b.imageSmoothingQuality='high';b.drawImage(small,0,0,small.width,small.height,0,0,w,h)
+ const p=el.getContext('2d').getImageData(0,0,w,h).data,q=b.getImageData(0,0,w,h).data,out=new Float32Array(w*h)
+ const lum=(d,i)=>d[i]*.28+d[i+1]*.58+d[i+2]*.14
+ for(let i=0;i<w*h;i++)out[i]=p[i*4+3]?clamp((lum(p,i*4)+18)/(lum(q,i*4)+18),.45,1.9):1
+ return out
+ }
+ const work=warp(from,keep),e=work.getContext('2d',{willReadFrequently:true}),grain=relief(work)
+ // The butterflyfish has stripes of its own, so its disc borrows plain scales.
+ const plain=j===3?relief(warp(14,true),7):null
+ const lip=mid+mouthLines[from]*sw/sh,u=.955,v=origin(u),a=curveAt(bodies[from],v),b=curveAt(bodies[from],v,2),top=curveAt(body,u),low=curveAt(body,u,2)
  // The mouth moves with the outline, so the jaw still opens along it.
- const lip=mid+mouthLines[from]*sw/sh,u=.955,v=origin(u),a=curveAt(shape,v),b=curveAt(shape,v,2),top=curveAt(body,u),low=curveAt(body,u,2)
  lips[j]=(top+(lip-a)/(b-a)*(low-top)-axis)*h/w
  const frame=e.getImageData(0,0,w,h),data=frame.data
- let seed=903+j
- const noise=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
  for(let i=0;i<w;i++){
  const u=i/w,top=curveAt(body,Math.max(u,body[0][0])),low=curveAt(body,Math.max(u,body[0][0]),2)
  for(let row=0;row<h;row++){
- const q=(row*w+i)*4
+ const n=row*w+i,q=n*4
  if(!data[q+3])continue
- const v=row/h,m=(v-top)/(low-top),lum=(data[q]*.28+data[q+1]*.58+data[q+2]*.14)/255
+ const v=row/h,m=(v-top)/(low-top),own=[data[q],data[q+1],data[q+2]],lum=(own[0]*.28+own[1]*.58+own[2]*.14)
  // m runs from 0 at the back to 1 at the belly. Outside that is fin.
- const fin=Math.max(edge(m,.02,-.05),edge(m,.98,1.05),edge(u,.2,.12)),d=clamp(m,0,1)
- let col,light=.52+lum*.81
+ const fin=Math.max(edge(m,.0,-.07),edge(m,1,1.07),edge(u,.2,.13)),d=clamp(m,0,1),drift=cloud(u*9+j*7,v*7)-.5
+ let col,rough=grain[n],power=1,keepOwn=0
  if(j===0){
- col=mix([64,84,66],[222,238,236],edge(d,.12,.46))
- col=mix(col,[236,38,34],edge(d,.52,.6)*edge(d,.99,.86)*edge(u,.6,.47))
- const stripe=edge(Math.abs(d-.43+.05*Math.sin(u*3)),.115,.07)*edge(u,.2,.27)*edge(u,.93,.9)
- col=mix(col,[20+60*lum,205+50*lum,255],stripe);light=light*.7+.36
+ col=mix([58,72,52],[206,220,214],soft(d+drift*.05,.1,.5))
+ col=mix(col,[206,24,22],soft(d,.5,.62)*soft(d,1.02,.9)*soft(u+drift*.06,.62,.45)*(1-fin))
+ const stripe=soft(Math.abs(d-.4+.05*Math.sin(u*3)),.13,.07)*soft(u,.18,.26)*soft(u,.92,.87)*(1-fin)
+ col=mix(col,[18+70*edge(rough,1,1.5),188+60*edge(rough,.8,1.5),250],stripe*.95)
+ if(fin)col=mix(col,u<.2||m>1?[214,196,190]:[196,206,200],fin)
+ power=.8
  }else if(j===1){
- col=mix([246,132,22],[255,214,92],edge(d,.1,.8));col=mix(col,[255,236,150],edge(d,.72,1)*.7)
- // A violet mask runs through the eye.
- col=mix(col,[148,58,190],edge(Math.abs(d-.42+(u-.9)*.6),.12,.06)*edge(u,.74,.84));light=.62+lum*1.0
+ col=mix([226,104,14],[252,196,72],soft(d+drift*.12,.05,.85));col=mix(col,[255,222,150],soft(d,.7,1)*.6)
+ col=mix(col,[156,52,150],soft(Math.abs(d-.06+drift*.1),.13,.0)*soft(u,.3,.5)*soft(u,.97,.85)*.7*(1-fin))
+ col=mix(col,[150,60,170],soft(Math.abs(d-.46+(u-.9)*.6),.1,.03)*soft(u,.72,.86)*.75)
+ if(fin){const far=m<0?edge(m,0,-1.3):m>1?edge(m,1,2.3):edge(u,.2,.02);col=mix(col,mix([246,150,34],[232,104,44],far),fin);col=mix(col,[186,84,150],fin*far*far*.55)}
  }else if(j===2){
- col=mix([255,204,34],[232,240,238],edge(d,.12,.62));if(fin)col=mix(col,[236,226,170],fin*.6)
- const bar=Math.abs(((u+.035*(v-.5)**2-.115)*7.5+1)%1-.5)
- col=mix(col,[16,24,38],edge(bar,.27,.2)*edge(u,.2,.24)*edge(u,.83,.8)*edge(m,1.03,.86)*edge(m,-.12,-.02))
+ col=mix([238,186,34],[214,224,224],soft(d+drift*.14,.1,.66));if(fin)col=mix(col,[214,208,160],fin*.7)
+ const bar=Math.abs(((u+.035*(v-.5)**2-.115+drift*.006)*7.5+1)%1-.5)
+ col=mix(col,[20,26,40],soft(bar,.28,.19)*soft(u,.2,.25)*soft(u,.83,.79)*soft(m,1.04,.8)*soft(m,-.16,-.02)*.96)
  }else if(j===3){
- col=[250,247,238]
- const f=u+.12*(v-.52)*(.6-u)
+ rough=u<.7&&!fin?1+(plain[n]-1)*.75*soft(m,.0,.16)*soft(m,1,.84)*soft(u,.2,.34):1+(rough-1)*(u<.7?.3:1)
+ col=[238,232,214]
+ const f=u+.12*(v-.52)*(.6-u)+drift*.006
  const bar=Math.min(...[.215,.375,.54,.69].map((n,i)=>Math.abs(f-n)/(i===3?.62:1)))
- col=mix(col,[92,46,22],edge(bar,.058,.05));col=mix(col,[246,136,24],edge(bar,.048,.042))
- // Dark band across the eye, yellow along the snout.
- col=mix(col,[246,136,24],edge(Math.abs(u-.768-(v-.57)*.1),.024,.017));col=mix(col,[250,190,70],edge(u,.8,.86)*.7)
- const spot=Math.hypot((u-.27)*w,(v-.22)*h);col=mix(col,[214,238,250],edge(spot,27,24));col=mix(col,[14,20,30],edge(spot,21,18))
- light=.72+lum*.42
+ col=mix(col,[84,40,18],soft(bar,.06,.05));col=mix(col,mix([226,108,14],[242,150,44],d),soft(bar,.05,.041))
+ col=mix(col,[226,112,18],soft(Math.abs(u-.768-(v-.57)*.1),.026,.016));col=mix(col,[222,170,84],soft(u,.8,.87)*.75)
+ const spot=Math.hypot((u-.27)*w,(v-.22)*h);col=mix(col,[190,214,232],soft(spot,28,23));col=mix(col,[14,18,28],soft(spot,21,17))
  }else if(j===4){
- col=mix([72,82,44],[238,214,150],edge(d,.12,.92));col=mix(col,[214,96,92],edge(Math.abs(d-.5),.17,.05)*edge(u,.12,.25)*edge(u,.97,.85)*.86)
- if(fin)col=mix(col,[150,120,66],fin*.75)
+ col=mix([66,72,36],[216,196,142],soft(d+drift*.12,.14,.9));col=mix(col,[196,84,86],soft(Math.abs(d-.5+drift*.05),.19,.05)*soft(u,.12,.25)*soft(u,.97,.85)*.78)
+ if(fin)col=mix(col,[142,112,62],fin*.75)
+ keepOwn=.12
  }else if(j===5){
- lum;col=mix([44,120,128],[222,232,222],edge(d,.08,.72));col=mix(col,[206,186,96],edge(d,.4,.1)*edge(u,.55,.95)*.5)
- light=.86+(lum-.5)*.42
+ col=mix([38,92,104],[206,216,208],soft(d+drift*.12,.06,.78));col=mix(col,[170,160,82],soft(d,.45,.1)*soft(u,.6,.95)*.5)
+ col=mix(col,[34,120,190],soft(d,.3,0)*soft(u,.6,.3)*.45);power=.72
  }else if(j===6){
- col=mix([14,38,84],[226,236,240],edge(d,.24,.54));col=mix(col,[255,205,40],edge(Math.abs(d-.37-.03*Math.sin(u*4)),.055,.025)*edge(u,.16,.3)*edge(u,.82,.7)*.92)
- light=.8+(lum-.5)*.5
+ col=mix([12,28,62],[204,214,220],soft(d+drift*.05,.2,.56));col=mix(col,[222,176,46],soft(Math.abs(d-.36-.03*Math.sin(u*4)),.075,.015)*soft(u,.16,.34)*soft(u,.82,.66)*.8)
+ power=.62
  }else{
- col=mix([104,116,104],[232,232,216],edge(m,.55,.72))
- const wavy=Math.sin(66*u+2.6*Math.sin(d*5)+1.1*Math.sin(17*u))
- col=mix(col,[34,42,42],edge(wavy,.1,.55)*edge(u,.12,.2)*edge(u,.86,.76)*edge(d,.62,.42)*(fin?.35:.86))
+ col=mix([92,98,88],[216,214,200],soft(m+drift*.05,.5,.72))
+ // Broken bars and blotches, strongest on the back and fading with depth.
+ const wavy=Math.sin(74*u+1.1*Math.sin(d*4+1)+2.6*(cloud(u*15,v*7)-.5)+1.2*Math.sin(17*u)),torn=cloud(u*38,v*22)
+ col=mix(col,[40,46,42],soft(wavy+.5*(torn-.5),.05,.8)*soft(u,.12,.24)*soft(u,.88,.72)*soft(d,.62,.3)*(fin?.35:.66))
+ col=mix(col,[60,66,60],soft(cloud(u*30+9,v*17),.62,.9)*soft(d,.6,.3)*.3)
  }
- light+=noise()*.05
- for(let k=0;k<3;k++)data[q+k]=col[k]*light
+ col=mix(col,own,keepOwn)
+ const shade=fin?1:.9+.2*Math.sin(clamp(d*1.25+.1,0,1)*pi)-.16*soft(d,.8,1),light=shade*(1+(rough-1)*power)
+ const glint=Math.max(0,rough-1.22)*70*power*(fin?.3:1)
+ const grit=((Math.imul(n,1597334677)>>>16&255)/255-.5)*5
+ for(let k=0;k<3;k++)data[q+k]=col[k]*light+glint+grit
  }
  }
  e.putImageData(frame,0,0)
- // Spots follow the body and thin out towards the belly.
- const at2=(u,m)=>[u*w,h*(curveAt(body,u)+m*(curveAt(body,u,2)-curveAt(body,u)))]
+ const place=(u,m)=>[u*w,h*(curveAt(body,u)+m*(curveAt(body,u,2)-curveAt(body,u)))]
+ let seed=903+j
+ const rand=()=>(seed=(1664525*seed+1013904223)>>>0)/4294967296
  e.globalCompositeOperation='source-atop'
- if(j===4)for(let i=0;i<190;i++){
- const u=.03+noise()*.84,m=-.32+noise()*.92,[a,b]=at2(Math.max(.14,u),m);e.fillStyle='#1b1f1ad0'
- e.beginPath();e.ellipse(u*w,b,1.3+noise()*2,1.2+noise()*1.7,0,0,2*pi);e.fill()
- }
- if(j===5)for(let i=0;i<150;i++){
- const u=.24+noise()*.6,m=.04+noise()*.66,[a,b]=at2(u,m);e.fillStyle=i%3?'#1c9dffe0':'#0c2038b8'
- e.beginPath();e.arc(a,b,1.4+noise()*2.5,0,2*pi);e.fill()
- }
+ const freckle=(x,y,r,color,alpha)=>{const tone=e.createRadialGradient(x,y,0,x,y,r);tone.addColorStop(0,color+alpha);tone.addColorStop(.55,color+alpha);tone.addColorStop(1,color+'00');e.fillStyle=tone;e.beginPath();e.ellipse(x,y,r*(.8+rand()*.5),r,rand()*3,0,2*pi);e.fill()}
+ if(j===4)for(let i=0;i<260;i++){const u=.03+rand()*.84,m=-.34+rand()**1.3*1.0,p=place(Math.max(.14,u),m);freckle(u*w,p[1],1.5+rand()*2.3,'#171a12','c8')}
+ if(j===5)for(let i=0;i<190;i++){const p=place(.2+rand()*.62,.02+rand()**1.4*.75);freckle(...p,1.5+rand()*2.2,i%3?'#1486e8':'#0a1a30',i%3?'d8':'a0')}
  e.globalCompositeOperation='source-over'
- // Fins sit behind the body.
- const P=list=>list.map(([u,v])=>[x+u*w,y+v*h]),fin=(root,rim,a,b,o)=>finRays(g,P(root),P(rim),a,b,o)
- if(j===0){
- fin([[.2,.44],[.17,.505],[.2,.575]],[[.02,.2],[.045,.33],[.1,.5],[.045,.68],[.02,.82]],'#b9c9c9','#e9f4f4d8',{sag:.06})
- fin([[.6,.215],[.47,.24]],[[.585,.17],[.53,.035],[.46,.07],[.425,.16]],'#8fa3a0','#eaf6f4d0',{sag:.05})
- fin([[.34,.32],[.31,.345]],[[.31,.25],[.285,.3]],'#9fb0a8','#dce8e4d0',{n:5})
- fin([[.52,.78],[.4,.735],[.29,.655]],[[.515,.83],[.48,.95],[.38,.89],[.3,.81],[.235,.72]],'#e2574d','#f7e3dcd0',{sag:.04})
- fin([[.66,.79],[.6,.8]],[[.65,.84],[.6,.94],[.56,.955],[.58,.86]],'#d8e4e2','#ffffffc8',{n:9})
- }else if(j===1){
- fin([[.2,.4],[.165,.49],[.2,.59]],[[.085,.22],[.03,.34],[.012,.49],[.03,.65],[.085,.77]],'#ffb42a','#ff8f24',{edge:'#c64fd0'})
- fin([[.74,.27],[.55,.26],[.38,.3],[.24,.365]],[[.725,.21],[.67,.115],[.55,.08],[.4,.075],[.26,.09],[.165,.17],[.2,.3]],'#ffb52e','#ff8a1c',{n:38,edge:'#c64fd0',sag:-.04})
- fin([[.5,.72],[.38,.68],[.25,.62]],[[.49,.78],[.42,.9],[.3,.92],[.19,.86],[.17,.75]],'#ffcf58','#ff971f',{edge:'#c64fd0'})
- fin([[.7,.72],[.64,.735]],[[.69,.78],[.61,.94],[.55,.97],[.6,.83]],'#ffcf58','#ff971f',{n:11})
- }else if(j===5){
- fin([[.135,.46],[.115,.49],[.135,.525]],[[.012,.09],[.05,.25],[.088,.49],[.05,.73],[.012,.9]],'#1d5fd0','#2aa0ff',{sag:.09,n:30})
- fin([[.6,.155],[.44,.19],[.3,.32],[.2,.435]],[[.575,.115],[.475,-.0],[.43,.075],[.31,.215],[.17,.38]],'#1c55bd','#31b4ff',{n:34,sag:.05})
- fin([[.76,.19],[.64,.155]],[[.745,.14],[.7,.065],[.64,.075],[.61,.14]],'#2f7fae','#4fb6ea',{n:10})
- fin([[.56,.82],[.42,.775],[.3,.66],[.2,.545]],[[.535,.865],[.44,.995],[.395,.915],[.3,.765],[.17,.6]],'#1c55bd','#31b4ff',{n:32,sag:.05})
- fin([[.74,.8],[.68,.82]],[[.72,.83],[.65,.93],[.6,.955],[.64,.85]],'#cfe2e8','#7cc6f0',{n:9})
- }else if(j===6){
- fin([[.135,.47],[.11,.5],[.135,.53]],[[.02,.02],[.045,.2],[.092,.5],[.045,.8],[.02,.98]],'#223c5c','#f6c62e',{sag:.1,n:30,bone:'#0a1a3050'})
- fin([[.48,.225],[.42,.26]],[[.285,.015],[.3,.08],[.37,.2]],'#e9b32a','#ffe14a',{sag:.12,n:14})
- fin([[.76,.255],[.58,.205]],[[.745,.2],[.7,.09],[.63,.105],[.55,.175]],'#33506e','#8da5b5',{n:14})
- fin([[.48,.78],[.42,.745]],[[.285,.99],[.3,.92],[.37,.81]],'#e9b32a','#ffe14a',{sag:.12,n:14})
- fin([[.72,.78],[.67,.79]],[[.71,.82],[.65,.9],[.6,.93],[.63,.83]],'#c8d6dc','#eef4f4',{n:8})
- // Finlets: small yellow flags in front of the tail.
- for(let i=0;i<7;i++){const u=.385-i*.036;for(const k of [-1,1]){const q=k<0?curveAt(body,u):curveAt(body,u,2),v=k<0?curveAt(body,u-.024):curveAt(body,u-.024,2);fin([[u,q],[u-.02,v]],[[u-.03,q+k*.045],[u-.04,v+k*.03]],'#f0b72a','#ffe768',{n:3})}}
+ // Lifted fins sit behind the body.
+ const graft=(name,root,rim,tint,over)=>{
+ const [k,r0,r1]=spareFins[name],donor=cell(k),image=over.getImageData(0,0,w,h),out=image.data
+ const span=(a)=>{let n=0;for(let i=0;i<12;i++){const p=walk(a,i/12),q=walk(a,(i+1)/12);n+=Math.hypot((p[0]-q[0])*w,(p[1]-q[1])*h)}return n}
+ let deep=0;for(let i=0;i<=8;i++){const p=walk(root,i/8),q=walk(rim,i/8);deep=Math.max(deep,Math.hypot((p[0]-q[0])*w,(p[1]-q[1])*h))}
+ const S=Math.ceil(Math.max(span(root),span(rim))*1.7),D=Math.ceil(deep*1.7)
+ for(let a=0;a<=S;a++){
+ const s=a/S,p=walk(root,s),q=walk(rim,s),n=walk(r0,s),o=walk(r1,s)
+ for(let b=0;b<=D;b++){
+ const f=b/D,X=Math.round((p[0]+(q[0]-p[0])*f)*w),Y=Math.round((p[1]+(q[1]-p[1])*f)*h)
+ if(X<0||Y<0||X>=w||Y>=h)continue
+ const v=sample(donor,(n[0]+(o[0]-n[0])*f)*donor.w,(n[1]+(o[1]-n[1])*f)*donor.h),i=(Y*w+X)*4
+ if(v[3]<out[i+3])continue
+ const lum=(v[0]*.28+v[1]*.58+v[2]*.14)/255,c=tint(f,s)
+ for(let k=0;k<3;k++)out[i+k]=c[k]*(.42+lum*1.15)+Math.max(0,lum-.72)*90
+ out[i+3]=v[3]
  }
- g.drawImage(work,x,y)
- paintEye(g,x+eye[0]*w,y+eye[1]*h,eye[2]*w,eye[3])
+ }
+ over.putImageData(image,0,0)
+ }
+ const under=canvasOf(w,h),f=under.getContext('2d',{willReadFrequently:true}),tone=(a,b,at=1)=>d=>mix(a,b,Math.min(1,d/at))
+ if(j===0)graft('anal',[[.46,.76],[.36,.71],[.25,.62]],[[.47,.84],[.37,.94],[.24,.9],[.2,.72]],tone([210,120,112],[226,214,208]),f)
+ if(j===5){
+ const blue=tone([24,78,168],[36,150,238])
+ graft('low',[[.56,.16],[.38,.245],[.19,.44]],[[.46,-.005],[.4,.1],[.17,.35],[.15,.42]],blue,f)
+ graft('low',[[.52,.82],[.38,.75],[.19,.54]],[[.43,.995],[.375,.89],[.17,.64],[.15,.56]],blue,f)
+ graft('front',[[.77,.19],[.68,.15],[.6,.15]],[[.755,.12],[.67,.045],[.6,.13]],tone([70,120,150],[110,170,205]),f)
+ graft('belly',[[.72,.81],[.66,.82]],[[.68,.9],[.6,.97],[.62,.86]],tone([200,214,222],[150,190,224]),f)
+ graft('tail',[[.15,.44],[.105,.49],[.15,.54]],[[.008,.03],[.05,.25],[.088,.49],[.05,.74],[.008,.96]],blue,f)
+ }
+ if(j===6){
+ const gold=tone([196,150,34],[250,206,48],.6)
+ graft('front',[[.76,.24],[.66,.2],[.56,.21]],[[.735,.13],[.64,.07],[.55,.19]],tone([48,66,92],[126,146,166]),f)
+ graft('sickle',[[.5,.215],[.45,.24],[.41,.26]],[[.265,-.005],[.32,.1],[.385,.23]],gold,f)
+ graft('sickle',[[.5,.785],[.45,.76],[.41,.74]],[[.265,1.005],[.32,.9],[.385,.77]],gold,f)
+ graft('belly',[[.7,.785],[.64,.79]],[[.66,.86],[.58,.91],[.6,.82]],tone([170,186,198],[214,222,226]),f)
+ graft('tail',[[.15,.45],[.105,.5],[.15,.55]],[[.01,.0],[.05,.23],[.088,.5],[.05,.77],[.01,1]],tone([26,38,60],[168,140,60]),f)
+ for(let i=0;i<8;i++){const u=.38-i*.031;for(const [n,s] of [[1,-1],[2,1]]){const v=curveAt(body,u,n),q=curveAt(body,u-.02,n);graft('sickle',[[u,v-s*.012],[u-.012,(v+q)/2-s*.01],[u-.02,q-s*.008]],[[u-.034,q+s*.042],[u-.03,q+s*.022],[u-.026,q+s*.004]],gold,f)}}
+ }
+ g.drawImage(under,x,y);g.drawImage(work,x,y)
+ if(j===6){
+ const near=canvasOf(w,h),n=near.getContext('2d',{willReadFrequently:true})
+ graft('sickle',[[.725,.5],[.72,.525],[.715,.55]],[[.5,.6],[.6,.585],[.69,.565]],tone([34,46,66],[92,108,124]),n)
+ g.drawImage(near,x,y)
+ }
+ // A real eye, kept round however far the head was stretched.
+ const [ex,ey,er,ek]=eye,[ax,ay,aw,ah]=forms[ek],[bx,by,br]=eyeSpots[ek]
+ const size=er*w*1.18,reach=br*aw*1.18,round=canvasOf(Math.ceil(size*2+4),Math.ceil(size*2+4)),o=round.getContext('2d'),mid2=round.width/2
+ o.imageSmoothingQuality='high';o.drawImage(reefAtlas(ek),ax+bx*aw-reach,ay+by*ah-reach,reach*2,reach*2,mid2-size,mid2-size,size*2,size*2)
+ o.globalCompositeOperation='destination-in'
+ const fade=o.createRadialGradient(mid2,mid2,size*.8,mid2,mid2,size);fade.addColorStop(0,'#000');fade.addColorStop(1,'#0000');o.fillStyle=fade;o.fillRect(0,0,round.width,round.height)
+ g.drawImage(round,x+ex*w-mid2,y+ey*h-mid2)
  }
  shoalAtlas.ready=true
 }
@@ -1669,7 +1705,7 @@ function buildHabitat(gl){
  }
  gl.linkProgram(p)
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
- let u={};for(const k of ['eye','swimmer','mist','glint','sun','tile','zone','sheet','view'])u[k]=gl.getUniformLocation(p,k)
+ let u={};for(const k of ['eye','swimmer','mist','glint','sun','tile','zone','sheet','view','wideArt','fineArt'])u[k]=gl.getUniformLocation(p,k)
  return {p,u}
  }
  const light=`
@@ -1677,7 +1713,7 @@ function buildHabitat(gl){
  uniform vec3 mist,glint;
  uniform vec4 swimmer;
  uniform vec4 sun;
- uniform int zone;
+ uniform highp int zone;
  float T(){return eye.w;}
  float caustic(vec2 p){
  float t=T()*1.35;
@@ -1827,13 +1863,18 @@ function buildHabitat(gl){
  }`)
  const stone=program(light+`
  layout(location=0) in vec3 position;
- layout(location=1) in vec3 tint;
+ layout(location=1) in vec4 dye;
  layout(location=2) in vec2 material;
+ layout(location=3) in vec4 facing;
+ out vec3 rest,normal;
+ flat out float kind;
+ out float spread;
  out vec3 pt;
  out vec3 base;
  out float emission;
  void main(){
- vec3 v=position;
+ vec3 v=position,tint=dye.rgb*2.;float stuff=floor(facing.w*127.+.5);rest=position;normal=facing.xyz;kind=stuff;spread=material.x;
+ if(stuff==9.){pt=v;base=tint;emission=0.;gl_Position=vec4((v.x-eye.y)*2./eye.x,(v.y+eye.z)*2.,.99*v.z-1.42,v.z);return;}
  // Flexible fronds and coral tips bend progressively from their roots.
  if(material.y== -4.){
  float u=material.x,phase=T()*2.63-u*9.;
@@ -1871,6 +1912,7 @@ function buildHabitat(gl){
  float flutter=sin(v.y*19.-T()*2.67+v.x*4.);
  vec2 gap=(v.xy-vec2(eye.y,-eye.z))/v.z-swimmer.xy;
  float wake=(1.-smoothstep(.02,.28,length(gap)))*max(0.,2.-v.z);
+ flutter*=min(1.,.045/max(.045,material.x));
  float bend=surge+swimmer.z*.22+.32*flutter+wake*(swimmer.z*1.37+gap.x*5.);
  v.x+=material.x*bend;
  v.y-=material.x*(.22*bend*bend+.13*flutter+wake*swimmer.w);
@@ -1880,39 +1922,193 @@ function buildHabitat(gl){
  float z=v.z;
  gl_Position=vec4((v.x-eye.y)*2./eye.x,(v.y+eye.z)*2.,.99*z-1.42,z);
  }`,light+`
- in vec3 pt,base;in float emission;
+ in vec3 pt,base,rest,normal;in float emission,spread;flat in float kind;
+ uniform sampler2D wideArt,fineArt;
  out vec4 pixel;
- float h(vec2 p){vec3 n=fract(p.xyx*vec3(.1031,.103,.0973));n+=dot(n,n.yzx+33.33);return fract((n.x+n.y)*n.z);}
- float grain(vec2 p){
- vec2 f=fract(p),k=f*f*(3.-2.*f);p=floor(p);
- return mix(mix(h(p),h(p+vec2(1,0)),k.x),mix(h(p+vec2(0,1)),h(p+1.),k.x),k.y);
+ // Project a detail sheet from the sides that face it. Returns its slopes in g.
+ float lod;
+ vec4 relief(sampler2D art,vec3 p,vec3 size,vec3 w,out vec3 g){
+ vec4 sum=vec4(0);p*=size;g=vec3(0);
+ float level=lod+log2(max(size.x,size.y));
+ if(w.x>.04){vec4 k=textureLod(art,p.zy,level);sum+=k*w.x;g+=vec3(0.,k.a-.5,k.b-.5)*w.x;}
+ if(w.y>.04){vec4 k=textureLod(art,p.xz,level);sum+=k*w.y;g+=vec3(k.b-.5,0.,k.a-.5)*w.y;}
+ if(w.z>.04){vec4 k=textureLod(art,p.xy,level);sum+=k*w.z;g+=vec3(k.b-.5,k.a-.5,0.)*w.z;}
+ return sum;
  }
+ float broad(vec3 p,vec3 size,vec3 w){vec3 g;return relief(wideArt,p,size,w,g).r;}
  void main(){
- vec3 n=normalize(cross(dFdx(pt),dFdy(pt)));
- if(dot(n,vec3(eye.y,-eye.z,0)-pt)<0.)n=-n;
+ if(kind==9.){float a=spread*spread*(3.-2.*spread)*.72;pixel=vec4(mist*.10*a,a);return;}
+ vec3 n=normalize(normal);
  if(emission<0.){
+ n=normalize(cross(dFdx(pt),dFdy(pt)));
+ if(dot(n,vec3(eye.y,-eye.z,0)-pt)<0.)n=-n;
  float alpha=emission< -1.5?.28:.34;
  vec3 tint=mix(mist*.42,glint,.06+.145*max(0.,n.y));
  pixel=vec4(tint*alpha,alpha);return;
  }
- float diffuse=max(0.,dot(n,normalize(vec3(.35,.91,-.33))));
- vec2 u=(pt.xy+pt.z*vec2(.34,.78));
- float g=grain(u*48.)*.55+grain(u*185.)*.45;
- float ambient=clamp(.76+pt.y*.30,.38,.85);
- vec3 col=base*(vec3(.29,.49,.59)*ambient+vec3(.11,.12,.15)+diffuse*(glint*.52+sun.rgb*.48));
- col*=.66+.73*g;
- float ripple=caustic(u*47.);
- col+=glint*(.048+.53*diffuse)*ripple;
- float rim=pow(1.-abs(n.z),3.);
- col+=glint*rim*.087;
- col+=base*emission*(.93+.26*sin(T()*1.8+pt.x*9.+pt.z*14.));
- float haze=1.-exp(-.63*max(0.,pt.z-.90));
- col=mix(col,mist,haze*.94);
- pixel=vec4(col,1.);
+ vec3 view=normalize(vec3(eye.y,-eye.z,0)-pt);
+ if(dot(n,view)<0.)n=-n;
+ int k=int(kind+.5);
+ vec3 w=max(abs(n)-.35,0.);w*=w;w/=w.x+w.y+w.z;
+ vec3 du=dFdx(rest),dv=dFdy(rest);lod=4.+.5*log2(dot(du,du)+dot(dv,dv)+1e-12)+3.6;
+ float near=k==1?8.6:5.2;
+ vec3 broadSlope,fineSlope;
+ vec4 wide=relief(wideArt,rest,vec3(2.3),w,broadSlope),fine=vec4(.5,.62,.5,.5);
+ // Pores and grain fade out where the water hides them.
+ float close=1.-smoothstep(2.2,2.7,pt.z);
+ fineSlope=vec3(0);
+ if(close>0.){fine=mix(fine,relief(fineArt,rest+.37/near,vec3(near),w,fineSlope),close);fineSlope*=close;}
+
+ broadSlope*=32.*2.3;fineSlope*=64.*near;
+ vec3 col=base,slope=vec3(0);
+ float gloss=.12,through=0.,dust=0.,burn=emission;
+ if(k==0||k==6){
+ // Layered stone with cracks, pits and life growing on the sheltered faces.
+ if(k==0&&zone!=3&&zone!=5)col=mix(col,dot(col,vec3(.3,.6,.1))*vec3(1.42,1.16,.90),.66);
+ float crack=mix(1.,smoothstep(.02,.20,wide.g),smoothstep(.44,.64,wide.r)),pit=smoothstep(.06,.30,fine.g),layer=.5+.5*sin(rest.y*58.+wide.r*9.+rest.x*4.);
+ slope=broadSlope*.060-fineSlope*.0085;
+ col*=(.38+1.05*wide.r)*(.72+.52*fine.r)*mix(.42,1.,crack)*mix(.80,1.04,pit)*(.92+.12*layer);
+ if(k==0){
+ float moss=smoothstep(.48,.72,fine.g*.12+fine.r*.5+wide.r*.52)*smoothstep(-.1,.7,n.y);
+ vec3 growth=zone==3?vec3(.16,.13,.42):zone==5?vec3(.42,.58,.66):zone==4?vec3(.30,.33,.16):vec3(.22,.36,.20);
+ col=mix(col,growth*(.5+.9*fine.r),moss*.62);
+ if(zone==0||zone==7||zone==2){
+ float crust=smoothstep(.60,.74,broad(rest+.55,vec3(1.3),w))*smoothstep(.05,.4,wide.g);
+ col=mix(col,vec3(.62,.32,.44)*(.55+.8*fine.r),crust*.58);
+ }
+ dust=smoothstep(.62,.95,n.y+.35*(fine.r-.5))*.42;
+ }else{
+ burn+=.0;gloss=.22;
+ float vein=(1.-smoothstep(.0,.10,wide.g))*smoothstep(.55,.2,pt.y+.75);
+ col+=vec3(1.5,.36,.06)*vein*.55*(.7+.3*sin(T()*1.3+rest.x*7.));
+ }
+ }else if(k==1){
+ // Living coral: a lawn of small round polyps.
+ float polyp=1.-smoothstep(.10,.55,fine.g);
+ slope=broadSlope*.016+fineSlope*.0115;gloss=.16;through=.28;
+ col*=(.62+.55*wide.r)*(.70+.55*polyp);
+ col=mix(col,min(vec3(1),col*1.5+.10),polyp*.42);
+ }else if(k==2){
+ // Leaves let light through, with veins and a few worn patches.
+ slope=broadSlope*.010;gloss=.34;through=.85;
+ col*=.70+.42*fine.r+.20*wide.r;
+ col=mix(col,vec3(.30,.20,.07),smoothstep(.70,.86,wide.r)*.45);
+ }else if(k==3){
+ // Old timber: long grain, dark joints, green growth on top.
+ vec3 along=vec3(1.7,17.,1.7),gs;
+ float grainy=relief(wideArt,rest,along,w,gs).r,split=smoothstep(.40,.30,grainy);
+ slope=gs*32.*along*.0115;gloss=.10;
+ col*=(.42+.95*grainy)*(.62+.62*wide.r)*(1.-.45*split);
+ float moss=smoothstep(.42,.70,wide.r*.7+fine.r*.35)*smoothstep(-.35,.8,n.y);
+ col=mix(col,vec3(.24,.34,.15)*(.5+.9*fine.r),moss*.66);
+ }else if(k==4){
+ // Weathered marble: chips, grey veins, and algae streaks from the rain of silt.
+ float crack=mix(1.,smoothstep(.0,.11,wide.g),smoothstep(.44,.64,wide.r)),chip=smoothstep(.30,.42,wide.r);
+ float vein=1.-smoothstep(.0,.09,abs(broad(rest+.22,vec3(.9),w)-.5));
+ slope=broadSlope*.042-fineSlope*.0045;gloss=.16;
+ col*=(.72+.40*fine.r)*mix(.62,1.,crack)*mix(.74,1.02,chip)*(1.-.16*vein);
+ float streak=broad(rest,vec3(5.,.8,5.),w);
+ col=mix(col,vec3(.20,.34,.26)*(.55+.7*fine.r),smoothstep(.50,.78,streak*.72+wide.r*.36)*.56);
+ dust=smoothstep(.75,.98,n.y)*.35;
+ }else if(k==5){
+ // Clear ice or crystal: light inside, white fractures, frosted edges.
+ float crack=1.-smoothstep(.0,.055,wide.g),inner=broad(rest-view*.107,vec3(1.5),w);
+ slope=broadSlope*.016;gloss=.85;through=.75;
+ col=mix(col*.42,col*1.25,inner)*(.75+.35*fine.r);
+ col=mix(col,vec3(.90,.98,1.)*(zone==3?col*1.8+.12:vec3(1)),crack*.50);
+ if(zone==5)col=mix(col,vec3(.86,.95,.98),smoothstep(.35,.9,n.y+.5*(wide.r-.5))*.62);
+ }else if(k==7){slope=broadSlope*.006;gloss=.9;col*=.72+.5*wide.r;}
+ else if(k==10){
+ // A heap of coins.
+ float coin=1.-smoothstep(.30,.42,fine.g),rimmed=smoothstep(.16,.30,fine.g)*coin;
+ slope=fineSlope*.016+broadSlope*.03;gloss=1.;
+ col*=(.75+.75*coin)*(.8+.5*wide.r)+.30*rimmed;
+ }else if(k==8){
+ // Lava: hottest in the middle, with a crust that drifts apart over the heat.
+ float flow=T()*.016;vec3 gs;
+ vec4 big=relief(wideArt,rest+vec3(0.,flow,0.),vec3(2.1,1.35,2.1),w,gs);
+ float gap=1.-smoothstep(.0,.34,big.g+.10*(fine.r-.5)),core=clamp(emission,0.,2.);
+ float heat=clamp(.10+.52*core*(.55+.9*big.r)+.75*gap*(.35+core)-.30*fine.r,0.,1.3);
+ col=mix(vec3(.10,.028,.026),vec3(.80,.10,.015),smoothstep(.12,.50,heat));
+ col=mix(col,vec3(1.22,.44,.06),smoothstep(.42,.78,heat));
+ col=mix(col,vec3(1.45,1.02,.46),smoothstep(.78,1.2,heat));
+ float haze=1.-exp(-.36*max(0.,pt.z-.90));
+ pixel=vec4(mix(col*(.88+.12*sin(T()*.9+rest.x*5.)),mist,haze*.6),1.);return;
+ }
+ // Turn the relief into slopes that catch the light.
+ slope-=dot(slope,n)*n;
+ float steep=length(slope);slope*=1./(1.+.45*steep);
+ vec3 m=normalize(n-slope);
+ vec3 sunward=normalize(vec3(.35,.91,-.33));
+ float diffuse=max(0.,dot(m,sunward)),behind=max(0.,dot(-m,sunward));
+ vec3 sand=mix(vec3(.60,.62,.52),glint,.25);
+ col=mix(col,sand*(.62+.5*fine.b),dust*(zone==5||zone==6?0.:1.));
+ float ambient=clamp(.76+pt.y*.30,.38,.85),sky=.5+.5*m.y;
+ vec3 glow=vec3(.36,.48,.53)*ambient*(.42+.88*sky)+vec3(.13,.13,.14)*(1.-sky)+vec3(.05);
+ vec3 lit=col*(glow+(diffuse+behind*through*.8)*(glint*.60+sun.rgb*.56));
+ float ripple=caustic(vec2(pt.x*1.1+pt.z*.5,pt.z*1.3-pt.y*.35)*21.);
+ lit+=col*glint*ripple*(.10+1.15*diffuse)*.95;
+ float shine=max(0.,dot(m,normalize(sunward+view)));
+ lit+=glint*gloss*(.42*pow(shine,mix(10.,70.,gloss))+.08*pow(shine,6.));
+ float rim=pow(1.-max(0.,dot(m,view)),3.);
+ lit+=glint*rim*(.05+.34*through*gloss+.05*through);
+ lit+=base*burn*(.70+.55*wide.r)*(.93+.18*sin(T()*1.8+rest.x*9.+rest.z*14.));
+ float haze=1.-exp(-.52*max(0.,pt.z-.90));
+ pixel=vec4(mix(lit,mist,haze*.94),1.);
  }`)
+ // Two tiling sheets of surface detail. The first holds broad relief and
+ // cracks, the second grain and pores. Blue and alpha store their slopes.
+ const [wideArt,fineArt]=(()=>{
+ const size=256
+ const hash=(x,y,s)=>{let n=Math.imul(x+s*131,374761393)+Math.imul(y+s*57,668265263);n=Math.imul(n^n>>>13,1274126177);return ((n^n>>>16)>>>0)/4294967296}
+ const grid=(cells,s)=>{const a=new Float32Array(cells*cells);for(let i=0;i<a.length;i++)a[i]=hash(i%cells,i/cells|0,s);return a}
+ const noise=(cells,s)=>{
+ const a=grid(cells,s)
+ return (x,y)=>{
+ const u=x*cells,v=y*cells,i=u|0,j=v|0,f=u-i,q=v-j,e=f*f*(3-2*f),g=q*q*(3-2*q),i1=(i+1)%cells,r=(j%cells)*cells,r1=((j+1)%cells)*cells,i0=i%cells
+ return (a[r+i0]*(1-e)+a[r+i1]*e)*(1-g)+(a[r1+i0]*(1-e)+a[r1+i1]*e)*g
+ }
+ }
+ // Distance to the nearest scattered point, and how much nearer it is than the next.
+ const cell=(cells,s)=>{
+ const px=grid(cells,s),py=grid(cells,s+7)
+ return (x,y)=>{
+ const u=x*cells,v=y*cells,i=u|0,j=v|0;let a=9,b=9
+ for(let q=-1;q<=1;q++)for(let p=-1;p<=1;p++){
+ const k=(j+q+cells)%cells*cells+(i+p+cells)%cells,dx=i+p+px[k]-u,dy=j+q+py[k]-v,d=dx*dx+dy*dy
+ if(d<a){b=a;a=d}else if(d<b)b=d
+ }
+ a=Math.sqrt(a);return [a,Math.sqrt(b)-a]
+ }
+ }
+ const layers=[0,1,2,3,4].map(o=>noise(4<<o,o)),fbm=(x,y)=>{let sum=0,part=.5;for(const f of layers){sum+=part*f(x,y);part*=.5}return clamp((sum/.97-.5)*1.7+.5,0,1)}
+ const bendX=noise(6,11),bendY=noise(6,12),plates=cell(7,21),pores=cell(24,41)
+ const sheet=(paint,steep)=>{
+ const a=new Float32Array(size*size),b=new Float32Array(size*size),h=new Float32Array(size*size),out=new Uint8Array(size*size*4)
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=y*size+x;[a[i],b[i],h[i]]=paint(x/size,y/size)}
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+ const i=y*size+x,at=(p,q)=>h[(y+q+size)%size*size+(x+p+size)%size]
+ out[i*4]=a[i]*255;out[i*4+1]=b[i]*255
+ out[i*4+2]=clamp((at(1,0)-at(-1,0))*size/2/steep*.5+.5,0,1)*255
+ out[i*4+3]=clamp((at(0,1)-at(0,-1))*size/2/steep*.5+.5,0,1)*255
+ }
+ const art=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,art)
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,size,size,0,gl.RGBA,gl.UNSIGNED_BYTE,out)
+ gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,touch?gl.LINEAR_MIPMAP_NEAREST:gl.LINEAR_MIPMAP_LINEAR)
+ return art
+ }
+ const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)}
+ return [sheet((u,v)=>{
+ const f=fbm(u,v),c=clamp(plates((u+.035*bendX(u,v)+1)%1,(v+.035*bendY(u,v)+1)%1)[1]*2.2,0,1)
+ return [f,c,f*.62+ease(c/.22)*.15*ease((f-.44)/.2)]
+ },16),sheet((u,v)=>{
+ const f=fbm((u+.37)%1,(v+.61)%1),p=clamp(pores(u,v)[0]*1.35,0,1)
+ return [f,p,f*.32+(1-ease((p-.08)/.5))*.34]
+ },32)]
+ })()
  const vao=gl.createVertexArray(),vb=gl.createBuffer()
- gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb)
- for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,32,i*12)}
+ gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer())
+ for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,[3,4,2,4][i],[gl.FLOAT,gl.UNSIGNED_BYTE,gl.FLOAT,gl.BYTE][i],i%2===1,28,[0,12,16,24][i])}
  gl.bindVertexArray(null)
  const sheets=[]
  let lastKey='',count=0,solid=0,sources=[]
@@ -1935,7 +2131,8 @@ function buildHabitat(gl){
  if(key!==lastKey){
  const mesh=makeHabitat(z,chapter,aspect,span)
  gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,mesh.buffer,gl.STATIC_DRAW)
- count=mesh.buffer.length/8;solid=mesh.reefCount;sources=mesh.sources;lastKey=key
+ gl.bindVertexArray(vao);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.links,gl.STATIC_DRAW);gl.bindVertexArray(null)
+ count=mesh.links.length;solid=mesh.reefCount;sources=mesh.sources;lastKey=key
  }
  const idx=z>>2
  if(!sheets[idx]){
@@ -1954,14 +2151,16 @@ function buildHabitat(gl){
  gl.uniform4f(u.view,crop,.976,clamp((1-crop)*focus+eye[1]*.27/width,0,1-crop),.012+eye[2]*.2)
  gl.drawArrays(gl.TRIANGLES,0,3)
  gl.enable(gl.DEPTH_TEST)
- gl.bindVertexArray(vao);pass(stone,z,eye)
- gl.drawArrays(gl.TRIANGLES,0,solid)
+ gl.bindVertexArray(vao);const su=pass(stone,z,eye)
+ for(const [i,art] of [wideArt,fineArt].entries()){gl.activeTexture(gl.TEXTURE1+i);gl.bindTexture(gl.TEXTURE_2D,art);gl.uniform1i(i?su.fineArt:su.wideArt,i+1)}
+ gl.activeTexture(gl.TEXTURE0)
+ gl.drawElements(gl.TRIANGLES,solid,gl.UNSIGNED_INT,0)
  gl.colorMask(false,false,false,false)
- gl.drawArrays(gl.TRIANGLES,solid,count-solid)
+ gl.drawElements(gl.TRIANGLES,count-solid,gl.UNSIGNED_INT,solid*4)
  gl.colorMask(true,true,true,true)
  gl.depthFunc(gl.EQUAL)
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
- gl.drawArrays(gl.TRIANGLES,solid,count-solid)
+ gl.drawElements(gl.TRIANGLES,count-solid,gl.UNSIGNED_INT,solid*4)
  gl.disable(gl.BLEND);gl.depthFunc(gl.LESS)
  gl.bindVertexArray(null)
  c.drawImage(schoolLayer,origin,0,viewW,H)
@@ -1976,12 +2175,42 @@ function makeHabitat(zone,dive,aspect,span){
  let state=(zone+1)*35779+(dive+1)*3389
  const rand=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
  const r=(lo,hi)=>lo+(hi-lo)*rand(),pick=a=>a[Math.floor(rand()*a.length)]
- let data=new Float32Array(131072),cursor=0
- function vertex(v){
- if(cursor+8>data.length){const next=new Float32Array(data.length*2);next.set(data);data=next}
- for(let k=0;k<8;k++)data[cursor++]=v[k]
+ let data=new Float32Array(1<<20),small=new Int8Array(data.buffer),dyes=new Uint8ClampedArray(data.buffer),cursor=0
+ let links=new Uint32Array(1<<19),joined=0
+ const link=i=>{if(joined===links.length){const next=new Uint32Array(joined*2);next.set(links);links=next}links[joined++]=i}
+ // What the next pieces are made of.
+ const ROCK=0,CORAL=1,LEAF=2,WOOD=3,MARBLE=4,ICE=5,BASALT=6,METAL=7,LAVA=8,SHADE=9,GOLD=10
+ let stuff=ROCK
+ function vertex(v,n){
+ if(cursor+7>data.length){const next=new Float32Array(data.length*2);next.set(data);data=next;small=new Int8Array(data.buffer);dyes=new Uint8ClampedArray(data.buffer)}
+ // Place, colour at half strength, bend and glow, then direction with the material.
+ const o=cursor*4,own=v.length>8
+ if(own&&v.spot!==undefined&&v.of===stuff){link(v.spot);return}
+ data[cursor]=v[0];data[cursor+1]=v[1];data[cursor+2]=v[2];data[cursor+4]=v[6];data[cursor+5]=v[7]
+ for(let k=0;k<3;k++){dyes[o+12+k]=v[3+k]*127.5;small[o+24+k]=(own?v[8+k]:n[k])*127}
+ small[o+27]=stuff
+ if(own){v.spot=cursor/7;v.of=stuff}
+ link(cursor/7);cursor+=7
  }
- function tri(a,b,c){vertex(a);vertex(b);vertex(c)}
+ function tri(a,b,c){
+ let n=null
+ if(a.length<9||b.length<9||c.length<9){
+ const e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[c[0]-a[0],c[1]-a[1],c[2]-a[2]]
+ n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]]
+ const l=Math.hypot(...n)||1;n=n.map(v=>v/l)
+ }
+ vertex(a,n);vertex(b,n);vertex(c,n)
+ }
+ // A sheet of rows shares smooth directions between neighbouring corners.
+ function weave(rows,closed=false,flat=false){
+ const m=rows[0].length,last=rows.length-1
+ if(!flat)rows.forEach((row,j)=>{for(let i=0;i<m;i++){
+ const a=row[closed?(i+m-1)%m:Math.max(0,i-1)],b=row[closed?(i+1)%m:Math.min(m-1,i+1)],p=rows[Math.max(0,j-1)][i],q=rows[Math.min(last,j+1)][i]
+ const e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],l=Math.hypot(...n)
+ row[i].push(...(l>1e-9?n.map(v=>v/l):[0,1,0]))
+ }})
+ for(let j=1;j<=last;j++)for(let i=closed?0:1;i<m;i++){const h=closed?(i+1)%m:i-1;quad(rows[j-1][i],rows[j-1][h],rows[j][h],rows[j][i])}
+ }
  function quad(a,b,c,d){tri(a,b,c);tri(a,c,d)}
  const sources=[]
  const palette=new Map()
@@ -1995,19 +2224,18 @@ function makeHabitat(zone,dive,aspect,span){
  let detail=1
  function lathe(x,y,z,c,rings,n=9,rough=0,flute=0){
  n=Math.max(5,Math.round(n*detail))
- const a0=r(0,.35)
- let prior=null
+ const a0=r(0,.35),rows=[]
  for(let [h,w,value=1,lean=0,glow=0,deep=.85,sway=0] of rings){
  let row=[]
  for(let i=0;i<n;i++){
  let theta=i*2*pi/n+a0,rr=w*(1+rough*r(-1,1)-(i%2)*flute)
  row.push(point(x+lean+rr*cos(theta),y+h+w*rough*r(-.34,.34),z+rr*deep*sin(theta),c,value*(1+rough*r(-.34,.34)),sway,glow))
  }
- if(prior)for(let i=0;i<n;i++){let j=(i+1)%n;quad(prior[i],prior[j],row[j],row[i])}
- prior=row
+ rows.push(row)
  }
+ weave(rows,true,stuff===ICE)
  }
- function stem(a,b,base,end,tint,luma=1,glow=0,n=6,sway=0){
+ function stem(a,b,base,end,tint,luma=1,glow=0,n=6,sway=0,root=sway*.4){
  n=Math.max(3,Math.round(n*detail))
  let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2]
  const d=Math.hypot(dx,dy,dz)||1
@@ -2017,17 +2245,48 @@ function makeHabitat(zone,dive,aspect,span){
  let A,B
  for(let j=0;j<=n;j++){
  let ang=(j+.5)*pi*2/n,u=cos(ang),v=sin(ang),x=ax*u+bx*v,y=ay*u+by*v,z=bz*v
- let p=point(a[0]+x*base,a[1]+y*base,a[2]+z*base,tint,luma*.83,sway*.4,glow*.42)
+ let p=point(a[0]+x*base,a[1]+y*base,a[2]+z*base,tint,luma*.83,root,glow*.42)
  let q=point(b[0]+x*end,b[1]+y*end,b[2]+z*end,tint,luma,sway,glow)
+ p.push(x,y,z);q.push(x,y,z)
  if(j)quad(A,B,q,p)
  A=p;B=q
  }
  }
  const rockPal=[['#41666c','#508385','#405763'],['#355850','#365457','#556759'],['#566d77','#677c89','#446674'],['#332e60','#1e3268','#45295a'],['#394c4c','#315052','#435556'],['#7093b1','#508198','#7d9eb7'],['#402432','#282234','#472a30'],['#554558','#67596a','#506c65']][zone]
- function rock(x,y,z,w,h,tint=pick(rockPal)){
- lathe(x,y,z,tint,[[0,w*.84,.51],[h*.52,w,.9],[h*.86,w*.69,1.27],[h,w*.22,1.13],[h*.96,0,1.14]],10,.24)
+ // Value noise in space, for boulders with ledges and hollows.
+ const lump=(x,y,z)=>{
+ const at=(i,j,k)=>{let n=Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(k,1440662683);n=Math.imul(n^n>>>13,1274126177);return ((n^n>>>16)>>>0)/4294967296}
+ const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),e=v=>v*v*(3-2*v),f=e(x-i),g=e(y-j),h=e(z-k)
+ const row=(j,k)=>at(i,j,k)*(1-f)+at(i+1,j,k)*f,side=k=>row(j,k)*(1-g)+row(j+1,k)*g
+ return side(k)*(1-h)+side(k+1)*h
  }
+ function boulder(x,y,z,w,h,tint,round=.85,n=22,m=11){
+ const seed=rand()*90,rows=[]
+ if(z>2.2&&w<.6&&h>.3){n=15;m=8}
+ n=Math.max(12,Math.round(n*Math.min(1,.55+w*1.6)))
+ for(let j=0;j<=m;j++){
+ const f=j/m,ring=[],belly=f<.12?.93+f*.6:Math.pow(Math.max(0,1-((f-.12)/.88)**2.6),.5)
+ for(let i=0;i<n;i++){
+ const a=i*2*pi/n,dx=cos(a),dz=sin(a),q=[dx*belly*1.5+seed,f*1.9*Math.min(2.2,h/w)+seed*.7,dz*belly*1.5]
+ const big=lump(q[0],q[1],q[2])-.5,mid=lump(q[0]*2.3,q[1]*2.7,q[2]*2.3)-.5,small=lump(q[0]*5.1,q[1]*6.3,q[2]*5.1)-.5
+ // Ledges where softer layers have worn away.
+ const ledge=.07*Math.sign(Math.sin(f*13+seed+big*4))*Math.abs(Math.sin(f*13+seed+big*4))**.4
+ const swell=belly*(1+.66*big+.34*mid+.13*small+ledge*(f<.9?1:0))
+ ring.push(point(x+w*dx*swell,y+h*(f+(.30*big+.16*mid)*f),z+w*round*dz*swell,tint,.52+.78*f+.25*mid))
+ }
+ rows.push(ring)
+ }
+ weave(rows,true)
+ }
+ function rock(x,y,z,w,h,tint=pick(rockPal)){
+ const was=stuff;stuff=zone===6?BASALT:zone===5?ROCK:ROCK
+ boulder(x,y,z,w,h,tint);stuff=was
+ }
+ // A soft shadow where something rests on the sand.
+ const shades=[]
+ function shade(x,y,z,w,deep=.42){shades.push([x-w*.18,y,z-w*.1,w*1.75,deep])}
  function branching(x,y,z,h,c,fan=false){
+ stuff=CORAL
  function branch(a,angle,length,depth,breadth){
  let b=[a[0]+sin(angle)*length,a[1]+cos(angle)*length,a[2]+r(-.38,.38)*length]
  const glow=(zone===3?1.05:.39)
@@ -2040,6 +2299,7 @@ function makeHabitat(zone,dive,aspect,span){
  for(let i=-1;i<=1;i++)branch([x,y,z],i*.69+r(-.18,.18),h*.41,(fan?4:3)-(detail<1),h*(fan?.073:.082))
  }
  function sponge(x,y,z,h,c){
+ stuff=CORAL
  for(let i=0;i<6;i++){
  const a=x+r(-.38,.38)*h,b=z+r(-.17,.17)*h,l=h*r(.44,1),w=l*r(.128,.21),lean=(a-x)*.67
  sources.push([a+lean,y+l,b])
@@ -2047,57 +2307,65 @@ function makeHabitat(zone,dive,aspect,span){
  }
  }
  function plates(x,y,z,h,c){
+ stuff=CORAL
  for(let j=0;j<7;j++){
  let a=j*2.39,l=h*(.12+j*.111),w=h*r(.28,.47)
  lathe(x+.68*w*cos(a),y+l,z+.51*w*sin(a),c,[[-l*.86,0,.31],[0,w,.87],[w*.1,w*.97,1.5,0,.22],[w*.14,w*.84,1.16],[0,0,.68]],19,.117)
  }
  }
  function grass(x,y,z,h,n,kelp=false){
+ stuff=LEAF
  for(let k=0;k<n;k++){
  const angle=r(-1.3,1.3),c=pick(zone===3?['#6ecbe8','#2f87db','#a460ed']:kelp?['#617d1a','#859d24','#b69920','#3d872f']:['#63a05d','#489358','#87ae42','#348d68'])
  const l=h*r(.38,1),w=l*r(.029,.063),u=x+r(-.34,.34)*h,deep=z+r(-.032,.032)
- let prev
+ const blade=[]
  for(let j=0;j<=10;j++){
  const f=j/10,wind=f*f*l*.27,dx=u+l*(sin(angle)*.49*f+sin(7*f+angle)*.067*f),b=y+l*f,d=deep+.043*sin(angle+4*f)
  const width=w*(.12+sin(pi*f)**.59),turn=cos(f*4+angle)
  let m=point(dx,b,d-width*.36,c,.48+f*.79,wind,zone===3?f*f*.85:0)
  let row=[point(dx-width*turn,b,d+width*sin(f*4+angle),c,.36+f*.7,wind),m,point(dx+width*turn,b,d-width*sin(f*4+angle),c,.67+f*.8,wind)]
- if(prev)for(let i=0;i<2;i++)quad(prev[i],prev[i+1],row[i+1],row[i])
- prev=row
+ blade.push(row)
  }
+ weave(blade)
  }
  }
  function kelpForest(x,y,z,h,count=3){
+ stuff=LEAF
  if(count>1)sources.push([x,y+h*.21,z])
  for(let i=0;i<count;i++){
- let base=x+r(-.16,.16)*h,top=h*r(.65,1.23),ag=r(0,6),col=pick(['#b59528','#a6b22b','#5b973b','#41856b'])
- let prev,pp
- for(let j=0;j<=18;j++){
- let f=j/18,sway=f*f*.126*top
- let a=base+sin(f*6+ag)*top*.081,b=y+top*f,p=[a,b,z]
- if(prev)stem(prev,p,.006*top,.005*top,'#809639',.95,.05,5,sway)
- prev=p
+ let base=x+(count>1?r(-.16,.16)*h:0),top=h*r(.65,1.23),ag=r(0,6),col=pick(['#b59528','#a6b22b','#5b973b','#41856b'])
+ let prev
+ let sway0=0
+ for(let j=0;j<=26;j++){
+ let f=j/26,sway=f*f*.126*top
+ let a=base+(sin(f*6+ag)-sin(ag)*(1-f))*top*.06,b=y+top*f,p=[a,b,z]
+ if(prev)stem(prev,p,.0052*top*(1.2-f*.6),.0050*top*(1.2-f*.6),'#7d8a3a',.95,.03,5,sway,sway0)
+ prev=p;sway0=sway
  if(j<3)continue
- let dir=j%2?1:-1,l=top*r(.09,.21)*(1.33-f*.7)*(count>1?1:.62)
- pp=null
- for(let m=0;m<=7;m++){
- let u=m/7,dx=a+dir*l*u,dy=b+l*(u*.47+sin(u*5+ag)*u*.2),dz=z+sin(u*3+j)*l*.43
- let w=sin(u*pi)*l*.15
- let q=[-1,0,1].map(s=>point(dx,dy+w*s,dz+(s===0?-.47*w:0),col,.78+(s+1)*.19+u*.14,sway+u*l*.39,.07*u))
- if(pp)for(let k=0;k<2;k++)quad(pp[k],pp[k+1],q[k+1],q[k])
- pp=q
+ let dir=j%2?1:-1,l=top*r(.11,.24)*(1.33-f*.7)*(count>1?1:.72),droop=r(-.25,.35),twist=r(0,6)
+ const float1=[a+dir*l*.07,b+l*.035,z]
+ stem([a,b,z],float1,l*.012,l*.03,'#93983a',1,.04,4,sway+l*.03,sway)
+ const leaf=[]
+ for(let m=0;m<=9;m++){
+ let u=(m/9)**1.15,dx=float1[0]+dir*l*u*.95,dy=float1[1]+l*(u*.44+sin(u*3.4+ag)*u*.16-droop*u*u),dz=z+sin(u*3+j)*l*.40
+ // Ruffled edges, widest near the base.
+ let w=Math.sin(Math.min(1,u*2.6)*pi/2)*Math.pow(1-u,.62)*l*.082+.0004,ruffle=l*.028*Math.sin(u*13+twist)
+ leaf.push([-1,0,1].map(s=>point(dx,dy+w*s*1.75,dz+Math.abs(s)*w*.62+(Math.abs(s)>.9?ruffle*Math.sign(s)*Math.min(1,u*4):0),col,(.62+.30*u)*(s?1:.82)+(s+1)*.07,sway+l*.03+u*l*.34,.05*u)))
  }
+ weave(leaf)
  }
  z+=.088
  }
  }
  function pillar(x,y,z,h,w,n=24){
+ stuff=MARBLE
  if(n===24)sources.push([x,y+h,z])
  const stone=pick(['#8da9ad','#adbdb5','#99b1bc'])
  lathe(x,y,z,stone,[[0,1.52*w,.55],[.065*h,1.5*w,.96],[.09*h,w,1.19],[.89*h,w*.8,1.1],[.91*h,w,.96],[.95*h,w*1.28,1.32],[h,w*1.3,1.27],[h,0,.75]],n,.021,.15)
  if(n===24)for(let j=0;j<3;j++)grass(x+r(-w,w),y+h,z,r(.033,.07),3)
  }
  function ruins(x,y,z,h){
+ stuff=MARBLE
  let w=h*.094
  for(let side of [-1,1])pillar(x+side*h*.36,y,z,h,w)
  for(let i=0;i<17;i++){
@@ -2112,9 +2380,15 @@ function makeHabitat(zone,dive,aspect,span){
  }
  }
  function spike(x,y,z,h,hot=false){
+ stuff=hot?BASALT:zone===3?ROCK:ICE
  const w=Math.abs(h)*r(.096,.26),lean=w*r(-.88,.88)
  const col=pick(hot?['#552537','#422539','#2b1d32']:['#afebf5','#7fd9f6','#8cbed7'])
- lathe(x,y,z,col,[[0,w*1.6,.6],[h*.65,w,1,lean*.55],[h,w*(hot?.73:.012),1.36,lean,hot?.04:.35],[h,w*(hot?.59:0),1.23,lean,hot?.6:.19],[h,0,.61,lean]],hot?7:5,.14)
+ if(!hot&&zone===5&&h>0){
+ const seed=rand()*40,n=7,rows=[]
+ for(let j=0;j<=6;j++){const f=j/6,ring=[];for(let i=0;i<n;i++){const a=i*2*pi/n+seed,q=w*(1.55-1.05*f**1.3)*(.72+.62*lump(cos(a)*1.3+seed,f*2.1+seed,sin(a)*1.3)),cut=.80+.42*lump(cos(a)*1.1+seed,seed,sin(a)*1.1);ring.push(point(x+lean*f+cos(a)*q,y+h*f*(j===6?cut*.92:cut),z+sin(a)*q*.85,col,.6+f*.7,0,.05+.10*f))}rows.push(ring)}
+ const cap=rows[6].map(p=>point(x+lean+(p[0]-x-lean)*.1,p[1]*.35+(y+h*.96)*.65,z+(p[2]-z)*.1,col,1.35,0,.16));rows.push(cap)
+ weave(rows,true,true)
+ }else lathe(x,y,z,col,[[0,w*1.6,.6],[h*.65,w,1,lean*.55],[h,w*(hot?.73:.012),1.36,lean,hot?.04:.35],[h,w*(hot?.59:0),1.23,lean,hot?.6:.19],[h,0,.61,lean]],hot?7:5,.14)
  if(hot||zone===5)sources.push([x+lean,y+h,z])
  if(hot)lathe(x+lean,y+h*1.005,z,'#ff6626',[[0,w*.51,1.1,0,1.15],[.002,0,1.3,0,1.7]],8)
  }
@@ -2125,17 +2399,25 @@ function makeHabitat(zone,dive,aspect,span){
  for(const i of [-1,1])quad(v(i,0,-1),v(i,0,1),v(i,1,1),v(i,1,-1))
  }
  function anemone(x,y,z,h,c){
- lathe(x,y-h*.1,z,'#a0604f',[[0,h*.3,.6],[h*.34,h*.24,.9],[h*.42,h*.34,1.1],[h*.4,0,.7]],11,.05)
- for(let i=0;i<24;i++){
- const a=i*2.4,f=Math.sqrt(i/24),l=h*r(.5,.72)*(1.15-f*.42),u=x+cos(a)*h*.3*f,d=z+sin(a)*h*.24*f
- const mid=[u+cos(a)*l*.24*f,y+h*.27+l*.55,d+sin(a)*l*.2*f],end=[u+cos(a)*l*.62*f,y+h*.27+l,d+sin(a)*l*.3*f]
- stem([u,y+h*.27,d],mid,h*.034,h*.03,c,.86,.06,4,l*.09)
- stem(mid,end,h*.03,h*.026,c,1.25,.22,4,l*.24)
- stem(end,[end[0],end[1]+h*.035,end[2]],h*.04,h*.004,'#fff0d9',1.2,.3,4,l*.25)
+ shade(x,y-h*.10,z+h*.05,h*1.05)
+ rock(x+r(-.02,.02),y-h*.10,z+h*.05,h*r(.52,.66),h*r(.30,.42))
+ stuff=CORAL
+ lathe(x,y+h*.08,z,'#b9705c',[[0,h*.30,.5],[h*.10,h*.25,.8],[h*.20,h*.29,1.05],[h*.24,h*.36,1.2],[h*.21,h*.22,.7],[h*.20,0,.5]],18,.05)
+ const lean=r(-.5,.5)
+ for(let i=0;i<34;i++){
+ const a=i*2.4,f=Math.sqrt((i+.5)/34),l=h*r(.42,.74)*(1.1-f*.34),u=x+cos(a)*h*.32*f,d=z+sin(a)*h*.26*f,curl=r(-.35,.35)
+ let last=[u,y+h*.28,d],swing=0
+ for(let j=1;j<=4;j++){
+ const q=j/4,out=(f*.62+.12*q)*l*q,next=[u+cos(a+curl*q)*out+lean*l*.22*q*q,y+h*.28+l*q*(1-.22*f*q),d+sin(a+curl*q)*out*.6],w=h*(.032-.013*q)
+ stem(last,next,h*(.032-.013*(j-1)/4),w,c,.62+.62*q,.03+.12*q,5,l*.26*q*q,swing);swing=l*.26*q*q
+ if(j===4){const tip=[next[0],next[1],next[2]];lathe(tip[0],tip[1]-h*.014,tip[2],'#ffe9d6',[[0,h*.012,1,0,.1,1,swing],[h*.018,h*.029,1.15,0,.16,1,swing],[h*.040,0,1.3,0,.2,1,swing]],5)}
+ last=next
+ }
  }
  }
  // A temple front with its right corner fallen in.
  function temple(x,y,z,h){
+ stuff=MARBLE
  const w=h*.98,stone=['#93adb5','#a9bdbd','#86a3af']
  for(let i=0;i<4;i++)box(x,y+i*h*.045,z-.0,w*(1.24-i*.07),h*.045,h*(.34-i*.03),stone[i%3],1.05)
  const base=y+h*.18,tall=h*.62
@@ -2160,6 +2442,7 @@ function makeHabitat(zone,dive,aspect,span){
  }
  // The swimmer is inside the broken hull. Ribs lead away on both sides.
  function hull(){
+ stuff=WOOD
  const half=extent*1.12+travel*.62,planks=['#71492f','#8f6238','#644027','#7c5534']
  const depth=i=>1.5+i*.5+i*i*.035
  const at=(side,v,z)=>[side*half*(.70+.36*sin(pi*Math.min(1,v*.82+.08))),-.58+1.24*v,z]
@@ -2182,6 +2465,7 @@ function makeHabitat(zone,dive,aspect,span){
  quad(p(v,a,.62),p(v,b,.62),p(q,b,1.05),p(q,a,1.05))
  }
  // Brass portholes keep a little of the lamplight.
+ stuff=METAL
  for(const i of [0,2]){
  const [x,y]=at(side,.62,0),z=(depth(i)+depth(i+1))/2
  let last
@@ -2196,6 +2480,7 @@ function makeHabitat(zone,dive,aspect,span){
  }
  }
  }
+ stuff=WOOD
  for(const i of [0,1,3,4]){
  const z=depth(i),[a,y]=at(-1,1,z),[b]=at(1,1,z)
  const stop=i===1?a+(b-a)*.3:b
@@ -2204,34 +2489,48 @@ function makeHabitat(zone,dive,aspect,span){
  }
  // The captain's chest, spilled over the boards.
  const x=extent*.68,z=1.72,y=-.55
- lathe(x-.02,y,z-.1,'#b9781f',[[0,.2,.5],[.03,.15,.72],[.055,.08,.9],[.065,0,1]],19,.16)
+ stuff=METAL;shade(x,y+.004,z,.36)
+ stuff=GOLD
+ lathe(x-.02,y-.02,z-.1,'#e0a13a',[[0,.2,.5],[.03,.15,.72],[.055,.08,.9],[.065,0,1]],19,.16)
+ stuff=METAL
  for(let i=0;i<70;i++){
  const a=r(0,6.3),d=r(.0,.27),u=x+cos(a)*d,w=z-.12+sin(a)*d*.45
  lathe(u,y+Math.max(.002,.064-d*.29)+r(0,.012),w,pick(['#ffcf4a','#e79a28','#ffe58a']),[[0,.014,.6,0,.1],[.007,.014,1.2,0,.25],[.007,0,1.25,0,.3]],7)
  }
- box(x+.04,y,z+.09,.15,.12,.085,'#8a522c',1.1)
+ stuff=WOOD;box(x+.04,y,z+.09,.15,.12,.085,'#8a522c',1.1);stuff=METAL
  for(const j of [-1,0,1])box(x+.04+j*.115,y,z+.088,.012,.125,.09,'#e0a94a',1.25)
+ stuff=WOOD
+ // The arched lid, thrown open on its hinge.
  let row
- for(let j=0;j<=8;j++){
- const a=j/8*2.3-.1,next=[-1,1].map(i=>point(x+.04+i*.15,y+.13+sin(a)*.085,z+.17+cos(a)*.085,j%4?'#8a522c':'#e0a94a',1.15))
- if(row)quad(row[0],row[1],next[1],next[0])
- row=next
+ const lid=[]
+ for(let j=0;j<=10;j++){
+ const a=j/10*pi,u=.088*(1-cos(a)),v=.075*sin(a),tilt=1.15
+ const next=[-1,1].map(i=>point(x+.04+i*.152,y+.12+u*sin(tilt)+v*cos(tilt),z+.176-u*cos(tilt)+v*sin(tilt),j%5?'#8a522c':'#d79b45',1.1))
+ if(row){quad(row[0],row[1],next[1],next[0]);for(const i of [0,1])tri(lid[0][i],row[i],next[i])}
+ lid.push(next);row=next
  }
  }
  function volcano(x,y,z,h){
  const shape=[[0,1.05],[.22,.74],[.45,.5],[.7,.31],[.9,.205],[1,.17]]
  const wide=f=>{const i=Math.max(1,shape.findIndex(v=>v[0]>=f)),[a,p]=shape[i-1],[b,q]=shape[i];return p+(q-p)*(f-a)/(b-a)}
- lathe(x,y,z,'#8a4350',[...shape.map(([f,w])=>[h*f,h*w,.5+f*1.1,0,.10+.26*f**2]),[h*.985,h*.13,1.3,0,.6],[h*.9,h*.05,1.2,0,1]],30,.045,.05)
- lathe(x,y+h*.965,z,'#ff8b2c',[[0,h*.186,1,0,.7],[h*.022,h*.19,1.2,0,1.5],[h*.05,h*.166,1.3,0,1.9]],22,.05)
+ stuff=BASALT
+ const seed=rand()*50,gully=(a,f)=>1+(1-f)*(.10*Math.sin(a*5+seed+f*2)+.05*Math.sin(a*11-seed+f*5))+.30*(lump(cos(a)*2.2+seed,f*3.4,sin(a)*2.2)-.5)*(1.1-f*.6)+.13*(lump(cos(a)*6+seed,f*11,sin(a)*6)-.5)
+ const cone=[]
+ for(let j=0;j<=26;j++){const f=j/26,ring=[];for(let q=0;q<72;q++){const a=q*pi/36,w=h*wide(f)*gully(a,f);ring.push(point(x+cos(a)*w,y+h*f*(1+.03*Math.sin(a*3+seed)*f),z+sin(a)*w*.85,'#6d4a4c',.46+f*.62,0,.03+.20*f**5))}cone.push(ring)}
+ const lip=q=>cone[26].map(p=>point(x+(p[0]-x)*q,y+h*(1-(1-q)*.35),z+(p[2]-z)*q,'#ff8a34',.7,0,.35+(1-q)*2.4))
+ cone.push(lip(.86),lip(.6),lip(.2))
+ weave(cone,true)
+ for(let i=0;i<9;i++){const a=-pi/2+r(-1.5,1.5),f=r(.0,.12),w=h*wide(f)*1.02;boulder(x+cos(a)*w,y-.01,z+sin(a)*w*.85,h*r(.05,.11),h*r(.05,.12),'#5b4145')}
+ stuff=LAVA
  lathe(x,y+h*.94,z,'#ff7a26',[[0,h*.14,1.2,0,1.6],[h*.02,0,1.5,0,2.2]],16)
  // Lava follows the slope down towards the player.
  for(const [turn,reach] of [[-.62,.8],[.06,1],[.7,.62]]){
  let last
  for(let j=0;j<=26;j++){
- const f=j/26*reach,w=h*(wide(1-f)*1.05+.012),a=-pi/2+turn+.16*sin(f*9+turn*5)
- const thick=h*(.016+.042*f)/w*(j===26?.2:1)
- const row=[-1,0,1].map(k=>point(x+cos(a+k*thick)*w,y+h*(1-f)+.012,z+sin(a+k*thick)*w*.85-.02,k?'#e2450f':'#ffb63d',1,0,k?.8:1.7-f*.5))
- if(last)for(let k=0;k<2;k++)quad(last[k],last[k+1],row[k+1],row[k])
+ const f=j/26*reach,a=-pi/2+turn+.16*sin(f*9+turn*5)+.05*sin(f*23+turn*9),w=h*(wide(1-f)*gully(a,1-f)*1.012+.006)
+ const thick=h*(.016+.040*f)*(1+.35*sin(f*31+turn*7))/w*(j===26?.2:1)
+ const row=[-1,-.5,0,.5,1].map(k=>point(x+cos(a+k*thick)*w*(1+.02*(1-k*k)),y+h*(1-f)+.004+.012*(1-k*k),z+sin(a+k*thick)*w*.85-.006-.014*(1-k*k),'#ffb63d',1,0,1.05-.85*Math.abs(k)))
+ if(last)for(let k=0;k<4;k++)quad(last[k],last[k+1],row[k+1],row[k])
  last=row
  }
  }
@@ -2241,23 +2540,28 @@ function makeHabitat(zone,dive,aspect,span){
  // Narrow screens get fewer pieces, so the open water stays open.
  const some=(few,many)=>Math.round(few+(many-few)*Math.min(1,Math.max(0,(wide-.35)/.6)))
  detail=zone===0||zone===7?.58:1
+ const stalks=wide<.7?1:3
  if(zone===0){
  // An anemone garden on the open sand.
  const tints=['#ff7f9f','#f08be8','#ffa35c','#d7e27c','#ff8378']
  for(let i=0,n=some(6,11);i<n;i++){
  const z=1.42+(i*.37%1)*1.05,x=(i/(n-1)-.5)*2*wide*z*.8+r(-.08,.08)
  anemone(x,low,z,r(.15,.27),tints[i%5])
- if(i%3===0)plates(x+.27,low,z+.13,.2,'#d9b28d')
+ if(i%3===0){shade(x+.27,low-.05,z+.14,.23);rock(x+.27,low-.05,z+.14,.12,.10);plates(x+.27,low+.02,z+.13,.2,'#c99a78')}
  }
  }
  if(zone===1)for(let i=0,n=some(1,5);i<n;i++){
  // Whole stalks from the sand to the light, right through the swimming water.
  const z=2.75+(i*.62%1)*1.1
- kelpForest(((i+.5)/n-.5)*2*wide*z*.9+r(-.1,.1),low-.03,z,1.25+z*.22,1)
+ const x=((i+.5)/n-.5)*2*wide*z*.9+r(-.1,.1)
+ shade(x,low-.16,z,.42);rock(x,low-.16,z,.24,.20)
+ kelpForest(x,low-.02,z,1.25+z*.22,1)
  }
  if(zone===2)temple(extent*.16,low+.05,3.05,1.02)
  if(zone===3)for(let i=0,n=some(4,9);i<n;i++){
  const z=1.8+(i*.41%1)*1.2,x=((i+.5)/n-.5)*2*wide*z*.86,c=['#6d6bff','#36c9ff','#c266ff'][i%3]
+ shade(x,low-.05,z+.05,.31);rock(x,low-.05,z+.05,.17,.12)
+ stuff=ICE
  for(let j=0;j<5;j++){
  const h=r(.08,.3)*(j?1:1.35),a=x+(j-2)*.055,lean=(j-2)*h*.2
  lathe(a,low,z+r(-.05,.05),c,[[0,h*.13,.4,0,.18],[h*.72,h*.15,.8,lean*.7,.62],[h,h*.01,1.3,lean,1.5]],6,.07)
@@ -2270,6 +2574,7 @@ function makeHabitat(zone,dive,aspect,span){
  const bright=['#ff7a5c','#ffbf4d','#f075b5','#a986f0','#5fd4bd','#ff9b85']
  for(let i=0,n=some(9,17);i<n;i++){
  const z=1.75+(i*.43%1)*1.2,x=((i+.5)/n-.5)*2*wide*z*.9,c=bright[i%6],h=r(.13,.26)
+ if(i%4){shade(x,low-h*.22,z+h*.1,h*1.15);rock(x,low-h*.22,z+h*.1,h*.62,h*.46)}
  if(i%4===0)anemone(x,low,z,h,c)
  else if(i%4===1)branching(x,low,z,h*1.15,c)
  else if(i%4===2)plates(x,low,z,h*1.05,c)
@@ -2293,7 +2598,7 @@ function makeHabitat(zone,dive,aspect,span){
  }
  for(const side of [-1,1]){
  let z=1.84,x=side*extent*.85*z
- if(zone===1)kelpForest(x,-.46*z,z,1.22)
+ if(zone===1)kelpForest(x+(stalks<2?side*.05*z:0),-.46*z,z,1.22,stalks)
  if(zone===2){if(side<0)ruins(x*.9,-.475*z,z,.725);else for(let j=0;j<3;j++)pillar(x-j*.16,-.475*z,z+j*.06,r(.41,.86),.047)}
  if(zone===3||zone===5)for(let i=0;i<10;i++)spike(x+side*i*.07-.34*side,.59*z,z+r(-.08,.16),-r(.21,.52)*(zone===3?.8:1))
  if(zone===6)for(let i=0;i<14;i++)spike(x+r(-.46,.46),-.53*z,z+r(-.18,.23),r(.27,.58),true)
@@ -2329,7 +2634,7 @@ function makeHabitat(zone,dive,aspect,span){
  grass(x-side*.204,top-.127,z-.026,.119,14)
  }
  plates(x+side*.078,top-.058,z-.04,.155,zone===3?'#30aafa':side<0?'#ec8141':'#be768a')
- }else if(zone===1)kelpForest(x,y,z,i===0?.52:.94)
+ }else if(zone===1){if(stalks>1||i<2)kelpForest(x+(stalks<2?side*.03:0),y,z,i===0?.40+stalks*.04:.70+stalks*.08,stalks)}
  else if(zone===2){if(i) pillar(x,y,z,r(.28,.64),.043);else grass(x,top-.04,z,.2,9)}
  else if(zone===4){grass(x,top-.04,z,.17,12);if(!i)sponge(x,top-.06,z,.113,'#da9a45')}
  else if(zone===5)for(let j=0;j<6;j++)spike(x+r(-.09,.09),y,z+r(-.05,.05),r(.14,.37))
@@ -2343,7 +2648,13 @@ function makeHabitat(zone,dive,aspect,span){
  if(zone===5||zone===6)continue
  grass(x,-.493,z,h*1.53,7)
  }
- const reefCount=cursor/8
+ const reefCount=joined
+ stuff=SHADE
+ for(const [x,y,z,w,deep] of shades)for(let i=0;i<20;i++){
+ const p=i=>[x+cos(i*pi/10)*w,y,z+sin(i*pi/10)*w*.62,0,0,0,0,0]
+ tri([x,y,z,0,0,0,deep/.42,0],p(i),p(i+1))
+ }
+ stuff=ROCK
  // Passing animals stay beyond the reef. Negative material IDs mark moving silhouettes.
  if([0,2,4,7].includes(zone)){
  // A manta with flexible wings, rolled lobes and a slender whip tail.
@@ -2389,7 +2700,7 @@ function makeHabitat(zone,dive,aspect,span){
  }
  return source
  })
- return {buffer:data.subarray(0,cursor),reefCount,sources:emitters}
+ return {buffer:data.subarray(0,cursor),links:links.subarray(0,joined),reefCount,sources:emitters}
 }
 
 function buildReef(){
@@ -2405,6 +2716,7 @@ function buildReef(){
  layout(location=0) in vec3 pos;
  layout(location=1) in vec2 uv;
  layout(location=2) in float halfJaw;
+ layout(location=3) in vec3 facing;
  uniform vec4 pose; // center, signed length, pitch
  uniform vec4 motion; // tail phase, yaw, inflated belly, jaw
  uniform vec3 scene;
@@ -2413,8 +2725,9 @@ function buildReef(){
  out vec2 tex;
  out vec3 world;
  out float bend;
- out float seam;out vec2 skinPoint;
- void main(){
+ out float seam;out vec2 skinPoint;out vec3 normal;
+ uniform float hinge;
+ vec3 swim(vec3 pos){
  vec3 p=pos;
  float s=1.-pos.x;
  float stroke=motion.x-s*gait.y;
@@ -2431,14 +2744,13 @@ function buildReef(){
  p.y+=finEdge*(.029*cos(motion.x*.76+side*.22)-.012);
  p.x+=.033*flex*finEdge;
  }
- float depth=p.z;skinPoint=pos.xy;
+ float depth=p.z;
  p.y*=1.+motion.z*.33;
  p.z*=1.+motion.z*.42;
  p.x+=.12*w*(sin(stroke)*sin(stroke))-depth*sin(arc);
  p.z+=.215*gait.x*w*sin(stroke)+lean.y*.17*s*s;
  p.y+=.023*w*cos(stroke)+.007*s*sin(stroke);
- float gape=motion.w*smoothstep(.82,1.,pos.x);
- seam=halfJaw;
+ float gape=motion.w*smoothstep(hinge,1.,pos.x);
  // The lower jaw rotates farther and retracts as it drops.
  p.y+=gape*(halfJaw>.0?.071:-.029);
  if(halfJaw>.0)p.x-=.039*gape*gape;
@@ -2451,18 +2763,27 @@ function buildReef(){
  float u=pose.w;
  p.xy=mat2(cos(u),sin(u),-sin(u),cos(u))*p.xy;
  p.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.xz;
+ return p;
+ }
+ void main(){
+ vec3 p=swim(pos);
+ // Turn the resting surface through the same swim stroke.
+ vec3 across=normalize(cross(facing,abs(facing.y)<.8?vec3(0,1,0):vec3(1,0,0))),along=cross(facing,across);
+ normal=cross(swim(pos+across*.004)-p,swim(pos+along*.004)-p);
+ seam=halfJaw;skinPoint=pos.xy;
  world=p;
  float perspective=1./(1.-.24*p.z);
  vec2 screen=pose.xy+p.xy*pose.z*perspective;
  gl_Position=vec4((screen/scene.xy*2.-1.)*vec2(1.,-1.),scene.z-p.z*.027,1.);
- tex=uv;bend=depth;
+ tex=uv;bend=pos.z;
  }`)
  shader(gl.FRAGMENT_SHADER,`#version 300 es
  precision highp float;
  in vec2 tex;
  in vec3 world;
  in float bend;
- in float seam;in vec2 skinPoint;
+ in float seam;in vec2 skinPoint;in vec3 normal;
+ uniform vec3 finColor;
  uniform sampler2D skinMap;
  uniform float clock;
  uniform float pixelsHigh;uniform vec3 skylight;
@@ -2473,13 +2794,13 @@ function buildReef(){
  out vec4 color;
  void scales(){
  vec4 albedo=texture(skinMap,tex);
- bool cloth=eyeSpot.z<0.;
- if(!cloth&&skinPoint.x>.81&&abs(seam)<1.5){
- float seal=smoothstep(.81,.94,skinPoint.x)*(1.-smoothstep(.0,.033,abs(bend)))*smoothstep(1.7,3.2,length((skinPoint-eyeSpot.xy)/eyeSpot.z));
- vec4 inward=texture(skinMap,tex-vec2(.008,0.));
- albedo=mix(albedo,inward,seal*smoothstep(.18,.8,inward.a));
- }
- if(!cloth&&abs(seam)<1.5){
+ bool cloth=eyeSpot.z<0.,paired=!cloth&&abs(seam)>1.5;
+ albedo.rgb/=max(albedo.a,.02);
+ vec3 n=normalize(normal);
+ n.z=abs(n.z);
+ vec3 light=normalize(vec3(-.31,-.85,.56));
+ float cover=1.;
+ if(!cloth&&!paired){
  vec2 e=(skinPoint-eyeSpot.xy)/eyeSpot.z;
  float reach=length(e);
  if(reach<2.4){
@@ -2487,64 +2808,88 @@ function buildReef(){
  vec2 q=e/grow;
  float near=1.-smoothstep(1.45,1.7,length(q));
  albedo=mix(albedo,texture(skinMap,tex+(q-e)*eyeSpot.z*eyeScale),near);
- // Lids take their colour from the skin just above the eye.
+ // Lids take their colour from the skin above and behind the eye.
  float upper=-1.32+2.5*mood.x+mood.w*q.x-.12*q.x*q.x,lower=1.32-1.5*mood.y+.34*q.x*q.x*mood.y;
- float shut=max(smoothstep(-.1,.06,upper-q.y),smoothstep(-.1,.06,q.y-lower));
- float inside=1.-smoothstep(1.1,1.24,length(q));
- vec3 lid=texture(skinMap,tex+(vec2(q.x*.35,-1.75)-e)*eyeSpot.z*eyeScale).rgb;
- float lash=max(1.-smoothstep(.0,.22,abs(upper-q.y)),1.-smoothstep(.0,.2,abs(q.y-lower)))*step(.05,mood.x+mood.y);
- lid=mix(lid*.9,vec3(.03,.05,.07),lash*.8);
- albedo.rgb=mix(albedo.rgb,lid,inside*max(shut,lash*.7*step(.05,mood.x+mood.y)));
+ float shut=max(smoothstep(-.12,.08,upper-q.y),smoothstep(-.12,.08,q.y-lower));
+ float inside=1.-smoothstep(1.02,1.26,length(q)),moved=smoothstep(.0,.12,mood.x+mood.y);
+ vec4 above=texture(skinMap,tex+(vec2(q.x*.35,-1.75)-e)*eyeSpot.z*eyeScale),beside=texture(skinMap,tex+(q*vec2(.8,.7)+vec2(-2.2,.1)-e)*eyeSpot.z*eyeScale);
+ vec3 lid=mix(above.rgb/max(above.a,.3),beside.rgb/max(beside.a,.3),.62)+.03;
+ // The lid is a fold of skin: rounded, with a shadow under its edge.
+ float gap=min(abs(upper-q.y),abs(q.y-lower));
+ lid*=.55+.60*(1.-smoothstep(0.,1.25,length(q-vec2(-.12,-.38))));
+ albedo.rgb*=1.-.45*inside*moved*(1.-smoothstep(0.,.5,gap));
+ albedo.rgb=mix(albedo.rgb,mix(lid,lid*.3,1.-smoothstep(0.,.13,gap)),inside*moved*shut);
  }
+ cover=smoothstep(.16,.66,albedo.a);
+ if(cover<.02)discard;
  }
- if(cloth&&tex.x>.824&&tex.x<.882){color=vec4(albedo.rgb,1.);return;}
- if(albedo.a<.31&&abs(seam)<1.5)discard;
- if(abs(seam)<.999){
- // A shaded oral cavity, a warm lower lip, and a narrow wet reflection.
- vec3 throat=mix(vec3(.066,.022,.032),vec3(.39,.092,.076),smoothstep(-.16,.94,seam));
- throat+=vec3(.52,.32,.25)*smoothstep(.71,.96,abs(seam));
- throat+=vec3(.07,.036,.028)*smoothstep(.29,.44,world.x);
- color=vec4(throat,1.);
+ if(cloth&&albedo.a<.2){color=vec4(vec3(1.,.93,.66)*(1.05+.12*n.z),1.);return;}
+ if(!cloth&&abs(seam)<.999){
+ // The inside of the mouth: dark, with a little warm light at the lower lip.
+ // It ends in a curve behind the lips, where the water shows through.
+ vec2 ahead=vec2(.008+.036*(1.-seam*seam),0.)*eyeScale;
+ float lip=smoothstep(.3,.8,texture(skinMap,tex+ahead).a)*smoothstep(1.,.985,skinPoint.x+ahead.x/eyeScale.x);
+ if(lip<.45)discard;
+ float low=smoothstep(.2,.96,seam);
+ color=vec4(mix(vec3(.075,.032,.036),vec3(.36,.15,.13),low*low*.8)*(.6+.4*smoothstep(.80,1.,skinPoint.x)),1.)*lip;
  return;
  }
- vec3 n=normalize(cross(dFdx(world),dFdy(world)));
- if(n.z<0.)n=-n;
- vec3 light=normalize(vec3(-.31,-.85,.56));
- float lambert=max(0.,dot(n,light));
- float gleam=pow(max(0.,dot(n,normalize(light+vec3(0,0,1)))),38.);
- float surface=smoothstep(.0,.97,gl_FragCoord.y/pixelsHigh);
- vec3 env=mix(vec3(.53,.71,.83),skylight,.17);
- float caustic=pow(.5+.5*sin(world.x*25.+world.y*16.+sin(world.y*28.+clock)+clock*1.6+gl_FragCoord.x*.009),7.);
- vec3 rgb=albedo.rgb*(env*.65+vec3(.18,.16,.13)+lambert*.56+caustic*.14);
- float rim=pow(1.-n.z,3.);
- float body=smoothstep(.0,.055,abs(bend));
- vec2 scaleUV=skinPoint*vec2(65.,94.);
- scaleUV.x+=mod(floor(scaleUV.y),2.)*.5;
- float scale=1.-smoothstep(.0,.075,abs(length(fract(scaleUV)-.5)-.43));
- float detail=cloth?0.:1.-smoothstep(.35,1.1,fwidth(scaleUV.x));
- float skin=body*(1.-smoothstep(.65,.84,skinPoint.x))*detail;
- rgb+=skylight*(.24*gleam+.22*rim+.09*lambert*scale*skin)*body;
- rgb+=vec3(.04,.06,.085)*max(n.y,0.)*body;
- if(abs(seam)>1.51){
- float dist=abs(seam)-2.;
- float ray=.5+.5*cos(skinPoint.y*570.+dist*16.);
- if(cloth){color=vec4(rgb*(.86+.2*sin(dist*9.+clock*3.)),1.);return;}
- float alpha=.95-.29*dist;
- rgb=rgb*(.62+ray*.15)+skylight*(.06+.16*dist*dist+.075*ray);
- color=vec4(rgb*alpha,alpha);return;
+ float body=cloth?1.:smoothstep(.0,.05,abs(bend));
+ // Body and fins share one direction where they meet, so no line shows between them.
+ if(!cloth&&!paired)n=normalize(mix(vec3(0.,.5*seam,.82),n,body));
+ if(paired){
+ // Side fin: bony rays joined by a thin clear skin.
+ float across=tex.x,out1=tex.y;
+ float ray=abs(fract(across*13.+.5)-.5)*2.,wide=fwidth(across*13.)*1.5;
+ float bone=1.-smoothstep(.08,.5+wide,ray),rim=.94+.05*cos(across*81.);
+ float alpha=(mix(.46,.68,bone)*mix(1.,.55,out1)+.25*(1.-smoothstep(0.,.25,out1)))*(1.-smoothstep(rim-.05,rim,out1))*smoothstep(0.,.05,across)*(1.-smoothstep(.95,1.,across));
+ float lit=.62+.45*max(0.,dot(n,light))+.12*bone;
+ color=vec4(mix(finColor,finColor*1.25+.06,out1)*lit*(.55+.5*skylight),1.)*alpha;return;
  }
- color=vec4(mix(rgb,vec3(.018,.28,.37),.088*(1.-surface)),1.);
+ // Scales and creases in the painting catch the light as fine relief.
+ float tone=dot(albedo.rgb,vec3(.3,.55,.15));
+ vec3 dx=dFdx(world),dy=dFdy(world);
+ vec3 rx=cross(dy,n),ry=cross(n,dx);
+ float area=dot(dx,rx);
+ vec3 slope=sign(area)*(clamp(dFdx(tone),-.12,.12)*rx+clamp(dFdy(tone),-.12,.12)*ry);
+ vec3 m=cloth?n:normalize(abs(area)*n-.006*slope*body);
+ float lambert=max(0.,dot(m,light)),wrap=max(0.,.5+.5*dot(m,light));
+ float gloss=cloth?albedo.a:.55;
+ vec3 half1=normalize(light+vec3(0,0,1));
+ float shine=max(0.,dot(m,half1));
+ float gleam=pow(shine,mix(12.,90.,gloss))*gloss+.22*pow(shine,14.)*gloss;
+ float surface=smoothstep(.0,.97,gl_FragCoord.y/pixelsHigh);
+ float caustic=pow(.5+.5*sin(world.x*25.+world.y*16.+sin(world.y*28.+clock)+clock*1.6+gl_FragCoord.x*.009),7.)*smoothstep(-.1,.6,-m.y);
+ vec3 rgb=albedo.rgb;
+ if(cloth&&gloss<.4){
+ // Woven threads and soft folds.
+ vec2 weave=skinPoint*vec2(760.,760.);
+ float thread=.5+.5*sin(weave.x+weave.y)*sin(weave.x-weave.y),fine=1.-smoothstep(.5,2.,fwidth(weave.x));
+ rgb*=1.-.16*thread*fine;rgb*=.90+.14*sin(skinPoint.y*46.+skinPoint.x*31.+bend*60.);
+ }
+ vec3 low1=vec3(.66,.74,.75),high=vec3(1.02,1.07,1.05);
+ vec3 fill=mix(low1,mix(high,skylight,.35),wrap*wrap);
+ rgb*=fill*.80+vec3(.34,.32,.28)*lambert+caustic*.13;
+ float rim=pow(1.-max(0.,m.z),3.);
+ rgb+=skylight*(.26*gleam+.10*rim*wrap)*body*mix(.55,1.35,smoothstep(.15,.8,tone));
+ // The underside sits in the blue shade of the water.
+ rgb=mix(rgb,rgb*vec3(.66,.84,.92),.34*body*smoothstep(-.05,.9,m.y));
+ if(cloth&&abs(seam)>1.51){float dist=abs(seam)-2.;rgb*=.84+.2*sin(dist*9.+clock*3.);}
+ color=vec4(mix(rgb,vec3(.018,.28,.37),.088*(1.-surface)),1.)*cover;
  }
  void main(){scales();color*=fade;}`)
  gl.linkProgram(prog)
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
  gl.useProgram(prog)
  let loc=name=>gl.getUniformLocation(prog,name)
- const pixelsHigh=loc('pixelsHigh'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale')
+ const pixelsHigh=loc('pixelsHigh'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor')
  let pose=loc('pose'),motion=loc('motion'),scene=loc('scene'),clock=loc('clock')
+ const upload=image=>{gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)}
+ const crisp=gl.getExtension('EXT_texture_filter_anisotropic')
  const sheetTexture=image=>{
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex)
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
+ upload(image)
+ if(crisp)gl.texParameteri(gl.TEXTURE_2D,crisp.TEXTURE_MAX_ANISOTROPY_EXT,4)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
@@ -2552,84 +2897,120 @@ function buildReef(){
  const textures=[skin,skin2,shoalAtlas].map(sheetTexture)
  let dressTexture=sheetTexture(shoalAtlas),dressKey=''
  let vertices=[],indices=[]
+ const finTints=[],shapes=[]
+ // Species whose painting has no side fin of its own.
+ const bare=[0,1,13,14,16,18]
  let parts=forms.map(([x,y,w,h,length,axis,radii,width],k)=>{
- const start=indices.length
- let N=52,A=18,stride=A+4
+ const start=indices.length,half=[[],[]]
+ const N=64,A=22,stride=A+4
  const face=document.createElement('canvas')
  face.width=w;face.height=h
  const mask=face.getContext('2d',{willReadFrequently:true})
  mask.drawImage(reefAtlas(k),x,y,w,h,0,0,w,h)
- const alpha=mask.getImageData(0,0,w,h).data
+ const paint=mask.getImageData(0,0,w,h).data
+ const alpha=(col,row)=>paint[4*(clamp(row,0,h-1)*w+clamp(col,0,w-1))+3]
  const edge=new Float32Array(h)
  for(let row=0;row<h;row++){
- for(let col=w-1;col>w*.67;col--)if(alpha[4*(row*w+col)+3]>136){edge[row]=col/w;break}
+ for(let col=w-1;col>w*.67;col--)if(alpha(col,row)>136){edge[row]=col/w;break}
  }
- face.width=face.height=1
+ // The back and belly follow the painted head exactly, so no paint is left hanging in front of it.
+ const spines=Array.from({length:N+1},(_,i)=>{
+ const u=i/N,j=Math.min(9,Math.floor(u*10)),radius=radii[j]+(radii[j+1]-radii[j])*(u*10-j)
+ const offset=(k===5?.033:k===4?.034:.012)*sin(u*pi)
+ const mid=axis-offset+(offset+lipHeight(k)*w/h)*clamp((u-.74)/.06,0,1)
+ let top=radius,low=radius
+ const f=clamp((u-([0,3,5,10,20,22,23].includes(k)?.72:.8))/.07,0,1)
+ if(f&&k!==9){
+ const col=Math.min(w-2,Math.round(u*w)),from=Math.round(mid*h)
+ let a=from,b=from
+ while(a>0&&alpha(col,a)>110)a--
+ while(b<h-1&&alpha(col,b)>110)b++
+ if(b-a>4){top=radius+(clamp(mid-a/h,radius*.5,radius*1.45+.03)-radius)*f;low=radius+(clamp(b/h-mid,radius*.5,radius*1.45+.03)-radius)*f}
+ }
+ return [mid,top,low,radius]
+ })
  for(let side of [1,-1]){
- let from=vertices.length/6
- for(let i=0;i<=N;i++){
- let u=i/N,j=Math.min(9,Math.floor(u*10)),radius=radii[j]+(radii[j+1]-radii[j])*(u*10-j)
- let offset=(k===5?.033:k===4?.034:.012)*sin(u*pi)
- let mid=axis-offset+(offset+lipHeight(k)*w/h)*clamp((u-.74)/.06,0,1)
- for(let q=-1;q<=A+2;q++){
- let lower=q>A/2,row=q-Number(lower)
- let a=pi*row/A,fin=row<0||row>A
- let v=fin?(row<0?0:1):mid-radius*cos(a)
- let depth=fin?0:side*width*1.1*sin(a)*Math.min(1,radius/(k===5?.215:.32))*Math.min(1,u*5,(1-u)*7)
+ let from=vertices.length/9
+ const grid=spines.map(([mid,top,low,radius],i)=>Array.from({length:A+1},(_,row)=>{
+ const u=i/N,a=pi*row/A,v=mid-(row<A/2?top:low)*cos(a)
+ let depth=side*width*1.1*sin(a)*Math.min(1,radius/(k===5?.215:.32))*Math.min(1,u*5,(1-u)*7)
  if(u>.75){
  const n=clamp(Math.round(v*h),1,h-2)
  const rim=Math.max(edge[n-1],edge[n],edge[n+1])
- const cap=clamp((rim-u-.011)*10,0,1)
+ const cap=clamp((rim-u-.004)*11,0,1)
  depth*=Math.sqrt(cap*(2-cap))
  }
- vertices.push(u,(v-axis)*h/w,depth,(x+u*w)/skin.width,(y+v*h)/skin.height,lower?1:-1)
+ return [u,(v-axis)*h/w,depth,v]
+ }))
+ const facing=(i,row)=>{
+ if(row===0||row===A)return [0,row?1:-1,0]
+ const a=grid[Math.max(0,i-1)][row],b=grid[Math.min(N,i+1)][row],p=grid[i][row-1],q=grid[i][row+1]
+ const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],e=[q[0]-p[0],q[1]-p[1],q[2]-p[2]]
+ const n=[d[1]*e[2]-d[2]*e[1],d[2]*e[0]-d[0]*e[2],d[0]*e[1]-d[1]*e[0]],l=Math.hypot(...n)*(n[2]*side<0?-1:1)||1
+ return n.map(v=>v/l)
+ }
+ for(let i=0;i<=N;i++)for(let q=-1;q<=A+2;q++){
+ const lower=q>A/2,row=q-Number(lower),fin=row<0||row>A
+ const p=fin?[i/N,((row<0?0:1)-axis)*h/w,0,row<0?0:1]:grid[i][row]
+ vertices.push(p[0],p[1],p[2],(x+i/N*w)/skin.width,(y+p[3]*h)/skin.height,lower?1:-1,...(fin?[0,0,side]:facing(i,row)))
  if(i&&q>=0){
  let b=from+i*stride+q+1
- indices.push(b-stride-1,b-stride,b,b-stride-1,b,b-1)
+ half[side<0?1:0].push(b-stride-1,b-stride,b,b-stride-1,b,b-1)
  }
  }
  }
+ // Fin colour comes from the painted fins above and below the body.
+ const sum=[0,0,0,0]
+ for(let col=Math.round(w*.25);col<w*.7;col+=3)for(let row=0;row<h;row+=3){
+ const [mid,top,low]=spines[Math.round(col/w*N)],v=row/h,q=(row*w+col)*4
+ if((v<mid-top*1.12||v>mid+low*1.12)&&paint[q+3]>150){for(let c=0;c<3;c++)sum[c]+=paint[q+c];sum[3]++}
  }
- // Each paired fin has its own articulated rays and a scalloped edge.
- const long=[3,5,12,15,20,22,23].includes(k)
- for(const side of [1,-1]){
- const root=vertices.length/6
- for(let j=0;j<=10;j++)for(let q=0;q<=7;q++){
- const a=j/10,f=q/7
- const span=(.76+.24*sin(a*pi))*(1+.045*cos(j*pi))*f
- const u=.705-span*(long?.20:.155)+.067*a*f
- const v=.014+.025*a+span*(.005+a*(long?.095:.071))
- const z=side*width*(.94+.36*span+.11*sin(pi*f))
- const tx=x+w*(.695-.115*f+.032*a),ty=y+h*axis+v*w*.6
- vertices.push(u,v,z,tx/skin.width,ty/skin.height,side*(2+f))
+ finTints.push(sum[3]?sum.slice(0,3).map(v=>v/sum[3]/255):[.8,.86,.88])
+ // A fanned side fin on its own bony rays.
+ if(bare.includes(k))for(const side of [1,-1]){
+ const root=vertices.length/9
+ for(let j=0;j<=14;j++)for(let q=0;q<=7;q++){
+ const a=j/14,f=q/7,turn=-.42+1.02*a,reach=.15*f*(.62+.38*sin(pi*(.2+a*.72)))
+ vertices.push(.70+.012*a*(1-f)-reach*cos(turn),.012+.022*a+reach*sin(turn),side*width*(.94+.30*f+.10*sin(pi*f)),a,f,side*(2+f),0,-.25,side*.968)
  if(q&&j){
  let b=root+j*8+q
- indices.push(b-9,b-8,b,b-9,b,b-1)
+ half[side<0?1:0].push(b-9,b-8,b,b-9,b,b-1)
  }
  }
  }
- return [start*4,indices.length-start]
+ // Both drawing orders, so the far half can always go first.
+ for(const q of [1,0,0,1])for(const i of half[q])indices.push(i)
+ shapes[k]=spines
+ return [start*4,(indices.length-start)/2]
  })
+ const jawHinge=k=>k===3||k===15?.84:k===5||k===23||k===10||k===20?.85:k===12?.87:.895
  // Keepsakes: small models that ride on a hero's body and bend with it.
  const colors=['#18b8b0','#8ff5e4','#e23b3b','#ffd23f','#fdf6ec','#e6a92e','#3b2618','#6d4426','#d8344a','#fff7ee','#ff6fae','#4fae4b','#16202c','#ff8a1f','#fff0a6','#c89a5c','#2f7bff']
- const swatches=document.createElement('canvas');swatches.width=68;swatches.height=4
- const dye=swatches.getContext('2d');colors.forEach((v,i)=>{dye.fillStyle=v;dye.fillRect(i*4,0,4,4)})
- const keepTexture=sheetTexture(swatches),keepsakes={}
+ // How shiny each one is: cloth and felt are dull, pearl and brass are bright. Zero glows.
+ const sheen=[.24,.24,.26,.9,.97,.95,.24,.3,.3,.3,.45,.42,.8,.6,.1,.36,.7]
+ const keepTexture=gl.createTexture(),keepsakes={},firstKeep=indices.length
+ gl.bindTexture(gl.TEXTURE_2D,keepTexture)
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,colors.length,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(colors.flatMap((v,i)=>[...rgb3(v).map(c=>c*255*sheen[i]),255*sheen[i]])))
+ for(const v of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,v,gl.NEAREST)
+ for(const v of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,v,gl.CLAMP_TO_EDGE)
  const model=(k,build)=>{
  const start=indices.length,[,,w,h,,axis,radii,width]=forms[k]
- const add=(p,color,side=-1)=>{vertices.push(p[0],p[1],p[2],(color+.5)/17,.5,side);return vertices.length/6-1}
+ const add=(p,color,side=-1)=>{vertices.push(p[0],p[1],p[2],(color+.5)/colors.length,.5,side,0,0,0);return vertices.length/9-1}
  // A point on the skin: along the body, around it (0 is the back), lifted off it.
  const skinAt=(u,a,lift=1)=>{
- const j=Math.min(9,Math.floor(u*10)),radius=radii[j]+(radii[j+1]-radii[j])*(u*10-j),off=(k===4?.034:.012)*sin(u*pi)
- const mid=axis-off+(off+lipHeight(k)*w/h)*clamp((u-.74)/.06,0,1)
- return [u,(mid-radius*cos(a)*lift-axis)*h/w,width*1.1*sin(a)*Math.min(1,radius/.32)*Math.min(1,u*5,(1-u)*7)*lift]
+ const spines=shapes[k],n=spines.length-1,i=Math.min(n-1,Math.floor(u*n)),[mid,top,low,radius]=spines[i].map((v,j)=>v+(spines[i+1][j]-v)*(u*n-i))
+ return [u,(mid-(cos(a)>0?top:low)*cos(a)*lift-axis)*h/w,width*1.1*sin(a)*Math.min(1,radius/.32)*Math.min(1,u*5,(1-u)*7)*lift]
  }
  const sheet=(rows,color,side)=>rows.reduce((last,row)=>{
  const next=row.map((p,i)=>add(p,Array.isArray(color)?color[i%color.length]:color,typeof side==='function'?side(p):side))
  if(last)for(let i=1;i<next.length;i++)indices.push(last[i-1],last[i],next[i],last[i-1],next[i],next[i-1])
  return next
  },null)
- const band=(from,to,lift,color,a=0,b=2*pi)=>sheet([0,.25,.5,.75,1].map(f=>Array.from({length:33},(_,i)=>skinAt(from+(to-from)*f,a+(b-a)*i/32,lift-.05+.07*sin(f*pi)))),color)
+ // Cloth wrapped round the body. Creases run along it, and the edges tuck in.
+ const band=(from,to,lift,color,a=0,b=2*pi,crease=0)=>sheet(Array.from({length:9},(_,j)=>j/8).map(f=>Array.from({length:49},(_,i)=>{
+ const v=a+(b-a)*i/48
+ return skinAt(from+(to-from)*f+crease*.35*sin(v*3+1),v,lift-.06+.08*sin(f*pi)**.45+crease*(.8*sin(f*9+v*2.2)+.5*sin(f*17-v*3)))
+ })),color)
  const turned=(at,lean,profile,color,squash=1,shape=()=>0)=>sheet(profile.map(([up,r])=>Array.from({length:21},(_,i)=>{
  const a=i*pi/10,x=cos(a)*r,z=sin(a)*r*squash,y=up+shape(a,r)
  return [at[0]+x*cos(lean)-y*sin(lean),at[1]-y*cos(lean)-x*sin(lean),at[2]+z]
@@ -2645,20 +3026,28 @@ function buildReef(){
  }
  }
  // A flat round shape lying on the skin.
- const patch=(at,out,r,tall,color,turn=0)=>{
+ const patch=(at,out,r,tall,color,turn=0,cup=0)=>{
  const n=Math.hypot(...out),[,ny,nz]=out.map(v=>v/n),centre=add(at,color),ring=[]
  for(let i=0;i<=14;i++){
  const a=i*pi/7,p=cos(a)*r,q=sin(a)*tall,x=p*cos(turn)-q*sin(turn),y=p*sin(turn)+q*cos(turn)
- ring.push(add([at[0]+x,at[1]+y*Math.abs(nz),at[2]-y*ny*Math.sign(nz)*Math.sign(nz)],color))
+ ring.push(add([at[0]+x,at[1]+y*Math.abs(nz)+ny*r*cup,at[2]-y*ny+nz*r*cup],color))
  if(i)indices.push(centre,ring[i-1],ring[i])
  }
  }
- build({skinAt,band,turned,ball,ribbon,patch,add})
+ // A cut metal star with raised points.
+ const star=(at,out,r,inner,points,high,color)=>{
+ const n=Math.hypot(...out),[,ny,nz]=out.map(v=>v/n),spot=(x,y,up)=>add([at[0]+x,at[1]+y*Math.abs(nz)+ny*up,at[2]-y*ny+nz*up],color)
+ for(let i=0;i<points*2;i++){
+ const p=[0,1].map(j=>{const a=(i+j)*pi/points,q=(i+j)%2?inner:r;return spot(cos(a)*q,sin(a)*q,(i+j)%2?0:high*.25)})
+ indices.push(spot(0,0,high),...p)
+ }
+ }
+ build({skinAt,band,turned,ball,ribbon,patch,add,star})
  keepsakes[k]=[start*4,indices.length-start]
  }
  // Pip: the first ribbon of the trail, worn as a scarf.
  model(4,({skinAt,band,ribbon,ball})=>{
- band(.69,.775,1.07,0);band(.7,.712,1.115,1);band(.752,.764,1.115,1)
+ band(.69,.742,1.09,0,0,2*pi,.016);band(.728,.782,1.1,0,0,2*pi,.018);band(.699,.71,1.135,1,0,2*pi,.016);band(.764,.774,1.135,1,0,2*pi,.018)
  for(const side of [1,-1]){const p=skinAt(.71,side*.62,1.12);ball(p,.024,0);ribbon(p,.25,-.075,.032,0,side);ribbon([p[0],p[1]+.012,p[2]*1.06],.21,.03,.026,1,side)}
  })
  // Kite: a kite's tail of ribbons.
@@ -2674,7 +3063,7 @@ function buildReef(){
  model(6,({skinAt,ball})=>{for(let i=0;i<29;i++){const a=.55+i/28*(2*pi-1.1),low=.5-.5*cos(a);ball(skinAt(.765-.035*low,a,1.06),i===14?.024:.0145,i===14?5:4)}})
  // Lux: the lantern that lights the Grotto.
  model(8,({skinAt,band,turned,ball})=>{
- band(.735,.752,1.14,15)
+ band(.738,.75,1.1,15)
  const p=skinAt(.745,pi,1.12),at=v=>[p[0],p[1]+v,0]
  turned(at(.036),0,[[.022,.004],[.014,.02],[0,.036],[-.006,.033]],5);turned(at(.092),0,[[.052,.029],[.03,.034],[.01,.032]],14)
  for(let i=0;i<4;i++){const a=i*pi/2+.4;turned([p[0]+cos(a)*.034,p[1]+.09,sin(a)*.034],0,[[.052,.0035],[.004,.0035]],5)}
@@ -2697,25 +3086,34 @@ function buildReef(){
  for(const side of [1,-1]){
  const p=skinAt(.775,side*.92,1.05),q=skinAt(.775,side*.92,1.5),out=[0,q[1]-p[1],q[2]-p[2]],n=Math.hypot(...out),lift=v=>[p[0],p[1]+out[1]/n*v,p[2]+out[2]/n*v]
  for(const v of [.4,2.6]){const a=lift(.008);patch([a[0]-cos(v)*.05,a[1]+sin(v)*.028,a[2]],out,.036,.015,11,v)}
- for(let i=0;i<5;i++){const a=i*2*pi/5+.3,o=lift(.016);patch([o[0]+cos(a)*.03,o[1]+sin(a)*.026,o[2]+sin(a)*.012*side],out,.026,.021,10,a)}
+ for(let i=0;i<5;i++){const a=i*2*pi/5+.3,o=lift(.016);patch([o[0]+cos(a)*.03,o[1]+sin(a)*.026,o[2]+sin(a)*.012*side],out,.026,.021,10,a,.28)}
  ball(lift(.022),.0135,3)
  }
  })
  // Sol: the sun badge of the last watch.
- model(12,({skinAt,band,patch,ball})=>{
+ model(12,({skinAt,band,patch,star})=>{
  band(.742,.772,1.06,13)
  for(const side of [1,-1]){
  const p=skinAt(.757,side*1.2,1.1),q=skinAt(.757,side*1.2,1.6),out=[0,q[1]-p[1],q[2]-p[2]],n=Math.hypot(...out),lift=v=>[p[0],p[1]+out[1]/n*v,p[2]+out[2]/n*v]
- for(let i=0;i<8;i++){const a=i*pi/4,o=lift(.008);patch([o[0]+cos(a)*.042,o[1]+sin(a)*.042,o[2]],out,.024,.01,13,a)}
- patch(lift(.014),out,.037,.037,13);patch(lift(.019),out,.029,.029,3)
+ star(lift(.006),out,.07,.036,12,.012,5)
+ for(const [v,q] of [[.012,.034],[.0135,.027]])patch(lift(v),out,q,q,q>.03?5:3,0,-.14)
  }
  })
+ // Smooth the keepsakes: corners in the same place share one direction.
+ const corners=new Map(),keyOf=i=>{const v=i*9;return Math.round(vertices[v]*4096)+','+Math.round(vertices[v+1]*4096)+','+Math.round(vertices[v+2]*4096)+','+vertices[v+3]}
+ for(const add of [true,false])for(let i=firstKeep;i<indices.length;i+=3){
+ const [a,b,d]=[indices[i],indices[i+1],indices[i+2]],at=(q,j)=>vertices[q*9+j]
+ if(add){
+ const e=[0,1,2].map(j=>at(b,j)-at(a,j)),f=[0,1,2].map(j=>at(d,j)-at(a,j)),n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]]
+ for(const q of [a,b,d]){const id=keyOf(q);let v=corners.get(id);if(!v)corners.set(id,v=[0,0,0]);const s=v[0]*n[0]+v[1]*n[1]+v[2]*n[2]<0?-1:1;for(let j=0;j<3;j++)v[j]+=n[j]*s}
+ }else for(const q of [a,b,d]){const v=corners.get(keyOf(q)),l=Math.hypot(...v)||1;for(let j=0;j<3;j++)vertices[q*9+6+j]=l===1&&!v[0]&&!v[1]&&!v[2]?+(j===2):v[j]/l}
+ }
  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW)
  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices),gl.STATIC_DRAW)
- for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3-i,gl.FLOAT,false,24,[0,12,20][i])}
+ for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,[3,2,1,3][i],gl.FLOAT,false,36,[0,12,20,24][i])}
  gl.enable(gl.DEPTH_TEST)
  function viewport(){
- let viewportOrigin=mode==="play"?camX:0,d=Math.min(canvas.width/viewW,2)
+ let viewportOrigin=mode==="play"?camX:0,d=Math.min(canvas.width/viewW,2)*sharp
  if(schoolLayer.width!==Math.round(viewW*d)||schoolLayer.height!==Math.round(H*d)){
  schoolLayer.width=Math.round(viewW*d);schoolLayer.height=Math.round(H*d)
  }
@@ -2749,7 +3147,7 @@ function buildReef(){
  gl.bindTexture(gl.TEXTURE_2D,look?dressTexture:textures[k>>3])
   if(look&&dressKey!==k+look){
    const sheet=dress(k,look)
-   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);gl.generateMipmap(gl.TEXTURE_2D)
+   upload(sheet);gl.generateMipmap(gl.TEXTURE_2D)
    dressKey=k+look
   }
  let pace=mode==='play'&&k===swimmerKind()?tailTime*(1+(pilot%3-.9)*.13)*Math.min(1.25,gaits[k][0]/9.5):t*gaits[k][0]+phase+(k===0||k===14||k===16?1.5*sin(t*2.1+phase):0)
@@ -2763,11 +3161,11 @@ function buildReef(){
  const spot=eyeSpots[k],[,,cellW,cellH,,spine]=forms[k],[,amp,waves,roll]=gaits[k]
  // Everyone blinks now and then, each in their own time.
  const lid=queue[i].face??calmFace,wait=(t+phase*1.7+k*2.3)%4.6,wink=wait<.17?1-Math.abs(wait/.085-1):0
- gl.uniform3f(gait,amp,waves,roll)
+ gl.uniform3f(gait,amp,waves,roll);gl.uniform1f(hinge,jawHinge(k));gl.uniform3fv(finColor,finTints[k])
  gl.uniform3f(eyeSpot,spot[0],(spot[1]-spine)*cellH/cellW,spot[2])
  gl.uniform2f(eyeScale,cellW/skin.width,cellW/skin.height)
  gl.uniform4f(mood,Math.max(lid[0],wink),lid[1],lid[2],lid[3])
- gl.drawElements(gl.TRIANGLES,part[1],gl.UNSIGNED_INT,part[0])
+ gl.drawElements(gl.TRIANGLES,part[1],gl.UNSIGNED_INT,part[0]+(cos(yaw)<0?part[1]*4:0))
  const gift=queue[i].keepsake&&keepsakes[k]
  if(gift){
  gl.uniform3f(eyeSpot,9,9,-1);gl.bindTexture(gl.TEXTURE_2D,keepTexture)
@@ -6050,7 +6448,22 @@ function drawSpa(){
  oval(p.x,p.y,8,7,'#e5af60');oval(p.x-2,p.y-2,3,2,'#ffef9d')
  }
 }
+// Draw the scene a little softer on a device that can't keep up. If that
+// doesn't help, something else sets the pace, so put the detail back.
+let sharp=1,paceSum=0,paceCount=0,paceBefore=0
+function keepPace(ms){
+ if(ms>120||paceCount<0){paceSum=0;paceCount=Math.max(0,paceCount+1);return}
+ paceSum+=ms
+ if(++paceCount<100)return
+ const pace=paceSum/paceCount;paceSum=0;paceCount=-20
+ if(paceBefore){
+ if(pace>paceBefore*.93){sharp=Math.min(1,sharp+.15);paceBefore=0;keepPace=()=>{};return}
+ paceBefore=0
+ }
+ if(pace>25&&sharp>.72){paceBefore=pace;sharp-=.15}
+}
 function frame(now){
+ keepPace(now-last)
  let dt=Math.min(.07,(now-last)/1000);last=now
  readPad(now,dt)
  if(!padOn)$('#padBar').hidden=true
