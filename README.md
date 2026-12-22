@@ -13,6 +13,7 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 - **Story** follows eight swimmers across 40 dives in eight habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
 - **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run. Afterwards, choose **Challenge a friend** to send a link that opens the same run with your time to beat. They get the same swimmer, fish arrivals and boosts to pick from, even if they haven’t unlocked that swimmer yet.
 - **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. There are no boosts here, so every score is fair. Retry as often as you like, then share your result card.
+- **Two players** share one screen on a computer, or on any device with two controllers. **Together** lasts until you are both caught: touch a friend’s bubble to free them. **Race** gives you both the same water for 90 seconds, and the most bites wins. These runs don’t change your progress, records or stars.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
 - **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
@@ -36,6 +37,14 @@ Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, 
 | Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume | Menu |
 
 Controller buttons use Xbox names. PlayStation and Nintendo controllers use the same positions, and the game shows their own names. Move through menus with the stick or D-pad, **A** to select and **B** to go back.
+
+With two players, each of you presses dash on the controls you want to use:
+
+| Action | Left of the keyboard | Right of the keyboard | Controllers |
+| --- | --- | --- | --- |
+| Swim | WASD | Arrow keys | Left stick or D-pad |
+| Dash | Space or F | Enter or . | A or right trigger |
+| Burp a decoy | Left Shift or Q | Right Shift or / | X or left trigger |
 
 On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
