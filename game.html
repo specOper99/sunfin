@@ -390,7 +390,34 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
 body.pad,body.pad *{cursor:none!important}
 body.pad button:focus,body.pad a:focus{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #ffd04e9c}
 #padBar{position:fixed;left:14px;bottom:12px;z-index:20;padding:7px 13px;border-radius:14px;background:#021f30d9;color:#e3fdff;font-size:13px;white-space:pre;pointer-events:none}
-#padBar[hidden],#kept[hidden]{display:none}
+#padBar[hidden],#kept[hidden],#toast[hidden]{display:none}
+.medal{width:48px;height:48px;flex:none}
+.medal>circle{fill:#f5b622;stroke:#fff0a8;stroke-width:2}
+.medal g{fill:#4a2500}
+.medal .cut{fill:#ffc93c}
+.medal .line{fill:none;stroke:#4a2500;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.medal .line.cut{stroke:#ffc93c;stroke-width:3}
+#toast{position:fixed;right:14px;z-index:9;display:flex;align-items:center;gap:10px;max-width:min(300px,calc(100vw - 28px));padding:6px 16px 6px 7px;border-radius:30px;background:#052f45ee;border:1px solid #ffdb6a;color:#fff;font:800 15px/1.2 system-ui;pointer-events:none}
+#toast .medal{width:38px;height:38px}
+#toast small{display:block;color:#ffe07a;font-size:12px}
+.newBadges{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 7px;margin:8px auto;color:#ffe07a;font-size:14px;font-weight:800}
+.newBadges .medal{width:30px;height:30px}
+.tabs{display:inline-flex;gap:4px;margin-bottom:8px;padding:4px;border-radius:20px;background:#021f30b0}
+.tabs button{padding:7px 15px;border:0;border-radius:16px;background:none;box-shadow:none;font-size:14px;color:#cdeff4}
+.tabs button[aria-current]{background:#0e6277;color:#fff}
+.tabs small{color:#ffe07a;font-size:12px;margin-left:3px}
+.badgePage .medal{height:clamp(34px,8.4vh,66px);width:auto}
+.badgePage .pages button{justify-content:flex-start}
+.badgePage .unmet .medal>circle{fill:#17536a;stroke:#4d8b9e}
+.badgePage .unmet .medal g{fill:#a6d3dc}
+.badgePage .unmet .medal .cut{fill:#17536a}
+.badgePage .unmet .medal .line{fill:none;stroke:#a6d3dc}
+.badgePage .unmet .medal .line.cut{stroke:#17536a}
+.badgePage .pages .shown{border-color:#fff;box-shadow:0 0 0 1px #fff}
+#aboutBadge{position:sticky;bottom:8px;display:flex;flex-direction:column;gap:1px;width:fit-content;max-width:100%;margin:12px auto 0;padding:8px 20px;border-radius:16px;background:#032a40f2;font-size:14px;line-height:1.35}
+#aboutBadge b{color:#ffe07a;font-size:16px}
+.badgePage h2{margin-bottom:12px}
+@media(max-width:640px){.badgePage .medal{height:38px}#aboutBadge{width:auto;background:#032a40}}
 #kept{position:fixed;right:14px;bottom:12px;z-index:20;max-width:calc(100vw - 130px);padding:8px 14px;border-radius:14px;background:#06523fe8;color:#e6fff4;font-size:13px;pointer-events:none}
 @media(max-height:520px){#kept{top:12px;bottom:auto;max-width:200px}}
 .gameLinks button{font:750 14px system-ui;color:#ffdf75;background:#00193299;border:1px solid #ffdf7599;border-radius:16px;padding:6px 12px;min-height:0;box-shadow:none}
@@ -418,6 +445,9 @@ body.pad #burst::after,body.pad #belch::after{position:absolute;top:-7px;right:-
 @media(max-width:640px){.pages{grid-template-columns:repeat(4,1fr);gap:6px}.pages canvas{height:38px}.pages small{font-size:11px}}
 @media(max-height:500px){
  .journalTip{margin:0 0 6px;font-size:12px}.pages{gap:5px}.pages button{padding:4px 3px 7px}.pages canvas{height:30px}.pages small{font-size:11px}
+ .tabs{position:fixed;left:52px;top:8px;margin:0}.tabs button{padding:6px 11px;font-size:13px}.badgePage .medal{height:34px}
+ #aboutBadge{margin-top:6px;padding:4px 16px;font-size:12px}#aboutBadge b{font-size:14px}.newBadges{margin:4px auto}.badgePage h2{margin-bottom:6px}
+ .result .actions{position:sticky;bottom:0;z-index:1;padding:5px 0;background:#04283bf5;border-radius:16px}
  .bossRow{margin-top:8px}.tankNav p{font-size:12px;margin:0 auto}.tankNav small{font-size:11px}
 }
 .gifts{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;width:min(860px,94vw);margin:10px auto 16px}
@@ -547,6 +577,7 @@ button{touch-action:manipulation}
 <div id="tip"></div>
 <div id="deck" aria-hidden="true"></div>
 <div id="padBar" aria-hidden="true" hidden></div>
+<div id="toast" role="status" hidden></div>
 <div id="kept" role="status" hidden>✓ Saved on this device. You can now play offline.</div>
 <div id="pad" role="group" aria-label="Drag to swim">
  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M42 15l8-8 8 8ZM42 85l8 8 8-8ZM15 42l-8 8 8 8ZM85 42l8 8-8 8Z"/></svg>
@@ -815,6 +846,7 @@ function crunch(r,step=0){
  if(r>=28)punch(r<45?.03:.055,aimX,aimY,r<45?3:6)
 }
 function goGiant(){
+ count('giant')
  giant=giantLength();recovery=giantRecovery();surge=SURGE_TIME
  sinceHold=1;punch(.12,0,-1,8);buzz([25,30,60])
  sample(4,1.15,.5)
@@ -2435,6 +2467,7 @@ function rewardFish(){
 }
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n)
 function screen(state,style,html){
+ clearToasts()
  mode=state;heads.hidden=true;menu.hidden=false;pause.hidden=burst.hidden=burp.hidden=true
  keys={};resetSteering();volume()
  menu.innerHTML='<section class="'+style+'">'+html+'</section>';menu.scrollTop=0;thumbs()
@@ -2578,7 +2611,129 @@ function readJournal(){
  if(!kept)crew.forEach((who,z)=>journal.swum[who[2]]=marks.slice(z*5,z*5+5).filter(Boolean).length)
  if(marks[19]&&!journal.bosses.includes('ferry'))journal.bosses.push('ferry')
 }
+// Badges mark things worth doing in every mode. Each reads its own progress, so
+// older saves get credit for what they already show.
+const tally={safe:0,quick:0,close:0,expert:0,giant:0,turn:0,burp:0,sting:0,pearl:0,size:0,tide:0,days:0,lastDay:0}
+const clears=()=>marks.filter(Boolean).length,perfect=()=>marks.filter(v=>v===3).length
+const badges=[
+ ['bite','First Bite','Eat your first fish',1,()=>eaten()],
+ ['five','Out of the Nursery','Clear 5 dives',5,clears],
+ ['half','Deep Enough','Clear 20 dives',20,clears],
+ ['home','Everyone’s Home','Finish the story',1,()=>+finished],
+ ['crew','Whole Crew','Clear a dive as each of the 8 swimmers',8,()=>crew.filter(v=>journal.swum[v[2]]).length],
+ ['stars','Star Collector','Earn 60 stars',60,()=>starSum()],
+ ['sky','Every Last Star','Earn all 120 stars',120,()=>starSum()],
+ ['expert','Deep End','Clear 5 dives on Expert',5,()=>tally.expert],
+ ['safe','Not a Scratch','Clear 10 dives without losing a heart',10,()=>Math.max(tally.safe,perfect())],
+ ['quick','Quick Fins','Beat the time target 10 times',10,()=>Math.max(tally.quick,perfect())],
+ ['close','By a Whisker','Lose a heart, then clear the dive on your last one',1,()=>tally.close],
+ ['size','Top of the Food Chain','Grow to size 7 in one dive',7,()=>tally.size],
+ ['giant','Big Fish Energy','Go Giant 10 times',10,()=>tally.giant],
+ ['turn','Tables Turned','As a Giant, eat 25 fish that were too big for you',25,()=>tally.turn],
+ ['burp','Pardon Me','Fool 25 hungry fish with a burp',25,()=>tally.burp],
+ ['sting','Shake It Off','Dash off 10 jellyfish stings',10,()=>tally.sting],
+ ['pearl','Pearl Diver','Bring 50 pearls out of clams',50,()=>tally.pearl],
+ ['belly','Bottomless Belly','Eat 1,000 fish',1000,()=>eaten()],
+ ['meet','Nice to Meet You','Meet all 24 fish',24,()=>metCount()],
+ ['page','Dot’s Star Pupil','Complete 12 journal pages',12,()=>doneCount()],
+ ['boss','Bigger Fish to Fry','Beat all four bosses',4,()=>journal.bosses.length],
+ ['tide','Treading Water','Last 60 seconds in a High Tide or Daily Tide',60,()=>Math.max(record,tally.tide)],
+ ['long','Tide Tamer','Last 120 seconds in a High Tide or Daily Tide',120,()=>Math.max(record,tally.tide)],
+ ['days','See You Tomorrow','Play the Daily Tide on 5 different days',5,()=>tally.days]
+].map(([id,name,how,need,now])=>({id,name,how,need,now}))
+const badgeArt={
+ bite:'<path d="M36 13Q22 7 10 20L5 14V34L10 28Q22 41 36 35L25 24Z"/><circle cx="25" cy="16.5" r="2" class="cut"/><circle cx="39" cy="24" r="3"/>',
+ five:'<path d="M24 38 9 25Q8 11 24 10 40 11 39 25Z"/><path class="line cut" d="M24 35V14M21 33 14 17M27 33 34 17"/><path d="M18 37H30L28 41H20Z"/>',
+ half:'<path class="line" d="M24 16V40M15 21H33M8 28Q11 39 24 40 37 39 40 28"/><circle cx="24" cy="12" r="4" class="line"/>',
+ home:'<path d="M24 8 41 23H36V39H12V23H7Z"/><path class="cut" d="M24 34 17.5 27.5Q16 22 20.5 22 23 22 24 24.5 25 22 27.5 22 32 22 30.5 27.5Z"/>',
+ crew:'<path d="M20 12Q28 6 37 13 28 20 20 14L14 18V8ZM14 24Q22 18 31 25 22 32 14 26L8 30V20ZM24 36Q32 30 41 37 32 44 24 38L18 42V32Z" transform="translate(0 -1)"/>',
+ stars:'<path d="M24 7 29 18 41 19.5 32 28 34.5 40 24 34 13.5 40 16 28 7 19.5 19 18Z"/>',
+ sky:'<path d="M24 5 27 12 34.5 13 29 18 30.5 25.5 24 22 17.5 25.5 19 18 13.5 13 21 12ZM13 24 15.5 29.5 21.5 30.2 17 34.2 18.2 40 13 37 7.800 40 9 34.2 4.5 30.2 10.5 29.5ZM35 24 37.5 29.5 43.5 30.2 39 34.2 40.2 40 35 37 29.800 40 31 34.2 26.5 30.2 32.5 29.5Z"/>',
+ expert:'<path class="line" d="M24 41V9M12 10V17Q12 25 24 25 36 25 36 17V10M18 34H30"/><path d="M24 4 28 11H20ZM12 6 15.5 13H8.5ZM36 6 39.5 13H32.5Z"/>',
+ safe:'<path d="M24 6 39 11V23Q38 35 24 42 10 35 9 23V11Z"/><path class="line cut" d="M16 23 22 29 33 17"/>',
+ quick:'<circle cx="24" cy="27" r="14"/><path d="M20 5H28V9H26V13H22V9H20ZM35 11 39 15 36 18 32 14Z"/><path class="line cut" d="M24 27V18M24 27 30 30"/>',
+ close:'<path d="M24 40 9 25Q5 12 15 10 21 9 24 15 27 9 33 10 43 12 39 25Z"/><path class="line cut" d="M24 15 20 21 27 26 22 32 24 38"/>',
+ size:'<path d="M8 35 6 14 16 22 24 9 32 22 42 14 40 35ZM9 37H39V41H9Z"/>',
+ giant:'<path d="M24 6 39 22H30V31H18V22H9ZM18 34H30V37H18ZM18 39.5H30V42H18Z"/>',
+ turn:'<path class="line" d="M10 22Q12 10 25 10 33 10 37 16M38 26Q36 38 23 38 15 38 11 32"/><path d="M40 8V20H28ZM8 40V28H20Z"/>',
+ burp:'<circle cx="28" cy="19" r="12"/><circle cx="13" cy="33" r="6"/><circle cx="26" cy="38" r="3.5"/><path class="line cut" d="M21 18Q22 12 28 12"/>',
+ sting:'<path d="M9 23Q9 8 24 8 39 8 39 23 35 27 31.5 23 28 27 24 23 20 27 16.5 23 13 27 9 23Z"/><path class="line" d="M15 28Q12 33 15 37 17 40 15 42M24 28Q21 33 24 37 26 40 24 43M33 28Q30 33 33 37 35 40 33 42"/>',
+ pearl:'<path d="M6 26H42Q40 40 24 40 8 40 6 26ZM8 20Q12 8 24 8 36 8 40 20L34 22Q31 16 24 16 17 16 14 22Z"/><circle cx="24" cy="22" r="5.5"/>',
+ belly:'<path d="M13 24 5 15V33Z"/><circle cx="27" cy="24" r="15"/><circle cx="33" cy="18" r="2.300" class="cut"/><path class="line cut" d="M28 30Q33 33 38 28"/>',
+ meet:'<path d="M23 13Q15 8 6 11V36Q15 33 23 38ZM25 13Q33 8 42 11V36Q33 33 25 38Z"/><path class="cut" d="M29 23Q34 18 38 23 34 28 29 23Z"/>',
+ page:'<path d="M11 7H30L37 14V41H11Z"/><path class="line cut" d="M17 26 22 31 31 20"/>',
+ boss:'<path d="M6 11Q24 4 42 11V18L37 27 32 18 28 28 24 19 20 28 16 18 11 27 6 18ZM6 37Q24 45 42 37V33L37 27.5 32 35 28 30 24 36 20 30 16 35 11 27.5 6 33Z"/>',
+ tide:'<path class="line" d="M5 20Q10 13 15 20T25 20 35 20 44 18M5 31Q10 24 15 31T25 31 35 31 44 29"/>',
+ long:'<path d="M5 41V30Q9 9 28 8 40 9 41 19 35 14 30 18 25 23 32 30 37 34 43 33V41Z"/>',
+ days:'<path d="M8 11H40V40H8ZM14 6H18V11H14ZM30 6H34V11H30Z"/><path class="line cut" d="M12 18H36M17 29 22 34 32 24"/>'
+}
+const medal=id=>`<svg class="medal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><g transform="translate(24 24) scale(.68) translate(-24 -24)">${badgeArt[id]}</g></svg>`
+let earned=[],freshBadges=[],toasts=[],toastTimer,badgesReady=false,badgesDirty=false
+const eaten=()=>journal.bites.reduce((a,b)=>a+b,0)
+function readBadges(){
+ let kept=null
+ try{kept=JSON.parse(localStorage.sunfinBadges||'null')}catch{}
+ for(const key in tally)tally[key]=Math.min(1e6,Math.max(0,Math.trunc(Number(kept?.tally?.[key]))||0))
+ earned=badges.map(b=>b.id).filter(id=>Array.isArray(kept?.earned)&&kept.earned.includes(id))
+ if(!kept){tally.days=logbook.last?Math.max(1,logbook.streak):0;tally.lastDay=logbook.last}
+ badgesReady=true
+ // Say nothing about badges an older save has already earned.
+ checkBadges(false)
+}
+function saveBadges(){
+ if(!badgesDirty)return
+ badgesDirty=false
+ try{localStorage.sunfinBadges=JSON.stringify({tally,earned})}catch{}
+}
+function checkBadges(announce=true){
+ if(!badgesReady)return
+ const found=badges.filter(b=>!earned.includes(b.id)&&b.now()>=b.need)
+ if(!found.length)return
+ for(const b of found){
+  earned.push(b.id)
+  if(announce){freshBadges.push(b);if(mode==='play')toasts.push(b)}
+ }
+ badgesDirty=true;saveBadges();showToast()
+}
+function count(key,by=1){tally[key]+=by;badgesDirty=true;checkBadges()}
+function reach(key,value){if(value>tally[key]){tally[key]=value;badgesDirty=true;checkBadges()}}
+function showToast(){
+ const el=$('#toast')
+ if(!toasts.length||!el.hidden)return
+ const b=toasts.shift()
+ el.innerHTML=medal(b.id)+'<span><small>New badge</small>'+b.name+'</span>'
+ el.style.top=barHeight+10+'px';el.hidden=false
+ sample(1,.6,1.5)
+ toastTimer=setTimeout(()=>{el.hidden=true;showToast()},2800)
+}
+function clearToasts(){clearTimeout(toastTimer);toasts=[];$('#toast').hidden=true}
+const badgeLine=()=>freshBadges.length?`<div class="newBadges">${freshBadges.slice(0,4).map(b=>medal(b.id)).join('')}<span>${freshBadges.length===1?'New badge · '+freshBadges[0].name:freshBadges.length+' new badges'+(freshBadges.length<3?' · '+freshBadges.map(b=>b.name).join(', '):'')}</span></div>`:''
+const journalTabs=on=>`<nav class="tabs" aria-label="Dot’s journal"><button id="journal" ${on==='journal'?'aria-current="page"':''}>Fish <small>${metCount()}/24</small></button><button id="badges" ${on==='badges'?'aria-current="page"':''}>Badges <small>${earned.length}/${badges.length}</small></button></nav>`
+const badgeCount=b=>Math.min(b.need,Math.floor(b.now()))
+function aboutBadge(b,lead=''){
+ const got=earned.includes(b.id),now=badgeCount(b)
+ $('#aboutBadge').innerHTML=`<b>${lead}${b.name}</b><span>${b.how}${got?' · ✓ Earned':b.need>1?' · '+now.toLocaleString('en')+' of '+b.need.toLocaleString('en'):''}</span>`
+}
+function openBadges(){
+ unlockAudio();saveJournal();checkBadges(false);preview=bookmark??unlocked
+ const cards=badges.map(b=>{
+  const got=earned.includes(b.id),now=badgeCount(b)
+  return `<button data-badge="${b.id}" class="${got?'full':'unmet'}" aria-label="${b.name}, ${got?'earned':b.need>1?now+' of '+b.need:'not earned yet'}. ${b.how}">${medal(b.id)}<small>${b.name}</small><i aria-hidden="true"><b style="width:${got?100:Math.round(now/b.need*100)}%"></b></i></button>`
+ }).join('')
+ screen('badges','journal badgePage',`<header>${journalTabs('badges')}<h2>${earned.length===badges.length?'Every badge earned!':earned.length+' of '+badges.length+' badges'}</h2></header>
+ <button id="home" class="exitTank">‹ Home</button>
+ <div class="pages">${cards}</div>
+ <p id="aboutBadge" aria-live="polite"></p>`)
+ const next=badges.filter(b=>!earned.includes(b.id)).sort((a,b)=>b.now()/b.need-a.now()/a.need)[0]
+ if(next)aboutBadge(next,'Closest · ')
+ else $('#aboutBadge').innerHTML='<b>Nothing left to prove.</b><span>Dot is very impressed.</span>'
+}
+function pickBadge(id){
+ menu.querySelectorAll('[data-badge]').forEach(el=>el.classList.toggle('shown',el.dataset.badge===id))
+ aboutBadge(badges.find(b=>b.id===id));sample(1,.4,1.3)
+}
 function saveJournal(){
+ saveBadges()
  if(!journalDirty)return
  journalDirty=false
  try{localStorage.sunfinJournal=JSON.stringify(journal)}catch{}
@@ -2592,10 +2747,11 @@ function logFish(key,k){
  const first=!metFish(k)
  journal[key][k]++;journalDirty=true
  if(first){freshFish.push(k);saveJournal()}
+ checkBadges()
  return first
 }
 function logBoss(id){
- if(!journal.bosses.includes(id)){journal.bosses.push(id);journalDirty=true}
+ if(!journal.bosses.includes(id)){journal.bosses.push(id);journalDirty=true;checkBadges()}
 }
 const fishHomes=k=>chapters.map((v,z)=>z).filter(z=>schoolKinds[z].includes(k))
 function fishClue(k){
@@ -2628,7 +2784,7 @@ function openJournal(focus=null){
   return `<button data-page="${k}" class="${full?'full':seen?'':'unmet'}" aria-label="${seen?name+(full?', page complete':', met'):'Fish '+(k+1)+', not met yet'}"><canvas width="320" height="160" data-kind="${k}"></canvas><small>${seen?name:'?'}</small><i aria-hidden="true"><b style="width:${Math.round(share*100)}%"></b></i></button>`
  }).join('')
  const bosses=bossNotes.map(([dive,id,name])=>`<span class="${journal.bosses.includes(id)?'won':''}">${journal.bosses.includes(id)?'★ '+name:'Dive '+(dive+1)+' · ?'}</span>`).join('')
- screen('journal','journal',`<header><div class="tag">Dot’s fish journal</div><h2>${met===24?done===24?'Every page complete!':'You’ve met them all!':met+' of 24 fish met'}</h2></header>
+ screen('journal','journal',`<header>${journalTabs('journal')}<h2>${met===24?done===24?'Every page complete!':'You’ve met them all!':met+' of 24 fish met'}</h2></header>
  <button id="home" class="exitTank">‹ Home</button>
  <p class="journalTip">${met?done+(done===1?' page':' pages')+' complete · Tap a fish to read Dot’s note':'Bite a fish, or get bitten, to add it. Tap any fish for a clue.'}</p>
  <div class="pages">${cards}</div>
@@ -2703,7 +2859,7 @@ function landing(){
  preview=bookmark??unlocked
  let i=preview,atEnd=finished&&bookmark===null
  screen('menu','title',`
- <div class="utility">${button('journal','Fish journal')}${button('help','How to play')}${button('skill',expert?'Expert ▾':easy?'Relaxed ▾':'Standard ▾')}</div>
+ <div class="utility">${button('journal','Journal')}${button('help','How to play')}${button('skill',expert?'Expert ▾':easy?'Relaxed ▾':'Standard ▾')}</div>
  <div><h1><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 596 203" role="img" aria-label="Sunfin">
  <defs>
   <linearGradient id="sun" x2="0" y2="1">
@@ -2735,7 +2891,7 @@ function landing(){
  <div class="row">${button('daily','Daily Tide'+(openLog(dayNumber()).best?' ✓':''),'dailyLink')}${button('route','Chapter map')}${button('wild','High Tide · Survival')}${button('free','Free swim')}${button('gifts','★ Star rewards')}</div>
  ${i?button('begin','Play from the beginning · keep progress','textlink'):''}
 ${expert||easy?'<div class="note pace"><b>'+(easy?'Relaxed</b> · No timer and four hearts in Story':'Expert</b> · Two hearts and a shorter clock in Story')+'</div>':''}
- <div class="note">40 dives &nbsp;·&nbsp; ${saved?starSum()+' / 120 stars &nbsp;·&nbsp; '+(zoneOf(unlocked)+1)+' / 8 swimmers':'Progress is available for this session only'}</div>
+ <div class="note">${saved?starSum()+' / 120 stars &nbsp;·&nbsp; '+(zoneOf(unlocked)+1)+' / 8 swimmers &nbsp;·&nbsp; '+earned.length+' / '+badges.length+' badges':'Progress is available for this session only'}</div>
  <nav aria-label="Game links" class="gameLinks">
  ${newer?button('update','↻ New version ready'):''}
  ${location.protocol==='file:'?'':'<a href="./">‹ Back to site</a>'}
@@ -2782,7 +2938,7 @@ function helpScreen(){
  <p><em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.</p>
  <p><em>Burp</em> after four bites with Shift, B, right-click or the Burp button. Hunters follow the bubble. Ten quick bites make you giant. Marble Gate and The Leviathan need six. Wait for the blue bar before your next chain.</p>
  <p><em>Controller</em> · Left stick to swim, ${padName(0)} or the right trigger to dash, ${padName(2)} or the left trigger to burp, ${padName(3)} to pause.</p>
- <p><em>Fish journal</em> · Every new fish you bite, or that bites you, earns a page. Keep biting to finish it.</p>
+ <p><em>Fish journal</em> · Every new fish you bite, or that bites you, earns a page. Keep biting to finish it. The Badges tab shows 24 goals across every mode.</p>
  <p><em>Bosses</em> wait in dives 9, 20, 24 and 35. Each one has a different weakness.</p>
  <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
   ${location.protocol==='file:'?'':'<p><em>Play offline</em> · '+(kept?'The game is saved on this device, so it opens without internet.':'After your first visit, the game opens without internet.')+'</p>'}
@@ -2897,7 +3053,9 @@ function startDaily(){
  // A retry after midnight belongs to the new day, so show its tide first.
  if(daily.day!==dayNumber())return openDaily()
  openLog(daily.day).tries++;saveLog()
+ const firstToday=tally.lastDay!==daily.day
  start(SURV,daily.pilot);beginDrop()
+ if(firstToday){tally.lastDay=daily.day;count('days');saveBadges()}
  tell(daily.twist.name+' · '+daily.twist.text,3.7)
 }
 function stopDaily(state){
@@ -2914,7 +3072,7 @@ function stopDaily(state){
  saveLog();makeCard(run)
  screen('lost','panel result daily',`${tag}<h2>${top&&old?'New best today!':'Tide’s out'}</h2>
  <p>${reason}</p><div id="cardSpot"></div>
- <p>${top?(old?'You beat '+old.time+'s':'First run today'):'Best today '+old.time+'s'} · Try ${run.attempt}${log.streak>1?' · '+days(log.streak)+' in a row':''}</p>
+ <p>${top?(old?'You beat '+old.time+'s':'First run today'):'Best today '+old.time+'s'} · Try ${run.attempt}${log.streak>1?' · '+days(log.streak)+' in a row':''}</p>${badgeLine()}
  <div class="actions">${back()}${button('go','Retry')}${button('share',shareLabel(),'textlink')}</div>
  <small id="shareNote" aria-live="polite"></small>`)
  card.canvas.setAttribute('role','img');card.canvas.setAttribute('aria-label',card.text)
@@ -2990,6 +3148,7 @@ function stop(state){
   logFish('swum',swimmerKind())
   if(level===19)logBoss('ferry')
  }
+ if(level===SURV&&!freeSwim())reach('tide',Math.floor(elapsed))
  saveJournal()
  if(daily&&level===SURV)return stopDaily(state)
  if(freeSwim()&&state==='paused'){
@@ -3008,6 +3167,11 @@ function stop(state){
  marks[level]=Math.max(marks[level],runStars);bests[level]=Math.max(bests[level],score)
   won=rewards.find(v=>v.need>before&&v.need<=starSum())
  unlocked=Math.max(unlocked,Math.min(END,level+1));finished=finished||level===END;wash()
+  if(flawless)tally.safe++
+  if(fast)tally.quick++
+  if(expert)tally.expert++
+  if(lostHearts&&hero.hp===1)tally.close++
+  badgesDirty=true;checkBadges();saveBadges()
  if(bookmark===level)bookmark=level===END||level+1>=unlocked&&!finished?null:level+1
  }else if(state==='lost'&&survive)record=Math.max(record,Math.floor(elapsed))
  if(state!=='paused'){if(!survive)best=Math.max(score,best);saveVoyage()}
@@ -3020,7 +3184,7 @@ function stop(state){
  const ahead=win?rewards.find(v=>v.need>starSum()):null
  const prizes=won?`<div class="gift"><span>★ New star reward</span><b>${won.name}</b>${button('wear','Wear it')}</div>`:ahead?`<small class="ahead">★ ${ahead.need-starSum()} more to unlock ${ahead.name}</small>`:''
  const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?name:'Dive '+(level+1)+' · '+name}</div><h2>${title}</h2>
- ${detail}<p>${line}</p>${prizes}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">New in your journal · '+(freshFish.length>3?freshFish.length+' fish':freshFish.map(k=>fishNames[k]).join(', '))+'</small>':''}${passing}${next}
+ ${detail}<p>${line}</p>${prizes}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">New in your journal · '+(freshFish.length>3?freshFish.length+' fish':freshFish.map(k=>fishNames[k]).join(', '))+'</small>':''}${state!=='paused'?badgeLine():''}${passing}${next}
  ${state==='paused'?'<div class="talent">'+crew[pilot][0]+' · '+crew[pilot][4]+'</div>':''}
  <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?button('swap','Switch fish','textlink'):button('route','Map','textlink')}</div>
  ${state==='lost'&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
@@ -3053,6 +3217,7 @@ menu.onclick=e=>{
  if(d.part!==undefined)return chart(+d.part)
  if(d.gift!==undefined)return pickGift(d.gift)
  if(d.page!==undefined)return openPage(+d.page)
+ if(d.badge!==undefined)return pickBadge(d.badge)
  if(d.answer!==undefined)return advanceScene(+d.answer)
  if(d.dive!==undefined)return openDive(+d.dive)
  if(d.cove!==undefined){freeHabitat=+d.cove;return chooseCrew(SURV,picked)}
@@ -3061,6 +3226,7 @@ menu.onclick=e=>{
  case 'gifts':openRewards();break
   case 'daily':openDaily();break
   case 'share':shareCard();break
+  case 'badges':openBadges();$('#badges').focus({preventScroll:true});break
   case 'journal':openJournal(mode==='gallery'?gallery.index:null);break
  case 'nextFish':selectGallery(1);break
  case 'prevFish':selectGallery(-1);break
@@ -3176,6 +3342,7 @@ const deepKind=()=>diet.includes(5)?23:5
 function growFish(){
  let stage=sizeIndex(),before=hero.r
  hero.r=bodySize[stage]
+ reach('size',stage+1)
  if(hero.r>before){
  glow=1.35
  sample(5,.54,1.04)
@@ -3341,7 +3508,11 @@ function foodChain(dt){
  f.lock=null
  if(f.r===fishSizes[0]||f.full>0||f.stun>0||f.x<0||f.x>W)continue
  let dir=Math.sign(f.v),dx=hero.x-f.x,dy=hero.y-f.y
- if(decoy&&f.r>hero.r&&Math.hypot(decoy.x-f.x,decoy.y-f.y)<305){f.lock=decoy;continue}
+ if(decoy&&f.r>hero.r&&Math.hypot(decoy.x-f.x,decoy.y-f.y)<305){
+  f.lock=decoy
+  if(!decoy.fooled.has(f)){decoy.fooled.add(f);count('burp')}
+  continue
+ }
  let reach=75+f.r*2.7
  for(let prey of fish){
  if(prey.r>=f.r||prey.x<0||prey.x>W)continue
@@ -3488,7 +3659,7 @@ function updateClams(dt){
  q.over=over
  if(q.inside&&!over){
  q.inside=false;q.taken=true
- progress++;score+=600;splash(q.x,q.y-15,'+600')
+ progress++;score+=600;splash(q.x,q.y-15,'+600');count('pearl')
 
  }
  if(open&&q.age>=OPEN_TIME){
@@ -3787,7 +3958,7 @@ function drawRivalFront(){
  }
 }
 function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
- freshFish=[]
+ freshFish=[];freshBadges=[];clearToasts()
  if(i!==SURV)daily=null
  luck=daily?dice(daily.seed):Math.random;arrivals=0
  pilot=as;bait=spa=null;crossingHint=0;lostHearts=0;energy=0;cargo=false;trail=[];pulse=markerTime=0
@@ -4513,7 +4684,7 @@ function swimStroke(a,dt){
 }
 function dash(){
  if(mode!=='play'||air||drop)return
- if(sting>0){recoverSting(STING_TIME);sample(1,.64,1.22);return}
+ if(sting>0){count('sting');recoverSting(STING_TIME);sample(1,.64,1.22);return}
  if(cool>0)return
  if(boss&&primed){primed=false;goGiant();wash();tell('Ram the leviathan!')}
  taught.dash=true;steer();boost=.15;cool=(pilot===1?1:1.95)*(twist('fins')?.5:1);target=null
@@ -4529,7 +4700,7 @@ function dash(){
 function belch(){
  if(mode!=='play'||drop||air)return
  if(charge<4){tell('Eat '+(4-charge)+' more for a burp!');return}
- taught.burp=true;charge=0;decoy={x:hero.x,y:hero.y,life:pilot===0?5.4:2.7}
+ taught.burp=true;charge=0;decoy={x:hero.x,y:hero.y,life:pilot===0?5.4:2.7,fooled:new Set()}
  sample(2,1.1,.55);sample(3,1.25,.48,false,.08)
  tell(['Pardon me!','That was the current.','Blame the clam.','Who ate the beans?'][kills%4]);wakeSponge()
 }
@@ -4614,6 +4785,7 @@ function update(dt){
  const wasGiant=giant>0
   let step=0
   const newPage=logFish('bites',f.kind)
+  if(wasGiant&&f.r>=a.r)count('turn')
   if(wasGiant)tickGiant(.15);kills++;if(waiting()&&swam>40)firstBite();charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16
  storyBite(f);growFish()
  if(objective()==='Shells')energy=Math.min(3,energy+1)
@@ -5019,7 +5191,7 @@ function frame(now){
  let k=crew[z][2]
  if(mode==='gallery')galleryFish()
   else if(mode==='rewards')rewardFish()
-  else if(mode==='journal'){}
+  else if(mode==='journal'||mode==='badges'){}
  else if(mode==='scene')actors()
  else {
  if(home||large){
@@ -5070,7 +5242,7 @@ const padTargets=()=>[...menu.querySelectorAll('button:not(:disabled),a[href]:no
 function padFocus(el){
  if(!el)return
  el.focus()
- const d=Object.entries(el.dataset).find(([k])=>['page','gift','reef','part','cove','fish','dive'].includes(k))
+ const d=Object.entries(el.dataset).find(([k])=>['page','badge','gift','reef','part','cove','fish','dive'].includes(k))
  padSpot={mode,find:el.id?'#'+el.id:d?'[data-'+d[0]+'="'+d[1]+'"]':null}
 }
 // Screens are rebuilt after a choice, so return to the same control if it is still there.
@@ -5111,6 +5283,10 @@ function padMenu(press,mx,my,look,now,dt){
   if(press(4))selectGallery(-1);if(press(5))selectGallery(1)
  }else{
   if(look[1])menu.scrollTop+=look[1]*dt*900
+  if((mode==='journal'||mode==='badges')&&(press(4)||press(5))){
+   if(mode==='journal')openBadges();else openJournal()
+   return
+  }
   if(mode==='chart'&&(press(4)||press(5))){
    const to=chapterView+(press(5)?1:-1)
    if(to>=0&&to<8)chart(to)
@@ -5205,8 +5381,10 @@ function openEntry(){
  if(entry==='story')openDive(preview)
  else if(entry==='gallery')openPage(crew[zoneOf(preview)][2])
  else if(['route','journal','free','wild','daily'].includes(entry))document.getElementById(entry).click()
+ else if(entry==='badges')openBadges()
 }
 readJournal()
+readBadges()
 openEntry()
 // A shortcut can reuse a window. Keep a dive in progress until the player exits.
 addEventListener('hashchange',()=>{
