@@ -37,6 +37,8 @@ Controller buttons use Xbox names. PlayStation and Nintendo controllers use the 
 
 On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
+The water and the effects each have a volume slider. Find them under **Sound** on the title screen, or pause a dive. The speaker button turns both on or off.
+
 ## Your first meal
 
 Check **Eat now** for fish you can swallow. Swim into them headfirst to bite automatically. The green growth bar shows how many bites you need for the next size. Tap it to see which prey unlock at each of the seven sizes.
