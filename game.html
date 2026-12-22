@@ -472,6 +472,24 @@ textarea{-webkit-user-select:text;user-select:text}
 .mixer input:focus-visible{outline:3px solid white;outline-offset:-1px;border-radius:12px}
 .mixer.muted input,.mixer.muted output{opacity:.55}
 @media(max-height:550px){.mixer{margin-top:4px;gap:0}.mixer input{height:30px}}
+.markers{max-width:390px;margin:12px auto 0}
+.switch{display:flex;align-items:center;justify-content:space-between;width:100%;padding:6px 0;border:0;border-radius:12px;background:none;box-shadow:none;font-size:14px;font-weight:750;text-align:left}
+.switch i{position:relative;flex:none;width:50px;height:28px;border-radius:14px;background:#02283c;box-shadow:0 0 0 1px #8bdbe35c;transition:background .15s}
+.switch i:after{content:"";position:absolute;left:3px;top:3px;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:#9fc6cf;transition:transform .15s}
+.switch[aria-checked=true] i{background:#ffca3f}
+.switch[aria-checked=true] i:after{transform:translateX(22px);background:#fff3b0;border:3px solid #ffb22f}
+.switch:focus-visible{outline:3px solid white;outline-offset:3px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.legend span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 4px 7px;border-radius:14px;background:linear-gradient(#0f6f8a,#0a4a66);font-size:13px;font-weight:700}
+.legend canvas{width:130px;max-width:100%;height:auto}
+.setting{max-width:390px;margin:14px auto 0}
+.setting+.setting{padding-top:14px;border-top:var(--edge)}
+.setting h3{font-size:15px;text-align:left;color:var(--gold)}
+.setting .mixer,.setting .markers{margin-top:4px}
+.markTip{margin:12px auto 0;font-size:14px}
+.markTip button{display:block;margin:6px auto 0;padding:9px 17px;font-size:14px;color:#8effdf}
+@media(prefers-reduced-motion:reduce){.switch i,.switch i:after{transition:none}}
+@media(max-height:500px){.markers{margin-top:4px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.settings h2,.settings .actions{grid-column:1/-1}.setting,.setting+.setting{width:100%;margin-top:4px;padding:0;border:0}.setting .mixer label{grid-template-columns:96px 1fr 42px;gap:8px}}
 .backup h3{margin-top:20px;padding-top:16px;border-top:var(--edge)}
 .backup textarea{display:block;width:100%;resize:none;padding:10px 13px;border:var(--edge);border-radius:14px;background:#021f30;color:#dffcff;font:600 16px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .backup textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
@@ -903,11 +921,38 @@ function setLevel(key,value){
  saveSound();unlockAudio();updateSoundIcon();showMixer()
  if(key==='effects'&&performance.now()-lastTry>150){lastTry=performance.now();sample(1,1,1.2)}
 }
+// Whether fish wear markers in a dive, and whether the one hint about them was shown.
+const markers={on:false,asked:false}
+try{
+ const kept=JSON.parse(localStorage.sunfinMarkers||'null')
+ for(const key in markers)markers[key]=kept?.[key]===true
+}catch{}
 menu.addEventListener('input',e=>{const key=e.target.dataset.mix;if(key)setLevel(key,+e.target.value)})
 menu.addEventListener('change',e=>{if(e.target.dataset.mix)unlockAudio()})
+// The switch and its key: the same two marks that fish wear in a dive.
+const markerSwitch=(name='Fish markers')=>`<div class="markers"><button id="markers" class="switch" role="switch" aria-checked="${markers.on}"><span>${name}</span><i></i></button>
+ <div class="legend"><span><canvas data-mark="1" data-kind="0" width="260" height="104" aria-hidden="true"></canvas>You can eat it</span><span><canvas data-mark="2" data-kind="3" width="260" height="104" aria-hidden="true"></canvas>It can eat you</span></div></div>`
+function setMarkers(on){
+ markers.on=on;markers.asked=true;saveMarkers()
+ $('#markers')?.setAttribute('aria-checked',on)
+}
+function saveMarkers(){try{localStorage.sunfinMarkers=JSON.stringify(markers)}catch{}}
+// After three losses in a row to bigger fish, suggest the markers. Once per device.
+let eatenRuns=0
+function markTip(state){
+ if(state==='paused')return ''
+ const eaten=state==='lost'&&!markers.on&&reason.startsWith('A bigger fish')&&(level!==SURV||elapsed<60)
+ eatenRuns=eaten?eatenRuns+1:0
+ if(eatenRuns<3||markers.asked)return ''
+ markers.asked=true;saveMarkers()
+ return '<div class="markTip">Fish markers show which fish can eat you.'+button('markersOn','Turn on fish markers')+'</div>'
+}
+// Each part of this page is one .setting block.
 function openSound(){
- screen('sound','panel result',`<div class="tag">Settings</div><h2>Sound</h2>${mixer()}
- <p>The speaker button turns everything on or off.</p><div class="actions">${button('go','Done')}</div>`)
+ screen('sound','panel result settings',`<h2>Settings</h2>
+ <div class="setting"><h3>Sound</h3>${mixer()}<small>The speaker button turns everything on or off.</small></div>
+ <div class="setting"><h3>Fish markers</h3>${markerSwitch('Mark food and danger')}</div>
+ <div class="actions">${button('go','Done')}</div>`)
 }
 function volume(){
  if(!bus)return
@@ -2889,6 +2934,8 @@ function buildReef(){
  uniform vec3 eyeSpot; // place and size of the eye. A negative size marks a keepsake.
  uniform vec4 mood; // upper lid, lower lid, wide eyes, slant of the brow
  uniform vec2 eyeScale;
+ uniform vec4 rim; // fish marker: colour, and width in pixels. Zero draws nothing.
+ float edge=0.;
  out vec4 color;
  void scales(){
  vec4 albedo=texture(skinMap,tex);
@@ -2919,7 +2966,7 @@ function buildReef(){
  albedo.rgb=mix(albedo.rgb,mix(lid,lid*.3,1.-smoothstep(0.,.13,gap)),inside*moved*shut);
  }
  cover=smoothstep(.16,.66,albedo.a);
- if(cover<.02)discard;
+ if(cover<.02&&edge<.02)discard;
  }
  if(cloth&&albedo.a<.2){color=vec4(vec3(1.,.93,.66)*(1.05+.12*n.z),1.);return;}
  if(!cloth&&abs(seam)<.999){
@@ -2975,12 +3022,31 @@ function buildReef(){
  if(cloth&&abs(seam)>1.51){float dist=abs(seam)-2.;rgb*=.84+.2*sin(dist*9.+clock*3.);}
  color=vec4(mix(rgb,vec3(.018,.28,.37),.088*(1.-surface)),1.)*cover;
  }
- void main(){scales();color*=fade;}`)
+ // A fine line along the painted edge: ask the skin how much of it lies a step away.
+ // One blurred look first skips the open middle and the clear water around the fish.
+ float contour(vec2 u,vec2 v){
+ vec2 size=vec2(textureSize(skinMap,0));
+ float level=log2(max(1.,length(u*size))),blur=textureLod(skinMap,tex,level+1.+log2(1.+rim.a)).a;
+ if(blur<.02||blur>.98)return 0.;
+ float near=0.;
+ for(int i=0;i<8;i++){
+ float a=float(i)*.7853982;
+ near+=smoothstep(.2,.6,textureLod(skinMap,tex+(cos(a)*u+sin(a)*v)*rim.a,level).a);
+ }
+ return smoothstep(.03,.4,near*.125)*(1.-smoothstep(.62,.92,near*.125));
+ }
+ void main(){
+ if(rim.a>0.){
+ vec2 u=dFdx(tex),v=dFdy(tex);
+ if(eyeSpot.z>0.&&abs(abs(seam)-1.)<.001)edge=contour(u,v);
+ }
+ scales();color=mix(color,vec4(mix(rim.rgb,vec3(1.,.93,.8),.5*edge*edge*edge),1.),edge)*fade;
+ }`)
  gl.linkProgram(prog)
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
  gl.useProgram(prog)
  let loc=name=>gl.getUniformLocation(prog,name)
- const pixelsHigh=loc('pixelsHigh'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor')
+ const pixelsHigh=loc('pixelsHigh'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor'),rim=loc('rim')
  let pose=loc('pose'),motion=loc('motion'),scene=loc('scene'),clock=loc('clock')
  const upload=image=>{gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)}
  const crisp=gl.getExtension('EXT_texture_filter_anisotropic')
@@ -3256,6 +3322,7 @@ function buildReef(){
  gl.uniform4f(pose,x-viewportOrigin,y,r*forms[k][4],pitch)
  gl.uniform4f(motion,pace,yaw,inflation,jaw)
  gl.uniform3f(scene,viewW,H,.87-i*.022)
+ gl.uniform4f(rim,...(queue[i].mark>EAT?[...markTints[queue[i].mark],(queue[i].mark===HUNT?1.75:1.05)*schoolLayer.width/viewW/S]:[0,0,0,0]))
  const spot=eyeSpots[k],[,,cellW,cellH,,spine]=forms[k],[,amp,waves,roll]=gaits[k]
  // Everyone blinks now and then, each in their own time.
  const lid=queue[i].face??calmFace,wait=(t+phase*1.7+k*2.3)%4.6,wink=wait<.17?1-Math.abs(wait/.085-1):0
@@ -3323,10 +3390,11 @@ function flatFish(img,sx,sy,w,h,size,axis,k,u,phase,jaw){
 function flushFish(){
  if(!queue.length)return
  if(renderer)renderer.paint()
- else if(skin.naturalWidth)for(let [x,y,r,dir,k,pitch,phase,u,jaw,,,look,fade] of queue){
+ else if(skin.naturalWidth)for(let item of queue){
+ let [x,y,r,dir,k,pitch,phase,u,jaw,,,look,fade]=item,mark=item.mark
  let [sx,sy,w,h,l,axis]=forms[k],size=l*r
  c.save();c.globalAlpha*=fade;c.translate(x,y);c.scale(dir,1);c.rotate(pitch+.023*sin(t*7+phase))
- if(reefAtlas(k).naturalWidth||reefAtlas(k).ready)flatFish(look?dress(k,look):reefAtlas(k),sx,sy,w,h,size,axis,k,u,phase,jaw);c.restore()
+ if(reefAtlas(k).naturalWidth||reefAtlas(k).ready)outlined(c,mark,1.2*canvas.width/viewW/S,()=>flatFish(look?dress(k,look):reefAtlas(k),sx,sy,w,h,size,axis,k,u,phase,jaw));c.restore()
  }
  queue.length=0
 }
@@ -3354,7 +3422,8 @@ function thumbs(){
  else if(el.hasAttribute('data-zone')){
  let z=+el.dataset.zone,img=z<4?sea:sea2
  if(img.naturalWidth)g.drawImage(img,z%2*768+50,Math.floor((z%4)/2)*512+4,660,501,0,0,128,128)
- }else{
+ }else if(el.hasAttribute('data-mark'))drawKey(g,k,+el.dataset.mark)
+ else{
  let [x,y,w,h]=forms[k],ratio=Math.min(314/w,158/h),img=el.dataset.look?dress(k,el.dataset.look):reefAtlas(k)
  if(el.hasAttribute('data-hero')&&renderer?.portrait&&reefAtlas(k).width){renderer.portrait(g,k);return}
  if(img.naturalWidth||img.ready)g.drawImage(img,x,y,w,h,(320-w*ratio)/2,(160-h*ratio)/2,w*ratio,h*ratio)
@@ -4157,7 +4226,7 @@ ${expert||easy?'<div class="note pace"><b>'+(easy?'Relaxed</b> · No timer and f
  <div class="note">${saved?starSum()+' / 120 stars &nbsp;·&nbsp; '+(zoneOf(unlocked)+1)+' / 8 swimmers &nbsp;·&nbsp; '+earned.length+' / '+badges.length+' badges':'Progress is available for this session only'}</div>
  <nav aria-label="Game links" class="gameLinks">
  ${newer?button('update','↻ New version ready'):''}
- ${button('soundPage','Sound','quiet')}
+ ${button('soundPage','Settings','quiet')}
  ${button('backup','Back up or restore','quiet')}
  ${location.protocol==='file:'?'':'<a href="./">‹ Back to site</a>'}
  <a href="https://github.com/specOper99/sunfin" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.67 1.65.25 2.87.13 3.18a4.6 4.6 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.47 5.92.43.38.82 1.11.82 2.24v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>GitHub ↗</a>
@@ -4207,7 +4276,8 @@ function helpScreen(){
  <p><em>Bosses</em> wait in dives 9, 20, 24 and 35. Each one has a different weakness.</p>
  <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
   ${location.protocol==='file:'?'':'<p><em>Play offline</em> · '+(kept?'The game is saved on this device, so it opens without internet.':'After your first visit, the game opens without internet.')+'</p>'}
-  <p><em>Sound</em> · Set the water and the effects separately under Sound on the title screen, or when you pause. The speaker button turns both on or off.</p>
+  <p><em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.</p>
+  <p><em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!</p>
   <p><em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.</p>
   <p><em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.</p>
   <p><em>Challenges</em> · After a High Tide run, choose Challenge a friend to send a link. It opens the same run, with your time to beat.</p>
@@ -4333,7 +4403,7 @@ function stopDaily(state){
  const tag=`<div class="tag">Daily Tide #${daily.number} · ${tideDate(daily.day)}</div>`
  if(state==='paused')return screen('paused','panel result',`${tag}<h2>Paused</h2>${guide()}
  <p class="talent">${crew[pilot][0]} · ${daily.twist.name} · ${daily.twist.text}</p>
- <div class="actions">${back()}${button('go','Resume')}</div>${mixer()}`)
+ <div class="actions">${back()}${button('go','Resume')}</div>${mixer()+markerSwitch()}`)
  noteEnd(state)
  const log=openLog(daily.day),old=log.best
  const run={time:Math.floor(elapsed),bites:kills,size:sizeIndex()+1,score,tides:wave+1,attempt:Math.max(1,log.tries)}
@@ -4507,7 +4577,7 @@ function stop(state){
  if(freeSwim()&&state==='paused'){
  screen('paused','panel result',`<div class="tag">Free swim · ${chapters[freeHabitat][0]}</div><h2>Paused</h2>
  ${guide()}<p class="talent">${visitor===null?crew[pilot][0]:fishNames[visitor]} · ${crew[pilot][4]}</p>
- <div class="actions">${back()}${button('go','Resume')}${button('swap','Change swim','textlink')}</div>${mixer()}`)
+ <div class="actions">${back()}${button('go','Resume')}${button('swap','Change swim','textlink')}</div>${mixer()+markerSwitch()}`)
  return
  }
  preview=level
@@ -4539,11 +4609,12 @@ function stop(state){
  const ahead=win?rewards.find(v=>v.need>starSum()):null
  const prizes=won?`<div class="gift"><span>★ New star reward</span><b>${won.name}</b>${button('wear','Wear it')}</div>`:ahead?`<small class="ahead">★ ${ahead.need-starSum()} more to unlock ${ahead.name}</small>`:''
  noteEnd(state)
+ const tip=markTip(state)
  const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?dare?'Challenge · '+dare.time+'s to beat':name:'Dive '+(level+1)+' · '+name}</div><h2>${title}</h2>
  ${detail}<p>${line}</p>${survive?perkLine():''}${prizes}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">New in your journal · '+(freshFish.length>3?freshFish.length+' fish':freshFish.map(k=>fishNames[k]).join(', '))+'</small>':''}${state!=='paused'?badgeLine():''}${passing}${next}
  ${state==='paused'?'<div class="talent">'+crew[pilot][0]+' · '+crew[pilot][4]+'</div>':''}
- <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?dare?'':button('swap','Switch fish','textlink'):button('route','Map','textlink')}${survive&&state==='lost'?dareButton():''}</div>${state==='paused'?mixer():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}
- ${state==='lost'&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
+ <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?dare?'':button('swap','Switch fish','textlink'):button('route','Map','textlink')}${survive&&state==='lost'?dareButton():''}</div>${state==='paused'?mixer()+markerSwitch():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}${tip}
+ ${state==='lost'&&!tip&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
   if(won)$('#wear').onclick=e=>{
    e.stopPropagation();wear(won);sample(1,.8,1.2)
    e.currentTarget.textContent='✓ Wearing it';e.currentTarget.disabled=true
@@ -4636,6 +4707,8 @@ menu.onclick=e=>{
  case 'home':landing();break
  case 'help':helpScreen();break
   case 'soundPage':openSound();break
+  case 'markers':setMarkers(!markers.on);break
+  case 'markersOn':setMarkers(true);b.textContent='✓ Fish markers are on';b.disabled=true;$('#go').focus({preventScroll:true});break
   case 'backup':openBackup();break
   case 'copyCode':copyCode();break
   case 'sendCode':sendCode();break
@@ -5315,7 +5388,7 @@ function drawRival(){
    const mark=q.dir>0?'▶ ▶ ▶':'◀ ◀ ◀'
    label(mark,camX+viewW*(q.dir>0?.34:.66),q.y+7,20,'#ffb199')
   }
-  drawFish(q.x,q.y,RIVAL_SIZE,q.dir,3,q.state==='stuck'?.07*sin(q.age*19):0,0,0,q.state==='charge'?.85:Math.max(q.jaw,q.locked&&q.state==='aim'?.5:0))
+  mark(markRival(q),drawFish(q.x,q.y,RIVAL_SIZE,q.dir,3,q.state==='stuck'?.07*sin(q.age*19):0,0,0,q.state==='charge'?.85:Math.max(q.jaw,q.locked&&q.state==='aim'?.5:0)))
   return
  }
  if(q.state==='warn'){
@@ -5325,7 +5398,7 @@ function drawRival(){
   line(q.x,q.y,q.x+q.vx*far,q.y+q.vy*far,q.locked?58:44,q.locked?'#ff3b3748':'#ff5a4128')
  }
  const pitch=q.state==='lunge'||q.state==='warn'?clamp(q.vy*q.dir,-.7,.7)*q.dir:0
- drawFish(q.x,q.y,RIVAL_SIZE,q.dir,23,pitch,0,0,q.state==='lunge'?.9:q.jaw)
+ mark(markRival(q),drawFish(q.x,q.y,RIVAL_SIZE,q.dir,23,pitch,0,0,q.state==='lunge'?.9:q.jaw))
 }
 function drawRivalFront(){
  const q=rival
@@ -6277,7 +6350,7 @@ function puffUpdate(dt){
 }
 function drawPuff(){
  let {x,y,size:u,dir}=puff,r=18+u*18
- drawFish(x,y,r,dir,7,0,0,u)
+ mark(markPuff(puff),drawFish(x,y,r,dir,7,0,0,u))
  if(u>.4)for(let j=0;j<16;j++){
  let a=j*pi/8,xx=cos(a)*r,yy=sin(a)*r
  line(x+xx*.78,y+yy*.78,x+xx*(1+.2*u),y+yy*(1+.2*u),2.2,'#ffd7a4cc')
@@ -6736,6 +6809,71 @@ function fishFace(f){
  // Prey spots a hungry swimmer coming.
  return Math.hypot(f.x-hero.x,f.y-hero.y)<hero.r+f.r+75?[0,0,.45,-.2]:calmFace
 }
+// Fish markers: an optional aid that shows who can eat whom, by shape as well as
+// colour. A cup under the belly is food. A line round the body and a peak above
+// the back is danger, and the fish chasing you has two peaks and a heavier line.
+const EAT=1,DANGER=2,HUNT=3
+const markTints={[DANGER]:[1,.56,.2],[HUNT]:[1,.42,.22]}
+const markOf=f=>canEat(f)?EAT:f===hunter?HUNT:DANGER
+// A spiky puffer hurts even a giant. Story bosses only bite in some moments.
+const markPuff=q=>q.size>.4?DANGER:EAT
+const markBoss=()=>giant>0?0:DANGER
+function markRival(q){
+ if(giant>0||!['aim','stalk','warn','charge','lunge'].includes(q.state))return 0
+ return q.state==='charge'||q.state==='lunge'||q.locked?HUNT:DANGER
+}
+let marked=[]
+function mark(kind,item){
+ if(!markers.on||!kind||!item)return
+ item.mark=kind;marked.push(item)
+}
+function paintMarks(g,list,unit){
+ const cups=new Path2D(),peaks=new Path2D(),beat=calm.matches?0:.5+.5*sin(t*9)
+ for(const [kind,x,top,low,r] of list){
+ if(kind===EAT){
+ const w=4*unit+r*.3
+ cups.moveTo(x-w,low);cups.quadraticCurveTo(x,low+w*1.18,x+w,low);cups.quadraticCurveTo(x,low+w*.62,x-w,low);cups.closePath()
+ continue
+ }
+ const w=(kind===HUNT?7+beat:5.8)*unit+r*.04,h=w*1.25
+ for(const up of kind===HUNT?[0,h*.86]:[0]){
+ peaks.moveTo(x,top-up-h);peaks.lineTo(x+w,top-up);peaks.lineTo(x,top-up-h*.3);peaks.lineTo(x-w,top-up);peaks.closePath()
+ }
+ }
+ g.save();g.lineCap=g.lineJoin='round'
+ const paint=(shape,glow,dark,fill)=>{
+ g.strokeStyle=glow;g.lineWidth=6*unit;g.stroke(shape)
+ g.strokeStyle=dark;g.lineWidth=2.6*unit;g.stroke(shape)
+ g.fillStyle=fill;g.fill(shape)
+ }
+ paint(cups,'#7dffe530','#02283ad0','#c4fff2');paint(peaks,'#ff9a4a3c','#2b0d08d9','#ffa652')
+ g.restore()
+}
+// Without WebGL, and in the key, offset shadows trace the body.
+function outlined(g,kind,wide,paint){
+ if(kind>EAT){
+ g.shadowColor=kind===HUNT?'#ff7a45':'#ffa04c'
+ for(const [x,y] of [[1,1],[-1,1],[1,-1],[-1,-1]]){g.shadowOffsetX=x*wide;g.shadowOffsetY=y*wide;paint()}
+ g.shadowColor='#0000'
+ }
+ paint()
+}
+function drawKey(g,k,kind){
+ const [x,y,w,h,,axis]=forms[k],img=reefAtlas(k),long=kind===EAT?146:200,tall=long*h/w,mid=kind===EAT?44:64
+ if(!img.naturalWidth)return
+ outlined(g,kind,2,()=>g.drawImage(img,x,y,w,h,130-long*.5,mid-tall*axis,long,tall))
+ paintMarks(g,[[kind,130,mid-tall*axis-5,mid+tall*(1-axis)+5,long/2.49]],2.2)
+}
+function drawMarks(){
+ if(!marked.length)return
+ const unit=1/S,list=[]
+ for(const {mark:kind,0:x,1:y,2:size,4:k,7:puffed} of marked){
+ const [,,w,h,length,axis]=forms[k],long=size*length,tall=long*h/w*(1+puffed*.33)
+ const r=long/2.49
+ list.push([kind,x,Math.max(y-tall*axis*.92-3*unit,20*unit),Math.min(y+tall*(1-axis)*.92+3*unit,H-r*.3-8*unit),r])
+ }
+ marked=[];paintMarks(c,list,unit)
+}
 function render(){
  const zone=zoneOf(level)
  if(shore?.zone!==zone)shore=makeShore(zone)
@@ -6746,7 +6884,7 @@ function render(){
  for(let f of fish){
  if(f.x<camX-120||f.x>camX+viewW+120)continue
  const seen=drawFish(f.x,f.y,f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38),f.phase,0,Math.max(0,sin(Math.max(0,f.jaw||0)*16)),f.heading,f.bank)
- if(seen)seen.face=fishFace(f)
+ if(seen){seen.face=fishFace(f);mark(markOf(f),seen)}
  }
  if(goal==='Sparks')flushFish()
  for(let j of jellies){
@@ -6756,7 +6894,7 @@ function render(){
  c.drawImage(coast,127,0,370,409,-28,-24,56,60);c.restore()
 
  }
- if(boss&&boss.wait<=0)drawFish(boss.x,boss.y,105,boss.dir,5,0,0,0,boss.chew?clamp((boss.chew-.21)*7,0,1):clamp(1.3-Math.hypot(a.x-boss.x-boss.dir*84,a.y-boss.y)/175,0,1))
+ if(boss&&boss.wait<=0)mark(markBoss(),drawFish(boss.x,boss.y,105,boss.dir,5,0,0,0,boss.chew?clamp((boss.chew-.21)*7,0,1):clamp(1.3-Math.hypot(a.x-boss.x-boss.dir*84,a.y-boss.y)/175,0,1)))
  if(rival)drawRival()
  drawTask();stageProps();if(freeSwim())drawSpa()
  let halo=c.createRadialGradient(a.x,a.y,r*.4,a.x,a.y,r*1.74)
@@ -6779,7 +6917,9 @@ function render(){
  if(inDark()){
  darkness()
  if(goal==='Fireflies')for(let f of fish)if(litFish(f))ring(f.x,f.y,f.r+9,'#70faff',2,.95)
- }if(swim)for(let i=0;i<8;i++){let q=(i*.123+t*2)%1;oval(a.x-aimX*(r+q*58),a.y-aimY*(r+q*58)+sin(i*4)*9,3*(1-q),3*(1-q),'#ffffff99')}
+ }
+ drawMarks()
+ if(swim)for(let i=0;i<8;i++){let q=(i*.123+t*2)%1;oval(a.x-aimX*(r+q*58),a.y-aimY*(r+q*58)+sin(i*4)*9,3*(1-q),3*(1-q),'#ffffff99')}
  c.save();c.shadowColor=giant>0?'#ffcd07':'#fffbd9';c.shadowBlur=giant>0?22:7
  if(!shield&&(immune>0||boost>0)){oval(a.x,a.y,r*1.47,r*1.14,'#bbffff13');c.strokeStyle='#cfffffd1';c.lineWidth=1.5;c.stroke()}
  c.restore()
