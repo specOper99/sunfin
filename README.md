@@ -25,12 +25,14 @@ Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, 
 
 ## Controls
 
-| Action | Keyboard | Mouse | Touch |
-| --- | --- | --- | --- |
-| Swim | WASD or arrow keys | Move the pointer | Use the left stick, tap or drag |
-| Dash | Space | Left-click | Tap Dash |
-| Burp a decoy | Shift or B | Right-click | Tap Burp |
-| Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume |
+| Action | Keyboard | Mouse | Touch | Controller |
+| --- | --- | --- | --- | --- |
+| Swim | WASD or arrow keys | Move the pointer | Use the left stick, tap or drag | Left stick or D-pad |
+| Dash | Space | Left-click | Tap Dash | A or right trigger |
+| Burp a decoy | Shift or B | Right-click | Tap Burp | X or left trigger |
+| Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume | Menu |
+
+Controller buttons use Xbox names. PlayStation and Nintendo controllers use the same positions, and the game shows their own names. Move through menus with the stick or D-pad, **A** to select and **B** to go back.
 
 On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. Turn your device for a wider view. You can rotate mid-dive without restarting.
 

@@ -387,6 +387,11 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
  .title .row{gap:6px}.title .row button{padding:9px 11px;font-size:13px}
  .tides{margin:5px auto}.tides canvas{width:30px}#shareNote{margin-top:2px}
 }
+body.pad,body.pad *{cursor:none!important}
+body.pad button:focus,body.pad a:focus{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #ffd04e9c}
+#padBar{position:fixed;left:14px;bottom:12px;z-index:20;padding:7px 13px;border-radius:14px;background:#021f30d9;color:#e3fdff;font-size:13px;white-space:pre;pointer-events:none}
+#padBar[hidden]{display:none}
+body.pad #burst::after,body.pad #belch::after{position:absolute;top:-7px;right:-5px;min-width:22px;height:22px;border-radius:11px;background:#fff;color:#04324a;font:900 13px/22px system-ui;content:var(--key)}
 .journal{width:min(980px,100%);margin:auto;text-shadow:0 2px 6px #002334}
 .journal h2{font-size:clamp(23px,4.6vh,42px)}
 .journalTip{margin:4px 0 12px;font-size:14px;color:#dcfeff}
@@ -538,6 +543,7 @@ button{touch-action:manipulation}
 </header>
 <div id="tip"></div>
 <div id="deck" aria-hidden="true"></div>
+<div id="padBar" aria-hidden="true" hidden></div>
 <div id="pad" role="group" aria-label="Drag to swim">
  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M42 15l8-8 8 8ZM42 85l8 8 8-8ZM15 42l-8 8 8 8ZM85 42l8 8-8 8Z"/></svg>
  <i></i>
@@ -585,6 +591,12 @@ function reefGuide(){
 const touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches
 document.documentElement.classList.toggle('touch',touch)
 const pad=$('#pad'),knob=$('#pad i'),deck=$('#deck'),tip=$('#tip')
+// Controllers. Buttons follow the browser's standard layout, by position.
+let padOn=false,padX=0,padY=0,padInput=null,padHeld=[],padMove=null,padRepeat=0,padMode='',padLock=0,padSpot=null
+const padFamily=()=>/054c|playstation|dualshock|dualsense/i.test(padInput?.id||'')?'ps':/057e|nintendo|joy-con/i.test(padInput?.id||'')?'nintendo':'xbox'
+const padNames={xbox:['A','B','X','Menu'],ps:['✕','○','□','Options'],nintendo:['B','A','Y','+']}
+const padName=i=>padNames[padFamily()][i]
+const byInput=(finger,mouse,controller)=>padOn?controller:touch?finger:mouse
 let stickId=null,swipeId=null,stickX=0,stickY=0,centerX,centerY,travel
 function releaseStick(){
  stickId=null;stickX=stickY=0
@@ -783,6 +795,7 @@ function resetFeel(){
  hold=kickPower=surge=bulk=bulkSpeed=0;sinceHold=kickAge=1;impact=null
 }
 function buzz(pattern){
+ if(padOn)return rumble(pattern)
  if(touch)try{navigator.vibrate?.(pattern)}catch{}
 }
 function punch(time,dx,dy,power){
@@ -2726,11 +2739,12 @@ ${expert||easy?'<div class="note pace"><b>'+(easy?'Relaxed</b> · No timer and f
 }
 function helpScreen(){
  screen('help','panel help',`<div class="tag">Field notes</div><h2>How to play</h2>
- <p><em>Swim</em> ${touch?'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'with the mouse, arrow keys or WASD.'} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.</p>
+ <p><em>Swim</em> ${byInput('with the left stick or tap the reef. Use your right thumb for Dash and Burp.','with the mouse, arrow keys or WASD.','with the left stick or the D-pad.')} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.</p>
  <p><em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.</p>
  <p><em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.</p>
  <p><em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.</p>
  <p><em>Burp</em> after four bites with Shift, B, right-click or the Burp button. Hunters follow the bubble. Ten quick bites make you giant. Marble Gate and The Leviathan need six. Wait for the blue bar before your next chain.</p>
+ <p><em>Controller</em> · Left stick to swim, ${padName(0)} or the right trigger to dash, ${padName(2)} or the left trigger to burp, ${padName(3)} to pause.</p>
  <p><em>Fish journal</em> · Every new fish you bite, or that bites you, earns a page. Keep biting to finish it.</p>
  <p><em>Bosses</em> wait in dives 9, 20, 24 and 35. Each one has a different weakness.</p>
  <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
@@ -4271,10 +4285,10 @@ function teach(dt){
 function lessonHint(){
  if(lesson>3)return ''
  return [
-  touch?'Slide the left stick to swim':'Move the mouse to swim, or use WASD',
+  byInput('Slide the left stick to swim','Move the mouse to swim, or use WASD','Push the left stick to swim'),
   'Swim into a ringed fish to eat it',
-  kills<3?'Yum! Eat '+(3-kills)+' more':touch?'Tap DASH for a burst of speed':'Click or press Space to dash',
-  charge<4?'Eat '+(4-charge)+' more to charge a burp':touch?'Tap BURP. Hunters chase the bubble!':'Right-click or press B to burp. Hunters chase the bubble!'
+  kills<3?'Yum! Eat '+(3-kills)+' more':byInput('Tap DASH for a burst of speed','Click or press Space to dash','Press '+padName(0)+' to dash'),
+  charge<4?'Eat '+(4-charge)+' more to charge a burp':byInput('Tap BURP. Hunters chase the bubble!','Right-click or press B to burp. Hunters chase the bubble!','Press '+padName(2)+' to burp. Hunters chase the bubble!')
  ][lesson]
 }
 function drawLesson(){
@@ -4413,6 +4427,7 @@ function effectHUD(a,r){
 function steer(){
  let dx=+(keys.ArrowRight||keys.d||0)-(keys.ArrowLeft||keys.a||0),dy=+(keys.ArrowDown||keys.s||0)-(keys.ArrowUp||keys.w||0)
  if(stickId!==null){dx=stickX;dy=stickY}
+ else if(padX||padY){dx=padX;dy=padY}
  if(dx||dy){target=mirror=null;if(sting>0){dx=-dx;dy=-dy}}
  if(target){dx=target.x-hero.x;dy=target.y-hero.y}
  let d=Math.hypot(dx,dy)
@@ -4575,7 +4590,7 @@ function update(dt){
  }
  if(giant<=0||wasGiant)crunch(f.r,step);else gulp(f.r,step)
   splash(f.x,f.y,newPage?'New! '+fishNames[f.kind]:'+'+pts)
- if(!freeSwim()&&kills===5&&charge===4&&noticeTime<=0&&lesson>3)tell('Shift or BURP to distract hunters!',2)
+ if(!freeSwim()&&kills===5&&charge===4&&noticeTime<=0&&lesson>3)tell(padOn?'Press '+padName(2)+' to distract hunters!':'Shift or BURP to distract hunters!',2)
  }
  if(clams.length){updateClams(dt);if(drop||mode!=='play')return}
  driftJellies(dt,pressure)
@@ -4949,6 +4964,8 @@ function drawSpa(){
 }
 function frame(now){
  let dt=Math.min(.07,(now-last)/1000);last=now
+ readPad(now,dt)
+ if(!padOn)$('#padBar').hidden=true
  if(mode==='play'){
   const held=Math.min(hold,dt)
   feelMotion(dt);hold-=held;dt-=held
@@ -4992,6 +5009,136 @@ canvas.onpointerdown=e=>{
  swipeId=e.pointerId;canvas.setPointerCapture(swipeId)
 }
 canvas.oncontextmenu=e=>e.preventDefault()
+function goBack(){
+ if(mode==='scene'){if(reel[beat][2])landing();else skipScene()}
+ else if(mode==='paused')play()
+ else if(mode==='brief')chart(zoneOf(preview))
+ else if(mode==='crew'&&preview!==SURV)briefing(preview,picked)
+ else if(mode==='gallery')openJournal(gallery.index)
+ else landing()
+}
+function setPad(on){
+ if(padOn===on)return
+ padOn=on;document.body.classList.toggle('pad',on)
+ burst.style.setProperty('--key','"'+padName(0)+'"');burp.style.setProperty('--key','"'+padName(2)+'"')
+ if(!on)padX=padY=0
+}
+function rumble(pattern){
+ const parts=[].concat(pattern).filter((v,i)=>i%2===0),longest=Math.max(...parts),strong=longest>=50
+ try{padInput?.vibrationActuator?.playEffect?.('dual-rumble',{duration:Math.min(260,Math.max(40,parts.reduce((a,b)=>a+b,0))),strongMagnitude:strong?.8:.12,weakMagnitude:strong?.6:.35})?.catch?.(()=>{})}catch{}
+}
+const padTargets=()=>[...menu.querySelectorAll('button:not(:disabled),a[href]:not([target])'),sound].filter(el=>el.offsetWidth&&getComputedStyle(el).visibility!=='hidden')
+function padFocus(el){
+ if(!el)return
+ el.focus()
+ const d=Object.entries(el.dataset).find(([k])=>['page','gift','reef','part','cove','fish','dive'].includes(k))
+ padSpot={mode,find:el.id?'#'+el.id:d?'[data-'+d[0]+'="'+d[1]+'"]':null}
+}
+// Screens are rebuilt after a choice, so return to the same control if it is still there.
+function padHome(){
+ const at=document.activeElement
+ if(at===sound||menu.contains(at)&&at!==menu&&!at.disabled)return at
+ const old=padSpot?.mode===mode&&padSpot.find&&menu.querySelector(padSpot.find)
+ const first=old&&!old.disabled?old:menu.querySelector('[data-answer]')||$('#go')||menu.querySelector('.pages button')||$('#nextFish')||menu.querySelector('button:not(:disabled)')
+ padFocus(first)
+ return first
+}
+function padStep(dx,dy){
+ const from=padHome();if(!from)return
+ const a=from.getBoundingClientRect();let best=null,least=Infinity
+ for(const el of padTargets()){
+  if(el===from)continue
+  const b=el.getBoundingClientRect()
+  const ahead=dx?dx*((b.left+b.right)-(a.left+a.right))/2:dy*((b.top+b.bottom)-(a.top+a.bottom))/2
+  if(ahead<6)continue
+  // Prefer controls that line up with this one before nearer ones off to a side.
+  const apart=dx?Math.max(0,b.top-a.bottom+4,a.top-b.bottom+4):Math.max(0,b.left-a.right+4,a.left-b.right+4)
+  const drift=dx?Math.abs(b.top+b.bottom-a.top-a.bottom)/2:Math.abs(b.left+b.right-a.left-a.right)/2
+  const cost=ahead+apart*3+drift*.35+(dx&&apart?400:0)
+  if(cost<least){least=cost;best=el}
+ }
+ if(best)padFocus(best);else if(dy)menu.scrollBy({top:dy*120})
+}
+function padMenu(press,mx,my,look,now,dt){
+ const dir=Math.max(Math.abs(mx),Math.abs(my))<.5?null:Math.abs(mx)>Math.abs(my)?[Math.sign(mx),0]:[0,Math.sign(my)]
+ padHome()
+ if(dir&&(padMove!==dir.join()||now>padRepeat)){
+  padRepeat=now+(padMove===dir.join()?140:400);padStep(...dir)
+ }
+ padMove=dir?dir.join():null
+ if(mode==='gallery'){
+  if(look[0]){gallery.turn+=look[0]*dt*3.4;gallery.spin=look[0]}
+  if(look[1])gallery.pitch=clamp(gallery.pitch+look[1]*dt*2,-.57,.57)
+  if(press(4))selectGallery(-1);if(press(5))selectGallery(1)
+ }else{
+  if(look[1])menu.scrollTop+=look[1]*dt*900
+  if(mode==='chart'&&(press(4)||press(5))){
+   const to=chapterView+(press(5)?1:-1)
+   if(to>=0&&to<8)chart(to)
+   return
+  }
+ }
+ // A thumb still dashing or burping when the dive ends should not pick a button.
+ if(now<padLock)return
+ if(press(0)){const el=padHome();if(el){
+  padFocus(el);const asked=menu.querySelector('[data-answer]');el.click()
+  // Pause before a story choice, so tapping through a scene never answers it.
+  if(!asked&&menu.querySelector('[data-answer]'))padLock=now+500
+ }}
+ else if(press(1)){if(mode!=='menu')goBack()}
+ else if(press(9)){if(mode==='paused')play();else $('#go')?.click()}
+}
+function readPad(now,dt){
+ let list=[]
+ try{list=[...(navigator.getGamepads?.()||[])].filter(p=>p?.connected)}catch{}
+ const down=(p,i)=>!!p.buttons[i]&&(p.buttons[i].pressed||p.buttons[i].value>.5)
+ const busy=p=>p.buttons.some((b,i)=>down(p,i))||p.axes.slice(0,2).some(v=>Math.abs(v)>.45)
+ const pad=list.find(p=>p.index===padInput?.index&&(busy(p)||!list.some(busy)))||list.find(busy)||list[0]||null
+ if(padOn&&!list.some(p=>p.index===padInput?.index)){
+  // Unplugged or out of battery: stop the dive instead of drifting.
+  padInput=null;padHeld=[];setPad(false)
+  if(mode==='play')stop('paused')
+  return
+ }
+ if(!pad||!document.hasFocus()){padX=padY=0;if(pad)padHeld=pad.buttons.map((b,i)=>down(pad,i));return}
+ if(pad.index!==padInput?.index)padHeld=[]
+ padInput=pad
+ const held=pad.buttons.map((b,i)=>down(pad,i)),before=padHeld,press=i=>held[i]&&!before[i]
+ padHeld=held
+ if(busy(pad))setPad(true)
+ if(!padOn)return
+ if(held.some((v,i)=>v&&!before[i])&&audio?.state!=='running')unlockAudio()
+ const cross=[+!!held[15]-+!!held[14],+!!held[13]-+!!held[12]]
+ // Ignore a worn stick's rest position, then use the rest of its travel.
+ const stick=(x=0,y=0)=>{const d=Math.hypot(x,y);if(d<.18)return [0,0];const k=(.2+.8*Math.min(1,(d-.18)/.74))/d;return [x*k,y*k]}
+ let [x,y]=stick(pad.axes[0],pad.axes[1])
+ if(cross[0]||cross[1]){const d=Math.hypot(...cross);x=cross[0]/d;y=cross[1]/d}
+ if(mode!==padMode){if(padMode==='play'&&mode!=='paused')padLock=now+500;padMode=mode;if(mode==='play')document.activeElement?.blur?.()}
+ if(mode==='play'){
+  padX=x;padY=y
+  if(press(9)||press(8))stop('paused')
+  else if(press(0)||press(5)||press(7))dash()
+  else if(press(1)||press(2)||press(4)||press(6))belch()
+ }else{
+  padX=padY=0
+  padMenu(press,x,y,stick(pad.axes[2],pad.axes[3]),now,dt)
+ }
+ padBar()
+}
+function padBar(){
+ const bar=$('#padBar'),show=padOn&&mode!=='play'
+ bar.hidden=!show
+ if(!show)return
+ const words=[padName(0)+' Select']
+ if(mode!=='menu')words.push(padName(1)+(mode==='scene'?' Skip':mode==='paused'?' Resume':' Back'))
+ if(mode==='gallery')words.push('Right stick: turn')
+ // Some browsers only start sound after a click, tap or key.
+ if(reefAudio&&audio&&audio.state!=='running')words.push('Click or tap once for sound')
+ put('#padBar',words.join('   ·   '))
+}
+addEventListener('pointerdown',()=>setPad(false),true)
+addEventListener('pointermove',e=>{if(Math.abs(e.movementX)+Math.abs(e.movementY)>2)setPad(false)},true)
+addEventListener('keydown',()=>setPad(false),true)
 addEventListener('keydown',e=>{
  if(e.target.closest?.('a'))return
  let k=e.key.length===1?e.key.toLowerCase():e.key
@@ -5000,14 +5147,10 @@ addEventListener('keydown',e=>{
  }
  keys[k]=true
  if([' ','Enter','Escape','p','Shift','b'].includes(k)){e.preventDefault();if(e.repeat)return
- if(mode==='scene'&&k==='Escape'){if(reel[beat][2])landing();else skipScene();return}
+ if(mode==='scene'&&k==='Escape'){goBack();return}
  if(mode==='play'){if(k===' ')dash();else if(k==='Shift'||k==='b')belch();else if(k!=='Enter')stop('paused')}
  else if(k==='Escape'||k==='p'&&mode==='paused'){
- if(mode==='paused')play()
- else if(mode==='brief')chart(zoneOf(preview))
- else if(mode==='crew'&&preview!==SURV)briefing(preview,picked)
- else if(mode==='gallery')openJournal(gallery.index)
- else landing()
+ goBack()
  }else if(k==='Enter'||k===' '){
  if(document.activeElement?.tagName==='BUTTON'&&menu.contains(document.activeElement))document.activeElement.click()
  else play()
