@@ -24,6 +24,8 @@ Four dives have a boss, each with its own weakness: Old Silver (9), the Leviatha
 
 Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, from 4 stars up to all 120. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
 
+**Nursery** on the title screen shows the home reef growing back, piece by piece, from bare rock at 0 stars to a full garden at 120. Friends visit once you finish their chapter. Tap, or use the arrow keys and Enter, to say hello.
+
 ## Controls
 
 | Action | Keyboard | Mouse | Touch | Controller |
