@@ -375,6 +375,13 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
  @keyframes swimIn{50%{transform:translateY(-7px) rotate(4deg)}}
 }
 #burst.cooldown,.touch #burst.cooldown{opacity:.6}
+#burst.cue,#belch.cue,.touch #burst.cue,.touch #belch.cue{opacity:1;outline:3px solid #8effdf;outline-offset:4px}
+.ease .textlink{color:#8effdf;padding:6px 12px}
+.note.pace b{color:#ffd86f}
+@media(prefers-reduced-motion:no-preference){
+ #burst.cue,#belch.cue{animation:cue 1s ease-in-out infinite alternate}
+ @keyframes cue{from{outline-offset:2px}to{outline-offset:8px}}
+}
 /* Leave the reef clear above the thumbs on tall screens. */
 html,body{overscroll-behavior:none}
 button{touch-action:manipulation}
@@ -2114,10 +2121,16 @@ function flushFish(){
 const surface=()=>Math.min(177,H*.32),topEdge=()=>mission()==='Flies'?surface()+20:40
 function intensity(){if(freeSwim())return .1;return (expert?.43:0)+(level===SURV?Math.min(1.7,.74+elapsed/110):.16+Math.min(oldRead(level),15)*.042+Math.max(0,oldRead(level)-15)*.012)}
 function windowTime(){return (pilot===2?1:0)+Math.max(1.1,2.1-.48*intensity())}
-let expert=false,flawless=false,fast=false,runStars=0,fromChart=false
-try{expert=localStorage.sunfinExpert==='yes';reefAudio=localStorage.sunfinSound!=='off'}catch{}
+let expert=false,easy=false,flawless=false,fast=false,runStars=0,fromChart=false
+try{expert=localStorage.sunfinExpert==='yes';easy=localStorage.sunfinExpert==='easy';reefAudio=localStorage.sunfinSound!=='off'}catch{}
 updateSoundIcon()
-function limitFor(stage){return stage[4]?Math.round(stage[4]*(expert?.75:1)):0}
+// Relaxed drops the dive clock and adds a heart. Star times stay the same.
+function setPace(name){
+ expert=name==='yes';easy=name==='easy'
+ try{localStorage.sunfinExpert=name}catch{}
+}
+const maxHearts=()=>expert?2:easy?4:3
+function limitFor(stage){return stage[4]&&!easy?Math.round(stage[4]*(expert?.75:1)):0}
 function portrait(i){return '<canvas class="portrait" data-kind="'+crew[i][2]+'" width="320" height="160" aria-label="'+crew[i][1]+'"></canvas>'}
 function thumbs(){
  menu.querySelectorAll('canvas').forEach(el=>{
@@ -2297,7 +2310,7 @@ function landing(){
  preview=bookmark??unlocked
  let i=preview,atEnd=finished&&bookmark===null
  screen('menu','title',`
- <div class="utility">${button("gallery","Reef gallery")}${button('help','How to play')}${button('skill',expert?'Expert ▾':'Standard ▾')}</div>
+ <div class="utility">${button("gallery","Reef gallery")}${button('help','How to play')}${button('skill',expert?'Expert ▾':easy?'Relaxed ▾':'Standard ▾')}</div>
  <div><h1><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 596 203" role="img" aria-label="Sunfin">
  <defs>
   <linearGradient id="sun" x2="0" y2="1">
@@ -2328,6 +2341,7 @@ function landing(){
  ${button('go',atEnd?'Replay the finale':i?'Continue  ›':'Start story  ›')}
  <div class="row">${button('route','Chapter map')}${button('wild','High Tide · Survival')}${button('free','Free swim')}</div>
  ${i?button('begin','Play from the beginning · keep progress','textlink'):''}
+${expert||easy?'<div class="note pace"><b>'+(easy?'Relaxed</b> · No timer and four hearts in Story':'Expert</b> · Two hearts and a shorter clock in Story')+'</div>':''}
  <div class="note">40 dives &nbsp;·&nbsp; ${saved?starSum()+' / 120 stars &nbsp;·&nbsp; '+(zoneOf(unlocked)+1)+' / 8 swimmers':'Progress is available for this session only'}</div>
  <nav aria-label="Game links" class="gameLinks">
  ${location.protocol==='file:'?'':'<a href="./">‹ Back to site</a>'}
@@ -2341,7 +2355,7 @@ function helpScreen(){
  <p><em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.</p>
  <p><em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.</p>
  <p><em>Burp</em> after four bites with Shift, B, right-click or the Burp button. Hunters follow the bubble. Ten quick bites make you giant. Marble Gate and The Leviathan need six. Wait for the blue bar before your next chain.</p>
- <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents.</p>
+ <p><em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.</p>
  ${button('go','Got it')}`)
 }
 function chart(z=zoneOf(unlocked)){
@@ -2410,7 +2424,7 @@ function briefing(i,choose=zoneOf(i)){
  screen('brief','panel brief',`<div class="tag">Chapter ${z+1} · ${chapters[z][0]} · Dive&nbsp;${i+1}</div>
  <h2>${name}</h2>
  <div class="speaker">${portrait(z)}<div><em>${crew[z][0]} · ${crew[z][1]}</em><p>“${story}”</p></div></div>
- <div class="goal"><h3>${goalName(i)} · ${limitFor(stages[i])}s &nbsp; | &nbsp; ★ ${parSeconds[i]}s</h3><p>${hint}</p></div>
+ <div class="goal"><h3>${goalName(i)} · ${easy?'No timer':limitFor(stages[i])+'s'} &nbsp; | &nbsp; ★ ${parSeconds[i]}s</h3><p>${hint}</p></div>
  <p class="talent"><em>${swimmer[0]}’s ${swimmer[3]}</em> · ${swimmer[4]}</p>
  ${unlockedChoice?'<p class="talent">'+stars(marks[i])+' &nbsp; Best '+bests[i]+' · No hearts lost · Beat '+parSeconds[i]+'s</p>':''}
  <div class="actions">${button('route','Map','textlink')}${button('go','Dive in  ›')}${unlockedChoice?button('swap','Switch fish','textlink'):back()}</div>`)
@@ -2448,7 +2462,7 @@ function stop(state){
  }else if(state==='lost'&&survive)record=Math.max(record,Math.floor(elapsed))
  if(state!=='paused'){if(!survive)best=Math.max(score,best);saveVoyage()}
  let title=state==='paused'?'Paused':win?(level===END?'Everyone’s home!':handoff?'Chapter complete':'Dive complete'):survive?'Tide’s out':'Try again'
- let line=survive?'Survived '+Math.floor(elapsed)+'s &nbsp; · &nbsp; Best '+record+'s':win?'Score '+score+' &nbsp; · &nbsp; '+Math.ceil(limitFor(stages[level])-elapsed)+'s left &nbsp; · &nbsp; '+starSum()+' / 120 ★':objective()+' '+(turns[level]?(act.second?(progress-turns[level][0])+' / '+turns[level][2]:progress+' / '+turns[level][0]):progress+' / '+n)+' &nbsp; · &nbsp; Score '+score
+ let line=survive?'Survived '+Math.floor(elapsed)+'s &nbsp; · &nbsp; Best '+record+'s':win?'Score '+score+' &nbsp; · &nbsp; '+(easy?Math.ceil(elapsed)+'s':Math.ceil(limitFor(stages[level])-elapsed)+'s left')+' &nbsp; · &nbsp; '+starSum()+' / 120 ★':objective()+' '+(turns[level]?(act.second?(progress-turns[level][0])+' / '+turns[level][2]:progress+' / '+turns[level][0]):progress+' / '+n)+' &nbsp; · &nbsp; Score '+score
  let detail=win?`<div class="stars">${'★'.repeat(runStars)}<span>${'★'.repeat(3-runStars)}</span></div><small>${flawless?'✓':'○'} No hearts lost &nbsp; ${fast?'✓':'○'} Within ${parSeconds[level]}s</small>`:'<p>'+((state==='lost'&&reason)||hint)+'</p>'
  if(state==='paused')detail+=guide()
  let passing=win&&handoff?'<div class="handoff">'+chapters[chapter][2]+'</div>':''
@@ -2456,7 +2470,8 @@ function stop(state){
  const showResult=()=>screen(state,'panel result',`<div class="tag">${survive?name:'Dive '+(level+1)+' · '+name}</div><h2>${title}</h2>
  ${detail}<p>${line}</p>${passing}${next}
  ${state==='paused'?'<div class="talent">'+crew[pilot][0]+' · '+crew[pilot][4]+'</div>':''}
- <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?button('swap','Switch fish','textlink'):button('route','Map','textlink')}</div>`)
+ <div class="actions">${back()}${button('go',state==='won'?'Chapter map':state==='paused'?'Resume':win?'Next dive  ›':'Retry')}${win?button('again','Replay','textlink'):survive?button('swap','Switch fish','textlink'):button('route','Map','textlink')}</div>
+ ${state==='lost'&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
  if(state==='won')playScene(finale(),showResult)
  else showResult()
 }
@@ -2496,7 +2511,8 @@ menu.onclick=e=>{
  case 'skip':skipScene();break
  case 'home':landing();break
  case 'help':helpScreen();break
- case 'skill':expert=!expert;try{localStorage.sunfinExpert=expert?'yes':'no'}catch{} landing();break
+ case 'skill':setPace(expert?'easy':easy?'no':'yes');landing();$('#skill').focus({preventScroll:true});break
+  case 'ease':setPace('easy');play();break
  case 'route':chart(preview===SURV?zoneOf(unlocked):zoneOf(preview));break
  case 'free':freeHabitat=zoneOf(unlocked);chooseCrew(SURV,freeHabitat);break
  case 'wild':chooseCrew(SURV,zoneOf(unlocked));break
@@ -2524,15 +2540,15 @@ function updateBar(){
  const count=powered?diet.length:stage+2
  const name=stages[level][0],limit=limitFor(stages[level]),goal=objective()
  const phase=turns[level]?(act.second?[progress-turns[level][0],turns[level][2]]:[progress,turns[level][0]]):isFinal()?(progress<3?[progress,3]:progress<6?[progress-3,3]:[progress-6,7]):[progress,stages[level][2]]
- const time=Math.max(0,Math.ceil(limit-elapsed)),total=level===SURV
+ const clock=waiting()?0:elapsed,time=Math.max(0,Math.ceil(limit-clock)),total=level===SURV
  const relaxed=freeSwim()
  put('#hearts',relaxed?'∞':'♥'.repeat(hero.hp))
  put('#points',score.toLocaleString('en-US'))
- put('#starTime',!total&&elapsed<parSeconds[level]?'★ '+Math.ceil(parSeconds[level]-elapsed)+'s':'')
+ put('#starTime',!total&&clock<parSeconds[level]?'★ '+Math.ceil(parSeconds[level]-clock)+'s':'')
  put('#diveName',relaxed?'Free swim':total?'High Tide':(level+1)+' · '+name)
  put('#taskText',relaxed?(spa?.spots?'Ferry’s Spa · '+(3-spa.spots.length)+'/3':chapters[zoneOf(level)][0]):total?'Tide '+(wave+1)+' · '+kills+' bites':goal+' '+phase[0]+' / '+phase[1])
- put('#timeLeft',relaxed?'':total?Math.floor(elapsed)+'s':time+'s')
- $('#timeLeft').classList.toggle('urgent',!total&&time<11)
+ put('#timeLeft',relaxed?'':total?Math.floor(elapsed)+'s':limit?time+'s':'')
+ $('#timeLeft').classList.toggle('urgent',!total&&limit>0&&time<11)
  $('#taskFill').parentElement.hidden=relaxed
  $('#taskFill').style.width=(100*(total?(elapsed%22)/22:phase[0]/phase[1]))+'%'
  put('#stageNo',powered?'GIANT':'Size '+(stage+1)+'/'+bodySize.length)
@@ -2770,7 +2786,7 @@ function foodChain(dt){
  if(gap<reach){reach=gap;f.lock=prey}
  }
  // Nearby wild prey takes priority, even for the largest shark.
- if(freeSwim()||f.lock||hunter||air||boss||decoy||giant>0||immune>0||huntDelay>0||f.turn>0||f.r<=hero.r)continue
+ if(freeSwim()||waiting()||f.lock||hunter||air||boss||decoy||giant>0||immune>0||huntDelay>0||f.turn>0||f.r<=hero.r)continue
  let d=Math.hypot(dx,dy)
  if(dx*dir>100&&Math.abs(dy)<85&&d<Math.min(nearest,135+f.r*2.15+(expert?35:0))){
  candidate=f;nearest=d
@@ -2968,8 +2984,8 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  resetSteering()
  drop=null;shield=jellyContact=false;mirror=null;stingGrace=0
  level=preview=i;frameReef();mode='play';heads.hidden=false;menu.hidden=true;pause.hidden=burst.hidden=burp.hidden=false;volume()
- hero={x:W/2,y:H/2,r:bodySize[0],hp:i===SURV?1:expert?2:3,dir:1,vx:0,vy:0,heading:0,bank:0}
- score=boost=cool=chain=timer=giant=progress=elapsed=flash=spawnClock=wave=0;resetFeel()
+ hero={x:W/2,y:H/2,r:bodySize[0],hp:i===SURV?1:maxHearts(),dir:1,vx:0,vy:0,heading:0,bank:0}
+ score=boost=cool=chain=timer=giant=progress=elapsed=flash=spawnClock=wave=0;resetFeel();openLesson()
  puff=null;nextPuff=level===0?10:6;primed=false;tilt=charge=kills=bite=recovery=sting=0;light=1;reason=''
  decoy=air=boss=fly=gull=null;diet=foodKinds();glow=0;clams=[]
  immune=1.35;target=null;fish=[];particles=[];keys={};aimX=1;aimY=0
@@ -2982,7 +2998,8 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  if(freeSwim()){
  jellies=[];nextPuff=Infinity;immune=4;huntDelay=8
  tell('Even the sharks are on a lunch break.',3.7)
- }else tell(storyHint(i),3.7);sample(4,.75,1.3)
+ }else if(lesson>3)tell(storyHint(i),3.7);else noticeTime=0
+ sample(4,.75,1.3)
 }
 function tell(msg,length=1.25){notice=msg;noticeTime=length}
 // Level props use normalized positions so they stay in play after rotation.
@@ -3466,6 +3483,47 @@ function drawCrossing(){
  }
 }
 const SHIELD_TIME=3.5,STING_TIME=3,shieldTime=()=>freeSwim()?7:SHIELD_TIME
+// The first dive waits for the first bite: no hunters and no clock until then.
+// A fish that drifts into a resting mouth does not count.
+// It teaches one move at a time and skips any the player already found.
+let newcomer=false,begun=true,lesson=4,lessonDone=0,lessonAge=0,swam=0
+const taught={dash:false,burp:false}
+const waiting=()=>newcomer&&!begun
+function openLesson(){
+ newcomer=level===0&&!replay(0)&&!expert
+ lesson=newcomer?Math.min(lessonDone,4):4;lessonAge=swam=0;begun=!newcomer
+}
+function firstBite(){
+ begun=true
+ // Restart the clock here and keep the waiting timers in step with it.
+ apexAfter=Math.max(0,apexAfter-elapsed)
+ if(bait?.next)bait.next-=elapsed
+ elapsed=0;immune=Math.max(immune,1.5);huntDelay=Math.max(huntDelay,8)
+}
+function teach(dt){
+ if(lesson>3)return
+ swam+=Math.hypot(hero.vx,hero.vy)*dt
+ const ready=lesson===2?kills>=3:lesson===3?charge===4:true
+ if(ready)lessonAge+=dt
+ const done=[swam>160||begun,begun,taught.dash,taught.burp][lesson]
+ // Dash and Burp are useful, not required. Move on if they go unused.
+ if(done||lesson>1&&lessonAge>12){lessonDone=Math.max(lessonDone,++lesson);lessonAge=0}
+}
+function lessonHint(){
+ if(lesson>3)return ''
+ return [
+  touch?'Slide the left stick to swim':'Move the mouse to swim, or use WASD',
+  'Swim into a ringed fish to eat it',
+  kills<3?'Yum! Eat '+(3-kills)+' more':touch?'Tap DASH for a burst of speed':'Click or press Space to dash',
+  charge<4?'Eat '+(4-charge)+' more to charge a burp':touch?'Tap BURP. Hunters chase the bubble!':'Right-click or press B to burp. Hunters chase the bubble!'
+ ][lesson]
+}
+function drawLesson(){
+ const cue=lesson===2&&kills>=3?'dash':lesson===3&&charge===4?'burp':''
+ burst.classList.toggle('cue',cue==='dash');burp.classList.toggle('cue',cue==='burp')
+ if(!newcomer||begun&&kills>=3||drop)return
+ for(const f of fish)if(canEat(f))ring(f.x,f.y,f.r+10,foam,2.5,calm.matches?.8:.65+.3*sin(t*5+f.phase))
+}
 let drop=null,shield=false,jellyContact=false,stingGrace=0,mirror=null
 function entryHeight(){return Math.max(topEdge()+58,H*.315)}
 function beginDrop(){
@@ -3643,7 +3701,7 @@ function dash(){
  if(sting>0){recoverSting(STING_TIME);sample(1,.64,1.22);return}
  if(cool>0)return
  if(boss&&primed){primed=false;goGiant();wash();tell('Ram the leviathan!')}
- steer();boost=.15;cool=pilot===1?1:1.95;target=null
+ taught.dash=true;steer();boost=.15;cool=pilot===1?1:1.95;target=null
  if(pilot===4){
  pulse=.48
  for(let f of fish)if(f.r>hero.r&&Math.hypot(f.x-hero.x,f.y-hero.y)<165){
@@ -3656,7 +3714,7 @@ function dash(){
 function belch(){
  if(mode!=='play'||drop||air)return
  if(charge<4){tell('Eat '+(4-charge)+' more for a burp!');return}
- charge=0;decoy={x:hero.x,y:hero.y,life:pilot===0?5.4:2.7}
+ taught.burp=true;charge=0;decoy={x:hero.x,y:hero.y,life:pilot===0?5.4:2.7}
  sample(2,1.1,.55);sample(3,1.25,.48,false,.08)
  tell(['Pardon me!','That was the current.','Blame the clam.','Who ate the beans?'][kills%4]);wakeSponge()
 }
@@ -3707,9 +3765,9 @@ function update(dt){
  light=Math.max(0,light-dt*.24)
  if(timer<=0)chain=0
  let a=hero,[name,goal,n]=stages[level],limit=limitFor(stages[level]),pressure=intensity()
- if(limit&&elapsed>=limit){reason='Out of time. '+stages[level][3];stop('lost');return}
+ if(limit&&!waiting()&&elapsed>=limit){reason='Out of time. '+stages[level][3];stop('lost');return}
  if(level===SURV&&!freeSwim()&&Math.floor(elapsed/22)>wave){wave++;diet=foodKinds();for(let f of fish)f.kind=f.r===deepSize?deepKind():diet[fishSizes.indexOf(f.r)];tell('Tide '+(wave+1)+' · Faster hunters!',2);}
- swimStroke(a,dt)
+ swimStroke(a,dt);teach(dt)
  let [current,vertical]=currents()
  let beforeMove=a.x
  a.x=clamp(a.x+(a.vx+current)*dt,18,W-18)
@@ -3727,7 +3785,7 @@ function update(dt){
  if(progress>=n||turns[level]&&!act.second&&progress>=turns[level][0])break
  if(air)continue
  if(!canEat(f)){
- if(immune<=0&&boost<=0&&giant<=0&&jawContact(f,a)){
+ if(immune<=0&&boost<=0&&giant<=0&&!waiting()&&jawContact(f,a)){
  takeMeal(f,a);damage('A bigger fish caught you. Slip behind its tail!')
  huntDelay=Math.max(huntDelay,3.25)
  return
@@ -3739,7 +3797,7 @@ function update(dt){
  if(f===hunter)releaseHunter();fish.splice(i,1);let pts=f.r*10*(1+chain);score+=pts
  const wasGiant=giant>0
   let step=0
-  if(wasGiant)tickGiant(.15);kills++;charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16
+  if(wasGiant)tickGiant(.15);kills++;if(waiting()&&swam>40)firstBite();charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16
  storyBite(f);growFish()
  if(objective()==='Shells')energy=Math.min(3,energy+1)
  if(objective()==='Tags')energy=Math.min(2,energy+1)
@@ -3754,7 +3812,7 @@ function update(dt){
  }
  if(giant<=0||wasGiant)crunch(f.r,step);else gulp(f.r,step)
   splash(f.x,f.y,'+'+pts)
- if(!freeSwim()&&kills===5&&charge===4&&noticeTime<=0)tell('Shift or BURP to distract hunters!',2)
+ if(!freeSwim()&&kills===5&&charge===4&&noticeTime<=0&&lesson>3)tell('Shift or BURP to distract hunters!',2)
  }
  if(clams.length){updateClams(dt);if(drop||mode!=='play')return}
  driftJellies(dt,pressure)
@@ -3792,7 +3850,7 @@ function update(dt){
 }
 let primed=false,puff=null,nextPuff=6
 function puffUpdate(dt){
- if(!puff&&elapsed>=nextPuff){
+ if(!puff&&elapsed>=nextPuff&&lesson>3&&!waiting()){
  let dir=hero.x<W/2?-1:1
  puff={x:dir===1?-55:W+55,y:clamp(hero.y,132,H-100),dir,age:0,size:0}
  if(nextPuff<=10)tell('Grab the puffer while small. Dodge the spikes!',2.6)
@@ -3804,7 +3862,7 @@ function puffUpdate(dt){
  if(Math.hypot(hero.x-q.x,hero.y-q.y)>hero.r*.74+18+q.size*24)return
  if(q.size>.4){damage('You hugged a cactus.',true);return}
  bite=.16;score+=1500;charge=4;crunch(18)
- if(level!==SURV&&hero.hp<(expert?2:3)){hero.hp++;splash(q.x,q.y,'+1 heart!')}
+ if(level!==SURV&&hero.hp<maxHearts()){hero.hp++;splash(q.x,q.y,'+1 heart!')}
  else splash(q.x,q.y,'+1500')
  tell('Complimentary burp!',1.5);puff=null;nextPuff=elapsed+11
 }
@@ -4033,7 +4091,7 @@ function render(){
  // During the hold, keep the swimmer where the hit landed, then let it vanish.
  if(impact&&impact.life>FLASH_TIME-.2)drawFish(impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind())
  flushFish()
- drawForeground()
+ drawForeground();drawLesson()
  if(clams.length)clamTimers()
  if(boss){
  if(boss.wait>0){
@@ -4070,7 +4128,7 @@ function render(){
  }
  drawFlash()
  updateBar()
- let help=noticeTime>0?notice:targetHint()
+ let help=noticeTime>0?notice:lessonHint()||targetHint()
  if(touch){
  put('#tip',help||'')
  // Keep the player visible even at the bottom of a short landscape screen.
