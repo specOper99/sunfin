@@ -18,7 +18,7 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
 - **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
 - **Reef Gallery** lets you inspect all 24 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
-- **English, Spanish and French** cover the whole game. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
+- **English, Spanish, French and Arabic** cover the whole game, and Arabic turns the menus from right to left. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
 
 New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. Tap **Standard** on the title screen to change the pace of Story: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
 
@@ -99,6 +99,9 @@ tongues.es={name:'Español',words:{
 - To correct a line, edit the right side. To add a language, copy a table, give it its two-letter code and translate the right side. It then appears in **Settings** by itself.
 - Keep words in braces such as `{n}` or `{name}`, and tags such as `<em>`, as they are. You can move them within the sentence.
 - `|` separates singular from plural. Languages with more forms list them in order, from the smallest number to “other”.
+- For a language that is read from right to left, add `dir:'rtl'` after its name. Menus, sliders and arrows then turn around, and Arabic letters come from a font inside the game. The sea and its controls stay as they are.
+- `tags:['ckb','ku-iq']` lists the browser languages a table answers to, in small letters, when they differ from its code.
+- Some browsers don’t know every language. For those, give `months:[…]` with twelve names, `plural:n=>n===1?'one':'other'` and `locale:'en-GB'` for the look of numbers. With your own `plural`, write two forms.
 - Leave a line out and the game shows it in English. If you change an English line in the code, change it on the left of every table too.
 
 Keep lines about as long as the English so they fit on a phone. Save codes, challenge links and scores work the same in every language.
@@ -108,6 +111,10 @@ Keep lines about as long as the English so they fit on a phone. Save codes, chal
 The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
 
 It is off until you set `STATS` in both `game.html` and `index.html`. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge link is never sent.
+
+## Font credit
+
+Arabic and Kurdish letters come from a small part of [Vazirmatn](https://github.com/rastikerdar/vazirmatn), copyright 2015 The Vazirmatn Project Authors, under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
 
 ## Sound credits
 
