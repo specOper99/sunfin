@@ -803,7 +803,7 @@ kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 2
 :root[dir=rtl] .switch[aria-checked=true] i:after{transform:translateX(-22px)}
 :root[dir=rtl] :is(.mapRoute,.banks){transform:scaleX(-1)}
 :root[dir=rtl] .voyage:before{transform:rotate(17deg)}:root[dir=rtl] .voyage:after{inset:auto auto -42% -29%;transform:rotate(-22deg)}
-:root[dir=rtl] :is(#duoBar,.seats,.controls,kbd,textarea){direction:ltr}
+:root[dir=rtl] :is(#duoBar,.seats,.controls,textarea){direction:ltr}:root[dir=rtl] kbd{direction:rtl}:root[dir=rtl] .tool1{padding-inline:3px}
 :root[dir=rtl] :is(.seats,#duoBar) :is(b,strong,span,small,h3,p,em){unicode-bidi:plaintext}
 /* Vazirmatn, copyright 2015 The Vazirmatn Project Authors, SIL Open Font License 1.1 (scripts.sil.org/OFL).
  Cut down to the letters of Arabic and Kurdish. Latin letters and digits keep the usual font. */
@@ -4563,8 +4563,8 @@ function speak(id,choose){
 }
 const num=n=>numbers.format(n)
 const comma=()=>rtl?'، ':', '
-// Between right-to-left words, keeps 3 / 24 and +1 in the order they are written.
-const inOrder=text=>rtl?String(text).replace(/[+−]\d[\d.,]*|\d+ ?\/ ?\d+/g,'\u2066$&\u2069'):text
+// Between right-to-left words, keeps 3 / 24, +1, #7 and 15% in the order they are written.
+const inOrder=text=>rtl?String(text).replace(/[+−#]\d[\d.,]*|\d+ ?\/ ?\d+|\d+%/g,'\u2066$&\u2069'):text
 // Drawn every frame, so these two make no new formatters.
 const dec=n=>n.toFixed(1).replace('.',decimal)
 const secs=n=>tr('{n}s',{n})
@@ -4574,7 +4574,7 @@ function pluralOf(list,n){
 }
 function tr(text,slots){
  let line=words[text]??text
- if(!slots)return line
+ if(!slots)return inOrder(line)
  if(slots.n!==undefined&&line.includes('|'))line=pluralOf(line.split('|'),slots.n)
  return inOrder(line.replace(/{(\w+)}/g,(all,name)=>slots[name]??all))
 }
@@ -9729,7 +9729,7 @@ function stop(state){
  }else if(state==='lost'&&survive)record=Math.max(record,Math.floor(elapsed))
  if(state!=='paused'){if(!survive)best=Math.max(score,best);saveVoyage()}
  let title=state==='paused'?'Paused':win?(level===END?'Everyone’s home!':handoff?'Chapter complete':'Dive complete'):survive?'Tide’s out':'Try again'
- let line=survive?tr('Survived {time}',{time:secs(Math.floor(elapsed))})+' &nbsp; · &nbsp; '+tr('Best {time}',{time:secs(record)}):win?tr('Score {n}',{n:score})+' &nbsp; · &nbsp; '+(easy?secs(Math.ceil(elapsed)):tr('{time} left',{time:secs(Math.ceil(limitFor(stages[level])-elapsed))}))+' &nbsp; · &nbsp; '+starSum()+' / 120 ★':tr(objective())+' '+(turns[level]?(act.second?(progress-turns[level][0])+' / '+turns[level][2]:progress+' / '+turns[level][0]):progress+' / '+n)+' &nbsp; · &nbsp; '+tr('Score {n}',{n:score})
+ let line=survive?tr('Survived {time}',{time:secs(Math.floor(elapsed))})+' &nbsp; · &nbsp; '+tr('Best {time}',{time:secs(record)}):win?tr('Score {n}',{n:score})+' &nbsp; · &nbsp; '+(easy?secs(Math.ceil(elapsed)):tr('{time} left',{time:secs(Math.ceil(limitFor(stages[level])-elapsed))}))+' &nbsp; · &nbsp; '+inOrder(starSum()+' / 120')+' ★':tr(objective())+' '+inOrder(turns[level]?(act.second?(progress-turns[level][0])+' / '+turns[level][2]:progress+' / '+turns[level][0]):progress+' / '+n)+' &nbsp; · &nbsp; '+tr('Score {n}',{n:score})
  if(dare&&state==='lost'){title=dareTitle();line=tr('Best High Tide {time}',{time:secs(record)})}
  let detail=win?`<div class="stars">${'★'.repeat(runStars)}<span>${'★'.repeat(3-runStars)}</span></div><small>${flawless?'✓':'○'} ${tr('No hearts lost')} &nbsp; ${fast?'✓':'○'} ${tr('Within {time}',{time:secs(parSeconds[level])})}</small>`:'<p>'+((state==='lost'&&whyLost())||hint)+'</p>'
  if(state==='paused')detail+=guide()
@@ -12324,7 +12324,7 @@ function framePage(){
  const pressed=v=>' aria-pressed="'+!!v+'"'
  screen('photo','photo',`<div id="lensArea"><div id="finder"><i></i><i></i><i></i><i></i></div></div>
  <div class="tray">
-  <button id="photoBack" class="tool">${icon('M14.5 5.5 8 12l6.5 6.5')}<span>${tr('Back')}</span></button>
+  <button id="photoBack" class="tool">${icon(rtl?'M9.5 5.5 16 12l-6.5 6.5':'M14.5 5.5 8 12l6.5 6.5')}<span>${tr('Back')}</span></button>
   <div class="shapes" role="group" aria-label="${tr('Picture shape')}">${shapes.map(([id,name,,,,d])=>`<button data-shape="${id}" class="tool"${pressed(photo.shape===id)}>${icon(d)}<span>${tr(name)}</span></button>`).join('')}</div>
   <div class="mixer zoomer"><b aria-hidden="true">−</b><input id="zoom" type="range" min="0" max="100" aria-label="${tr('Zoom')}"><b aria-hidden="true">+</b></div>
   <button id="photoTurn" class="tool" aria-label="${tr('Turn your fish around')}"${pressed(photo.turn)}>${icon('M4 9h13l-4-4M20 15H7l4 4')}<span>${tr('Turn')}</span></button>
@@ -12338,7 +12338,7 @@ function reviewPage(){
  const share=canShareCards()
  screen('photo','photo',`<div id="lensArea"><img id="taken" src="${photo.shot.url}" alt="${photo.shot.title}"></div>
  <div class="tray done">
-  <button id="photoBack" class="tool">${icon('M14.5 5.5 8 12l6.5 6.5')}<span>${tr('Back')}</span></button>
+  <button id="photoBack" class="tool">${icon(rtl?'M9.5 5.5 16 12l-6.5 6.5':'M14.5 5.5 8 12l6.5 6.5')}<span>${tr('Back')}</span></button>
   ${share?button('photoSave','Save'):''}
   ${button('go',share?'Share photo':'Save photo')}
  </div><small id="shareNote" aria-live="polite"></small>`)
