@@ -11,18 +11,22 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 ## Pick a dive
 
 - **Story** follows eight swimmers across 40 dives in eight habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
-- **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run.
+- **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run. Afterwards, choose **Challenge a friend** to send a link that opens the same run with your time to beat. They get the same swimmer, fish arrivals and boosts to pick from, even if they haven’t unlocked that swimmer yet.
 - **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. There are no boosts here, so every score is fair. Retry as often as you like, then share your result card.
+- **Two players** share one screen on a computer, or on any device with two controllers. **Together** lasts until you are both caught: touch a friend’s bubble to free them. **Race** gives you both the same water for 90 seconds, and the most bites wins. These runs don’t change your progress, records or stars.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
 - **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
 - **Reef Gallery** lets you inspect all 24 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
+- **English, Spanish, French, Arabic and Sorani Kurdish** cover the whole game. Arabic and Kurdish turn the menus from right to left. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
 
 New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. Tap **Standard** on the title screen to change the pace of Story: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
 
 Four dives have a boss, each with its own weakness: Old Silver (9), the Leviathan (20), the Captain (24) and Cinder (35).
 
 Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, from 4 stars up to all 120. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
+
+**Nursery** on the title screen shows the home reef growing back, piece by piece, from bare rock at 0 stars to a full garden at 120. Friends visit once you finish their chapter. Tap, or use the arrow keys and Enter, to say hello.
 
 ## Controls
 
@@ -35,15 +39,29 @@ Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, 
 
 Controller buttons use Xbox names. PlayStation and Nintendo controllers use the same positions, and the game shows their own names. Move through menus with the stick or D-pad, **A** to select and **B** to go back.
 
+With two players, each of you presses dash on the controls you want to use:
+
+| Action | Left of the keyboard | Right of the keyboard | Controllers |
+| --- | --- | --- | --- |
+| Swim | WASD | Arrow keys | Left stick or D-pad |
+| Dash | Space or F | Enter or . | A or right trigger |
+| Burp a decoy | Left Shift or Q | Right Shift or / | X or left trigger |
+
 On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
-The water and the effects each have a volume slider. Find them under **Sound** on the title screen, or pause a dive. The speaker button turns both on or off.
+Pause any dive and choose **Photo** to take a picture of it. Drag or use the arrow keys to move, and scroll, pinch or press + and - to zoom. Pick a frame, then save or share the photo. The dive stays exactly as you left it, and nothing is uploaded.
+
+The water and the effects each have a volume slider. Find them under **Settings** on the title screen, or pause a dive. The speaker button turns both on or off.
+
+**Fish markers**, in the same places, show who can eat whom. A curve under a fish means you can eat it. An outline with an arrow above means it can eat you, and two arrows mean it is chasing you. The marks differ in shape, so they work without telling colors apart. They are off until you turn them on.
 
 ## Your first meal
 
 Check **Eat now** for fish you can swallow. Swim into them headfirst to bite automatically. The green growth bar shows how many bites you need for the next size. Tap it to see which prey unlock at each of the seven sizes.
 
 After four bites, **Burp** releases a bubble that draws hunters away. A jellyfish reverses your steering for three seconds. Use **Dash** to clear the sting immediately.
+
+Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
 
 On pearl dives, wait for a clam to open, swim inside and get out before it snaps shut. Its rim and closed shell are safe to touch.
 
@@ -65,11 +83,38 @@ Restoring never removes progress. If both devices have played, the better result
 
 Codes store positions, so when you edit the game, add new fish, bosses, badges, tallies and rewards at the end of their lists. For any other change to what a code holds, raise `CODE_VERSION` and keep reading the older layout.
 
+A challenge link holds only a run number, a time, the pace and a swimmer. If you change swimmers, boosts, fish arrivals or habitat order, raise `DARE_VERSION` so older links don’t open a different run.
+
+## Add or correct a language
+
+All translations sit near the top of `game.html`, in the `tongues` table. Each language has its own name and a list of lines, with the English on the left and the translation on the right:
+
+```js
+tongues.es={name:'Español',words:{
+ 'Dive in  ›':'¡Al agua!  ›',
+ '{n} more star to unlock|{n} more stars to unlock':'Falta {n} estrella para desbloquearlo|Faltan {n} estrellas para desbloquearlo',
+}}
+```
+
+- To correct a line, edit the right side. To add a language, copy a table, give it its two-letter code and translate the right side. It then appears in **Settings** by itself.
+- Keep words in braces such as `{n}` or `{name}`, and tags such as `<em>`, as they are. You can move them within the sentence.
+- `|` separates singular from plural. Languages with more forms list them in order, from the smallest number to “other”.
+- For a language that is read from right to left, add `dir:'rtl'` after its name. Menus, sliders and arrows then turn around, and Arabic letters come from a font inside the game. The sea and its controls stay as they are.
+- `tags:['ckb','ku-iq']` lists the browser languages a table answers to, in small letters, when they differ from its code.
+- Some browsers don’t know every language. For those, give `months:[…]` with twelve names, `plural:n=>n===1?'one':'other'` and `locale:'en-GB'` for the look of numbers. With your own `plural`, write two forms.
+- Leave a line out and the game shows it in English. If you change an English line in the code, change it on the left of every table too.
+
+Keep lines about as long as the English so they fit on a phone. Save codes, challenge links and scores work the same in every language.
+
 ## Play counts
 
 The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
 
-It is off until you set `STATS` in both `game.html` and `index.html`. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`.
+It is off until you set `STATS` in both `game.html` and `index.html`. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge link is never sent.
+
+## Font credit
+
+Arabic and Kurdish letters come from a small part of [Vazirmatn](https://github.com/rastikerdar/vazirmatn), copyright 2015 The Vazirmatn Project Authors, under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
 
 ## Sound credits
 
