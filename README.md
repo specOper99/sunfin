@@ -47,7 +47,7 @@ With two players, each of you presses dash on the controls you want to use:
 | Dash | Space or F | Enter or . | A or right trigger |
 | Burp a decoy | Left Shift or Q | Right Shift or / | X or left trigger |
 
-On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. Turn your device for a wider view. You can rotate mid-dive without restarting.
+On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. To steer with your right thumb instead, choose **Stick on the right** under **Settings** or on the pause screen. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
 Pause any dive and choose **Photo** to take a picture of it. Drag or use the arrow keys to move, and scroll, pinch or press + and - to zoom. Pick a frame, then save or share the photo. The dive stays exactly as you left it, and nothing is uploaded.
 

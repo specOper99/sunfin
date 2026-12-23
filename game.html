@@ -487,10 +487,15 @@ textarea{-webkit-user-select:text;user-select:text}
 .setting+.setting{padding-top:14px;border-top:var(--edge)}
 .setting h3{font-size:15px;text-align:start;color:var(--gold)}
 .setting .mixer,.setting .markers{margin-top:4px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:390px;margin:10px auto 0}
+.sides button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px 8px;border-radius:14px;background:#02283ca0;font-size:13px;line-height:1.25}
+.sides button[aria-pressed=true]{border-color:var(--gold);background:#36615390;box-shadow:0 0 0 1px var(--gold);color:#ffe490}
+.sides svg{width:96px;height:48px;fill:#02283c;stroke:#8bdbe35c;stroke-width:1.5}
+.sides .ring{fill:#0d5872}.sides .knob{fill:#47dcd6;stroke:none}.sides .burps{fill:#0b5d6d;stroke:#bafff8}.sides .dashes{fill:#ffca3f;stroke:#fff9bc}
 .markTip{margin:12px auto 0;font-size:14px}
 .markTip button{display:block;margin:6px auto 0;padding:9px 17px;font-size:14px;color:#8effdf}
 @media(prefers-reduced-motion:reduce){.switch i,.switch i:after{transition:none}}
-@media(max-height:500px){.markers{margin-top:4px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.settings h2,.settings .actions{grid-column:1/-1}.setting,.setting+.setting{width:100%;margin-top:4px;padding:0;border:0}.setting .mixer label{grid-template-columns:96px 1fr 42px;gap:8px}}
+@media(max-height:500px){.markers,.sides{margin-top:4px}.sides button{padding:6px 6px 5px;gap:3px}.sides svg{width:72px;height:36px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.settings h2,.settings .actions{grid-column:1/-1}.setting,.setting+.setting{width:100%;margin-top:4px;padding:0;border:0}.setting .mixer label{grid-template-columns:96px 1fr 42px;gap:8px}}
 .backup h3{margin-top:20px;padding-top:16px;border-top:var(--edge)}
 .backup textarea{display:block;width:100%;resize:none;padding:10px 13px;border:var(--edge);border-radius:14px;background:#021f30;color:#dffcff;font:600 16px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .backup textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
@@ -608,6 +613,10 @@ button{touch-action:manipulation}
 @media(orientation:portrait){
  .touch{--stick:clamp(86px,22vw,116px);--button:clamp(60px,17vw,78px);--dock:calc(var(--stick) + var(--bottom) + 12px);--gutter:clamp(18px,6vw,56px)}
 }
+/* The stick on the right: Dash stays at the outer edge, now on the left. */
+.touch.swapped #pad{left:auto;right:var(--gutter)}
+.touch.swapped #burst{right:auto;left:var(--gutter)}
+.touch.swapped #belch{right:auto;left:calc(var(--gutter) + var(--button) + 12px)}
 @media(orientation:landscape){
  .touch #pad,.touch #belch,.touch #burst{opacity:.78}
  .touch #pad:active,.touch #belch:active,.touch #burst:active{opacity:1}
@@ -860,6 +869,9 @@ tongues.es={name:'Español',words:{
  'Settings':'Ajustes',
  'Sound':'Sonido',
  'The speaker button turns everything on or off.':'El altavoz lo enciende o lo apaga todo.',
+ 'Touch controls':'Controles táctiles',
+ 'Stick on the left':'Stick a la izquierda',
+ 'Stick on the right':'Stick a la derecha',
  'Mark food and danger':'Marcar comida y peligro',
  'Done':'Hecho',
  'Mute reef sounds':'Silenciar los sonidos del arrecife',
@@ -1589,6 +1601,7 @@ tongues.es={name:'Español',words:{
  'Field notes':'Notas de campo',
  '<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.':'<em>Nada</em> {how} Compara de la nariz a la cola. Muerde de frente a los peces más cortos. Los más largos te comen a ti y se comen entre ellos. Escápate por detrás de su cola.',
  'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'con el stick izquierdo o tocando el arrecife. Usa el pulgar derecho para el turbo y el eructo.',
+ 'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'con el stick derecho o tocando el arrecife. Usa el pulgar izquierdo para el turbo y el eructo.',
  'with the mouse, arrow keys or WASD.':'con el ratón, las flechas o WASD.',
  'with the left stick or the D-pad.':'con el stick izquierdo o la cruceta.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>Crecer</em> · Tu pez pasa por siete tallas. La barra verde indica cuánto falta para una nueva presa. Tócala para ver la guía completa. Las tres clases más grandes son cazadores. Moss crece más rápido.',
@@ -1921,6 +1934,7 @@ tongues.es={name:'Español',words:{
  'LIGHT!':'¡LUZ!',
  'Cross at the gap or dash through!':'¡Cruza por el hueco o con el turbo!',
  'Slide the left stick to swim':'Desliza el stick izquierdo para nadar',
+ 'Slide the right stick to swim':'Desliza el stick derecho para nadar',
  'Move the mouse to swim, or use WASD':'Mueve el ratón para nadar, o usa WASD',
  'Push the left stick to swim':'Mueve el stick izquierdo para nadar',
  'Swim into a ringed fish to eat it':'Nada hasta un pez con anillo para comértelo',
@@ -2092,6 +2106,9 @@ tongues.fr={name:'Français',words:{
  'Settings':'Réglages',
  'Sound':'Son',
  'The speaker button turns everything on or off.':'Le haut-parleur allume ou coupe tout.',
+ 'Touch controls':'Commandes tactiles',
+ 'Stick on the left':'Stick à gauche',
+ 'Stick on the right':'Stick à droite',
  'Mark food and danger':'Signaler nourriture et danger',
  'Done':'Terminé',
  'Mute reef sounds':'Couper les sons du récif',
@@ -2821,6 +2838,7 @@ tongues.fr={name:'Français',words:{
  'Field notes':'Notes de terrain',
  '<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.':'<em>Nage</em> {how} Compare du nez à la queue. Mords les poissons plus courts par la tête. Les plus longs te mangent et se mangent entre eux. Échappe-toi en passant derrière leur queue.',
  'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'avec le stick gauche ou en touchant le récif. Ton pouce droit sert au turbo et au rot.',
+ 'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'avec le stick droit ou en touchant le récif. Ton pouce gauche sert au turbo et au rot.',
  'with the mouse, arrow keys or WASD.':'avec la souris ou les flèches.',
  'with the left stick or the D-pad.':'avec le stick gauche ou la croix directionnelle.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>Grandir</em> · Ton poisson passe par sept tailles. La barre verte montre ce qu’il reste avant une nouvelle proie. Touche-la pour voir le guide complet. Les trois plus grandes espèces sont des chasseurs. Moss grandit plus vite.',
@@ -3153,6 +3171,7 @@ tongues.fr={name:'Français',words:{
  'LIGHT!':'LUMIÈRE !',
  'Cross at the gap or dash through!':'Passe par l’ouverture ou au turbo !',
  'Slide the left stick to swim':'Glisse le stick gauche pour nager',
+ 'Slide the right stick to swim':'Glisse le stick droit pour nager',
  'Move the mouse to swim, or use WASD':'Bouge la souris pour nager, ou utilise les flèches',
  'Push the left stick to swim':'Pousse le stick gauche pour nager',
  'Swim into a ringed fish to eat it':'Fonce sur un poisson cerclé pour le manger',
@@ -3324,6 +3343,9 @@ tongues.ar={name:'العربية',dir:'rtl',words:{
  'Settings':'الإعدادات',
  'Sound':'الصوت',
  'The speaker button turns everything on or off.':'زر السماعة يشغّل كل الأصوات أو يوقفها.',
+ 'Touch controls':'أزرار اللمس',
+ 'Stick on the left':'العصا على اليسار',
+ 'Stick on the right':'العصا على اليمين',
  'Mark food and danger':'تمييز الطعام والخطر',
  'Done':'تم',
  'Mute reef sounds':'كتم أصوات الشعاب',
@@ -4053,6 +4075,7 @@ tongues.ar={name:'العربية',dir:'rtl',words:{
  'Field notes':'ملاحظات من البحر',
  '<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.':'<em>السباحة</em> {how} قارن الأسماك من الأنف إلى الذيل. عض الأقصر منك من جهة الرأس. والأطول يأكلك ويأكل بعضه بعضًا. انسل خلف ذيولها لتهرب.',
  'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'بالعصا اليسرى أو بلمس الشعاب. واستعمل إبهامك الأيمن للاندفاع والتجشؤ.',
+ 'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'بالعصا اليمنى أو بلمس الشعاب. واستعمل إبهامك الأيسر للاندفاع والتجشؤ.',
  'with the mouse, arrow keys or WASD.':'بالفأرة أو مفاتيح الأسهم أو WASD.',
  'with the left stick or the D-pad.':'بالعصا اليسرى أو أزرار الاتجاهات.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>النمو</em> · تمر سمكتك بسبعة أحجام. الشريط الأخضر يبين متى تأتي فريسة جديدة. المسه لترى دليل الطعام كاملًا. أكبر ثلاثة أنواع مفترسة. موس يكبر أسرع.',
@@ -4385,6 +4408,7 @@ tongues.ar={name:'العربية',dir:'rtl',words:{
  'LIGHT!':'ضوء!',
  'Cross at the gap or dash through!':'اعبر من الفتحة أو اندفع!',
  'Slide the left stick to swim':'حرك العصا اليسرى لتسبح',
+ 'Slide the right stick to swim':'حرك العصا اليمنى لتسبح',
  'Move the mouse to swim, or use WASD':'حرك الفأرة لتسبح، أو استعمل WASD',
  'Push the left stick to swim':'ادفع العصا اليسرى لتسبح',
  'Swim into a ringed fish to eat it':'اسبح إلى سمكة حولها حلقة لتأكلها',
@@ -4567,6 +4591,9 @@ tongues.ckb={name:'کوردی',dir:'rtl',tags:['ckb','ku-arab','ku-iq','ku-ir'],
  'Settings':'ڕێکخستن',
  'Sound':'دەنگ',
  'The speaker button turns everything on or off.':'دوگمەی بڵندگۆکە هەموو دەنگەکان پێ دەکات یان دەیانکوژێنێتەوە.',
+ 'Touch controls':'کۆنترۆڵی دەستلێدان',
+ 'Stick on the left':'جۆیستیک لە لای چەپ',
+ 'Stick on the right':'جۆیستیک لە لای ڕاست',
  'Mark food and danger':'نیشانەکردنی خواردن و مەترسی',
  'Done':'تەواو',
  'Mute reef sounds':'دەنگی دەریا بکوژێنەوە',
@@ -5296,6 +5323,7 @@ tongues.ckb={name:'کوردی',dir:'rtl',tags:['ckb','ku-arab','ku-iq','ku-ir'],
  'Field notes':'تێبینیی ژێر ئاو',
  '<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.':'<em>مەلە</em> بکە {how} درێژیی ماسییەکان لە لووتەوە تا کلک بەراورد بکە. ڕووت لە ماسیی کورتتر بکە و قەپی لێ بگرە. ماسیی درێژتر تۆ و یەکتریش دەخۆن. بۆ دەربازبوون بە پشت کلکیاندا بڕۆ.',
  'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'بە جۆیستیکی چەپ یان بە دەستدان لە شاشەکە. بۆ هەڵمەت و قڕقێنە پەنجەگەورەی ڕاستت بەکار بهێنە.',
+ 'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'بە جۆیستیکی ڕاست یان بە دەستدان لە شاشەکە. بۆ هەڵمەت و قڕقێنە پەنجەگەورەی چەپت بەکار بهێنە.',
  'with the mouse, arrow keys or WASD.':'بە ماوس، دوگمەکانی تیر یان WASD.',
  'with the left stick or the D-pad.':'بە جۆیستیکی چەپ یان دوگمەکانی ئاراستە.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>گەورەبوون</em> · ماسییەکەت بە حەوت قەبارەدا گەورە دەبێت. هێڵە سەوزەکە پیشانی دەدات چەندت ماوە بۆ نێچیری نوێ. دەستی لێ بدە تا ڕێبەری خواردنەکە ببینیت. سێ جۆرە گەورەکە ڕاوچین. مۆس خێراتر گەورە دەبێت.',
@@ -5628,6 +5656,7 @@ tongues.ckb={name:'کوردی',dir:'rtl',tags:['ckb','ku-arab','ku-iq','ku-ir'],
  'LIGHT!':'ڕووناکی!',
  'Cross at the gap or dash through!':'لە کەلێنەکەوە یان بە هەڵمەت بپەڕەوە!',
  'Slide the left stick to swim':'بۆ مەلە جۆیستیکی چەپ بخلیسکێنە',
+ 'Slide the right stick to swim':'بۆ مەلە جۆیستیکی ڕاست بخلیسکێنە',
  'Move the mouse to swim, or use WASD':'بۆ مەلە ماوسەکە بجووڵێنە یان WASD بەکار بهێنە',
  'Push the left stick to swim':'بۆ مەلە جۆیستیکی چەپ پاڵ بنێ',
  'Swim into a ringed fish to eat it':'بچۆ لای ماسیی ناو بازنەکە و بیخۆ',
@@ -6012,12 +6041,25 @@ function reefGuide(){
 }
 const touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches
 document.documentElement.classList.toggle('touch',touch)
+// Which side the thumbstick is on. Dash and Burp take the other side.
+let stickRight=false
+try{stickRight=localStorage.sunfinStick==='right'}catch{}
+document.documentElement.classList.toggle('swapped',stickRight)
 const pad=$('#pad'),knob=$('#pad i'),deck=$('#deck'),tip=$('#tip')
 // Controllers. Buttons follow the browser's standard layout, by position.
 let padOn=false,padX=0,padY=0,padInput=null,padHeld=[],padMove=null,padRepeat=0,padMode='',padLock=0,padSpot=null
 const padFamily=()=>/054c|playstation|dualshock|dualsense/i.test(padInput?.id||'')?'ps':/057e|nintendo|joy-con/i.test(padInput?.id||'')?'nintendo':'xbox'
 const padNames={xbox:['A','B','X','Menu'],ps:['✕','○','□','Options'],nintendo:['B','A','Y','+']}
 const padName=i=>tr(padNames[padFamily()][i])
+const stickSides=()=>touch?`<div class="sides" role="group" aria-label="${tr('Touch controls')}">${[['left','Stick on the left'],['right','Stick on the right']].map(([side,name])=>`<button data-stick="${side}" aria-pressed="${stickRight===(side==='right')}"><svg aria-hidden="true" viewBox="0 0 96 48"><rect x="1" y="1" width="94" height="46" rx="9"/><g${side==='right'?' transform="matrix(-1 0 0 1 96 0)"':''}><circle class="ring" cx="20" cy="30" r="11"/><circle class="knob" cx="22" cy="28" r="6"/><circle class="burps" cx="62" cy="33" r="7"/><circle class="dashes" cx="80" cy="33" r="7"/></g></svg>${tr(name)}</button>`).join('')}</div>`:''
+function setStick(side){
+ stickRight=side==='right'
+ try{localStorage.sunfinStick=side}catch{}
+ document.documentElement.classList.toggle('swapped',stickRight)
+ menu.querySelectorAll('[data-stick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stick===side))
+ // Shells keep clear of the controls, so they may need to move over.
+ if(hero)resize()
+}
 const byInput=(finger,mouse,controller)=>padOn?controller:touch?finger:mouse
 let stickId=null,swipeId=null,stickX=0,stickY=0,centerX,centerY,travel
 function releaseStick(){
@@ -6187,6 +6229,7 @@ function localize(){
 function openSound(){
  screen('sound','panel result settings',`<h2>${tr('Settings')}</h2>
  ${languagePicker()}
+ ${touch?`<div class="setting"><h3>${tr('Touch controls')}</h3>${stickSides()}</div>`:''}
  <div class="setting"><h3>${tr('Sound')}</h3>${mixer()}<small>${tr('The speaker button turns everything on or off.')}</small></div>
  <div class="setting"><h3>${tr('Fish markers')}</h3>${markerSwitch('Mark food and danger')}</div>
  <div class="actions">${button('go','Done')}</div>`)
@@ -10626,7 +10669,7 @@ function keepOffline(){
 }
 function helpScreen(){
  screen('help','panel help',`<div class="tag">${tr('Field notes')}</div><h2>${tr('How to play')}</h2>
- <p>${tr('<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.',{how:tr(byInput('with the left stick or tap the reef. Use your right thumb for Dash and Burp.','with the mouse, arrow keys or WASD.','with the left stick or the D-pad.'))})}</p>
+ <p>${tr('<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.',{how:tr(byInput(stickRight?'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'with the left stick or tap the reef. Use your right thumb for Dash and Burp.','with the mouse, arrow keys or WASD.','with the left stick or the D-pad.'))})}</p>
  <p>${tr('<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.')}</p>
  <p>${tr('<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.')}</p>
  <p>${tr('<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.')}</p>
@@ -10773,7 +10816,7 @@ function stopDaily(state){
  if(state==='paused')return screen('paused','panel result',`${tag}<h2>${tr('Paused')}</h2>
  <div class="actions">${back()}${button('go','Resume')}${photoButton()}</div>${guide()}
  <p class="talent">${tr(crew[pilot][0])} · ${tr(daily.twist.name)} · ${tr(daily.twist.text)}</p>
- ${mixer()+markerSwitch()}`)
+ ${mixer()+markerSwitch()+stickSides()}`)
  noteEnd(state)
  const log=openLog(daily.day),old=log.best
  const run={time:Math.floor(elapsed),bites:kills,size:sizeIndex()+1,score,tides:wave+1,attempt:Math.max(1,log.tries)}
@@ -10957,7 +11000,7 @@ function stop(state){
  if(freeSwim()&&state==='paused'){
  screen('paused','panel result',`<div class="tag">${tr('Free swim')} · ${tr(chapters[freeHabitat][0])}</div><h2>${tr('Paused')}</h2>
  <div class="actions">${back()}${button('go','Resume')}${button('swap','Change swim','textlink')}${photoButton()}</div>${guide()}<p class="talent">${visitor===null?tr(crew[pilot][0]):tr(fishNames[visitor])} · ${tr(crew[pilot][4])}</p>
- ${mixer()+markerSwitch()}`)
+ ${mixer()+markerSwitch()+stickSides()}`)
  return
  }
  preview=level
@@ -10996,7 +11039,7 @@ function stop(state){
  const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?dare?tr('Challenge · {time} to beat',{time:secs(dare.time)}):tr(name):tr('Dive {n} · {name}',{n:level+1,name:tr(name)})}</div><h2>${tr(title)}</h2>
  ${state==='paused'?actions:''}${detail}<p>${line}</p>${survive?perkLine():''}${prizes}${nook}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">'+tr('New in your journal · {list}',{list:freshFish.length>3?tr('{n} fish',{n:freshFish.length}):freshFish.map(k=>tr(fishNames[k])).join(comma())})+'</small>':''}${state!=='paused'?badgeLine():''}${passing}${next}
  ${state==='paused'?'<div class="talent">'+tr(crew[pilot][0])+' · '+tr(crew[pilot][4])+'</div>':''}
- ${state==='paused'?'':actions}${state==='paused'?mixer()+markerSwitch():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}${tip}
+ ${state==='paused'?'':actions}${state==='paused'?mixer()+markerSwitch()+stickSides():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}${tip}
  ${state==='lost'&&!tip&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
   if(won)$('#wear').onclick=e=>{
    e.stopPropagation();wear(won);sample(1,.8,1.2)
@@ -11076,6 +11119,7 @@ menu.onclick=e=>{
  if(d.perk)return takePerk(d.perk)
  if(d.duo)return duoClick(d.duo,e.detail>0)
  if(d.tongue)return pickTongue(d.tongue)
+ if(d.stick)return setStick(d.stick)
  if(d.shape)pickShape(d.shape)
  // After a click on an option, Enter takes the photo again.
  if(mode==='photo'&&e.detail&&b.id!=='go')b.blur()
@@ -11512,8 +11556,8 @@ function arrangeClams(reset=false){
  return (parseFloat(style[edge])+parseFloat(style.width)+10)/S
  }
  const docked=deck.offsetHeight>0
- const left=docked?10/S:clearance(touch?pad:burp,'left')
- const right=docked?10/S:clearance(touch?burp:burst,'right')
+ const left=docked?10/S:clearance(touch&&!stickRight?pad:burp,'left')
+ const right=docked?10/S:clearance(!touch?burst:stickRight?pad:burp,'right')
  const lo=W-viewW+left,hi=viewW-right
  const w=Math.min(122,H*.26,(hi-lo)/3.65)
  const margin=Math.min((hi-lo-3.6*w)*.12,viewW*.06)
@@ -12425,7 +12469,7 @@ function teach(dt){
 function lessonHint(){
  if(lesson>3)return ''
  return [
-  tr(byInput('Slide the left stick to swim','Move the mouse to swim, or use WASD','Push the left stick to swim')),
+  tr(byInput(stickRight?'Slide the right stick to swim':'Slide the left stick to swim','Move the mouse to swim, or use WASD','Push the left stick to swim')),
   tr('Swim into a ringed fish to eat it'),
   kills<3?tr('Yum! Eat {n} more',{n:3-kills}):tr(byInput('Tap DASH for a burst of speed','Click or press Space to dash','Press {button} to dash'),{button:padName(0)}),
   charge<4?tr('Eat {n} more to charge a burp',{n:4-charge}):tr(byInput('Tap BURP. Hunters chase the bubble!','Right-click or press B to burp. Hunters chase the bubble!','Press {button} to burp. Hunters chase the bubble!'),{button:padName(2)})
@@ -13420,9 +13464,10 @@ function render(){
  // Keep the player visible even at the bottom of a short landscape screen.
  const low=(H-hero.y-hero.r)*S<115,x=(hero.x-camX)*S
  tip.classList.toggle('above',low||(clams.length>0||rival?.kind==='captain')&&hero.y>H*.28)
- pad.classList.toggle('near',low&&x<155)
- burst.classList.toggle('near',low&&x>viewW*S-125)
- burp.classList.toggle('near',low&&x>viewW*S-220)
+ const inset=stickRight?viewW*S-x:x,far=viewW*S-inset
+ pad.classList.toggle('near',low&&inset<155)
+ burst.classList.toggle('near',low&&far<125)
+ burp.classList.toggle('near',low&&far<220)
  }else if(help){
  let y=rival?.kind==='captain'?74:clams.length?28:H-(viewW<660?102:37)
  label(help,camX+viewW/2,y,Math.min(17,(viewW-(clams.length||viewW<660?30:205))/help.length*1.6))
@@ -14525,7 +14570,7 @@ const padTargets=()=>[...menu.querySelectorAll('button:not(:disabled),a[href]:no
 function padFocus(el){
  if(!el)return
  el.focus()
- const d=Object.entries(el.dataset).find(([k])=>['page','badge','gift','reef','part','cove','fish','dive','mix','tongue'].includes(k))
+ const d=Object.entries(el.dataset).find(([k])=>['page','badge','gift','reef','part','cove','fish','dive','mix','tongue','stick'].includes(k))
  padSpot={mode,find:el.id?'#'+el.id:d?'[data-'+d[0]+'="'+d[1]+'"]':null}
 }
 // Screens are rebuilt after a choice, so return to the same control if it is still there.
