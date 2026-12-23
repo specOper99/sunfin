@@ -495,7 +495,9 @@ textarea{-webkit-user-select:text;user-select:text}
 .markTip{margin:12px auto 0;font-size:14px}
 .markTip button{display:block;margin:6px auto 0;padding:9px 17px;font-size:14px;color:#8effdf}
 @media(prefers-reduced-motion:reduce){.switch i,.switch i:after{transition:none}}
-@media(max-height:500px){.markers,.sides{margin-top:4px}.sides button{padding:6px 6px 5px;gap:3px}.sides svg{width:72px;height:36px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.settings h2,.settings .actions{grid-column:1/-1}.setting,.setting+.setting{width:100%;margin-top:4px;padding:0;border:0}.setting .mixer label{grid-template-columns:96px 1fr 42px;gap:8px}}
+/* Settings on an upright phone: a little closer together, with Done always in view. */
+@media(max-width:600px) and (min-height:501px){.touch .settings .setting{margin-top:9px}.touch .settings .setting+.setting{padding-top:9px}.touch .settings .sides{margin-top:6px}.touch .settings .sides button{padding:7px 6px 6px}.touch .settings .sides svg{width:76px;height:38px}.touch .settings .setting small{display:none}.touch .settings .actions{position:sticky;bottom:0;z-index:1;margin-top:8px;padding:5px 0;background:#04283bf5;border-radius:16px}}
+@media(max-height:500px){.markers,.sides{margin-top:4px}.sides button{padding:6px 6px 5px;gap:3px}.sides svg{width:72px;height:36px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.settings h2,.settings .actions{grid-column:1/-1}.setting.marking{grid-area:3/2/span 2}.touch .settings small{display:none}.setting,.setting+.setting{width:100%;margin-top:4px;padding:0;border:0}.setting .mixer label{grid-template-columns:96px 1fr 42px;gap:8px}}
 .backup h3{margin-top:20px;padding-top:16px;border-top:var(--edge)}
 .backup textarea{display:block;width:100%;resize:none;padding:10px 13px;border:var(--edge);border-radius:14px;background:#021f30;color:#dffcff;font:600 16px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .backup textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
@@ -6232,7 +6234,7 @@ function openSound(){
  ${languagePicker()}
  ${touch?`<div class="setting"><h3>${tr('Touch controls')}</h3>${stickSides()}</div>`:''}
  <div class="setting"><h3>${tr('Sound')}</h3>${mixer()}<small>${tr('The speaker button turns everything on or off.')}</small></div>
- <div class="setting"><h3>${tr('Fish markers')}</h3>${markerSwitch('Mark food and danger')}</div>
+ <div class="setting marking"><h3>${tr('Fish markers')}</h3>${markerSwitch('Mark food and danger')}</div>
  <div class="actions">${button('go','Done')}</div>`)
 }
 function volume(){
