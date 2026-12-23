@@ -6910,6 +6910,13 @@ const eyeSpots=[
  [.899,.45,.029],[.857,.508,.022],[.904,.5,.017],[.853,.43,.021],[.907,.544,.018],[.873,.49,.028],[.887,.46,.031],[.901,.47,.017],
  ...redrawn.map(({eye:[x,y,r]})=>[x,y,r*1.06])
 ]
+// Edge of each gill cover in body lengths: across, down, half its height, how far
+// its ends curve forward, and its slant. Sharks have a row of slits instead: a negative curve.
+const gills=[
+ [.79,.02,.05,.03,0],[.778,.01,.06,.035,.01],[.768,.02,.08,.03,.046],[.716,.005,.045,.03,.012],[.752,-.03,.09,.06,.01],[.722,.01,.022,-1,0],[.77,.06,.07,.035,.025],[.65,-.02,.04,.01,0],
+ [.757,.02,.07,.035,.008],[.765,.03,.06,.03,.015],[.767,.005,.06,.03,.008],[.712,.015,.08,.045,.03],[.776,.02,.06,.028,.004],[.742,.02,.055,.032,.018],[.757,.015,.07,.04,.018],[.786,.005,.05,.028,.008],
+ [.795,.02,.07,.03,0],[.758,.02,.06,.035,.01],[.765,.02,.09,.04,.015],[.722,.03,.06,.02,.006],[.767,.01,.06,.03,.01],[.765,0,.09,.04,.015],[.795,.01,.06,.028,0],[.743,.015,.028,-1,0]
+]
 const calmFace=[0,0,0,0]
 const curveAt=(list,u,n=1)=>{
  let i=1;while(i<list.length-1&&list[i][0]<u)i++
@@ -8908,6 +8915,8 @@ function buildReef(){
  uniform vec3 scene;
  uniform vec2 lean;
  uniform vec3 gait; // tail swing, waves along the body, roll
+ uniform vec4 curve; // bend into a turn, bend into a climb, open gills, slant of the gill cover
+ uniform vec4 gill;
  out vec2 tex;
  out vec3 world;
  out float bend;
@@ -8941,7 +8950,13 @@ function buildReef(){
  p.y+=gape*(halfJaw>.0?.071:-.029);
  if(halfJaw>.0)p.x-=.039*gape*gape;
  p.z*=1.+motion.w*.13*exp(-100.*(pos.x-.68)*(pos.x-.68));
+ // A breath lifts the back edge of the gill cover off the body.
+ float behind=pos.x-gill.x;
+ if(!fin)p.z*=1.+curve.z*(gill.w<0.?.05*exp(-900.*behind*behind):.17*smoothstep(-.014,.012,behind)*(1.-smoothstep(.012,.13,behind)));
  p.x-=.55;
+ // The spine curves as a whole: the head leads a turn or a climb and the tail follows.
+ if(abs(curve.x)>.002){float q=curve.x,b=q*p.x;p.xz=vec2(sin(b)/q-p.z*sin(b),(1.-cos(b))/q+p.z*cos(b));}
+ if(abs(curve.y)>.002){float q=curve.y,b=q*p.x;p.xy=vec2(sin(b)/q-p.y*sin(b),(1.-cos(b))/q+p.y*cos(b));}
  // The snout swings toward the viewer through a real half turn.
  float a=motion.y;
  float roll=gait.z*(.115*sin(motion.x*.54)+.045*cos(motion.x))+lean.x;
@@ -8975,6 +8990,7 @@ function buildReef(){
  uniform vec4 crop;uniform vec3 skylight;
  uniform float fade;
  uniform vec3 eyeSpot; // place and size of the eye. A negative size marks a keepsake.
+ uniform vec4 curve;uniform vec4 gill;
  uniform vec4 mood; // upper lid, lower lid, wide eyes, slant of the brow
  uniform vec2 eyeScale;
  uniform vec4 rim; // fish marker: colour, and width in pixels. Zero draws nothing.
@@ -9043,6 +9059,21 @@ function buildReef(){
  color=vec4(mix(vec3(.075,.032,.036),vec3(.36,.15,.13),low*low*.8)*(.6+.4*smoothstep(.80,1.,skinPoint.x)),1.)*lip;
  return;
  }
+ if(!cloth&&!paired&&curve.z>.01&&abs(bend)>.01){
+ // An open gill casts a soft shadow behind the edge of its cover, red where it is deepest.
+ float e=(skinPoint.y-gill.y)/gill.z,taper=1.-smoothstep(.55,1.,abs(e)),far=0.,open1=0.;
+ float soft1=max(.0016,fwidth(skinPoint.x)*.9);
+ if(gill.w<0.){
+ far=(skinPoint.x-gill.x+.004*e*e)/.0185;open1=.0024*curve.z*taper;
+ far=abs(far)<2.5?abs(fract(far+.5)-.5)*.0185:1.;
+ albedo.rgb*=mix(vec3(1.),vec3(.34,.24,.25),(1.-smoothstep(open1-soft1,open1+soft1,far))*min(1.,open1/soft1));
+ }else{
+ far=skinPoint.x-gill.x-curve.w*e-gill.w*e*e;open1=.021*curve.z*taper+.0005;
+ float fall=clamp(1.+far/open1,0.,1.)*(1.-smoothstep(-soft1,soft1,far))*min(1.,open1/soft1*.8);
+ albedo.rgb*=mix(vec3(1.),vec3(.36,.24,.25),fall*fall*.9);
+ albedo.rgb*=1.+.16*curve.z*taper*smoothstep(-soft1,soft1,far)*(1.-smoothstep(.002,.018,far));
+ }
+ }
  float body=cloth?1.:smoothstep(.0,.05,abs(bend));
  // Body and fins share one direction where they meet, so no line shows between them.
  if(!cloth&&!paired)n=normalize(mix(vec3(0.,.5*mix(seam,clamp(skinPoint.y*14.,-1.,1.),upClose),.82),n,body));
@@ -9110,7 +9141,7 @@ function buildReef(){
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
  gl.useProgram(prog)
  let loc=name=>gl.getUniformLocation(prog,name)
- const crop=loc('crop'),upClose=loc('upClose'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor'),rim=loc('rim')
+ const crop=loc('crop'),upClose=loc('upClose'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor'),rim=loc('rim'),curve=loc('curve'),gill=loc('gill')
  let pose=loc('pose'),motion=loc('motion'),scene=loc('scene'),clock=loc('clock')
  const upload=image=>{gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)}
  const crisp=gl.getExtension('EXT_texture_filter_anisotropic')
@@ -9382,7 +9413,15 @@ function buildReef(){
  let pace=queue[i].stroke!==undefined?queue[i].stroke*Math.min(1.25,gaits[k][0]/9.5):mode==='play'&&k===swimmerKind()?tailTime*(1+(pilot%3-.9)*.13)*Math.min(1.25,gaits[k][0]/9.5):t*gaits[k][0]+phase+(k===0||k===14||k===16?1.5*sin(t*2.1+phase):0)
  let yaw=heading+(mode==='play'?.18:.32)*sin(t*1.32+phase)+.055*cos(pace)
  if(mode==='gallery')yaw=heading+.035*sin(t*.9)
- if(queue[i].still){yaw=.22;pace=1.4}
+ // Each fish breathes in its own time: the mouth takes a sip, then the gills let it out.
+ const alive=queue[i].alive??idle,breath=t*(1.9+gaits[k][0]*.13)+phase*2.7+k
+ let turn=clamp(alive.turn+(mode==='gallery'?.10:.26)*cos(t*1.32+phase-.35),-1.7,1.7),climb=alive.climb,flare=Math.max(0,sin(breath))**1.5*(.55+.45*alive.effort)
+ jaw=Math.max(jaw,(.05+.07*alive.effort)*Math.max(0,-sin(breath+.5)))
+ flare=Math.max(flare,jaw*.8);pace+=alive.beat
+ if(queue[i].still){yaw=.22;pace=1.4;turn=climb=flare=0;jaw=queue[i][8]}
+ // Heading and pitch belong to the head, so what a fish aims at stays in front of it.
+ yaw-=turn*.45;pitch-=climb*.45
+ gl.uniform4f(curve,turn,climb,flare,gills[k][4]);gl.uniform4f(gill,...gills[k].slice(0,4))
  gl.uniform2f(lean,bank,Math.sin(heading))
  gl.uniform1f(upClose,lens&&r*forms[k][4]*lens.wide/lens.w>forms[k][2]*.8?1:0)
  gl.uniform4f(pose,x-viewportOrigin-(lens?.x??0),y-(lens?.y??0),r*forms[k][4],pitch)
@@ -9392,7 +9431,7 @@ function buildReef(){
  const spot=eyeSpots[k],[,,cellW,cellH,,spine]=forms[k],[,amp,waves,roll]=gaits[k]
  // Everyone blinks now and then, each in their own time.
  const lid=queue[i].face??calmFace,wait=(t+phase*1.7+k*2.3)%4.6,wink=wait<.17&&!lens?1-Math.abs(wait/.085-1):0
- gl.uniform3f(gait,amp,waves,roll);gl.uniform1f(hinge,jawHinge(k));gl.uniform3fv(finColor,finTints[k])
+ gl.uniform3f(gait,amp*(queue[i].still?1:alive.swing*(1+.16*sin(t*.83+phase*2.3))),waves,roll);gl.uniform1f(hinge,jawHinge(k));gl.uniform3fv(finColor,finTints[k])
  gl.uniform3f(eyeSpot,spot[0],(spot[1]-spine)*cellH/cellW,spot[2])
  gl.uniform2f(eyeScale,cellW/skin.width,cellW/skin.height)
  gl.uniform4f(mood,Math.max(lid[0],wink),lid[1],lid[2],lid[3])
@@ -9409,6 +9448,21 @@ function buildReef(){
  return {gl,paint,habitat,portrait}
 }
 let tailTime=0
+// How the body of a swimmer is moving right now, for the drawing only.
+const idle={turn:0,climb:0,beat:0,swing:1,effort:0}
+function limber(item,f){
+ if(item&&f.trail!==undefined)item.alive={turn:f.heading-f.trail+(f.snap||0),climb:clamp(item[5]-f.dip,-.75,.75),beat:f.beat||0,swing:f.swing||1,effort:f.effort||0}
+ return item
+}
+// The tail end follows the head a moment later. Bigger bodies take longer.
+function trailBody(f,pitch,dt){
+ const ease=-Math.expm1(-dt*clamp(13-f.r*.06,6,12))
+ f.trail??=f.heading;f.dip??=pitch
+ f.trail=clamp(f.trail+(f.heading-f.trail)*ease,f.heading-1.45,f.heading+1.45);f.dip+=(pitch-f.dip)*ease*.8
+ f.snap=(f.snap||0)*Math.exp(-dt*7.5);if(Math.abs(f.snap)<.004)f.snap=0
+ f.chew=Math.max(0,(f.chew||0)-dt)
+}
+const chewing=f=>.2*Math.min(1,(f.chew||0)*4)*Math.max(0,sin((f.chew||0)*17))
 function loaded(){
  if(skin.naturalWidth&&skin2.naturalWidth)makeShoal()
  iconsKey='';thumbs()
@@ -9432,6 +9486,7 @@ function drawFish(x,y,r,dir,k,pitch=0,phase=0,inflation=0,jaw=0,heading=dir>0?0:
 function drawHero(face,...v){
  const item=drawFish(...v)
  if(item){item.keepsake=true;item.face=face}
+ return item
 }
 // The Canvas fallback uses the same hinge with separately rotated snout halves.
 function flatFish(img,sx,sy,w,h,size,axis,k,u,phase,jaw,beat){
@@ -9892,8 +9947,9 @@ function nestSwim(x,y,r,k,seed,reach,hero,id,fade=1){
   const q=age<.3?1-(1-age/.3)**3:1-((age-.3)/1.3)**2*(3-2*(age-.3)/1.3);px+=dir*q*r*(hero?.7:3.2);py-=q*r*(hero?.35:1.1+sin(seed*7))
  }
  const say=nest.said===id&&$('#nookSay')?.classList.contains('on'),face=say?[0,.45,.2,0]:[0,.22,.12,0],jaw=say?Math.max(0,sin(t*13))*.4:0
- const heading=pi*(.5-.5*Math.tanh(go*4)),args=[px,py,r,dir,k,.05*cos(clock*1.7+ph*2)*dir,seed*1.7,0,jaw,heading,0,null,fade]
- if(hero){drawHero(face,...args)}else{const item=drawFish(...args);if(item)item.face=face}
+ const facing=v=>pi*(.5-.5*Math.tanh(cos(v+ph)*4)),heading=facing(clock),args=[px,py,r,dir,k,.05*cos(clock*1.7+ph*2)*dir,seed*1.7,0,jaw,heading,0,null,fade]
+ const item=hero?drawHero(face,...args):drawFish(...args)
+ if(item){item.face=face;if(!calm.matches)item.alive={...idle,turn:1.5*(heading-facing(clock-.13))}}
  return [px,py]
 }
 function drawNursery(){
@@ -11478,14 +11534,33 @@ function jawContact(f,p){
 }
 function takeMeal(f,p){
  if(f===hunter)releaseHunter()
- f.jaw=.115;f.full=3.1+Math.min(1.7,p.r*.04);f.lock=null
- if(p===hero)gulp(p.r);else npcChomp(p.r,f.x)
+ f.jaw=.115;f.chew=1.15;f.full=3.1+Math.min(1.7,p.r*.04);f.lock=null
+ if(p===hero)gulp(p.r)
+ else{
+ npcChomp(p.r,f.x)
+ for(const q of fish)if(q!==p&&q!==f&&f.r>q.r*1.35&&Math.hypot(q.x-p.x,q.y-p.y)<60+f.r*1.6){
+ if(!(q.fright>0))q.wary=0
+ startle(q,p.x,p.y,1)
+ }
+ }
+}
+// A shoal bursts apart when a hunter strikes at it. Each fish flicks its body and darts
+// away from the danger, then settles. It never loses its way, so arrivals stay the same.
+function startle(f,x,y,force){
+ if(f.wary>0||f.stun>0||f.eaten)return
+ f.fright=.46;f.wary=1.9;f.force=force
+ const side=Math.sign(f.y-y)||Math.sign(sin(f.phase*9))||1
+ f.flee=side*(.62+.38*Math.abs(sin(f.phase*31)))
+ // Swimming at the danger means braking hard. Swimming clear of it means a sprint.
+ f.bolt=(x-f.x)*f.v>0?-.5:.62
+ f.snap=(sin(f.phase*17)>0?1:-1)*(.8+.35*force)
 }
 function swimSchool(dt,current){
  foodChain(dt)
  for(let f of fish){
  if(f.eaten)continue
  f.stun=(f.stun||0)-dt;f.turn=(f.turn||0)-dt;f.full=(f.full||0)-dt;f.jaw=(f.jaw||0)-dt
+ f.fright=(f.fright||0)-dt;f.wary=(f.wary||0)-dt
  if(duo)take(heeds(f))
  let prey=f.lock
  if(prey&&prey!==hero&&prey!==decoy&&(prey.eaten||!fish.includes(prey)))f.lock=prey=null
@@ -11505,6 +11580,7 @@ function swimSchool(dt,current){
  if(boost>0&&D<105&&f.r<hero.r&&D>1){
  // The dash displaces water and pushes small swimmers away from its wake.
  const surge=(1-D/105)*dt*195
+ startle(f,hero.x,hero.y,.25)
  f.x-=surge*dx/D;f.y=clamp(f.y-surge*dy/D,topEdge(),H-35)
  }
  if(f!==hunter&&D<128&&!air){
@@ -11527,6 +11603,8 @@ function swimSchool(dt,current){
  vy+=alarm*55*(Math.sign(f.y-other.y)||Math.sign(sin(f.phase)))
  speed+=alarm*.21
  }
+ // One strike alarms everyone near it, not only the fish it is after.
+ if(other.lock&&other.lock!==decoy&&other.r>f.r*1.35&&!(other.stun>0||other.full>0)&&!(f.wary>0)&&-tx*other.v>0&&Math.hypot(tx,(other.y-f.y)*1.3)<gap*1.5+50)startle(f,other.x,other.y,other.lock===f?.35:1)
  if(other===prey||other.lock===f)continue
  let diff=f.y-other.y
  if(f.swarmId&&other.swarmId===f.swarmId&&Math.abs(diff)<85&&tx*f.v>0){
@@ -11536,12 +11614,17 @@ function swimSchool(dt,current){
  let push=(gap*.69-Math.abs(diff))*3.5
  if(push>0)vy+=Math.sign(diff||1)*push
  }
+ const dart=f.fright>0?f.force*Math.min(1,f.fright*5):0
+ vy+=f.flee*dart*135||0;speed+=(f.bolt*dart)||0
  // Drag smooths heading and speed changes. Larger fish settle more slowly.
  let response=Math.min(1,dt*480/(32+f.r))
  f.vy=(f.vy||0)+(clamp(vy,-165,165)-(f.vy||0))*response
  f.pace=(f.pace||1)+(speed-(f.pace||1))*response
  if(f.stun<=0){
- bankFish(f,Math.sign(f.v),dt,16)
+ bankFish(f,Math.sign(f.v),dt,16);trailBody(f,clamp(f.vy/385,-.38,.38),dt)
+ // Tails beat faster in a chase or a fright, and rest while a meal settles.
+ const effort=f.fright>0?1:clamp((f.pace-1)*2.4,-.6,1)
+ f.effort=Math.max(0,f.full>0?.7:effort);f.beat=(f.beat||0)+dt*gaits[f.kind][0]*(f.fright>0?1.5:effort*.9);f.swing=(f.swing||1)+(1+.4*effort-(f.swing||1))*Math.min(1,dt*9)
  f.x+=(f.v*f.pace+current*.48)*dt
  f.y=clamp(f.y+f.vy*dt,topEdge(),H-35)
  }
@@ -12663,7 +12746,8 @@ function swimStroke(a,dt){
  }
  swim=Math.hypot(a.vx,a.vy)/480
  if(Math.abs(a.vx)>6)a.dir=Math.sign(a.vx)
- bankFish(a,a.dir,dt,boost>0?49:25)
+ bankFish(a,a.dir,dt,boost>0?49:25);trailBody(a,tilt,dt)
+ a.effort=boost>0?1:clamp(swim*.5,0,1);a.swing=boost>0?1.35:.72+.36*Math.min(1,swim)
 }
 function dash(){
  if(mode!=='play'||air||drop)return
@@ -12777,7 +12861,7 @@ function chew(a,goal,n){
   let step=0
   const newPage=logFish('bites',f.kind)
   if(wasGiant&&f.r>=a.r)count('turn')
-  if(wasGiant)tickGiant(.15);kills++;if(waiting()&&swam>40)firstBite();charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16;smile=.75
+  if(wasGiant)tickGiant(.15);kills++;if(waiting()&&swam>40)firstBite();charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16;hero.chew=.6;smile=.75
  storyBite(f);growFish()
  if(objective()==='Shells')energy=Math.min(3,energy+1)
  if(objective()==='Tags')energy=Math.min(2,energy+1)
@@ -13298,7 +13382,7 @@ function feedingJaw(a,r){
  let gap=Math.hypot(x-f.x,(y-f.y)*1.2)-f.r
  if(gap<r*.57+17)return .65*clamp((r*.57+17-gap)/17,0,1)
  }
- return 0
+ return chewing(a)
 }
 // Faces: [upper lid, lower lid, wide eyes, slant of the brow].
 let smile=0
@@ -13310,8 +13394,19 @@ function heroFace(){
  if(near)return [0,0,.42,-.25]
  return boost>0?[.24,.1,.16,.35]:[0,0,.16,0]
 }
+// A hunter opens its mouth as it closes in on a meal, bites, and chews.
+function reefJaw(f){
+ let open=Math.max(0,sin(Math.max(0,f.jaw||0)*16),chewing(f))
+ const p=f.lock
+ if(p&&p!==hero&&p.r&&!(f.stun>0||f.full>0)&&(p.x-f.x)*f.v>0){
+ const gap=Math.hypot(p.x-f.x,(p.y-f.y)*1.3)-f.r*1.02-p.r*.6
+ open=Math.max(open,.85*clamp(1-gap/(26+f.r*.55),0,1))
+ }
+ return open
+}
 function fishFace(f){
  if(f.stun>0)return [.55,.3,0,-.3]
+ if(f.fright>0)return [0,0,.55,-.35]
  if(f===hunter||f.warn>0)return [.34,.1,.12,.6]
  if(!canEat(f))return [.16,0,0,.34]
  // Prey spots a hungry swimmer coming.
@@ -13393,7 +13488,8 @@ function render(){
  for(let f of fish){
  if(f.x<camX-120||f.x>camX+viewW+120)continue
  if(duo)take(closest(f))
- const seen=drawFish(f.x,f.y,f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38),f.phase,0,Math.max(0,sin(Math.max(0,f.jaw||0)*16)),f.heading,f.bank)
+ const seen=drawFish(f.x,f.y,f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38),f.phase,0,reefJaw(f),f.heading,f.bank)
+ limber(seen,f)
  if(seen){seen.face=fishFace(f);mark(duo?duoFace(f):markOf(f),seen)}
  }
  if(duo)take(0)
@@ -13415,7 +13511,7 @@ function render(){
  halo.addColorStop(0,giant>0?'#ffe849ba':'#ffffdb77');halo.addColorStop(1,'#fffada00')
  if(!lens&&!(duo&&pal().out))oval(a.x,a.y,1.8*r,1.8*r,halo)
  drawWake(worn('trail'),wakePath,r)
- drawHero(heroFace(),a.x,a.y,r,a.dir,swimmerKind(),tilt,0,0,feedingJaw(a,r),a.heading,a.bank,worn('look'))
+ limber(drawHero(heroFace(),a.x,a.y,r,a.dir,swimmerKind(),tilt,0,0,feedingJaw(a,r),a.heading,a.bank,worn('look')),a)
  if(duo)dressDuo(a)
  // During the hold, keep the swimmer where the hit landed, then let it vanish.
  if(impact&&impact.life>FLASH_TIME-.2)drawHero([0,0,.55,0],impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind(),0,0,0,0,impact.dir>0?0:pi,0,worn('look'))
@@ -14089,7 +14185,7 @@ function floatDuo(p,dt){
  a.x=clamp(a.x+o.vx*dt,R+6,W-R-6);a.y=clamp(a.y+o.vy*dt,R+30,H-R-14)
  a.vx=o.vx;a.vy=o.vy;swim=.12+.5*Math.min(1,Math.hypot(dx,dy))
  if(Math.abs(dx)>.3)a.dir=Math.sign(dx)
- bankFish(a,a.dir,dt,9);tilt=.12*sin(o.age*1.7)
+ bankFish(a,a.dir,dt,9);tilt=.12*sin(o.age*1.7);trailBody(a,tilt,dt)
 }
 function freeDuo(){
  if(duo.over>0)return
