@@ -789,8 +789,9 @@ kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 2
 .tongues>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px}
 .tongues button{padding:9px 6px;font-size:14px;background:#02283ca0}
 .tongues [aria-pressed=true]{border-color:var(--gold);background:#36615390;box-shadow:0 0 0 1px var(--gold);color:#ffe490}
+@media(max-width:700px) and (min-height:501px){:root:not(:lang(en)) .tray .zoomer{flex-basis:calc(100% - 212px)}}
 @media(max-width:600px){:root:not(:lang(en)) .tool1{padding:2px 2px 3px}:root:not(:lang(en)) .tag{letter-spacing:.07em}}
-@media(max-width:380px){:root:not(:lang(en)) .tool1{min-width:0;padding:2px 1px 3px;font-size:10px}}
+@media(max-width:380px){:root:not(:lang(en)) .tray:not(.done) #go{font-size:14px;padding:12px 11px}:root:not(:lang(en)) .tool1{min-width:0;padding:2px 1px 3px;font-size:10px}}
 @media(max-height:500px){:root:not(:lang(en)) #diveName{max-width:200px}.setting.tongues{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px}.tongues>div{display:flex;margin:0}.tongues button{padding:6px 16px}
  :root:not(:lang(en)) .tabs{padding:3px}:root:not(:lang(en)) .tabs button{padding:6px 7px;font-size:12px}:root:not(:lang(en)) .tabs small{font-size:11px;margin-left:1px}}
 </style></head>
@@ -2519,7 +2520,7 @@ tongues.fr={name:'Français',words:{
  'The old turtle':'La vieille tortue',
  '{n} more':'encore {n}',
  'All 120 stars. The nursery is whole again.':'Les 120 étoiles. La nurserie est de nouveau entière.',
- '★ Rewards':'★ Trésors',
+ '★ Rewards':'★ Récompenses',
  'Fast asleep. It wakes at {n} stars.':'Il dort à poings fermés. Réveil à {n} étoiles.',
  'Dot says it’s a boat now.':'Dot dit que c’est un bateau, maintenant.',
  'Nobody sits here. Pip checks.':'Personne ne s’assoit ici. Pip vérifie.',
