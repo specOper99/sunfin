@@ -6051,7 +6051,8 @@ let padOn=false,padX=0,padY=0,padInput=null,padHeld=[],padMove=null,padRepeat=0,
 const padFamily=()=>/054c|playstation|dualshock|dualsense/i.test(padInput?.id||'')?'ps':/057e|nintendo|joy-con/i.test(padInput?.id||'')?'nintendo':'xbox'
 const padNames={xbox:['A','B','X','Menu'],ps:['✕','○','□','Options'],nintendo:['B','A','Y','+']}
 const padName=i=>tr(padNames[padFamily()][i])
-const stickSides=()=>touch?`<div class="sides" role="group" aria-label="${tr('Touch controls')}">${[['left','Stick on the left'],['right','Stick on the right']].map(([side,name])=>`<button data-stick="${side}" aria-pressed="${stickRight===(side==='right')}"><svg aria-hidden="true" viewBox="0 0 96 48"><rect x="1" y="1" width="94" height="46" rx="9"/><g${side==='right'?' transform="matrix(-1 0 0 1 96 0)"':''}><circle class="ring" cx="20" cy="30" r="11"/><circle class="knob" cx="22" cy="28" r="6"/><circle class="burps" cx="62" cy="33" r="7"/><circle class="dashes" cx="80" cy="33" r="7"/></g></svg>${tr(name)}</button>`).join('')}</div>`:''
+const sides={left:'Stick on the left',right:'Stick on the right'}
+const stickSides=()=>touch?`<div class="sides" role="group" aria-label="${tr('Touch controls')}">${Object.entries(sides).map(([side,name])=>`<button data-stick="${side}" aria-pressed="${stickRight===(side==='right')}"><svg aria-hidden="true" viewBox="0 0 96 48"><rect x="1" y="1" width="94" height="46" rx="9"/><g${side==='right'?' transform="matrix(-1 0 0 1 96 0)"':''}><circle class="ring" cx="20" cy="30" r="11"/><circle class="knob" cx="22" cy="28" r="6"/><circle class="burps" cx="62" cy="33" r="7"/><circle class="dashes" cx="80" cy="33" r="7"/></g></svg>${tr(name)}</button>`).join('')}</div>`:''
 function setStick(side){
  stickRight=side==='right'
  try{localStorage.sunfinStick=side}catch{}
