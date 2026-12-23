@@ -18,6 +18,7 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
 - **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
 - **Reef Gallery** lets you inspect all 24 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
+- **English, Spanish and French** cover the whole game. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
 
 New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. Tap **Standard** on the title screen to change the pace of Story: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
 
@@ -83,6 +84,24 @@ Restoring never removes progress. If both devices have played, the better result
 Codes store positions, so when you edit the game, add new fish, bosses, badges, tallies and rewards at the end of their lists. For any other change to what a code holds, raise `CODE_VERSION` and keep reading the older layout.
 
 A challenge link holds only a run number, a time, the pace and a swimmer. If you change swimmers, boosts, fish arrivals or habitat order, raise `DARE_VERSION` so older links don’t open a different run.
+
+## Add or correct a language
+
+All translations sit near the top of `game.html`, in the `tongues` table. Each language has its own name and a list of lines, with the English on the left and the translation on the right:
+
+```js
+tongues.es={name:'Español',words:{
+ 'Dive in  ›':'¡Al agua!  ›',
+ '{n} more star to unlock|{n} more stars to unlock':'Falta {n} estrella para desbloquearlo|Faltan {n} estrellas para desbloquearlo',
+}}
+```
+
+- To correct a line, edit the right side. To add a language, copy a table, give it its two-letter code and translate the right side. It then appears in **Settings** by itself.
+- Keep words in braces such as `{n}` or `{name}`, and tags such as `<em>`, as they are. You can move them within the sentence.
+- `|` separates singular from plural. Languages with more forms list them in order, from the smallest number to “other”.
+- Leave a line out and the game shows it in English. If you change an English line in the code, change it on the left of every table too.
+
+Keep lines about as long as the English so they fit on a phone. Save codes, challenge links and scores work the same in every language.
 
 ## Play counts
 
