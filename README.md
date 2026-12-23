@@ -110,7 +110,7 @@ Keep lines about as long as the English so they fit on a phone. Save codes, chal
 
 The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
 
-It is off until you set `STATS` in both `game.html` and `index.html`. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge link is never sent.
+The tracker address and website ID are in `STATS`, in both `game.html` and `index.html`. If you host your own copy, change both or leave them empty to turn counting off. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge link is never sent.
 
 ## Font credit
 

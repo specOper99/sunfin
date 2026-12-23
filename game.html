@@ -10207,10 +10207,10 @@ function pickBadge(id){
  menu.querySelectorAll('[data-badge]').forEach(el=>el.classList.toggle('shown',el.dataset.badge===id))
  aboutBadge(badges.find(b=>b.id===id));sample(1,.4,1.3)
 }
-// Anonymous play counts, sent to our own Umami. Off until both values are set,
+// Anonymous play counts, sent to our own Umami. Off if either value is empty,
 // and always off in a downloaded copy. Keep the same values in index.html.
 // src: the tracker's address, such as https://stats.example.com/script.js
-const STATS={src:'',site:''}
+const STATS={src:'https://sunfin-umami.soft-y.org/script.js',site:'b5fb1810-21b9-40f3-b933-a3b8eafc719e'}
 const statsHost=location.hostname==='sunfin.soft-y.org'
 const statsReady=()=>!!(STATS.src&&STATS.site&&statsHost)
 let statsOff=false,statsQueue=[]
