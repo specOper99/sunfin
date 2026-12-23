@@ -793,7 +793,7 @@ kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 2
 @media(max-width:700px) and (min-height:501px){:root:not(:lang(en)) .tray .zoomer{flex-basis:calc(100% - 212px)}}
 @media(max-width:600px){:root:not(:lang(en)) .tool1{padding:2px 2px 3px}:root:not(:lang(en)) .tag{letter-spacing:.07em}}
 @media(max-width:380px){:root:not(:lang(en)) .tray:not(.done) #go{font-size:14px;padding:12px 11px}:root:not(:lang(en)) .tool1{min-width:0;padding:2px 1px 3px;font-size:10px}}
-@media(max-height:500px){:root:not(:lang(en)) #diveName{max-width:200px}.setting.tongues{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px}.tongues>div{display:flex;margin:0}.tongues button{padding:6px 16px}
+@media(max-height:500px){:root:not(:lang(en)) #diveName{max-width:200px}.setting.tongues{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px}.tongues>div{display:flex;gap:6px;margin:0}.tongues h3{white-space:nowrap}.tongues button{padding:6px 9px}
  :root:not(:lang(en)) .tabs{padding:3px}:root:not(:lang(en)) .tabs button{padding:6px 7px;font-size:12px}:root:not(:lang(en)) .tabs small{font-size:11px;margin-inline-start:1px}}
 /* Right to left. Logical sides above do most of it. The sea, the thumb controls, the seats of two players and codes stay as they are. */
 :root[dir=rtl]{--ui:var(--joined);--to:270deg}
@@ -804,6 +804,7 @@ kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 2
 :root[dir=rtl] :is(.mapRoute,.banks){transform:scaleX(-1)}
 :root[dir=rtl] .voyage:before{transform:rotate(17deg)}:root[dir=rtl] .voyage:after{inset:auto auto -42% -29%;transform:rotate(-22deg)}
 :root[dir=rtl] :is(#duoBar,.seats,.controls,textarea){direction:ltr}:root[dir=rtl] kbd{direction:rtl}:root[dir=rtl] .tool1{padding-inline:3px}
+@media(max-height:500px) and (max-width:600px){.setting.tongues{gap:8px}.tongues>div{gap:4px}.tongues button{padding:6px 7px;font-size:12.5px}}
 @media(max-width:600px){:root[dir=rtl] .controls{zoom:.7}}
 :root[dir=rtl] :is(.seats,#duoBar) :is(b,strong,span,small,h3,p,em){unicode-bidi:plaintext}
 /* Vazirmatn, copyright 2015 The Vazirmatn Project Authors, SIL Open Font License 1.1 (scripts.sil.org/OFL).
