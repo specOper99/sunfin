@@ -73,6 +73,8 @@ Big meals show, too. After a feast as a giant, your belly drags, and you waddle 
 
 Three hunters wait in ambush. A moray lunges from a hole in a rock on the seabed. An octopus sits on the same kind of rock in its colors; startle it and it leaves a cloud of ink where nothing can bite you. In dark water, an anglerfish hangs behind a light that looks like prey. A burp scares each of them, and a big swimmer can nip the moray and the anglerfish.
 
+The seabed is worth a visit too. Gulp or dash at a mound of sand to dig up shrimp or a crab. A dash along the bottom raises a cloud that hides you from every hunter for a few seconds, and then the sand has to settle. Crabs pinch, so flip them with a dash or a burp before you bite.
+
 Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
 
 On pearl dives, wait for a clam to open, swim inside and get out before it snaps shut. Its rim and closed shell are safe to touch.
