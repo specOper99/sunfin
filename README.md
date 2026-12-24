@@ -35,6 +35,7 @@ Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, 
 | Swim | WASD or arrow keys | Move the pointer | Use the left stick, tap or drag | Left stick or D-pad |
 | Dash | Space | Left-click | Tap Dash | A or right trigger |
 | Burp a decoy | Shift or B | Right-click | Tap Burp | X or left trigger |
+| Gulp | Hold E or G | Hold the wheel button | Hold Gulp | Hold Y or left bumper |
 | Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume | Menu |
 
 Controller buttons use Xbox names. PlayStation and Nintendo controllers use the same positions, and the game shows their own names. Move through menus with the stick or D-pad, **A** to select and **B** to go back.
@@ -46,8 +47,9 @@ With two players, each of you presses dash on the controls you want to use:
 | Swim | WASD | Arrow keys | Left stick or D-pad |
 | Dash | Space or F | Enter or . | A or right trigger |
 | Burp a decoy | Left Shift or Q | Right Shift or / | X or left trigger |
+| Gulp | Hold E or G | Hold L or , | Hold Y or left bumper |
 
-On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. To steer with your right thumb instead, choose **Stick on the right** under **Settings** or on the pause screen. Turn your device for a wider view. You can rotate mid-dive without restarting.
+On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp**, or hold **Gulp**, with your right thumb while steering. To steer with your right thumb instead, choose **Stick on the right** under **Settings** or on the pause screen. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
 Pause any dive and choose **Photo** to take a picture of it. Drag or use the arrow keys to move, and scroll, pinch or press + and - to zoom. Pick a frame, then save or share the photo. The dive stays exactly as you left it, and nothing is uploaded.
 
@@ -60,6 +62,10 @@ The water and the effects each have a volume slider. Find them under **Settings*
 Check **Eat now** for fish you can swallow. Swim into them headfirst to bite automatically. The green growth bar shows how many bites you need for the next size. Tap it to see which prey unlock at each of the seven sizes.
 
 After four bites, **Burp** releases a bubble that draws hunters away. A jellyfish reverses your steering for three seconds. Use **Dash** to clear the sting immediately.
+
+Hold **Gulp** to suck in smaller fish just ahead. You swim slower while you gulp, and it all runs on one breath. The ring behind your fish shows how much is left. Run out and you get the hiccups.
+
+Quick bites build your appetite: peckish, then ravenous, then giant. Each step makes you a little faster while the fish around you panic. A giant can eat every size for a couple of seconds.
 
 Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
 
