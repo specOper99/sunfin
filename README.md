@@ -71,6 +71,8 @@ Some lunches fight back. Swallow a puffer and it blows you up like a balloon: yo
 
 Big meals show, too. After a feast as a giant, your belly drags, and you waddle and swim slower for a few seconds. Burp it off, and the blast stuns the hunters around you.
 
+Three hunters wait in ambush. A moray lunges from a hole in a rock on the seabed. An octopus sits on the same kind of rock in its colors; startle it and it leaves a cloud of ink where nothing can bite you. In dark water, an anglerfish hangs behind a light that looks like prey. A burp scares each of them, and a big swimmer can nip the moray and the anglerfish.
+
 Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
 
 On pearl dives, wait for a clam to open, swim inside and get out before it snaps shut. Its rim and closed shell are safe to touch.
