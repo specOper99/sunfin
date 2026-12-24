@@ -69,6 +69,8 @@ Quick bites build your appetite: peckish, then ravenous, then giant. Each step m
 
 Some lunches fight back. Swallow a puffer and it blows you up like a balloon: you float up, and hunters bounce off until you burp it out. Dash to let the air out sooner. Old boots and tins sink through most later dives. Bite one and you spit it out again, so turn to aim. One in the face stuns a hunter.
 
+Big meals show, too. After a feast as a giant, your belly drags, and you waddle and swim slower for a few seconds. Burp it off, and the blast stuns the hunters around you.
+
 Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
 
 On pearl dives, wait for a clam to open, swim inside and get out before it snaps shut. Its rim and closed shell are safe to touch.
