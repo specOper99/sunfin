@@ -487,10 +487,18 @@ textarea{-webkit-user-select:text;user-select:text}
 .setting+.setting{padding-top:14px;border-top:var(--edge)}
 .setting h3{font-size:15px;text-align:start;color:var(--gold)}
 .setting .mixer,.setting .markers{margin-top:4px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:390px;margin:10px auto 0}
+.sides button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 6px 8px;border-radius:14px;background:#02283ca0;font-size:13px;line-height:1.25}
+.sides button[aria-pressed=true]{border-color:var(--gold);background:#36615390;box-shadow:0 0 0 1px var(--gold);color:#ffe490}
+.sides svg{width:96px;height:48px;fill:#02283c;stroke:#8bdbe35c;stroke-width:1.5}
+.sides .ring{fill:#0d5872}.sides .knob{fill:#47dcd6;stroke:none}.sides .burps{fill:#0b5d6d;stroke:#bafff8}.sides .dashes{fill:#ffca3f;stroke:#fff9bc}
 .markTip{margin:12px auto 0;font-size:14px}
 .markTip button{display:block;margin:6px auto 0;padding:9px 17px;font-size:14px;color:#8effdf}
 @media(prefers-reduced-motion:reduce){.switch i,.switch i:after{transition:none}}
-@media(max-height:500px){.markers{margin-top:4px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.settings h2,.settings .actions{grid-column:1/-1}.setting,.setting+.setting{width:100%;margin-top:4px;padding:0;border:0}.setting .mixer label{grid-template-columns:96px 1fr 42px;gap:8px}}
+/* Settings on an upright phone: a little closer together, with Done always in view. */
+@media(max-width:600px) and (min-height:501px){.touch .settings .setting{margin-top:9px}.touch .settings .setting+.setting{padding-top:9px}.touch .settings .sides{margin-top:6px}.touch .settings .sides button{padding:7px 6px 6px}.touch .settings .sides svg{width:76px;height:38px}.touch .settings .setting small{display:none}.touch .settings .actions{position:sticky;bottom:0;z-index:1;margin-top:8px;padding:5px 0;background:#04283bf5;border-radius:16px}}
+@media(max-width:600px) and (min-height:501px) and (max-height:740px){.touch .settings{padding-top:12px;padding-bottom:8px}.touch .settings h2{font-size:30px;margin:0}.touch .tongues>div{gap:6px;margin-top:5px}.touch .tongues button{padding:6px}.touch .settings .legend canvas{width:92px}.touch .settings .legend span{padding:3px 4px 4px}.touch .settings .setting{margin-top:7px}.touch .settings .setting+.setting{padding-top:7px}.touch .settings .sides svg{width:64px;height:32px}.touch .settings .sides button{padding:5px 6px}.touch .settings .actions{margin-top:5px;padding:3px 0}}
+@media(max-height:500px){.markers,.sides{margin-top:4px}.sides button{padding:6px 6px 5px;gap:3px}.sides svg{width:72px;height:36px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.settings h2,.settings .actions{grid-column:1/-1}.setting.marking{grid-area:3/2/span 2}.touch .settings small{display:none}.setting,.setting+.setting{width:100%;margin-top:4px;padding:0;border:0}.setting .mixer label{grid-template-columns:96px 1fr 42px;gap:8px}}
 .backup h3{margin-top:20px;padding-top:16px;border-top:var(--edge)}
 .backup textarea{display:block;width:100%;resize:none;padding:10px 13px;border:var(--edge);border-radius:14px;background:#021f30;color:#dffcff;font:600 16px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .backup textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
@@ -608,6 +616,10 @@ button{touch-action:manipulation}
 @media(orientation:portrait){
  .touch{--stick:clamp(86px,22vw,116px);--button:clamp(60px,17vw,78px);--dock:calc(var(--stick) + var(--bottom) + 12px);--gutter:clamp(18px,6vw,56px)}
 }
+/* The stick on the right: Dash stays at the outer edge, now on the left. */
+.touch.swapped #pad{left:auto;right:var(--gutter)}
+.touch.swapped #burst{right:auto;left:var(--gutter)}
+.touch.swapped #belch{right:auto;left:calc(var(--gutter) + var(--button) + 12px)}
 @media(orientation:landscape){
  .touch #pad,.touch #belch,.touch #burst{opacity:.78}
  .touch #pad:active,.touch #belch:active,.touch #burst:active{opacity:1}
@@ -860,6 +872,9 @@ tongues.es={name:'Español',words:{
  'Settings':'Ajustes',
  'Sound':'Sonido',
  'The speaker button turns everything on or off.':'El altavoz lo enciende o lo apaga todo.',
+ 'Touch controls':'Controles táctiles',
+ 'Stick on the left':'Stick a la izquierda',
+ 'Stick on the right':'Stick a la derecha',
  'Mark food and danger':'Marcar comida y peligro',
  'Done':'Hecho',
  'Mute reef sounds':'Silenciar los sonidos del arrecife',
@@ -1589,6 +1604,7 @@ tongues.es={name:'Español',words:{
  'Field notes':'Notas de campo',
  '<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.':'<em>Nada</em> {how} Compara de la nariz a la cola. Muerde de frente a los peces más cortos. Los más largos te comen a ti y se comen entre ellos. Escápate por detrás de su cola.',
  'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'con el stick izquierdo o tocando el arrecife. Usa el pulgar derecho para el turbo y el eructo.',
+ 'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'con el stick derecho o tocando el arrecife. Usa el pulgar izquierdo para el turbo y el eructo.',
  'with the mouse, arrow keys or WASD.':'con el ratón, las flechas o WASD.',
  'with the left stick or the D-pad.':'con el stick izquierdo o la cruceta.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>Crecer</em> · Tu pez pasa por siete tallas. La barra verde indica cuánto falta para una nueva presa. Tócala para ver la guía completa. Las tres clases más grandes son cazadores. Moss crece más rápido.',
@@ -1921,6 +1937,7 @@ tongues.es={name:'Español',words:{
  'LIGHT!':'¡LUZ!',
  'Cross at the gap or dash through!':'¡Cruza por el hueco o con el turbo!',
  'Slide the left stick to swim':'Desliza el stick izquierdo para nadar',
+ 'Slide the right stick to swim':'Desliza el stick derecho para nadar',
  'Move the mouse to swim, or use WASD':'Mueve el ratón para nadar, o usa WASD',
  'Push the left stick to swim':'Mueve el stick izquierdo para nadar',
  'Swim into a ringed fish to eat it':'Nada hasta un pez con anillo para comértelo',
@@ -2092,6 +2109,9 @@ tongues.fr={name:'Français',words:{
  'Settings':'Réglages',
  'Sound':'Son',
  'The speaker button turns everything on or off.':'Le haut-parleur allume ou coupe tout.',
+ 'Touch controls':'Commandes tactiles',
+ 'Stick on the left':'Stick à gauche',
+ 'Stick on the right':'Stick à droite',
  'Mark food and danger':'Signaler nourriture et danger',
  'Done':'Terminé',
  'Mute reef sounds':'Couper les sons du récif',
@@ -2821,6 +2841,7 @@ tongues.fr={name:'Français',words:{
  'Field notes':'Notes de terrain',
  '<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.':'<em>Nage</em> {how} Compare du nez à la queue. Mords les poissons plus courts par la tête. Les plus longs te mangent et se mangent entre eux. Échappe-toi en passant derrière leur queue.',
  'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'avec le stick gauche ou en touchant le récif. Ton pouce droit sert au turbo et au rot.',
+ 'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'avec le stick droit ou en touchant le récif. Ton pouce gauche sert au turbo et au rot.',
  'with the mouse, arrow keys or WASD.':'avec la souris ou les flèches.',
  'with the left stick or the D-pad.':'avec le stick gauche ou la croix directionnelle.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>Grandir</em> · Ton poisson passe par sept tailles. La barre verte montre ce qu’il reste avant une nouvelle proie. Touche-la pour voir le guide complet. Les trois plus grandes espèces sont des chasseurs. Moss grandit plus vite.',
@@ -3153,6 +3174,7 @@ tongues.fr={name:'Français',words:{
  'LIGHT!':'LUMIÈRE !',
  'Cross at the gap or dash through!':'Passe par l’ouverture ou au turbo !',
  'Slide the left stick to swim':'Glisse le stick gauche pour nager',
+ 'Slide the right stick to swim':'Glisse le stick droit pour nager',
  'Move the mouse to swim, or use WASD':'Bouge la souris pour nager, ou utilise les flèches',
  'Push the left stick to swim':'Pousse le stick gauche pour nager',
  'Swim into a ringed fish to eat it':'Fonce sur un poisson cerclé pour le manger',
@@ -3324,6 +3346,9 @@ tongues.ar={name:'العربية',dir:'rtl',words:{
  'Settings':'الإعدادات',
  'Sound':'الصوت',
  'The speaker button turns everything on or off.':'زر السماعة يشغّل كل الأصوات أو يوقفها.',
+ 'Touch controls':'أزرار اللمس',
+ 'Stick on the left':'العصا على اليسار',
+ 'Stick on the right':'العصا على اليمين',
  'Mark food and danger':'تمييز الطعام والخطر',
  'Done':'تم',
  'Mute reef sounds':'كتم أصوات الشعاب',
@@ -4053,6 +4078,7 @@ tongues.ar={name:'العربية',dir:'rtl',words:{
  'Field notes':'ملاحظات من البحر',
  '<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.':'<em>السباحة</em> {how} قارن الأسماك من الأنف إلى الذيل. عض الأقصر منك من جهة الرأس. والأطول يأكلك ويأكل بعضه بعضًا. انسل خلف ذيولها لتهرب.',
  'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'بالعصا اليسرى أو بلمس الشعاب. واستعمل إبهامك الأيمن للاندفاع والتجشؤ.',
+ 'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'بالعصا اليمنى أو بلمس الشعاب. واستعمل إبهامك الأيسر للاندفاع والتجشؤ.',
  'with the mouse, arrow keys or WASD.':'بالفأرة أو مفاتيح الأسهم أو WASD.',
  'with the left stick or the D-pad.':'بالعصا اليسرى أو أزرار الاتجاهات.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>النمو</em> · تمر سمكتك بسبعة أحجام. الشريط الأخضر يبين متى تأتي فريسة جديدة. المسه لترى دليل الطعام كاملًا. أكبر ثلاثة أنواع مفترسة. موس يكبر أسرع.',
@@ -4385,6 +4411,7 @@ tongues.ar={name:'العربية',dir:'rtl',words:{
  'LIGHT!':'ضوء!',
  'Cross at the gap or dash through!':'اعبر من الفتحة أو اندفع!',
  'Slide the left stick to swim':'حرك العصا اليسرى لتسبح',
+ 'Slide the right stick to swim':'حرك العصا اليمنى لتسبح',
  'Move the mouse to swim, or use WASD':'حرك الفأرة لتسبح، أو استعمل WASD',
  'Push the left stick to swim':'ادفع العصا اليسرى لتسبح',
  'Swim into a ringed fish to eat it':'اسبح إلى سمكة حولها حلقة لتأكلها',
@@ -4567,6 +4594,9 @@ tongues.ckb={name:'کوردی',dir:'rtl',tags:['ckb','ku-arab','ku-iq','ku-ir'],
  'Settings':'ڕێکخستن',
  'Sound':'دەنگ',
  'The speaker button turns everything on or off.':'دوگمەی بڵندگۆکە هەموو دەنگەکان پێ دەکات یان دەیانکوژێنێتەوە.',
+ 'Touch controls':'کۆنترۆڵی دەستلێدان',
+ 'Stick on the left':'جۆیستیک لە لای چەپ',
+ 'Stick on the right':'جۆیستیک لە لای ڕاست',
  'Mark food and danger':'نیشانەکردنی خواردن و مەترسی',
  'Done':'تەواو',
  'Mute reef sounds':'دەنگی دەریا بکوژێنەوە',
@@ -5296,6 +5326,7 @@ tongues.ckb={name:'کوردی',dir:'rtl',tags:['ckb','ku-arab','ku-iq','ku-ir'],
  'Field notes':'تێبینیی ژێر ئاو',
  '<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.':'<em>مەلە</em> بکە {how} درێژیی ماسییەکان لە لووتەوە تا کلک بەراورد بکە. ڕووت لە ماسیی کورتتر بکە و قەپی لێ بگرە. ماسیی درێژتر تۆ و یەکتریش دەخۆن. بۆ دەربازبوون بە پشت کلکیاندا بڕۆ.',
  'with the left stick or tap the reef. Use your right thumb for Dash and Burp.':'بە جۆیستیکی چەپ یان بە دەستدان لە شاشەکە. بۆ هەڵمەت و قڕقێنە پەنجەگەورەی ڕاستت بەکار بهێنە.',
+ 'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'بە جۆیستیکی ڕاست یان بە دەستدان لە شاشەکە. بۆ هەڵمەت و قڕقێنە پەنجەگەورەی چەپت بەکار بهێنە.',
  'with the mouse, arrow keys or WASD.':'بە ماوس، دوگمەکانی تیر یان WASD.',
  'with the left stick or the D-pad.':'بە جۆیستیکی چەپ یان دوگمەکانی ئاراستە.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>گەورەبوون</em> · ماسییەکەت بە حەوت قەبارەدا گەورە دەبێت. هێڵە سەوزەکە پیشانی دەدات چەندت ماوە بۆ نێچیری نوێ. دەستی لێ بدە تا ڕێبەری خواردنەکە ببینیت. سێ جۆرە گەورەکە ڕاوچین. مۆس خێراتر گەورە دەبێت.',
@@ -5628,6 +5659,7 @@ tongues.ckb={name:'کوردی',dir:'rtl',tags:['ckb','ku-arab','ku-iq','ku-ir'],
  'LIGHT!':'ڕووناکی!',
  'Cross at the gap or dash through!':'لە کەلێنەکەوە یان بە هەڵمەت بپەڕەوە!',
  'Slide the left stick to swim':'بۆ مەلە جۆیستیکی چەپ بخلیسکێنە',
+ 'Slide the right stick to swim':'بۆ مەلە جۆیستیکی ڕاست بخلیسکێنە',
  'Move the mouse to swim, or use WASD':'بۆ مەلە ماوسەکە بجووڵێنە یان WASD بەکار بهێنە',
  'Push the left stick to swim':'بۆ مەلە جۆیستیکی چەپ پاڵ بنێ',
  'Swim into a ringed fish to eat it':'بچۆ لای ماسیی ناو بازنەکە و بیخۆ',
@@ -5947,17 +5979,10 @@ function paintSeal(g,s,beat){
 function sceneLife(zone){
  const play=mode==='play',origin=play?camX:0,size=Math.min(H,viewW*1.15)
  const far=depth=>play?(camX-(W-viewW)*.5)*(1-depth):0
- // One crossing takes about a minute, then the water is empty for a while.
- const cross=(rate,shift,span=1.7)=>((t*rate+shift)%1)*span-.3
- if((zone===0||zone===7)&&(mode!=='nursery'||nest.stars>=100)){
- const u=mode==='nursery'&&calm.matches?.55:cross(zone?.011:.014,zone?.55:.18),s=size*.105,dir=zone?-1:1,bob=mode==='nursery'&&calm.matches?0:sin(t*.5)
- if(mode==='nursery')nest.turtle=[viewW*(dir>0?u:1-u),H*.24+bob*H*.03]
- if(u>-.2&&u<1.2)hazy(origin+viewW*(dir>0?u:1-u)-far(.3)*.2,H*(play&&fly?.58:zone?.24:.33)+bob*H*.03,s*3.4,s*3,zone,.42,.86,g=>{g.scale(dir,1);g.rotate(-.1+.06*sin(t*.5+1));paintTurtle(g,s,t*1.7)})
- }
- if(zone===5)for(let i=0;i<2;i++){
- const dir=i?-1:1,u=cross(.021-i*.004,.12+i*.36,1.9),s=size*(.088-i*.014)
- if(u<-.2||u>1.2)continue
- hazy(origin+viewW*(dir>0?u:1-u),H*(.27+i*.1)+sin(t*.8+i*2)*H*.035,s*3.6,s*2.2,5,.36+i*.12,.9,g=>{g.scale(dir,1);g.rotate(.1*sin(t*.8+i*2+1.5));paintSeal(g,s,t*4.2+i*2)})
+ // Without WebGL the turtle and the seals are drawn flat, in the same places.
+ if(!(liveAnimals&&renderer?.habitat))for(const {kind,px,py,size:s,dir,beat,second:i=0} of passersBy(zone)){
+ if(kind==='turtle')hazy(px,py,s*3.4,s*3,zone,.42,.86,g=>{g.scale(dir,1);g.rotate(-.1+.06*sin(t*.5+1));paintTurtle(g,s,beat)})
+ if(kind==='seal')hazy(px,py,s*3.6,s*2.2,5,.36+i*.12,.9,g=>{g.scale(dir,1);g.rotate(.1*sin(t*.8+i*2+1.5));paintSeal(g,s,beat)})
  }
  if(zone===7&&skin.naturalWidth&&mode!=='gallery'&&mode!=='nursery'){
  // Everyone you met on the way lives here now.
@@ -6003,7 +6028,7 @@ function reefGuide(){
  if(!what)return
  const p=waypoint(),right=p.x>camX+viewW
  if(!right&&p.x>=camX)return
- const x=camX+(right?viewW-47:47),y=clamp(p.y,55,H-112)
+ const x=camX+(right?viewW-47:47),y=clamp(p.y,55,H-(touch&&!deck.offsetHeight?172:112))
  c.save()
  c.fillStyle='#002237ca';c.beginPath();c.roundRect(x-42,y-15,84,30,15);c.fill()
  // Right-to-left words turn the arrow and the order around.
@@ -6012,12 +6037,26 @@ function reefGuide(){
 }
 const touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches
 document.documentElement.classList.toggle('touch',touch)
+// Which side the thumbstick is on. Dash and Burp take the other side.
+let stickRight=false
+try{stickRight=localStorage.sunfinStick==='right'}catch{}
+document.documentElement.classList.toggle('swapped',stickRight)
 const pad=$('#pad'),knob=$('#pad i'),deck=$('#deck'),tip=$('#tip')
 // Controllers. Buttons follow the browser's standard layout, by position.
 let padOn=false,padX=0,padY=0,padInput=null,padHeld=[],padMove=null,padRepeat=0,padMode='',padLock=0,padSpot=null
 const padFamily=()=>/054c|playstation|dualshock|dualsense/i.test(padInput?.id||'')?'ps':/057e|nintendo|joy-con/i.test(padInput?.id||'')?'nintendo':'xbox'
 const padNames={xbox:['A','B','X','Menu'],ps:['✕','○','□','Options'],nintendo:['B','A','Y','+']}
 const padName=i=>tr(padNames[padFamily()][i])
+const sides={left:'Stick on the left',right:'Stick on the right'}
+const stickSides=()=>touch?`<div class="sides" role="group" aria-label="${tr('Touch controls')}">${Object.entries(sides).map(([side,name])=>`<button data-stick="${side}" aria-pressed="${stickRight===(side==='right')}"><svg aria-hidden="true" viewBox="0 0 96 48"><rect x="1" y="1" width="94" height="46" rx="9"/><g${side==='right'?' transform="matrix(-1 0 0 1 96 0)"':''}><circle class="ring" cx="20" cy="30" r="11"/><circle class="knob" cx="22" cy="28" r="6"/><circle class="burps" cx="62" cy="33" r="7"/><circle class="dashes" cx="80" cy="33" r="7"/></g></svg>${tr(name)}</button>`).join('')}</div>`:''
+function setStick(side){
+ stickRight=side==='right'
+ try{localStorage.sunfinStick=side}catch{}
+ document.documentElement.classList.toggle('swapped',stickRight)
+ menu.querySelectorAll('[data-stick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stick===side))
+ // Shells keep clear of the controls, so they may need to move over.
+ if(hero)resize()
+}
 const byInput=(finger,mouse,controller)=>padOn?controller:touch?finger:mouse
 let stickId=null,swipeId=null,stickX=0,stickY=0,centerX,centerY,travel
 function releaseStick(){
@@ -6187,8 +6226,9 @@ function localize(){
 function openSound(){
  screen('sound','panel result settings',`<h2>${tr('Settings')}</h2>
  ${languagePicker()}
+ ${touch?`<div class="setting"><h3>${tr('Touch controls')}</h3>${stickSides()}</div>`:''}
  <div class="setting"><h3>${tr('Sound')}</h3>${mixer()}<small>${tr('The speaker button turns everything on or off.')}</small></div>
- <div class="setting"><h3>${tr('Fish markers')}</h3>${markerSwitch('Mark food and danger')}</div>
+ <div class="setting marking"><h3>${tr('Fish markers')}</h3>${markerSwitch('Mark food and danger')}</div>
  <div class="actions">${button('go','Done')}</div>`)
 }
 function volume(){
@@ -6863,6 +6903,13 @@ const eyeSpots=[
  [.899,.45,.029],[.857,.508,.022],[.904,.5,.017],[.853,.43,.021],[.907,.544,.018],[.873,.49,.028],[.887,.46,.031],[.901,.47,.017],
  ...redrawn.map(({eye:[x,y,r]})=>[x,y,r*1.06])
 ]
+// Edge of each gill cover in body lengths: across, down, half its height, how far
+// its ends curve forward, and its slant. Sharks have a row of slits instead: a negative curve.
+const gills=[
+ [.79,.02,.05,.03,0],[.778,.01,.06,.035,.01],[.768,.02,.08,.03,.046],[.716,.005,.045,.03,.012],[.752,-.03,.09,.06,.01],[.722,.01,.022,-1,0],[.77,.06,.07,.035,.025],[.65,-.02,.04,.01,0],
+ [.757,.02,.07,.035,.008],[.765,.03,.06,.03,.015],[.767,.005,.06,.03,.008],[.712,.015,.08,.045,.03],[.776,.02,.06,.028,.004],[.742,.02,.055,.032,.018],[.757,.015,.07,.04,.018],[.786,.005,.05,.028,.008],
+ [.795,.02,.07,.03,0],[.758,.02,.06,.035,.01],[.765,.02,.09,.04,.015],[.722,.03,.06,.02,.006],[.767,.01,.06,.03,.01],[.765,0,.09,.04,.015],[.795,.01,.06,.028,0],[.743,.015,.028,-1,0]
+]
 const calmFace=[0,0,0,0]
 const curveAt=(list,u,n=1)=>{
  let i=1;while(i<list.length-1&&list[i][0]<u)i++
@@ -7210,6 +7257,18 @@ function buildWhale(){
  sheet(8,12,3,(v,g)=>{const [x,z,w]=loop(g,-.088-.062*v**.8,-.158-.012*v+.016*sin(v*pi),.0065*(1-v)+.0006);return [x,.056+.036*v,z,v,w]})
  return whaleModel={rest:new Float32Array(rest),tags:new Float32Array(tags),links:new Uint32Array(links),grids,now:new Float32Array(rest.length*2)}
 }
+// Smooth directions for every point of a bent model, from its neighbours in the sheet.
+function smoothSheets(grids,now){
+ for(const [start,rows,cols] of grids){
+  const wide=cols+1,at=(i,j)=>(start+i*wide+j)*6
+  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+   const p=at(Math.max(0,i-1),j),q=at(Math.min(rows,i+1),j),r=at(i,j?j-1:cols-1),s=at(i,j<cols?j+1:1),o=at(i,j)
+   const ax=now[q]-now[p],ay=now[q+1]-now[p+1],az=now[q+2]-now[p+2],bx=now[s]-now[r],by=now[s+1]-now[r+1],bz=now[s+2]-now[r+2]
+   let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const l=Math.hypot(nx,ny,nz)||1
+   now[o+3]=nx/l;now[o+4]=ny/l;now[o+5]=nz/l
+  }
+ }
+}
 // Where the whale is, how it is turned, and every point of it bent by the current tail beat.
 function poseWhale(){
  const m=buildWhale(),{age,end,dir,long,reach,seed}=sight,{rest,tags,now,grids}=m
@@ -7234,16 +7293,113 @@ function poseWhale(){
   const X=a-slope*b,Y=b*(1-slope*slope*.5)+lift,Y2=Y*cr-e*sr,Z2=Y*sr+e*cr,X3=X*cp-Y2*sp,Y3=X*sp+Y2*cp
   now[i*6]=x+dir*long*(X3*cy+Z2*sy);now[i*6+1]=y+long*Y3;now[i*6+2]=z+long*(X3*sy-Z2*cy)
  }
- for(const [start,rows,cols] of grids){
-  const wide=cols+1,at=(i,j)=>(start+i*wide+j)*6
-  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
-   const p=at(Math.max(0,i-1),j),q=at(Math.min(rows,i+1),j),r=at(i,j?j-1:cols-1),s=at(i,j<cols?j+1:1),o=at(i,j)
-   const ax=now[q]-now[p],ay=now[q+1]-now[p+1],az=now[q+2]-now[p+2],bx=now[s]-now[r],by=now[s+1]-now[r+1],bz=now[s+2]-now[r+2]
-   let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const l=Math.hypot(nx,ny,nz)||1
-   now[o+3]=nx/l;now[o+4]=ny/l;now[o+5]=nz/l
-  }
- }
+ smoothSheets(grids,now)
  return m
+}
+
+// The animals that pass behind the reef: a sea turtle, two seals and a manta. Each is built from
+// sheets around its real outline, nose at the front, and measures about one unit in length.
+const turtlePlan=[[0,.115],[.05,.235],[.15,.345],[.3,.415],[.45,.42],[.6,.385],[.75,.30],[.88,.185],[.96,.09],[1,.012]],turtleDome=[[0,.035],[.08,.095],[.25,.165],[.42,.19],[.6,.175],[.8,.11],[.94,.05],[1,.012]],turtleBelly=[[0,.03],[.15,.075],[.5,.095],[.85,.055],[1,.01]]
+const turtleHead=[[0,.07,.075,.08],[.3,.075,.07,.08],[.5,.092,.07,.088],[.68,.09,.066,.088],[.84,.062,.056,.066],[.95,.03,.042,.036],[1,.004,.01,.006]]
+const sealRibs=[[0,.004,.008,.006],[.018,.024,.03,.032],[.045,.036,.044,.045],[.075,.062,.052,.058],[.11,.076,.062,.07],[.15,.074,.07,.073],[.21,.076,.09,.084],[.31,.102,.122,.118],[.43,.124,.138,.142],[.56,.118,.124,.136],[.7,.086,.088,.104],[.83,.052,.054,.068],[.93,.03,.032,.042],[1,.014,.014,.022]]
+const mantaLead=[[0,.21],[.1,.205],[.22,.165],[.45,.10],[.7,.02],[.88,-.055],[1,-.12]],mantaTrail=[[0,-.23],[.08,-.21],[.25,-.13],[.5,-.09],[.75,-.10],[.9,-.12],[1,-.135]]
+const beasts={}
+function buildBeast(kind){
+ if(beasts[kind])return beasts[kind]
+ const rest=[],tags=[],grids=[],links=[]
+ const sheet=(rows,cols,part,at)=>{
+  const start=rest.length/3
+  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+   const [x,y,z,u,v,side=0]=at(i/rows,j/cols);rest.push(x,y,z);tags.push(part,u,v,side)
+   if(i&&j){const b=start+i*(cols+1)+j;links.push(b-cols-2,b-cols-1,b,b-cols-2,b,b-1)}
+  }
+  grids.push([start,rows,cols])
+ }
+ // A paddle: root, span and chord directions, chord along the span, and thickness.
+ const paddle=(part,side,root,D,C,span,chord,thick,sweep)=>{
+  const N=[D[1]*C[2]-D[2]*C[1],D[2]*C[0]-D[0]*C[2],D[0]*C[1]-D[1]*C[0]]
+  sheet(18,12,part,(v,g)=>{
+   const b=g*2*pi,w=.5-.5*cos(b),c=curveAt(chord,v)*(.42-w)-sweep*v*v,h=thick*(1-v*.8)*sin(b)*(1.25-.75*w)
+   return [...root.map((o,i)=>o+D[i]*span*v+C[i]*c+N[i]*h),v,w,side]
+  })
+ }
+ const unit=v=>{const l=Math.hypot(...v);return v.map(a=>a/l)}
+ if(kind==='turtle'){
+  // The shell has a sharp rim where the back meets the pale belly.
+  sheet(34,36,0,(f,g)=>{const a=g*2*pi,up=cos(a),e=sin(a),w=curveAt(turtlePlan,f);return [.5-f,up>0?curveAt(turtleDome,f)*up**1.25-.004:-curveAt(turtleBelly,f)*(-up)**.8-.004,w*Math.sign(e)*Math.abs(e)**.86,f,g<.5?g*2:2-g*2]})
+  sheet(20,20,2,(f,g)=>{const a=g*2*pi,up=cos(a),[top,low,wide]=[1,2,3].map(n=>curveAt(turtleHead,f,n));return [.40+.40*f,.02+.035*f+(up>0?top:low)*up,wide*sin(a),f,g<.5?g*2:2-g*2,sin(a)>0?1:-1]})
+  for(const side of [1,-1]){
+   paddle(1,side,[.29,-.015,side*.25],unit([-.16,-.10,side]),unit([1,0,side*.16]),.70,[[0,.13],[.15,.20],[.38,.205],[.6,.155],[.82,.10],[.95,.05],[1,.008]],.024,.24)
+   paddle(3,side,[-.33,-.02,side*.17],unit([-.86,-.12,side*.6]),unit([.6,0,side*.86]),.29,[[0,.09],[.35,.15],[.75,.15],[.95,.07],[1,.01]],.015,.03)
+  }
+  sheet(5,8,3,(f,g)=>{const a=g*2*pi,w=.028*(1-f)+.001;return [-.47-.09*f,-.02+w*cos(a),w*sin(a),f,g]})
+ }else if(kind==='seal'){
+  sheet(54,30,4,(f,g)=>{const u=f**1.12,a=g*2*pi,up=cos(a),[top,low,wide]=[1,2,3].map(n=>curveAt(sealRibs,u,n));return [.5-u*.9,(up>0?top:low)*up,wide*Math.sign(sin(a))*Math.abs(sin(a))**.92,u,g<.5?g*2:2-g*2,sin(a)>0?1:-1]})
+  for(const side of [1,-1]){
+   paddle(5,side,[.205,-.075,side*.085],unit([-.72,-.5,side*.42]),unit([.62,-.78,side*.1]),.19,[[0,.06],[.4,.085],[.8,.07],[1,.012]],.014,.02)
+   paddle(6,side,[-.375,0,side*.014],unit([-1,.05*side,side*.16]),unit([.05*side,1,0]),.19,[[0,.035],[.4,.075],[.8,.15],[.95,.15],[1,.10]],.010,0)
+  }
+ }else{
+  for(const side of [1,-1])sheet(30,18,7,(v,g)=>{
+   const b=g*2*pi,w=.5-.5*cos(b),lead=curveAt(mantaLead,v),trail=curveAt(mantaTrail,v),thick=.066*(1-v)**1.5+.012*(1-v)+.0006
+   return [lead+(trail-lead)*w,thick*sin(b)*(1.3-.85*w)+.012*(1-v)**3,side*.5*v,v,w,side]
+  })
+  // The two lobes that guide water into the mouth, and a whip of a tail.
+  for(const side of [1,-1])paddle(8,side,[.195,-.004,side*.082],unit([1,-.18,-side*.12]),unit([.1,.9,side*.3]),.12,[[0,.05],[.5,.052],[.85,.036],[1,.008]],.012,0)
+  sheet(14,8,8,(f,g)=>{const a=g*2*pi,w=.013*(1-f)**1.3+.0014;return [-.2-.42*f,.006+w*cos(a),w*sin(a),f,g]})
+ }
+ return beasts[kind]={rest:new Float32Array(rest),tags:new Float32Array(tags),links:new Uint32Array(links),grids,now:new Float32Array(rest.length*2)}
+}
+// Bend an animal by its own stroke, then place it in the water.
+function poseBeast({kind,x,y,z,long,dir,yaw,tilt,roll,beat}){
+ const m=buildBeast(kind),{rest,tags,now,grids}=m,cy=cos(yaw),sy=sin(yaw),cp=cos(tilt),sp=sin(tilt),cr=cos(roll),sr=sin(roll)
+ for(let i=0,n=rest.length/3;i<n;i++){
+  let a=rest[i*3],b=rest[i*3+1],e=rest[i*3+2];const part=tags[i*4],v=tags[i*4+1],side=tags[i*4+3]
+  if(part===1){
+   // The front flippers fly like wings: the tip trails, and the blade twists on the way.
+   const lift=.10+.62*sin(beat-1.15*v),q=side*(e-side*.25),h=b+.015,cl=cos(lift),sl=sin(lift),reach=a-.29
+   b=-.015+h*cl+q*sl+reach*.55*cos(beat-1.15*v)*v;e=side*(.25+q*cl-h*sl);a+=-.13*v*cos(beat-1.15*v)-.06*v*(1-cl)
+  }else if(part===3)b+=.05*v*sin(beat*.5+side*1.4)
+  else if(part===2){b+=.014*v*sin(beat-.6);e+=.03*v*v*sin(beat*.31)}
+  else if(part<7&&part>3){
+   // A seal swims with its hips and hind feet, from side to side.
+   const q=Math.max(0,.38-a),w=.30*q**1.9*sin(beat-2.5*q),slope=-.57*q**.9*sin(beat-2.5*q)+.75*q**1.9*cos(beat-2.5*q)
+   if(part===6)e+=.06*v*sin(beat-3)
+   if(part===5)b+=.05*v*sin(beat*.5+side)
+   a-=slope*e;e+=w+.012*sin(beat+.6);b+=.018*sin(beat*.5-a*3)
+  }else if(part>=7){
+   const w=Math.min(1,Math.abs(e)*2),up=.27*w**1.55*sin(beat-1.5*w)+.05*w*w
+   b+=up;if(part===7)a-=.05*w*w*cos(beat-1.5*w)
+   if(part===8&&a<-.2)b+=.16*(-.2-a)*sin(beat-1.2+a*5),e+=.12*(-.2-a)*sin(beat*.5+a*4)
+  }
+  const Y2=b*cr-e*sr,Z2=b*sr+e*cr,X3=a*cp-Y2*sp,Y3=a*sp+Y2*cp
+  now[i*6]=x+dir*long*(X3*cy+Z2*sy);now[i*6+1]=y+long*Y3;now[i*6+2]=z+long*(X3*sy-Z2*cy)
+ }
+ smoothSheets(grids,now)
+ return m
+}
+// Where each animal is right now. The flat painter uses the same places.
+function passersBy(zone){
+ const play=mode==='play',origin=play?camX:0,size=Math.min(H,viewW*1.15),still=calm.matches&&mode==='nursery',list=[]
+ const far=depth=>play?(camX-(W-viewW)*.5)*(1-depth):0
+ // One crossing takes about a minute, then the water is empty for a while.
+ const cross=(rate,shift,span=1.7)=>((t*rate+shift)%1)*span-.3
+ if((zone===0||zone===7)&&(mode!=='nursery'||nest.stars>=100)){
+ const u=mode==='nursery'&&calm.matches?.55:cross(zone?.011:.014,zone?.55:.18),dir=zone?-1:1,bob=still?0:sin(t*.5)
+ const x=viewW*(dir>0?u:1-u),y=H*(play&&fly?.58:zone?.24:.33)+bob*H*.03
+ if(mode==='nursery')nest.turtle=[x,y]
+ if(u>-.25&&u<1.25)list.push({kind:'turtle',px:origin+x-far(.3)*.2,py:y,size:size*.105,z:1.95,length:size*.215,dir,yaw:.24+.16*sin(t*.21),tilt:.09-.06*sin(t*.5+1),roll:.50+.10*sin(t*.37),beat:still?.6:t*1.7})
+ }
+ if(zone===5)for(let i=0;i<2;i++){
+ const dir=i?-1:1,u=cross(.021-i*.004,.12+i*.36,1.9)
+ if(u<-.25||u>1.25)continue
+ list.push({kind:'seal',px:origin+viewW*(dir>0?u:1-u),py:H*(.27+i*.1)+sin(t*.8+i*2)*H*.035,size:size*(.088-i*.014),z:1.9+i*.35,length:size*(.26-i*.04),dir,yaw:.20+.22*sin(t*.33+i*3),tilt:-.10*sin(t*.8+i*2+1.5),roll:.25*sin(t*.41+i),beat:t*4.2+i*2,second:i})
+ }
+ if([0,2,4,7].includes(zone)&&(mode!=='nursery'||nest.stars>=60)&&mode!=='gallery'){
+ const dir=zone%2?-1:1,u=(.30+zone*.27+t*.022)%1,z=3.1,wide=viewW/H+1
+ list.push({kind:'manta',px:origin+viewW*.5+dir*(u-.5)*wide*H-far(.3)*.25,py:H*(.235-.03*cos(.35*t)),z,length:size*.50,dir,yaw:.42+.12*sin(t*.17),tilt:.05*sin(t*.35),roll:.34+.12*sin(t*.23),beat:still?.8:t*1.45})
+ }
+ return list
 }
 
 // The sardines follow one leader along a path, each with its own delay and its own place around it.
@@ -7449,6 +7605,139 @@ function paintGuests(gl,program,pass,light){
   use(m.mat,z,eye);gl.uniform2f(m.look,shade,flash);gl.bindTexture(gl.TEXTURE_2D,m.art)
   gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.drawElementsInstanced(gl.TRIANGLES,m.count,gl.UNSIGNED_INT,0,n);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE)
  }
+ let hide=null
+ const bodies={}
+ function readyBeast(kind){
+  hide??=program(light+crop+`
+ layout(location=0) in vec3 position;layout(location=1) in vec3 facing;layout(location=2) in vec4 tag;layout(location=3) in vec3 rest;
+ out vec3 pt,normal,home;out vec4 mark;
+ void main(){pt=position;normal=facing;mark=tag;home=rest;gl_Position=scene(position);}`,light+`
+ in vec3 pt,normal,home;in vec4 mark;uniform float shown;out vec4 pixel;
+ vec2 rnd(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.55);}
+ float cloud(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(rnd(i).x,rnd(i+vec2(1,0)).x,f.x),mix(rnd(i+vec2(0,1)).x,rnd(i+vec2(1,1)).x,f.x),f.y);}
+ float mottle(vec2 p){return .55*cloud(p)+.3*cloud(p*2.3+7.)+.15*cloud(p*5.1+3.);}
+ // Scales: distance to the seam between plates, and a number for each plate.
+ vec2 plates(vec2 p){
+ vec2 i=floor(p),f=fract(p);float a=9.,b=9.,id=0.;
+ for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y),o=.5+.38*(rnd(i+g)*2.-1.);float d=length(g+o-f);if(d<a){b=a;a=d;id=rnd(i+g+3.).x;}else b=min(b,d);}
+ return vec2(b-a,id);
+ }
+ void main(){
+ vec3 n=normalize(normal),view=normalize(vec3(eye.y,-eye.z,0)-pt);bool back=dot(n,view)<0.;if(back)n=-n;
+ int part=int(mark.x+.5);float s=mark.y,v=mark.z,gloss=.25,relief=0.;vec3 skin=vec3(.4);
+ float fine=1.-smoothstep(.006,.03,fwidth(home.x)+fwidth(home.z));
+ if(part==0){
+ // Five plates down the middle, four along each side, and small ones round the rim.
+ float x=.5-home.x,z=abs(home.z),lane=x*5.2-.15,zig=abs(fract(lane)-.5)*2.;
+ float mid=.105+.045*(1.-zig),rim=.80+.03*zig,round1=smoothstep(.0,1.,v*2.);
+ bool centre=z<mid,edge=v>rim-.38*smoothstep(.0,1.,abs(x-.5)*.2);
+ float across=centre?abs(fract(lane)-.5):abs(fract(lane*.86+.5+(z-.1)*.7)-.5);
+ float seam=min(abs(z-mid)*7.,(.5-across)*1.4);
+ vec2 cell=centre?vec2(fract(lane)-.5,home.z*4.):vec2(fract(lane*.86+.5+(z-.1)*.7)-.5,(z-.27)*3.4);
+ if(v>.40){float d=abs(v-.40)*5.;seam=min(d,.5-abs(fract(x*11.+.3)-.5));cell=vec2(fract(x*11.+.3)-.5,(v-.45)*6.);}
+ else seam=min(seam,(.40-v)*5.);
+ float ray=mottle(vec2(atan(cell.y,cell.x+.46)*7.,length(cell)*1.6)+floor(lane)*3.),grow=mottle(home.xz*13.);
+ skin=mix(vec3(.13,.085,.05),vec3(.50,.32,.15),smoothstep(.38,.72,ray*.72+grow*.34));
+ skin=mix(skin,vec3(.30,.33,.17),.34*mottle(home.xz*5.+4.));
+ float line=smoothstep(.0,.045+fwidth(seam),seam);skin*=mix(.42,1.,line);relief=1.-smoothstep(.0,.35,seam);
+ skin=mix(skin,vec3(.70,.60,.38),.35*(1.-line)*step(.4,v));gloss=.55;
+ if(v>.5){float belly=smoothstep(.5,.54,v);float s2=min(abs(home.z)*6.,.5-abs(fract(x*5.)-.5));skin=mix(skin,vec3(.80,.73,.50)*(.80+.25*grow)*mix(.72,1.,smoothstep(0.,.08,s2)),belly);gloss=.3;}
+ }else if(part<=3){
+ // Dark plates in pale skin on the head and flippers.
+ vec2 p=part==2?vec2(home.x*24.,(v+home.z)*8.):vec2(home.x*17.,home.z*17.);float size=part==2?1.:1.35-.4*s;
+ vec2 q=plates(p*size);float line=smoothstep(.05,.17+fwidth(p.x)*.6,q.x);
+ vec3 plate=mix(vec3(.17,.17,.10),vec3(.34,.29,.15),q.y),cream=vec3(.74,.69,.48);
+ skin=mix(cream,plate,line*mix(.5,1.,fine));relief=1.-line;
+ bool under=part==2?v>.60:(home.y<0.&&n.y<-.15);
+ if(under)skin=mix(skin,cream*.96,part==2?smoothstep(.56,.72,v):.75);
+ if(part!=2)skin*=mix(.80,1.,smoothstep(.0,.12,v)*smoothstep(1.,.86,v));
+ if(part==2){
+ vec2 e=vec2((s-.70)*.40,(v-.36)*.24);float d=length(e*vec2(1.,1.15));
+ skin=mix(skin,cream*.85,smoothstep(.034,.026,d));skin=mix(skin,vec3(.02,.025,.02),smoothstep(.0225,.019,d));
+ if(d<.021)gloss=1.;
+ float lip=abs(v-.56-.10*(s-.8));skin*=mix(.35,1.,smoothstep(.0,.022+fwidth(v),lip+.4*(1.-smoothstep(.66,.74,s))));
+ }
+ }else if(part<=6){
+ // Short wet fur: silver flanks, a darker back, and rings and spots all over.
+ float side=part==4?v:.35+.2*s;vec2 q=vec2(home.x*13.+home.y*5.,home.z*9.+home.y*11.-home.x*4.);float spot=mottle(q),small=cloud(q*2.1+vec2(mottle(q*2.3),mottle(q*2.3+5.))*2.2);
+ skin=mix(vec3(.21,.24,.27),vec3(.74,.75,.71),smoothstep(.12,.82,side+(spot-.5)*.42));
+ skin=mix(skin,vec3(.13,.15,.17),smoothstep(.58,.80,small)*(1.-.75*smoothstep(.55,.9,side))*.55);
+ skin*=.90+.2*cloud(vec2(home.x*140.,home.y*60.+home.z*60.))*fine;gloss=.6;
+ if(part==4&&s<.2){
+ skin=mix(skin,vec3(.62,.62,.58),.65*smoothstep(.07,.03,s)*smoothstep(.2,.45,v));
+ vec2 e=vec2((s-.088)*.9,(v-.34)*.20);float d=length(e);
+ skin*=mix(.55,1.,smoothstep(.013,.024,d));if(d<.0145){skin=vec3(.012,.012,.016);gloss=1.;}
+ skin*=mix(.2,1.,smoothstep(.0035,.0065,length(vec2((s-.014)*.9,(v-.30)*.09))));
+ float lip=abs(v-.60+.9*(s-.03));skin*=mix(.45,1.,smoothstep(.0,.03+fwidth(v),lip+smoothstep(.055,.075,s)));
+ // Whisker beds in neat rows.
+ vec2 w=vec2(s*190.,v*26.);skin*=1.-.45*fine*smoothstep(.32,.18,length(fract(w)-.5))*smoothstep(.012,.02,s)*smoothstep(.05,.04,s)*smoothstep(.38,.42,v)*smoothstep(.58,.54,v);
+ }
+ if(part!=4){float f=abs(fract(v*5.)-.5)*2.;skin*=.62+.25*f*s;}
+ }else{
+ // A manta is slate above with pale shoulders, and white below with five gill slits a side.
+ float m=mottle(home.xz*9.+2.);float z=abs(home.z);
+ vec3 top=mix(vec3(.055,.075,.10),vec3(.13,.17,.21),m);
+ float bar=smoothstep(.055,.02,abs(home.x-.075-.35*z*(1.-z)))*smoothstep(.05,.10,z)*smoothstep(.30,.18,z);top=mix(top,vec3(.52,.58,.60),bar*.7*smoothstep(.25,.6,m));
+ vec3 low=mix(vec3(.80,.84,.84),vec3(.30,.35,.39),smoothstep(.30,.48,z+.16*(m-.5))+smoothstep(-.10,-.19,home.x)*.6);
+ for(int i=0;i<5;i++){float g=abs(home.x-.095+float(i)*.032-.12*(z-.06));low*=mix(.35,1.,smoothstep(.001,.006,g+.05*(1.-smoothstep(.035,.045,z)*smoothstep(.10,.09,z))));}
+ low=mix(low,vec3(.10,.12,.14),smoothstep(.62,.72,m)*step(home.x,.02)*.8);
+ skin=mix(low,top,part==8?.85:step(0.,home.y-.012*pow(1.-s,3.)));gloss=.4;
+ }
+ // Plates and folds catch the light a little.
+ n=normalize(n+view*relief*-.16);
+ vec3 sunward=normalize(vec3(.35,.91,-.33));
+ float diffuse=max(0.,dot(n,sunward)),sky=.5+.5*n.y;
+ vec3 lit=skin*(mix(mist*.75+.10,glint*.62+.24,sky*sky)+(glint*.60+sun.rgb*.52)*diffuse);
+ float ripple=caustic(vec2(pt.x*1.1+pt.z*.5,pt.z*1.3-pt.y*.35)*17.);lit+=skin*glint*ripple*(.06+1.05*diffuse);
+ float shine=max(0.,dot(n,normalize(sunward+view)));lit+=(glint*.6+.3)*gloss*(.55*pow(shine,mix(18.,90.,gloss))+.09*pow(shine,6.));
+ lit+=glint*pow(1.-max(0.,dot(n,view)),3.)*.14*sky;
+ float up2=clamp((pt.y+eye.z)/pt.z+.5,0.,1.),far=1.-exp(-.40*max(0.,pt.z-.9));
+ vec3 haze=mist*(.88+.27*up2)+.10*glint*up2;
+ pixel=vec4(mix(lit*mix(vec3(1),vec3(.70,.95,1.03),far),haze,far),1.)*shown;
+ }`)
+  if(bodies[kind])return bodies[kind]
+  const m=buildBeast(kind),vao=gl.createVertexArray();gl.bindVertexArray(vao)
+  const live=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,live);gl.bufferData(gl.ARRAY_BUFFER,m.now.byteLength,gl.DYNAMIC_DRAW)
+  for(const i of [0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12)}
+  buffer(2,4,m.tags);buffer(3,3,m.rest);links(m.links);gl.bindVertexArray(null)
+  return bodies[kind]={vao,live,count:m.links.length}
+ }
+ // Two loose schools far behind the reef. They part around the swimmer.
+ const drift={at:new Float32Array(128),turn:new Float32Array(128)}
+ function poseDrift(z,eye){
+  const playing=mode==='play'&&!drop
+  let n=0
+  for(let i=0;i<32;i++){
+   const id=2+i%2,dir=(z+id)%2?1:-1,a=t,k=i,u=a*.93+k*.8
+   let x=dir*(.155*sin(i*57.2)+.023*cos(u*.73)+.01*sin(k+a*2.7)),y=.074*cos(i*16.1)*(.9+.42*sin(i*4.6))
+   y+=.014*sin(u)+.021*cos(a*.74+x*9)
+   const q=sin(i*7.7)*.29*3+3.5
+   x=x*3+dir*((.16+id*.43+a*(.08-.014*id))%1-.5)*(eye[0]+.82)*3.5;y=y*3+.62+.42*cos(a*.59+id*4)
+   let lean=.06*sin(a*.8+k)
+   if(playing){
+    const gx=(x-eye[1])/q-(hero.x-camX-viewW*.5)/H,gy=(y+eye[2])/q-(.5-hero.y/H),near=clamp(1-(Math.hypot(gx,gy)-.04)/.29,0,1),push=near*near*(3-2*near),way=Math.sign(sin(k*17))
+    y+=way*.41*push;lean+=way*.5*push*(1-push)
+   }
+   drift.at.set([x,y,q,(.017+.011*cos(i*6.06))*3.9],n*4);drift.turn.set([(dir>0?0:pi)+.12*sin(a*.7+k),lean,.1*sin(a+k),a*(11+k%4)+k],n*4);n++
+  }
+  return n
+ }
+ let lost=false
+ // Animals that pass behind the reef in every scene, unless something bigger comes through.
+ function wander(z,eye){
+  const shown=emptyWater()
+  if(shown<=0)return
+  if(skin.naturalWidth&&mode!=='gallery'&&!(mode==='nursery'&&nest.stars<20))drawShoal(z,eye,drift.at,drift.turn,poseDrift(z,eye),.75,.35)
+  const origin=mode==='play'?camX:0
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
+  for(const b of passersBy(z)){
+   const part=readyBeast(b.kind),depth=b.z
+   const pose=poseBeast({...b,x:eye[1]+(b.px-origin-viewW*.5)/H*depth,y:(.5-b.py/H)*depth-eye[2],long:b.length/H*depth})
+   gl.bindVertexArray(part.vao);fill(part.live,pose.now);use(hide,z,eye);gl.uniform1f(hide.shown??=gl.getUniformLocation(hide.p,'shown'),shown)
+   gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_INT,0)
+  }
+  gl.disable(gl.BLEND)
+ }
  let broken=false
  const show=(z,eye)=>{
   // Get ready while the dive begins, so nothing stutters when the moment comes.
@@ -7462,11 +7751,14 @@ function paintGuests(gl,program,pass,light){
   }else if(sightOn('run')){const n=poseRun(eye);drawShoal(z,eye,school.at,school.turn,n,.12,1)}
  }
  return (z,eye)=>{
-  if(broken||!sight||sight.kind==='night')return
+  if(!lost)try{wander(z,eye);liveAnimals=true}catch(e){lost=true;liveAnimals=false;gl.disable(gl.BLEND);console.error(e)}
+  if(mode!=='play'||broken||!sight||sight.kind==='night'){gl.bindVertexArray(null);return}
   try{show(z,eye)}catch(e){broken=true;console.error(e)}
   gl.bindVertexArray(null)
  }
 }
+// True once the 3D animals can be drawn. Until then the flat ones stand in.
+let liveAnimals=false
 // Without WebGL the same whale and sardines are drawn flat, from the same shapes.
 const flatFlank=[]
 function flatGuests(zone){
@@ -7626,7 +7918,7 @@ function buildHabitat(gl){
  }
  gl.linkProgram(p)
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
- let u={};for(const k of ['silt','eye','swimmer','mist','glint','sun','tile','zone','sheet','view','wideArt','fineArt','crop'])u[k]=gl.getUniformLocation(p,k)
+ let u={};for(const k of ['silt','eye','swimmer','mist','glint','sun','tile','zone','sheet','view','wideArt','fineArt','crop','seat'])u[k]=gl.getUniformLocation(p,k)
  return {p,u}
  }
  const light=`
@@ -7797,40 +8089,17 @@ function buildHabitat(gl){
  out vec3 base;
  out float emission;
  uniform vec4 crop;
+ uniform vec4 seat; // place and size of a shell's ledge. Zero for the reef itself.
  vec4 framed(vec4 p){return vec4((p.xy+vec2(1.-2.*crop.x,2.*crop.y-1.)*p.w)/crop.zw+vec2(-1.,1.)*p.w,p.zw);}
  void main(){
- vec3 v=position,tint=dye.rgb*2.;float stuff=floor(facing.w*127.+.5);rest=position;normal=facing.xyz;kind=stuff;spread=material.x;
+ float grown=seat.w>0.?seat.w:1.;
+ vec3 v=position*grown+seat.xyz,tint=dye.rgb*2.;float stuff=floor(facing.w*127.+.5);rest=position*grown;normal=facing.xyz;kind=stuff;spread=material.x;
  if(stuff==9.){pt=v;base=tint;emission=0.;gl_Position=framed(vec4((v.x-eye.y)*2./eye.x,(v.y+eye.z)*2.,.99*v.z-1.42,v.z));return;}
  // Flexible fronds and coral tips bend progressively from their roots.
  if(material.y== -4.){
  float u=material.x,phase=T()*2.63-u*9.;
  v.y+=u*(.043*sin(phase)+.029*cos(T()*1.42));
  v.z+=u*.045*cos(phase);
- }else if(material.y<0.){
- float id=-material.y;
- float a=T(),d=mod(float(zone)+id,2.)<.5?-1.:1.;
- if(id==1.){
- float wing=abs(v.z)*2.94;
- v.y+=.154*wing*sin(1.67*a-1.6*wing)+.025*cos(a);
- v.x*=d;
- v.xz=mat2(.91,.414,-.414,.91)*v.xz;
- v.y+=v.z*.24;
- v*=2.6;
- v.z+=3.85;
- v.y+=1.02+.14*cos(.35*a);
- v.x+=d*(fract(.30+float(zone)*.27+a*.022)-.5)*(eye.x+1.)*3.85;
- }else{
- float k=material.x;
- float u=a*.93+k*.8;
- v.x=d*(v.x+.023*cos(u*.73)+.01*sin(k+a*2.7));
- v.y+=.014*sin(u)+.021*cos(a*.74+v.x*9.);
- v*=3.;
- v.z+=3.5;
- v.x+=d*(fract(.16+id*.43+a*(.08-.014*id))-.5)*(eye.x+.82)*3.5;
- v.y+=.62+.42*cos(a*.59+id*4.);
- vec2 gap=(v.xy-vec2(eye.y,-eye.z))/v.z-swimmer.xy;
- v.y+=sign(sin(k*17.))*.41*(1.-smoothstep(.04,.33,length(gap)));
- }
  }else{
  // Broad surge, then local flutter. Bending weight is zero at the root.
  float phase=2.8*v.x+v.z*1.7+T()*1.15;
@@ -7840,9 +8109,10 @@ function buildHabitat(gl){
  float wake=(1.-smoothstep(.02,.28,length(gap)))*(silt<0.?max(0.,2.-v.z):swimmer.w);
  flutter*=min(1.,.045/max(.045,material.x));
  float bend=surge+swimmer.z*.22+.32*flutter+wake*(swimmer.z*1.37+gap.x*5.);
- v.x+=material.x*bend;
- v.y-=material.x*(.22*bend*bend+.13*flutter+wake*swimmer.w);
- v.z+=material.x*.62*cos(phase*.94);
+ float loose=material.x*grown;
+ v.x+=loose*bend;
+ v.y-=loose*(.22*bend*bend+.13*flutter+wake*swimmer.w);
+ v.z+=loose*.62*cos(phase*.94);
  }
  pt=v;base=tint;emission=material.y == -4. ? .24 : material.y;
  float z=v.z;
@@ -7865,13 +8135,6 @@ function buildHabitat(gl){
  void main(){
  if(kind==9.){float a=spread*spread*(3.-2.*spread)*.72;pixel=vec4(mist*.10*a,a);return;}
  vec3 n=normalize(normal);
- if(emission<0.){
- n=normalize(cross(dFdx(pt),dFdy(pt)));
- if(dot(n,vec3(eye.y,-eye.z,0)-pt)<0.)n=-n;
- float alpha=emission< -1.5?.28:.34;
- vec3 tint=mix(mist*.42,glint,.06+.145*max(0.,n.y));
- pixel=vec4(tint*alpha,alpha);return;
- }
  vec3 view=normalize(vec3(eye.y,-eye.z,0)-pt);
  if(dot(n,view)<0.)n=-n;
  int k=int(kind+.5);
@@ -8039,7 +8302,7 @@ function buildHabitat(gl){
  let guests=null
  try{guests=paintGuests(gl,program,pass,light)}catch(e){console.error(e)}
  const sheets=[]
- let lastKey='',count=0,solid=0,sources=[]
+ let lastKey='',count=0,solid=0,sources=[],ledges=[]
  function pass(mat,z,eye){
  const nook=mode==='nursery',env=nook?nestWater():waters[z].map((v,i)=>i<3?rgb3(v):v),u=mat.u
  gl.useProgram(mat.p)
@@ -8064,7 +8327,7 @@ function buildHabitat(gl){
  if(grown!==null)nest.spots=mesh.spots
  gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,mesh.buffer,gl.STATIC_DRAW)
  gl.bindVertexArray(vao);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.links,gl.STATIC_DRAW);gl.bindVertexArray(null)
- count=mesh.links.length;solid=mesh.reefCount;sources=mesh.sources;lastKey=key
+ count=mesh.whole;ledges=mesh.seats;solid=mesh.reefCount;sources=mesh.sources;lastKey=key
  }
  const idx=z>>2
  if(!sheets[idx]){
@@ -8086,7 +8349,14 @@ function buildHabitat(gl){
  gl.bindVertexArray(vao);const su=pass(stone,z,eye)
  for(const [i,art] of [wideArt,fineArt].entries()){gl.activeTexture(gl.TEXTURE1+i);gl.bindTexture(gl.TEXTURE_2D,art);gl.uniform1i(i?su.fineArt:su.wideArt,i+1)}
  gl.activeTexture(gl.TEXTURE0)
+ gl.uniform4f(su.seat,0,0,0,0)
  gl.drawElements(gl.TRIANGLES,solid,gl.UNSIGNED_INT,0)
+ if(playing)seated().forEach((q,i)=>{
+ const at=ledges[i%ledges.length],z=1.13
+ gl.uniform4f(su.seat,eye[1]+(q.x-camX-viewW*.5)/H*z,(.5-(q.base-q.w*.045)/H)*z-eye[2],z,q.w/H*z)
+ gl.drawElements(gl.TRIANGLES,at[1],gl.UNSIGNED_INT,at[0]*4)
+ })
+ gl.uniform4f(su.seat,0,0,0,0)
  gl.colorMask(false,false,false,false)
  gl.drawElements(gl.TRIANGLES,count-solid,gl.UNSIGNED_INT,solid*4)
  gl.colorMask(true,true,true,true)
@@ -8094,7 +8364,7 @@ function buildHabitat(gl){
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
  gl.drawElements(gl.TRIANGLES,count-solid,gl.UNSIGNED_INT,solid*4)
  gl.disable(gl.BLEND);gl.depthFunc(gl.LESS)
- if(playing)guests?.(z,eye)
+ guests?.(z,eye)
  gl.bindVertexArray(null)
  layDown(origin)
  if(playing)reefStreams(z,origin,sources,eye)
@@ -8789,39 +9059,37 @@ function makeHabitat(zone,dive,aspect,span,grown=null){
  tri([x,y,z,0,0,0,deep/.42,0],p(i),p(i+1))
  }
  stuff=ROCK
- // Passing animals stay beyond the reef. Negative material IDs mark moving silhouettes.
- if([0,2,4,7].includes(zone)&&(grown===null||grown>=60)){
- // A manta with flexible wings, rolled lobes and a slender whip tail.
- const ray=(x,y,z)=>point(x,y,z,'#064054',1,0,-1)
- let prev
- for(let j=-18;j<=18;j++){
- let a=j/18,b=Math.abs(a),span=.28*Math.pow(1-b,.69)
- let mid=.034-.133*b+.066*Math.exp(-b*12)*-1
- let row=[]
- for(let i=0;i<16;i++){
- let u=i*pi/8
- row.push(ray(mid+span*.5*cos(u),.022*sin(u)*(1-b)*(.45+.55*Math.exp(-b*7)),.34*a))
- if(prev&&i)quad(prev[(i+15)%16],prev[i],row[i],row[(i+15)%16]||row[0])
+ // Ledges for the pearl shells, one unit wide and level at the top. The painter sets each
+ // one under its shell, wherever that is.
+ const whole=joined,seats=[]
+ if(grown===null)for(let n=0;n<3;n++){
+ const from=joined,flip=n%2?-1:1
+ stuff=zone===6?BASALT:ROCK
+ const seed=rand()*90,tint=pick(rockPal),rows=[]
+ for(const [h,w,b] of [[-2.2,1.2,.42],[-1.5,1.12,.5],[-1,1.03,.62],[-.66,.93,.74],[-.42,.88,.84],[-.24,.82,.95],[-.11,.80,1.06],[-.035,.74,1.18],[0,.64,1.26],[.004,.48,1.22],[.006,.26,1.2],[.006,.001,1.2]]){
+ const ring=[],side=clamp(-h*9,0,1)
+ for(let i=0;i<30;i++){
+ const a=i*pi/15,dx=cos(a),dz=sin(a),big=lump(dx*1.6+seed,h*2.4+seed,dz*1.6)-.5,small=lump(dx*4.3+seed,h*6+seed,dz*4.3)-.5
+ const swell=w*(1+(.42*big+.2*small)*(.35+.65*side)+.05*side*Math.sign(sin(h*17+seed+big*4)))
+ ring.push(point(dx*swell,h+(.10*big+.05*small)*side+.012*small*(1-side),dz*swell*.72,tint,b+.3*big))
  }
- if(prev)quad(prev[15],prev[0],row[0],row[15])
- prev=row
+ rows.push(ring)
  }
- for(let d of [-1,1]){
- quad(ray(.125,0,d*.029),ray(.137,0,d*.052),ray(.186,.009,d*.04),ray(.18,.018,d*.03))
+ weave(rows,true)
+ rock(-.86*flip,-1.75,.10,.50,1.42);rock(.92*flip,-1.85,-.05,.46,1.30);rock(.52*flip,-1.6,-.42,.34,1.08);rock(-.44*flip,-1.7,-.46,.30,1.02)
+ for(let i=0;i<7;i++){const a=r(-1,1);rock(a*.74,-.62-r(0,.12)-.1*Math.abs(a),-.52-r(0,.08),r(.06,.12),r(.12,.24))}
+ const L=-.83*flip,R=.90*flip
+ if(zone===5)for(let i=0;i<5;i++)spike(L+r(-.16,.16),-.5,.05+r(-.08,.08),r(.24,.5))
+ else if(zone===6)for(let i=0;i<4;i++)spike(L+r(-.16,.16),-.5,.05+r(-.08,.08),r(.18,.36),true)
+ else{
+ grass(L,-.44,.02,.50,11,zone===1);grass(R,-.66,-.10,.38,8,zone===1)
+ if(zone===0||zone===7||zone===3){
+ const c=zone===3?['#13d9f9','#ae60ff','#56eaea']:['#f86477','#efa433','#c484b2']
+ if(n===1)sponge(R,-.68,-.02,.40,c[1]);else branching(R,-.68,.02,.42,c[0],true)
+ plates(L-.10*flip,-.52,-.16,.30,c[2])
+ }else if(zone===4)sponge(R,-.68,0,.34,'#da9a45')
  }
- quad(ray(-.119,.005,0),ray(-.119,-.007,0),ray(-.42,-.017,0),ray(-.42,-.015,0))
- }
- // Two distant schools, each with a separate current and swimming pace.
- for(let i=0;i<(grown!==null&&grown<20?0:32);i++){
- const x=.155*sin(i*57.2),y=.074*cos(i*16.1)*(.9+.42*sin(i*4.6)),z=sin(i*7.7)*.29
- const l=.017+.011*cos(i*6.06)
- const v=(a,b,h=0)=>point(x+a*l,y+b*l,z+h*l,'#12485d',1,i,-2-i%2)
- const nose=v(.61,0),tail=v(-.42,0),top=v(.13,.185),chin=v(.18,-.16)
- for(let d of [-1,1]){
- const flank=v(.08,0,d*.132)
- quad(nose,top,tail,flank);quad(nose,chin,tail,flank)
- }
- tri(v(-.66,.22),v(-.66,-.22),v(-.32,0))
+ seats.push([from,joined-from])
  }
  // Choose once in world space. Re-selecting during a pan makes streams jump.
  const emitters=[.17,.83].map(side=>{
@@ -8834,7 +9102,7 @@ function makeHabitat(zone,dive,aspect,span,grown=null){
  }
  return source
  })
- return {buffer:data.subarray(0,cursor),links:links.subarray(0,joined),reefCount,sources:emitters,spots}
+ return {buffer:data.subarray(0,cursor),links:links.subarray(0,joined),reefCount,whole,seats,sources:emitters,spots}
 }
 
 // Copy the 3D layer onto the picture right away: it does not keep its content.
@@ -8861,6 +9129,8 @@ function buildReef(){
  uniform vec3 scene;
  uniform vec2 lean;
  uniform vec3 gait; // tail swing, waves along the body, roll
+ uniform vec4 curve; // bend into a turn, bend into a climb, open gills, slant of the gill cover
+ uniform vec4 gill;
  out vec2 tex;
  out vec3 world;
  out float bend;
@@ -8894,7 +9164,13 @@ function buildReef(){
  p.y+=gape*(halfJaw>.0?.071:-.029);
  if(halfJaw>.0)p.x-=.039*gape*gape;
  p.z*=1.+motion.w*.13*exp(-100.*(pos.x-.68)*(pos.x-.68));
+ // A breath lifts the back edge of the gill cover off the body.
+ float behind=pos.x-gill.x;
+ if(!fin)p.z*=1.+curve.z*(gill.w<0.?.05*exp(-900.*behind*behind):.17*smoothstep(-.014,.012,behind)*(1.-smoothstep(.012,.13,behind)));
  p.x-=.55;
+ // The spine curves as a whole: the head leads a turn or a climb and the tail follows.
+ if(abs(curve.x)>.002){float q=curve.x,b=q*p.x;p.xz=vec2(sin(b)/q-p.z*sin(b),(1.-cos(b))/q+p.z*cos(b));}
+ if(abs(curve.y)>.002){float q=curve.y,b=q*p.x;p.xy=vec2(sin(b)/q-p.y*sin(b),(1.-cos(b))/q+p.y*cos(b));}
  // The snout swings toward the viewer through a real half turn.
  float a=motion.y;
  float roll=gait.z*(.115*sin(motion.x*.54)+.045*cos(motion.x))+lean.x;
@@ -8928,6 +9204,7 @@ function buildReef(){
  uniform vec4 crop;uniform vec3 skylight;
  uniform float fade;
  uniform vec3 eyeSpot; // place and size of the eye. A negative size marks a keepsake.
+ uniform vec4 curve;uniform vec4 gill;
  uniform vec4 mood; // upper lid, lower lid, wide eyes, slant of the brow
  uniform vec2 eyeScale;
  uniform vec4 rim; // fish marker: colour, and width in pixels. Zero draws nothing.
@@ -8996,6 +9273,21 @@ function buildReef(){
  color=vec4(mix(vec3(.075,.032,.036),vec3(.36,.15,.13),low*low*.8)*(.6+.4*smoothstep(.80,1.,skinPoint.x)),1.)*lip;
  return;
  }
+ if(!cloth&&!paired&&curve.z>.01&&abs(bend)>.01){
+ // An open gill casts a soft shadow behind the edge of its cover, red where it is deepest.
+ float e=(skinPoint.y-gill.y)/gill.z,taper=1.-smoothstep(.55,1.,abs(e)),far=0.,open1=0.;
+ float soft1=max(.0016,fwidth(skinPoint.x)*.9);
+ if(gill.w<0.){
+ far=(skinPoint.x-gill.x+.004*e*e)/.0185;open1=.0024*curve.z*taper;
+ far=abs(far)<2.5?abs(fract(far+.5)-.5)*.0185:1.;
+ albedo.rgb*=mix(vec3(1.),vec3(.34,.24,.25),(1.-smoothstep(open1-soft1,open1+soft1,far))*min(1.,open1/soft1));
+ }else{
+ far=skinPoint.x-gill.x-curve.w*e-gill.w*e*e;open1=.021*curve.z*taper+.0005;
+ float fall=clamp(1.+far/open1,0.,1.)*(1.-smoothstep(-soft1,soft1,far))*min(1.,open1/soft1*.8);
+ albedo.rgb*=mix(vec3(1.),vec3(.36,.24,.25),fall*fall*.9);
+ albedo.rgb*=1.+.16*curve.z*taper*smoothstep(-soft1,soft1,far)*(1.-smoothstep(.002,.018,far));
+ }
+ }
  float body=cloth?1.:smoothstep(.0,.05,abs(bend));
  // Body and fins share one direction where they meet, so no line shows between them.
  if(!cloth&&!paired)n=normalize(mix(vec3(0.,.5*mix(seam,clamp(skinPoint.y*14.,-1.,1.),upClose),.82),n,body));
@@ -9063,7 +9355,7 @@ function buildReef(){
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
  gl.useProgram(prog)
  let loc=name=>gl.getUniformLocation(prog,name)
- const crop=loc('crop'),upClose=loc('upClose'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor'),rim=loc('rim')
+ const crop=loc('crop'),upClose=loc('upClose'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor'),rim=loc('rim'),curve=loc('curve'),gill=loc('gill')
  let pose=loc('pose'),motion=loc('motion'),scene=loc('scene'),clock=loc('clock')
  const upload=image=>{gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)}
  const crisp=gl.getExtension('EXT_texture_filter_anisotropic')
@@ -9335,7 +9627,15 @@ function buildReef(){
  let pace=queue[i].stroke!==undefined?queue[i].stroke*Math.min(1.25,gaits[k][0]/9.5):mode==='play'&&k===swimmerKind()?tailTime*(1+(pilot%3-.9)*.13)*Math.min(1.25,gaits[k][0]/9.5):t*gaits[k][0]+phase+(k===0||k===14||k===16?1.5*sin(t*2.1+phase):0)
  let yaw=heading+(mode==='play'?.18:.32)*sin(t*1.32+phase)+.055*cos(pace)
  if(mode==='gallery')yaw=heading+.035*sin(t*.9)
- if(queue[i].still){yaw=.22;pace=1.4}
+ // Each fish breathes in its own time: the mouth takes a sip, then the gills let it out.
+ const alive=queue[i].alive??idle,breath=t*(1.9+gaits[k][0]*.13)+phase*2.7+k
+ let turn=clamp(alive.turn+(mode==='gallery'?.10:.26)*cos(t*1.32+phase-.35),-1.7,1.7),climb=alive.climb,flare=Math.max(0,sin(breath))**1.5*(.55+.45*alive.effort)
+ jaw=Math.max(jaw,(.05+.07*alive.effort)*Math.max(0,-sin(breath+.5)))
+ flare=Math.max(flare,jaw*.8);pace+=alive.beat
+ if(queue[i].still){yaw=.22;pace=1.4;turn=climb=flare=0;jaw=queue[i][8]}
+ // Heading and pitch belong to the head, so what a fish aims at stays in front of it.
+ yaw-=turn*.45;pitch-=climb*.45
+ gl.uniform4f(curve,turn,climb,flare,gills[k][4]);gl.uniform4f(gill,...gills[k].slice(0,4))
  gl.uniform2f(lean,bank,Math.sin(heading))
  gl.uniform1f(upClose,lens&&r*forms[k][4]*lens.wide/lens.w>forms[k][2]*.8?1:0)
  gl.uniform4f(pose,x-viewportOrigin-(lens?.x??0),y-(lens?.y??0),r*forms[k][4],pitch)
@@ -9345,7 +9645,7 @@ function buildReef(){
  const spot=eyeSpots[k],[,,cellW,cellH,,spine]=forms[k],[,amp,waves,roll]=gaits[k]
  // Everyone blinks now and then, each in their own time.
  const lid=queue[i].face??calmFace,wait=(t+phase*1.7+k*2.3)%4.6,wink=wait<.17&&!lens?1-Math.abs(wait/.085-1):0
- gl.uniform3f(gait,amp,waves,roll);gl.uniform1f(hinge,jawHinge(k));gl.uniform3fv(finColor,finTints[k])
+ gl.uniform3f(gait,amp*(queue[i].still?1:alive.swing*(1+.16*sin(t*.83+phase*2.3))),waves,roll);gl.uniform1f(hinge,jawHinge(k));gl.uniform3fv(finColor,finTints[k])
  gl.uniform3f(eyeSpot,spot[0],(spot[1]-spine)*cellH/cellW,spot[2])
  gl.uniform2f(eyeScale,cellW/skin.width,cellW/skin.height)
  gl.uniform4f(mood,Math.max(lid[0],wink),lid[1],lid[2],lid[3])
@@ -9362,6 +9662,21 @@ function buildReef(){
  return {gl,paint,habitat,portrait}
 }
 let tailTime=0
+// How the body of a swimmer is moving right now, for the drawing only.
+const idle={turn:0,climb:0,beat:0,swing:1,effort:0}
+function limber(item,f){
+ if(item&&f.trail!==undefined)item.alive={turn:f.heading-f.trail+(f.snap||0),climb:clamp(item[5]-f.dip,-.75,.75),beat:f.beat||0,swing:f.swing||1,effort:f.effort||0}
+ return item
+}
+// The tail end follows the head a moment later. Bigger bodies take longer.
+function trailBody(f,pitch,dt){
+ const ease=-Math.expm1(-dt*clamp(13-f.r*.06,6,12))
+ f.trail??=f.heading;f.dip??=pitch
+ f.trail=clamp(f.trail+(f.heading-f.trail)*ease,f.heading-1.45,f.heading+1.45);f.dip+=(pitch-f.dip)*ease*.8
+ f.snap=(f.snap||0)*Math.exp(-dt*7.5);if(Math.abs(f.snap)<.004)f.snap=0
+ f.chew=Math.max(0,(f.chew||0)-dt)
+}
+const chewing=f=>.2*Math.min(1,(f.chew||0)*4)*Math.max(0,sin((f.chew||0)*17))
 function loaded(){
  if(skin.naturalWidth&&skin2.naturalWidth)makeShoal()
  iconsKey='';thumbs()
@@ -9385,6 +9700,7 @@ function drawFish(x,y,r,dir,k,pitch=0,phase=0,inflation=0,jaw=0,heading=dir>0?0:
 function drawHero(face,...v){
  const item=drawFish(...v)
  if(item){item.keepsake=true;item.face=face}
+ return item
 }
 // The Canvas fallback uses the same hinge with separately rotated snout halves.
 function flatFish(img,sx,sy,w,h,size,axis,k,u,phase,jaw,beat){
@@ -9845,8 +10161,9 @@ function nestSwim(x,y,r,k,seed,reach,hero,id,fade=1){
   const q=age<.3?1-(1-age/.3)**3:1-((age-.3)/1.3)**2*(3-2*(age-.3)/1.3);px+=dir*q*r*(hero?.7:3.2);py-=q*r*(hero?.35:1.1+sin(seed*7))
  }
  const say=nest.said===id&&$('#nookSay')?.classList.contains('on'),face=say?[0,.45,.2,0]:[0,.22,.12,0],jaw=say?Math.max(0,sin(t*13))*.4:0
- const heading=pi*(.5-.5*Math.tanh(go*4)),args=[px,py,r,dir,k,.05*cos(clock*1.7+ph*2)*dir,seed*1.7,0,jaw,heading,0,null,fade]
- if(hero){drawHero(face,...args)}else{const item=drawFish(...args);if(item)item.face=face}
+ const facing=v=>pi*(.5-.5*Math.tanh(cos(v+ph)*4)),heading=facing(clock),args=[px,py,r,dir,k,.05*cos(clock*1.7+ph*2)*dir,seed*1.7,0,jaw,heading,0,null,fade]
+ const item=hero?drawHero(face,...args):drawFish(...args)
+ if(item){item.face=face;if(!calm.matches)item.alive={...idle,turn:1.5*(heading-facing(clock-.13))}}
  return [px,py]
 }
 function drawNursery(){
@@ -10626,7 +10943,7 @@ function keepOffline(){
 }
 function helpScreen(){
  screen('help','panel help',`<div class="tag">${tr('Field notes')}</div><h2>${tr('How to play')}</h2>
- <p>${tr('<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.',{how:tr(byInput('with the left stick or tap the reef. Use your right thumb for Dash and Burp.','with the mouse, arrow keys or WASD.','with the left stick or the D-pad.'))})}</p>
+ <p>${tr('<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.',{how:tr(byInput(stickRight?'with the right stick or tap the reef. Use your left thumb for Dash and Burp.':'with the left stick or tap the reef. Use your right thumb for Dash and Burp.','with the mouse, arrow keys or WASD.','with the left stick or the D-pad.'))})}</p>
  <p>${tr('<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.')}</p>
  <p>${tr('<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.')}</p>
  <p>${tr('<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.')}</p>
@@ -10773,7 +11090,7 @@ function stopDaily(state){
  if(state==='paused')return screen('paused','panel result',`${tag}<h2>${tr('Paused')}</h2>
  <div class="actions">${back()}${button('go','Resume')}${photoButton()}</div>${guide()}
  <p class="talent">${tr(crew[pilot][0])} · ${tr(daily.twist.name)} · ${tr(daily.twist.text)}</p>
- ${mixer()+markerSwitch()}`)
+ ${mixer()+markerSwitch()+stickSides()}`)
  noteEnd(state)
  const log=openLog(daily.day),old=log.best
  const run={time:Math.floor(elapsed),bites:kills,size:sizeIndex()+1,score,tides:wave+1,attempt:Math.max(1,log.tries)}
@@ -10957,7 +11274,7 @@ function stop(state){
  if(freeSwim()&&state==='paused'){
  screen('paused','panel result',`<div class="tag">${tr('Free swim')} · ${tr(chapters[freeHabitat][0])}</div><h2>${tr('Paused')}</h2>
  <div class="actions">${back()}${button('go','Resume')}${button('swap','Change swim','textlink')}${photoButton()}</div>${guide()}<p class="talent">${visitor===null?tr(crew[pilot][0]):tr(fishNames[visitor])} · ${tr(crew[pilot][4])}</p>
- ${mixer()+markerSwitch()}`)
+ ${mixer()+markerSwitch()+stickSides()}`)
  return
  }
  preview=level
@@ -10996,7 +11313,7 @@ function stop(state){
  const showResult=()=>{screen(state,'panel result',`<div class="tag">${survive?dare?tr('Challenge · {time} to beat',{time:secs(dare.time)}):tr(name):tr('Dive {n} · {name}',{n:level+1,name:tr(name)})}</div><h2>${tr(title)}</h2>
  ${state==='paused'?actions:''}${detail}<p>${line}</p>${survive?perkLine():''}${prizes}${nook}${state!=='paused'&&freshFish.length?'<small class="ahead newFish">'+tr('New in your journal · {list}',{list:freshFish.length>3?tr('{n} fish',{n:freshFish.length}):freshFish.map(k=>tr(fishNames[k])).join(comma())})+'</small>':''}${state!=='paused'?badgeLine():''}${passing}${next}
  ${state==='paused'?'<div class="talent">'+tr(crew[pilot][0])+' · '+tr(crew[pilot][4])+'</div>':''}
- ${state==='paused'?'':actions}${state==='paused'?mixer()+markerSwitch():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}${tip}
+ ${state==='paused'?'':actions}${state==='paused'?mixer()+markerSwitch()+stickSides():survive&&dareButton()?'<small id="shareNote" aria-live="polite"></small>':''}${tip}
  ${state==='lost'&&!tip&&!survive&&!easy&&!expert?'<div class="ease">'+button('ease',reason.startsWith('Out of time')?'Try Relaxed · no timer':'Try Relaxed · extra heart, no timer','textlink')+'</div>':''}`)
   if(won)$('#wear').onclick=e=>{
    e.stopPropagation();wear(won);sample(1,.8,1.2)
@@ -11076,6 +11393,7 @@ menu.onclick=e=>{
  if(d.perk)return takePerk(d.perk)
  if(d.duo)return duoClick(d.duo,e.detail>0)
  if(d.tongue)return pickTongue(d.tongue)
+ if(d.stick)return setStick(d.stick)
  if(d.shape)pickShape(d.shape)
  // After a click on an option, Enter takes the photo again.
  if(mode==='photo'&&e.detail&&b.id!=='go')b.blur()
@@ -11430,14 +11748,33 @@ function jawContact(f,p){
 }
 function takeMeal(f,p){
  if(f===hunter)releaseHunter()
- f.jaw=.115;f.full=3.1+Math.min(1.7,p.r*.04);f.lock=null
- if(p===hero)gulp(p.r);else npcChomp(p.r,f.x)
+ f.jaw=.115;f.chew=1.15;f.full=3.1+Math.min(1.7,p.r*.04);f.lock=null
+ if(p===hero)gulp(p.r)
+ else{
+ npcChomp(p.r,f.x)
+ for(const q of fish)if(q!==p&&q!==f&&f.r>q.r*1.35&&Math.hypot(q.x-p.x,q.y-p.y)<60+f.r*1.6){
+ if(!(q.fright>0))q.wary=0
+ startle(q,p.x,p.y,1)
+ }
+ }
+}
+// A shoal bursts apart when a hunter strikes at it. Each fish flicks its body and darts
+// away from the danger, then settles. It never loses its way, so arrivals stay the same.
+function startle(f,x,y,force){
+ if(f.wary>0||f.stun>0||f.eaten)return
+ f.fright=.46;f.wary=1.9;f.force=force
+ const side=Math.sign(f.y-y)||Math.sign(sin(f.phase*9))||1
+ f.flee=side*(.62+.38*Math.abs(sin(f.phase*31)))
+ // Swimming at the danger means braking hard. Swimming clear of it means a sprint.
+ f.bolt=(x-f.x)*f.v>0?-.5:.62
+ f.snap=(sin(f.phase*17)>0?1:-1)*(.8+.35*force)
 }
 function swimSchool(dt,current){
  foodChain(dt)
  for(let f of fish){
  if(f.eaten)continue
  f.stun=(f.stun||0)-dt;f.turn=(f.turn||0)-dt;f.full=(f.full||0)-dt;f.jaw=(f.jaw||0)-dt
+ f.fright=(f.fright||0)-dt;f.wary=(f.wary||0)-dt
  if(duo)take(heeds(f))
  let prey=f.lock
  if(prey&&prey!==hero&&prey!==decoy&&(prey.eaten||!fish.includes(prey)))f.lock=prey=null
@@ -11457,6 +11794,7 @@ function swimSchool(dt,current){
  if(boost>0&&D<105&&f.r<hero.r&&D>1){
  // The dash displaces water and pushes small swimmers away from its wake.
  const surge=(1-D/105)*dt*195
+ startle(f,hero.x,hero.y,.25)
  f.x-=surge*dx/D;f.y=clamp(f.y-surge*dy/D,topEdge(),H-35)
  }
  if(f!==hunter&&D<128&&!air){
@@ -11479,6 +11817,8 @@ function swimSchool(dt,current){
  vy+=alarm*55*(Math.sign(f.y-other.y)||Math.sign(sin(f.phase)))
  speed+=alarm*.21
  }
+ // One strike alarms everyone near it, not only the fish it is after.
+ if(other.lock&&other.lock!==decoy&&other.r>f.r*1.35&&!(other.stun>0||other.full>0)&&!(f.wary>0)&&-tx*other.v>0&&Math.hypot(tx,(other.y-f.y)*1.3)<gap*1.5+50)startle(f,other.x,other.y,other.lock===f?.35:1)
  if(other===prey||other.lock===f)continue
  let diff=f.y-other.y
  if(f.swarmId&&other.swarmId===f.swarmId&&Math.abs(diff)<85&&tx*f.v>0){
@@ -11488,12 +11828,17 @@ function swimSchool(dt,current){
  let push=(gap*.69-Math.abs(diff))*3.5
  if(push>0)vy+=Math.sign(diff||1)*push
  }
+ const dart=f.fright>0?f.force*Math.min(1,f.fright*5):0
+ vy+=f.flee*dart*135||0;speed+=(f.bolt*dart)||0
  // Drag smooths heading and speed changes. Larger fish settle more slowly.
  let response=Math.min(1,dt*480/(32+f.r))
  f.vy=(f.vy||0)+(clamp(vy,-165,165)-(f.vy||0))*response
  f.pace=(f.pace||1)+(speed-(f.pace||1))*response
  if(f.stun<=0){
- bankFish(f,Math.sign(f.v),dt,16)
+ bankFish(f,Math.sign(f.v),dt,16);trailBody(f,clamp(f.vy/385,-.38,.38),dt)
+ // Tails beat faster in a chase or a fright, and rest while a meal settles.
+ const effort=f.fright>0?1:clamp((f.pace-1)*2.4,-.6,1)
+ f.effort=Math.max(0,f.full>0?.7:effort);f.beat=(f.beat||0)+dt*gaits[f.kind][0]*(f.fright>0?1.5:effort*.9);f.swing=(f.swing||1)+(1+.4*effort-(f.swing||1))*Math.min(1,dt*9)
  f.x+=(f.v*f.pace+current*.48)*dt
  f.y=clamp(f.y+f.vy*dt,topEdge(),H-35)
  }
@@ -11505,15 +11850,19 @@ const OPEN_TIME=2.35, PERIOD=4.1
 let clams=[]
 // Leave room for a full shell even at the camera limits. Controls may be
 // hidden during a rotation on the pause screen, so read their CSS sizes.
-function arrangeClams(reset=false){
- const count=3,zone=zoneOf(level)
+// Room for shells between the controls, measured from both sides of the view.
+function shellRoom(){
  const clearance=(el,edge)=>{
  const style=getComputedStyle(el)
  return (parseFloat(style[edge])+parseFloat(style.width)+10)/S
  }
  const docked=deck.offsetHeight>0
- const left=docked?10/S:clearance(touch?pad:burp,'left')
- const right=docked?10/S:clearance(touch?burp:burst,'right')
+ const left=docked?10/S:clearance(touch&&!stickRight?pad:burp,'left')
+ const right=docked?10/S:clearance(!touch?burst:stickRight?pad:burp,'right')
+ return [left||10/S,right||10/S]
+}
+function arrangeClams(reset=false){
+ const count=3,zone=zoneOf(level),[left,right]=shellRoom()
  const lo=W-viewW+left,hi=viewW-right
  const w=Math.min(122,H*.26,(hi-lo)/3.65)
  const margin=Math.min((hi-lo-3.6*w)*.12,viewW*.06)
@@ -11528,6 +11877,58 @@ function arrangeClams(reset=false){
  shell.base=H-5-w*heights[i]
  shell.y=shell.base-w*.34
  return shell
+ })
+}
+// The gold shells of a Shells dive rest in a row along the seabed. The next one is never beside the last.
+let goldBed={key:'',shells:[]}
+function goldShells(){
+ if(mission()!=='Shells'&&turns[level]?.[1]!=='Shells'&&!isFinal()||objective()!=='Shells')return []
+ const turn=turns[level],n=isFinal()?3:act.second?turn[2]:turn?turn[0]:stages[level][2]
+ const key=[level,n,W,H,viewW,S,stickRight,deck.offsetHeight].join()
+ if(goldBed.key!==key){
+ const [left,right]=shellRoom(),w=Math.min(78,H*.19,(W-left-right)/(n*1.28)),far=Math.max(W*(.06+.06*n),(n-1)*w*.55),lo=Math.max(left+w*.62,W/2-far),hi=Math.min(W-right-w*.62,W/2+far),wall=crossing()?W*.115:0
+ goldBed={key,shells:Array.from({length:n},(_,i)=>{
+ const half=Math.ceil(n/2),place=i<half?i*2:(i-half)*2+1
+ let x=n>1?lo+(hi-lo)*place/(n-1):W/2
+ if(Math.abs(x-W/2)<wall)x=W/2+(level%2?1:-1)*wall
+ const base=H-5-w*[.30,.66,.42,.80,.34,.58][(place+level)%6]
+ return {x,w,base,y:base-w*.36}
+ })}
+ }
+ return goldBed.shells
+}
+const goldStep=()=>progress-(isFinal()?3:act.second?turns[level][0]:0)
+// Everything heavy that lies on the seabed gets a ledge of its own.
+const seated=()=>clams.length?clams:rival?.kind==='captain'?[captainShell()]:goldShells()
+// The painted clam, dull while it sleeps and golden once it is charged.
+const goldArt={}
+function goldShell(open,warm){
+ const key=[open,warm].join()
+ if(goldArt[key]||!coast.naturalWidth)return goldArt[key]
+ const el=document.createElement('canvas'),g=el.getContext('2d');el.width=300;el.height=219
+ const paint=()=>open?g.drawImage(coast,20,412,588,429,0,0,300,219):g.drawImage(coast,636,3,595,403,9,21,282,191)
+ paint()
+ g.globalCompositeOperation='color';g.globalAlpha=.5+.16*warm;g.fillStyle=warm?'#f0a63a':'#9fb9b4';g.fillRect(0,0,300,219)
+ g.globalCompositeOperation='soft-light';g.globalAlpha=.45*warm;g.fillStyle='#ffe9a8';g.fillRect(0,0,300,219)
+ g.globalCompositeOperation='destination-in';g.globalAlpha=1;paint()
+ return goldArt[key]=el
+}
+function drawGoldShells(){
+ const now=goldStep()
+ goldShells().forEach(({x,w,base,y},i)=>{
+ if(x<camX-w||x>camX+viewW+w)return
+ const lit=i<now,here=i===now,ready=here&&energy>=3,open=lit||ready,art=goldShell(open,lit||ready?1:here?energy/3:0)
+ if(!art)return
+ c.save()
+ if(!renderer?.habitat)c.drawImage(shore.bed,x-w*.86,base-w*.21,w*1.72,w*.72)
+ melt(x,base-w*.03,w*.62,w*.115,[0,'#06121ce8'],[.55,'#08161fb8'],[1,'#0b1a2400'])
+ c.drawImage(art,x-w/2,base-w*.72,w,w*.73)
+ if(open){
+ const glow=ready?.8+.2*sin(t*5):.42,far=w*(ready?1.15:.72)
+ c.globalCompositeOperation='screen';c.globalAlpha=glow
+ melt(x,y,far,far*.86,[0,'#ffe9a8'],[.14,'#ffdc8cb8'],[.4,'#ffc65c4a'],[1,'#ffb03000'])
+ }
+ c.restore()
  })
 }
 function updateClams(dt){
@@ -11570,9 +11971,8 @@ function drawClams(){
  const {x,y,w,age,base}=q,open=age<OPEN_TIME
  const warning=OPEN_TIME-age<.72
  c.save()
- c.drawImage(shore.bed,x-w*.86,base-w*.21,w*1.72,w*.72)
- if(lens)melt(x,base-1,w*.56,w*.09,[0,'#0c1a27e6'],[.5,'#0f1e2bb0'],[1,'#17263300'])
- else{oval(x,base-1,w*.5,w*.072,'#172633a6');oval(x,base-2,w*.34,w*.054,'#0c1a27af')}
+ if(!renderer?.habitat)c.drawImage(shore.bed,x-w*.86,base-w*.21,w*1.72,w*.72)
+ melt(x,base-w*.03,w*.62,w*.115,[0,'#06121ce8'],[.55,'#08161fb8'],[1,'#0b1a2400'])
  if(open){
  c.drawImage(coast,20,412,588,429,x-w/2,base-w*.72,w,w*.73)
  if(lens){if(q.taken||q.inside)emptyShell(x,y,w*.115)}
@@ -11658,7 +12058,7 @@ function rivalBite(why){
  if(q.kind==='cinder')setRival('stalk')
 }
 function captainShell(){
- const w=Math.min(H*.62,viewW*.6,340),base=H-4
+ const w=Math.min(H*.62,viewW*.6,340),base=H-w*.16
  return {w,base,x:W/2,y:base-w*.34}
 }
 function updateRival(dt){
@@ -11773,8 +12173,8 @@ function drawRival(){
  if(q.kind==='captain'){
   const {w,base,x,y}=captainShell(),open=q.state==='inhale'
   c.save()
-  if(lens)melt(x,base-1,w*.6,w*.08,[0,'#081d2bd0'],[.5,'#081d2b99'],[1,'#081d2b00'])
-  else oval(x,base-1,w*.54,w*.06,'#081d2b99')
+  if(!renderer?.habitat)c.drawImage(shore.bed,x-w*.86,base-w*.21,w*1.72,w*.72)
+  melt(x,base-w*.03,w*.62,w*.115,[0,'#06121ce8'],[.55,'#08161fb8'],[1,'#0b1a2400'])
   if(open){
    if(!lens)for(let i=0;i<20;i++){
     const u=(i*.137+q.age*1.15)%1,angle=pi+pi*((i*.618)%1),far=w*(.22+1.35*(1-u))
@@ -12203,7 +12603,9 @@ function pathPoint(index){
  return {x:x*W,y:83+(H-166)*y}
 }
 function waypoint(step=progress){
- let type=objective(),p=pathPoint(step+(type==='Rescues'?5:0)),age=elapsed-markerTime
+ let type=objective()
+ if(type==='Shells'){const q=goldShells()[goldStep()+step-progress];if(q)return {x:q.x,y:q.y}}
+ let p=pathPoint(step+(type==='Rescues'?5:0)),age=elapsed-markerTime
  if(type==='Rescues'){
  if(cargo)return {x:(step%2?.17:.83)*W,y:H*.66}
  p.x=W*(step%2?.72:.25)+sin(elapsed*1.6)*17
@@ -12340,17 +12742,9 @@ function drawTask(){
  label(tr('SHELTER'),x,y-45,13,mint)
  }else if(task==='Shells'){
  let ready=energy===3
- ring(x,y,32,ready?gold:'#a6e2ec',ready?4:2)
- c.save();c.translate(x,y);c.rotate(.12*sin(t*2))
- for(let i=-5;i<=5;i++){
- let theta=i*.21
- let shade=ready?(i%2?'#ffce57':'#fff79f'):(i%2?'#4996a0':'#bde6d9')
- line(0,14,22*sin(theta),14-31*cos(theta),7,shade)
- }
- oval(0,9,7,7,grad(1,13,'#fff','#87d5cc'))
- c.restore()
- for(let j=0;j<3;j++){oval(x+13*(j-1),y+35,6,6,'#082b42');oval(x+13*(j-1),y+35,4,4,j<energy?gold:'#7995a9')}
- label(ready?tr('LIGHT!'):energy+' / 3',x,y-40,13,gold)
+ ring(x,y,34,ready?gold:'#a6e2ec',ready?4:2)
+ for(let j=0;j<3;j++){oval(x+13*(j-1),y-43,6,6,'#082b42');oval(x+13*(j-1),y-43,4,4,j<energy?gold:'#7995a9')}
+ label(ready?tr('LIGHT!'):energy+' / 3',x,y-55,13,gold)
  }else{
  let tag=task==='Tags'
  ring(x,y,29+sin(t*5)*2,tag&&energy<2?'#9ae6ff':gold,2.4)
@@ -12425,7 +12819,7 @@ function teach(dt){
 function lessonHint(){
  if(lesson>3)return ''
  return [
-  tr(byInput('Slide the left stick to swim','Move the mouse to swim, or use WASD','Push the left stick to swim')),
+  tr(byInput(stickRight?'Slide the right stick to swim':'Slide the left stick to swim','Move the mouse to swim, or use WASD','Push the left stick to swim')),
   tr('Swim into a ringed fish to eat it'),
   kills<3?tr('Yum! Eat {n} more',{n:3-kills}):tr(byInput('Tap DASH for a burst of speed','Click or press Space to dash','Press {button} to dash'),{button:padName(0)}),
   charge<4?tr('Eat {n} more to charge a burp',{n:4-charge}):tr(byInput('Tap BURP. Hunters chase the bubble!','Right-click or press B to burp. Hunters chase the bubble!','Press {button} to burp. Hunters chase the bubble!'),{button:padName(2)})
@@ -12615,7 +13009,8 @@ function swimStroke(a,dt){
  }
  swim=Math.hypot(a.vx,a.vy)/480
  if(Math.abs(a.vx)>6)a.dir=Math.sign(a.vx)
- bankFish(a,a.dir,dt,boost>0?49:25)
+ bankFish(a,a.dir,dt,boost>0?49:25);trailBody(a,tilt,dt)
+ a.effort=boost>0?1:clamp(swim*.5,0,1);a.swing=boost>0?1.35:.72+.36*Math.min(1,swim)
 }
 function dash(){
  if(mode!=='play'||air||drop)return
@@ -12729,7 +13124,7 @@ function chew(a,goal,n){
   let step=0
   const newPage=logFish('bites',f.kind)
   if(wasGiant&&f.r>=a.r)count('turn')
-  if(wasGiant)tickGiant(.15);kills++;if(waiting()&&swam>40)firstBite();charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16;smile=.75
+  if(wasGiant)tickGiant(.15);kills++;if(waiting()&&swam>40)firstBite();charge=Math.min(charge+1,4);light=Math.min(1,light+.44);bite=.16;hero.chew=.6;smile=.75
  storyBite(f);growFish()
  if(objective()==='Shells')energy=Math.min(3,energy+1)
  if(objective()==='Tags')energy=Math.min(2,energy+1)
@@ -12862,6 +13257,8 @@ function makeShore(zone){
  const fade=g.createLinearGradient(0,0,344,0)
  for(const v of [0,.22,.78,1])fade.addColorStop(v,v===0||v===1?'transparent':'black')
  g.fillStyle=fade;g.fillRect(0,0,344,144)
+ const low=g.createLinearGradient(0,64,0,140);low.addColorStop(0,'black');low.addColorStop(1,'transparent')
+ g.fillStyle=low;g.fillRect(0,0,344,144)
  })
  function fan(g){
  const warm=zone===7||zone===0
@@ -13172,14 +13569,14 @@ function makeShore(zone){
 function drawForeground(){
  const z=shore.zone,rock=z===5||z===6,night=nightLevel()
  const size=Math.min(viewW*.36,H*(rock ? .37 : .49))
- const pan=(camX-(W-viewW)*.5)*.32+reefLook*size*.26
+ const pan=(camX-(W-viewW)*.5)*.32+reefLook*size*.26,gold=goldShells()
  for(let side=0;side<2;side++){
  const dir=side?-1:1,edge=camX+(side?viewW:0)
  let room=size
  if(clams.length){
  const shell=clams[side?clams.length-1:0]
  room=Math.min(size,(shell.x-edge)*dir-shell.w*.53)
- }
+ }else if(gold.length)room=Math.min(size,...gold.map(q=>(side?W-q.x:q.x)-q.w*.9))
  if(room<=0)continue
  // Keep the lens clear around the player, including the ice pearl.
  const distance=(x,y)=>Math.hypot((x-edge)*.95,H-y)
@@ -13219,6 +13616,7 @@ function drawSpecial(){
  c.restore();label('!',gull.x+31*gull.dir,gull.y-15,18,'#ff5533')
  }
  if(clams.length)drawClams()
+ else drawGoldShells()
  eachSwimmer(()=>{
  if(decoy){
  let {x,y}=decoy,r=24+sin(t*12)*2
@@ -13250,7 +13648,7 @@ function feedingJaw(a,r){
  let gap=Math.hypot(x-f.x,(y-f.y)*1.2)-f.r
  if(gap<r*.57+17)return .65*clamp((r*.57+17-gap)/17,0,1)
  }
- return 0
+ return chewing(a)
 }
 // Faces: [upper lid, lower lid, wide eyes, slant of the brow].
 let smile=0
@@ -13262,8 +13660,19 @@ function heroFace(){
  if(near)return [0,0,.42,-.25]
  return boost>0?[.24,.1,.16,.35]:[0,0,.16,0]
 }
+// A hunter opens its mouth as it closes in on a meal, bites, and chews.
+function reefJaw(f){
+ let open=Math.max(0,sin(Math.max(0,f.jaw||0)*16),chewing(f))
+ const p=f.lock
+ if(p&&p!==hero&&p.r&&!(f.stun>0||f.full>0)&&(p.x-f.x)*f.v>0){
+ const gap=Math.hypot(p.x-f.x,(p.y-f.y)*1.3)-f.r*1.02-p.r*.6
+ open=Math.max(open,.85*clamp(1-gap/(26+f.r*.55),0,1))
+ }
+ return open
+}
 function fishFace(f){
  if(f.stun>0)return [.55,.3,0,-.3]
+ if(f.fright>0)return [0,0,.55,-.35]
  if(f===hunter||f.warn>0)return [.34,.1,.12,.6]
  if(!canEat(f))return [.16,0,0,.34]
  // Prey spots a hungry swimmer coming.
@@ -13345,7 +13754,8 @@ function render(){
  for(let f of fish){
  if(f.x<camX-120||f.x>camX+viewW+120)continue
  if(duo)take(closest(f))
- const seen=drawFish(f.x,f.y,f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38),f.phase,0,Math.max(0,sin(Math.max(0,f.jaw||0)*16)),f.heading,f.bank)
+ const seen=drawFish(f.x,f.y,f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38),f.phase,0,reefJaw(f),f.heading,f.bank)
+ limber(seen,f)
  if(seen){seen.face=fishFace(f);mark(duo?duoFace(f):markOf(f),seen)}
  }
  if(duo)take(0)
@@ -13367,7 +13777,7 @@ function render(){
  halo.addColorStop(0,giant>0?'#ffe849ba':'#ffffdb77');halo.addColorStop(1,'#fffada00')
  if(!lens&&!(duo&&pal().out))oval(a.x,a.y,1.8*r,1.8*r,halo)
  drawWake(worn('trail'),wakePath,r)
- drawHero(heroFace(),a.x,a.y,r,a.dir,swimmerKind(),tilt,0,0,feedingJaw(a,r),a.heading,a.bank,worn('look'))
+ limber(drawHero(heroFace(),a.x,a.y,r,a.dir,swimmerKind(),tilt,0,0,feedingJaw(a,r),a.heading,a.bank,worn('look')),a)
  if(duo)dressDuo(a)
  // During the hold, keep the swimmer where the hit landed, then let it vanish.
  if(impact&&impact.life>FLASH_TIME-.2)drawHero([0,0,.55,0],impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind(),0,0,0,0,impact.dir>0?0:pi,0,worn('look'))
@@ -13419,13 +13829,14 @@ function render(){
  put('#tip',help||'')
  // Keep the player visible even at the bottom of a short landscape screen.
  const low=(H-hero.y-hero.r)*S<115,x=(hero.x-camX)*S
- tip.classList.toggle('above',low||(clams.length>0||rival?.kind==='captain')&&hero.y>H*.28)
- pad.classList.toggle('near',low&&x<155)
- burst.classList.toggle('near',low&&x>viewW*S-125)
- burp.classList.toggle('near',low&&x>viewW*S-220)
+ tip.classList.toggle('above',low||seated().length>0&&hero.y>H*.28)
+ const inset=stickRight?viewW*S-x:x,far=viewW*S-inset
+ pad.classList.toggle('near',low&&inset<155)
+ burst.classList.toggle('near',low&&far<125)
+ burp.classList.toggle('near',low&&far<220)
  }else if(help){
- let y=rival?.kind==='captain'?74:clams.length?28:H-(viewW<660?102:37)
- label(help,camX+viewW/2,y,Math.min(17,(viewW-(clams.length||viewW<660?30:205))/help.length*1.6))
+ let y=rival?.kind==='captain'?74:seated().length?28:H-(viewW<660?102:37)
+ label(help,camX+viewW/2,y,Math.min(17,(viewW-(seated().length||viewW<660?30:205))/help.length*1.6))
  }
  let msg=charge===4?tr('BURP!'):tr('BURP')+(touch?'\n':' ')+charge+'/4'
  if(burp.textContent!==msg)burp.textContent=msg
@@ -14040,7 +14451,7 @@ function floatDuo(p,dt){
  a.x=clamp(a.x+o.vx*dt,R+6,W-R-6);a.y=clamp(a.y+o.vy*dt,R+30,H-R-14)
  a.vx=o.vx;a.vy=o.vy;swim=.12+.5*Math.min(1,Math.hypot(dx,dy))
  if(Math.abs(dx)>.3)a.dir=Math.sign(dx)
- bankFish(a,a.dir,dt,9);tilt=.12*sin(o.age*1.7)
+ bankFish(a,a.dir,dt,9);tilt=.12*sin(o.age*1.7);trailBody(a,tilt,dt)
 }
 function freeDuo(){
  if(duo.over>0)return
@@ -14525,7 +14936,7 @@ const padTargets=()=>[...menu.querySelectorAll('button:not(:disabled),a[href]:no
 function padFocus(el){
  if(!el)return
  el.focus()
- const d=Object.entries(el.dataset).find(([k])=>['page','badge','gift','reef','part','cove','fish','dive','mix','tongue'].includes(k))
+ const d=Object.entries(el.dataset).find(([k])=>['page','badge','gift','reef','part','cove','fish','dive','mix','tongue','stick'].includes(k))
  padSpot={mode,find:el.id?'#'+el.id:d?'[data-'+d[0]+'="'+d[1]+'"]':null}
 }
 // Screens are rebuilt after a choice, so return to the same control if it is still there.
