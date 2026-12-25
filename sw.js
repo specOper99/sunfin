@@ -16,7 +16,7 @@ function copy(html,from){
 }
 // Compare the game itself. Some hosts add their own changing scripts to a page.
 function core(html){
- const a=html.indexOf('<style>'),b=html.indexOf('</script>',html.lastIndexOf('frame(0)'))
+ const a=html.indexOf('<style>'),b=html.indexOf('</script>',html.lastIndexOf('everythingIn()'))
  return a<0||b<a?html:html.slice(a,b)
 }
 
