@@ -73,6 +73,8 @@ Some lunches fight back. Swallow a puffer and it blows you up like a balloon: yo
 
 Big meals show, too. After a feast as a giant, your belly drags, and you waddle and swim slower for a few seconds. Burp it off, and the blast stuns the hunters around you.
 
+Your swimmer grows up during a dive. It starts as a youngster with a big head, stubby fins and, for most kinds, the markings their young wear in the wild. By the seventh size it is deep in the shoulders and darker, and every lost heart has left a scar. Once you outgrow a hunter, it turns and swims away from you. In dives about eating and collecting, the view starts close and pulls back as you grow. The Reef Gallery shows all nine swimmers young, grown and old.
+
 Three hunters wait in ambush. A moray lunges from a hole in a rock on the seabed. An octopus sits on the same kind of rock in its colors; startle it and it leaves a cloud of ink where nothing can bite you. In dark water, an anglerfish hangs behind a light that looks like prey. A burp scares each of them, and a big swimmer can nip the moray and the anglerfish.
 
 The seabed is worth a visit too. Gulp or dash at a mound of sand to dig up shrimp or a crab. A dash along the bottom raises a cloud that hides you from every hunter for a few seconds, and then the sand has to settle. Crabs pinch, so flip them with a dash or a burp before you bite.

@@ -352,6 +352,10 @@ main:has(.tank){padding:0;background:linear-gradient(#01182d68,transparent 28%,t
 .tank{position:relative;width:100%;height:100%;min-height:320px;display:grid;grid-template-rows:auto 1fr auto auto;gap:6px;padding:clamp(16px,4vh,42px) 12px clamp(12px,3vh,28px);text-shadow:0 2px 6px #002334}
 .tank h2{font-size:clamp(24px,4.7vh,46px)}
 .tank header .tag{color:#fff4af}
+.ages{display:flex;justify-content:center;gap:6px;margin:5px 0 3px}.ages[hidden]{display:none}
+.tankNav .ages button{width:auto;height:auto;min-width:0;line-height:1.35;color:#fff;padding:5px 13px;font-size:13px;border-radius:99px;background:#02283ca0}
+.tankNav .ages [aria-pressed=true]{border-color:var(--gold);background:#36615390;color:#ffe490}
+@media(max-width:350px){.ages{gap:3px}.tankNav .ages button{padding:4px 8px;font-size:12px}}
 #turnFish{cursor:grab;touch-action:none}
 #turnFish:active{cursor:grabbing}
 .tankNav{display:flex;align-items:center;margin:auto;justify-content:space-between;width:min(470px,94vw);gap:10px}
@@ -1721,6 +1725,20 @@ tongues.es={name:'Español',words:{
  'with the right stick or tap the reef. Use your left thumb for Dash, Burp and Gulp.':'con el stick derecho o tocando el arrecife. Usa el pulgar izquierdo para el turbo, el eructo y sorber.',
  'with the mouse, arrow keys or WASD.':'con el ratón, las flechas o WASD.',
  'with the left stick or the D-pad.':'con el stick izquierdo o la cruceta.',
+ 'Young':'Joven',
+ 'Grown':'Adulto',
+ 'Old':'Viejo',
+ 'Age':'Edad',
+ '<em>Growing up</em> · Your fish ages as it grows, and the view pulls back to show more sea. Hunters you have outgrown turn and swim away. Every lost heart leaves a scar until the dive ends.':'<em>Hacerse mayor</em> · Tu pez envejece a medida que crece y la vista se aleja para mostrar más mar. Los cazadores a los que ya superas en tamaño dan media vuelta y huyen. Cada corazón perdido deja una cicatriz hasta el final de la inmersión.',
+ 'A clownfish family has one big mother. When she’s gone, the largest male turns into a female.':'Una familia de peces payaso tiene una sola madre grande. Cuando falta, el macho más grande se convierte en hembra.',
+ 'Young blue tangs live close to branching coral and dart inside when something big swims by.':'Los cirujanos azules jóvenes viven junto a corales ramificados y se meten dentro cuando pasa algo grande.',
+ 'Many young butterflyfish wear a false eye near the tail, so hunters bite the wrong end.':'Muchos peces mariposa jóvenes tienen un ojo falso cerca de la cola, para que los cazadores muerdan por el lado equivocado.',
+ 'Royal grammas start out as females. The largest one in the group can turn into a male.':'Las gramas reales nacen hembras. La más grande del grupo puede convertirse en macho.',
+ 'A very young lionfish is almost see-through. The bold stripes darken with age.':'Un pez león muy joven es casi transparente. Las rayas se oscurecen con la edad.',
+ 'Young char wear a row of dark thumbprints called parr marks. They fade as the fish grows up.':'Los salvelinos jóvenes llevan una fila de manchas oscuras, como huellas de pulgar. Se borran al crecer.',
+ 'Many young parrotfish are plain with pale stripes. The bright colors come with age.':'Muchos peces loro jóvenes son apagados, con rayas claras. Los colores vivos llegan con la edad.',
+ 'Young mahi-mahi have dark bars. Old males grow a tall, square forehead.':'Los mahi-mahi jóvenes tienen barras oscuras. A los machos viejos les crece una frente alta y cuadrada.',
+ 'Young archerfish have golden spots on their backs that help them find each other in murky water.':'Los peces arquero jóvenes tienen manchas doradas en el lomo que les ayudan a encontrarse en aguas turbias.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>Crecer</em> · Tu pez pasa por siete tallas. La barra verde indica cuánto falta para una nueva presa. Tócala para ver la guía completa. Las tres clases más grandes son cazadores. Moss crece más rápido.',
  '<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.':'<em>Perlas</em> · Entra en una ostra abierta del fondo y sal antes de que se cierre. Las ostras cerradas y el borde no hacen daño.',
  '<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.':'<em>Turbo</em> con Espacio, un clic o el botón Turbo. Las medusas invierten la dirección tres segundos. Usa el turbo una vez para quitarte el efecto. Si pierdes un corazón, vuelves con protección.',
@@ -3229,6 +3247,20 @@ tongues.fr={name:'Français',words:{
  'with the right stick or tap the reef. Use your left thumb for Dash, Burp and Gulp.':'avec le stick droit ou en touchant le récif. Ton pouce gauche sert au turbo, au rot et à gober.',
  'with the mouse, arrow keys or WASD.':'avec la souris ou les flèches.',
  'with the left stick or the D-pad.':'avec le stick gauche ou la croix directionnelle.',
+ 'Young':'Jeune',
+ 'Grown':'Adulte',
+ 'Old':'Vieux',
+ 'Age':'Âge',
+ '<em>Growing up</em> · Your fish ages as it grows, and the view pulls back to show more sea. Hunters you have outgrown turn and swim away. Every lost heart leaves a scar until the dive ends.':'<em>Prendre de l’âge</em> · Ton poisson vieillit en grandissant, et la vue recule pour montrer plus de mer. Les chasseurs que tu as dépassés en taille font demi-tour et s’enfuient. Chaque cœur perdu laisse une cicatrice jusqu’à la fin de la plongée.',
+ 'A clownfish family has one big mother. When she’s gone, the largest male turns into a female.':'Une famille de poissons-clowns a une seule grande mère. Quand elle disparaît, le plus grand mâle devient femelle.',
+ 'Young blue tangs live close to branching coral and dart inside when something big swims by.':'Les jeunes chirurgiens bleus vivent près des coraux branchus et filent dedans quand quelque chose de gros passe.',
+ 'Many young butterflyfish wear a false eye near the tail, so hunters bite the wrong end.':'Beaucoup de jeunes poissons-papillons ont un faux œil près de la queue, pour que les chasseurs mordent du mauvais côté.',
+ 'Royal grammas start out as females. The largest one in the group can turn into a male.':'Les grammas royaux naissent femelles. La plus grande du groupe peut devenir mâle.',
+ 'A very young lionfish is almost see-through. The bold stripes darken with age.':'Un très jeune poisson-lion est presque transparent. Ses rayures foncent avec l’âge.',
+ 'Young char wear a row of dark thumbprints called parr marks. They fade as the fish grows up.':'Les jeunes ombles portent une rangée de taches sombres, comme des empreintes de pouce. Elles s’effacent quand ils grandissent.',
+ 'Many young parrotfish are plain with pale stripes. The bright colors come with age.':'Beaucoup de jeunes poissons-perroquets sont ternes, avec des bandes pâles. Les couleurs vives viennent avec l’âge.',
+ 'Young mahi-mahi have dark bars. Old males grow a tall, square forehead.':'Les jeunes mahi-mahi ont des barres sombres. Les vieux mâles ont un grand front carré.',
+ 'Young archerfish have golden spots on their backs that help them find each other in murky water.':'Les jeunes poissons-archers ont des taches dorées sur le dos, qui les aident à se retrouver en eau trouble.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>Grandir</em> · Ton poisson passe par sept tailles. La barre verte montre ce qu’il reste avant une nouvelle proie. Touche-la pour voir le guide complet. Les trois plus grandes espèces sont des chasseurs. Moss grandit plus vite.',
  '<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.':'<em>Perles</em> · Entre dans une palourde ouverte au fond, puis ressors avant qu’elle claque. Les palourdes fermées et leur bord sont sans danger.',
  '<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.':'<em>Turbo</em> avec Espace, un clic ou le bouton Turbo. Une méduse inverse tes commandes pendant trois secondes. Un coup de turbo suffit à annuler l’effet. Si tu perds un cœur, tu reviens avec une protection.',
@@ -4737,6 +4769,20 @@ tongues.ar={name:'العربية',dir:'rtl',words:{
  'with the right stick or tap the reef. Use your left thumb for Dash, Burp and Gulp.':'بالعصا اليمنى أو بلمس الشعاب. واستعمل إبهامك الأيسر للاندفاع والتجشؤ والشفط.',
  'with the mouse, arrow keys or WASD.':'بالفأرة أو مفاتيح الأسهم أو WASD.',
  'with the left stick or the D-pad.':'بالعصا اليسرى أو أزرار الاتجاهات.',
+ 'Young':'صغير',
+ 'Grown':'بالغ',
+ 'Old':'مسن',
+ 'Age':'العمر',
+ '<em>Growing up</em> · Your fish ages as it grows, and the view pulls back to show more sea. Hunters you have outgrown turn and swim away. Every lost heart leaves a scar until the dive ends.':'<em>التقدم في العمر</em> · تتقدم سمكتك في العمر كلما كبرت، وتبتعد الكاميرا لتُظهر مساحة أكبر من البحر. الصيادون الذين صرت أكبر منهم يستديرون ويهربون. وكل قلب تخسره يترك ندبة حتى تنتهي الغوصة.',
+ 'A clownfish family has one big mother. When she’s gone, the largest male turns into a female.':'لعائلة سمك المهرج أم واحدة كبيرة. وإذا غابت، يتحول أكبر ذكر إلى أنثى.',
+ 'Young blue tangs live close to branching coral and dart inside when something big swims by.':'يعيش التانغ الأزرق الصغير قرب المرجان المتفرع، ويندفع إلى داخله حين يمر شيء كبير.',
+ 'Many young butterflyfish wear a false eye near the tail, so hunters bite the wrong end.':'لكثير من أسماك الفراشة الصغيرة عين كاذبة قرب الذيل، فيعض الصيادون الطرف الخطأ.',
+ 'Royal grammas start out as females. The largest one in the group can turn into a male.':'تبدأ أسماك الغراما الملكية حياتها إناثًا. ويمكن لأكبرها في المجموعة أن تتحول إلى ذكر.',
+ 'A very young lionfish is almost see-through. The bold stripes darken with age.':'سمكة الأسد الصغيرة جدًا تكاد تكون شفافة. وتصبح خطوطها أغمق مع العمر.',
+ 'Young char wear a row of dark thumbprints called parr marks. They fade as the fish grows up.':'على جانب الشار الصغير صف من البقع الداكنة كبصمات الإبهام. وتختفي كلما كبر.',
+ 'Many young parrotfish are plain with pale stripes. The bright colors come with age.':'كثير من أسماك الببغاء الصغيرة باهتة وعليها خطوط فاتحة. أما الألوان الزاهية فتأتي مع العمر.',
+ 'Young mahi-mahi have dark bars. Old males grow a tall, square forehead.':'للماهي ماهي الصغير خطوط عرضية داكنة. أما الذكور المسنة فلها جبهة عالية مربعة.',
+ 'Young archerfish have golden spots on their backs that help them find each other in murky water.':'لأسماك الرامي الصغيرة بقع ذهبية على ظهرها تساعدها على إيجاد بعضها في الماء العكر.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>النمو</em> · تمر سمكتك بسبعة أحجام. الشريط الأخضر يبين متى تأتي فريسة جديدة. المسه لترى دليل الطعام كاملًا. أكبر ثلاثة أنواع مفترسة. موس يكبر أسرع.',
  '<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.':'<em>اللآلئ</em> · ادخل محارة مفتوحة في القاع، ثم اخرج قبل أن تنغلق. المحار المغلق والحافة لا يؤذيان.',
  '<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.':'<em>الاندفاع</em> بمفتاح المسافة أو بنقرة أو بزر الاندفاع. القنديل يعكس اتجاهك ثلاث ثوانٍ. اندفع مرة واحدة لتزيل أثره. إن خسرت قلبًا، تعود إلى الماء محميًا لفترة قصيرة.',
@@ -6256,6 +6302,20 @@ tongues.ckb={name:'کوردی',dir:'rtl',tags:['ckb','ku-arab','ku-iq','ku-ir'],
  'with the right stick or tap the reef. Use your left thumb for Dash, Burp and Gulp.':'بە جۆیستیکی ڕاست یان بە دەستدان لە شاشەکە. بۆ هەڵمەت و قڕقێنە و هەڵمژین پەنجەگەورەی چەپت بەکار بهێنە.',
  'with the mouse, arrow keys or WASD.':'بە ماوس، دوگمەکانی تیر یان WASD.',
  'with the left stick or the D-pad.':'بە جۆیستیکی چەپ یان دوگمەکانی ئاراستە.',
+ 'Young':'منداڵ',
+ 'Grown':'پێگەیشتوو',
+ 'Old':'پیر',
+ 'Age':'تەمەن',
+ '<em>Growing up</em> · Your fish ages as it grows, and the view pulls back to show more sea. Hunters you have outgrown turn and swim away. Every lost heart leaves a scar until the dive ends.':'<em>بەتەمەنبوون</em> · ماسییەکەت لەگەڵ گەورەبووندا تەمەنی دەچێت و دیمەنەکە دوور دەکەوێتەوە تا دەریای زیاتر ببینیت. ئەو ڕاوچییانەی لێیان گەورەتر بوویت دەگەڕێنەوە و هەڵدێن. هەر دڵێک لەدەستی بدەیت شوێنی برینێک بەجێ دەهێڵێت تا کۆتایی نقومبوونەکە.',
+ 'A clownfish family has one big mother. When she’s gone, the largest male turns into a female.':'خێزانی ماسیی گاڵتەجاڕ یەک دایکی گەورەی هەیە. کە نەما، گەورەترین نێر دەبێتە مێ.',
+ 'Young blue tangs live close to branching coral and dart inside when something big swims by.':'شینەماسیی منداڵ لە نزیک مەرجانی لقدار دەژی و کە شتێکی گەورە تێدەپەڕێت، خێرا دەچێتە ناوی.',
+ 'Many young butterflyfish wear a false eye near the tail, so hunters bite the wrong end.':'زۆر پەپوولەماسیی منداڵ چاوێکی ساختەیان لە نزیک کلکیان هەیە، بۆیە ڕاوچی گاز لە لای هەڵە دەگرێت.',
+ 'Royal grammas start out as females. The largest one in the group can turn into a male.':'ماسیی شاهانە سەرەتا هەموویان مێن. گەورەترینیان لە کۆمەڵەکەدا دەتوانێت ببێتە نێر.',
+ 'A very young lionfish is almost see-through. The bold stripes darken with age.':'شێرەماسیی زۆر منداڵ نزیکەی ڕوونە و ناوی دەبینرێت. هێڵەکانی لەگەڵ تەمەندا تۆختر دەبن.',
+ 'Young char wear a row of dark thumbprints called parr marks. They fade as the fish grows up.':'ماسیی جەمسەری منداڵ ڕیزێک پەڵەی تۆخی هەیە، وەک شوێنی پەنجە گەورە. لەگەڵ گەورەبووندا نامێنن.',
+ 'Many young parrotfish are plain with pale stripes. The bright colors come with age.':'زۆر تووتیماسیی منداڵ ڕەنگیان کاڵە و هێڵی ڕوونیان هەیە. ڕەنگە گەشەکان لەگەڵ تەمەندا دێن.',
+ 'Young mahi-mahi have dark bars. Old males grow a tall, square forehead.':'زێڕەماسیی منداڵ هێڵی تۆخی هەیە. نێرە پیرەکان ناوچەوانێکی بەرز و چوارگۆشەیان دەبێت.',
+ 'Young archerfish have golden spots on their backs that help them find each other in murky water.':'ماسیی تیرهاوێژی منداڵ پەڵەی زێڕینی لەسەر پشتە، یارمەتییان دەدات لە ئاوی لێڵدا یەکتر بدۆزنەوە.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>گەورەبوون</em> · ماسییەکەت بە حەوت قەبارەدا گەورە دەبێت. هێڵە سەوزەکە پیشانی دەدات چەندت ماوە بۆ نێچیری نوێ. دەستی لێ بدە تا ڕێبەری خواردنەکە ببینیت. سێ جۆرە گەورەکە ڕاوچین. مۆس خێراتر گەورە دەبێت.',
  '<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.':'<em>مرواری</em> · لە بنی دەریا بچۆ ناو سەدەفێکی کراوە، پاشان پێش داخستنی بێرە دەرەوە. سەدەفی داخراو و لێوارەکەی بێ مەترسین.',
  '<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.':'<em>هەڵمەت</em> بە Space، کرتەیەک یان دوگمەی هەڵمەت. قەندیلی دەریا سێ چرکە ئاراستەت پێچەوانە دەکات. بۆ چاکبوونەوە جارێک هەڵمەت دابگرە. کە دڵێک لەدەست دەدەیت، بە پارێزراوی دەگەڕێیتەوە ناو ئاوەکە.',
@@ -7775,6 +7835,20 @@ tongues.ku={name:'Kurmancî',tags:['ku','kmr'],locale:'tr-TR',plural:n=>n===1?'o
  'with the right stick or tap the reef. Use your left thumb for Dash, Burp and Gulp.':'bi joystîka rastê an bi destdana ekranê. Ji bo Baz, Qirpik û Hilmij tiliya xwe ya mezin a çepê bi kar bîne.',
  'with the mouse, arrow keys or WASD.':'bi mişk, bişkokên tîran an WASD.',
  'with the left stick or the D-pad.':'bi joystîka çepê an bişkokên aliyan.',
+ 'Young':'Ciwan',
+ 'Grown':'Gihîştî',
+ 'Old':'Pîr',
+ 'Age':'Temen',
+ '<em>Growing up</em> · Your fish ages as it grows, and the view pulls back to show more sea. Hunters you have outgrown turn and swim away. Every lost heart leaves a scar until the dive ends.':'<em>Temen</em> · Masiyê te her ku mezin dibe kal dibe û dîmen dûr dikeve da ku tu bêtir deryayê bibînî. Nêçîrvanên ku tu ji wan mezintir bûyî vedigerin û direvin. Her dilê windabûyî heta dawiya nuqumbûnê şopekê dihêle.',
+ 'A clownfish family has one big mother. When she’s gone, the largest male turns into a female.':'Malbata masiyê qeşmer dayikeke mezin heye. Gava ew namîne, nêrê herî mezin dibe mê.',
+ 'Young blue tangs live close to branching coral and dart inside when something big swims by.':'Şînmasiyên ciwan nêzî mercanên şaxdar dijîn û gava tiştekî mezin derbas dibe, zû dikevin hundir.',
+ 'Many young butterflyfish wear a false eye near the tail, so hunters bite the wrong end.':'Gelek masiyên perperok ên ciwan nêzî dûvê xwe çavekî sexte hene, loma nêçîrvan ji aliyê şaş gez dikin.',
+ 'Royal grammas start out as females. The largest one in the group can turn into a male.':'Masiyên şahane di destpêkê de mê ne. Ya herî mezin a komê dikare bibe nêr.',
+ 'A very young lionfish is almost see-through. The bold stripes darken with age.':'Şêrmasiyê pir ciwan hema hema zelal e. Xetên wî bi temen re tarîtir dibin.',
+ 'Young char wear a row of dark thumbprints called parr marks. They fade as the fish grows up.':'Li ser masiyê cemserê yê ciwan rêzek deqên tarî heye, wek şopa tiliya mezin. Gava mezin dibe, winda dibin.',
+ 'Many young parrotfish are plain with pale stripes. The bright colors come with age.':'Gelek masiyên tûtî yên ciwan bêreng in û xetên wan ên vekirî hene. Rengên geş bi temen re tên.',
+ 'Young mahi-mahi have dark bars. Old males grow a tall, square forehead.':'Li ser mahî-mahiyên ciwan xetên tarî hene. Eniya nêrên pîr bilind û çargoşe dibe.',
+ 'Young archerfish have golden spots on their backs that help them find each other in murky water.':'Li ser pişta masiyên tîravêj ên ciwan deqên zêrîn hene. Ew di ava şêlî de bi wan hev dibînin.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>Mezinbûn</em> · Masiyê te di heft qebareyan re mezin dibe. Xêza kesk nîşan dide ka heta nêçîra nû çiqas maye. Dest bidê da ku rêbera xwarinê bibînî. Sê cureyên herî mezin nêçîrvan in. Moss zûtir mezin dibe.',
  '<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.':'<em>Mirarî</em> · Li binê deryayê bikeve sedefeke vekirî û berî ku ew xwe bigire derkeve. Sedefên girtî û lêva wan bêxeter in.',
  '<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.':'<em>Baz</em> bi Space, bi tikandinekê an bi bişkoka Baz. Medûz sê saniyeyan rêveberiya te berevajî dike. Ji bo başbûnê carekê pêl Bazê bike. Dema dilekî winda dikî, tu parastî vedigerî avê.',
@@ -9283,6 +9357,20 @@ tongues.tr={name:'Türkçe',words:{
  'with the right stick or tap the reef. Use your left thumb for Dash, Burp and Gulp.':'sağ çubuğu kullan ya da resife dokun. Atıl, Geğir ve Hüplet için sol başparmağını kullan.',
  'with the mouse, arrow keys or WASD.':'fareyi, ok tuşlarını ya da WASD tuşlarını kullan.',
  'with the left stick or the D-pad.':'sol çubuğu ya da yön tuşlarını kullan.',
+ 'Young':'Genç',
+ 'Grown':'Yetişkin',
+ 'Old':'Yaşlı',
+ 'Age':'Yaş',
+ '<em>Growing up</em> · Your fish ages as it grows, and the view pulls back to show more sea. Hunters you have outgrown turn and swim away. Every lost heart leaves a scar until the dive ends.':'<em>Büyümek</em> · Balığın büyüdükçe yaşlanır ve görüntü uzaklaşıp denizin daha çoğunu gösterir. Boyca geçtiğin avcılar dönüp kaçar. Kaybettiğin her kalp, dalış bitene kadar bir yara izi bırakır.',
+ 'A clownfish family has one big mother. When she’s gone, the largest male turns into a female.':'Palyaço balığı ailesinde tek bir büyük anne vardır. O gidince en büyük erkek dişiye dönüşür.',
+ 'Young blue tangs live close to branching coral and dart inside when something big swims by.':'Genç mavi cerrah balıkları dallı mercanların yakınında yaşar ve büyük bir şey geçince içine kaçar.',
+ 'Many young butterflyfish wear a false eye near the tail, so hunters bite the wrong end.':'Birçok genç kelebek balığının kuyruğuna yakın sahte bir gözü vardır. Avcılar böylece yanlış ucu ısırır.',
+ 'Royal grammas start out as females. The largest one in the group can turn into a male.':'Kral grammalar hayata dişi olarak başlar. Gruptaki en büyük balık erkeğe dönüşebilir.',
+ 'A very young lionfish is almost see-through. The bold stripes darken with age.':'Çok genç bir aslan balığı neredeyse saydamdır. Çizgileri yaşla birlikte koyulaşır.',
+ 'Young char wear a row of dark thumbprints called parr marks. They fade as the fish grows up.':'Genç alabalıkların yanında parmak izine benzeyen bir sıra koyu leke olur. Balık büyüdükçe solar.',
+ 'Many young parrotfish are plain with pale stripes. The bright colors come with age.':'Birçok genç papağan balığı soluk çizgili ve sadedir. Parlak renkler yaşla gelir.',
+ 'Young mahi-mahi have dark bars. Old males grow a tall, square forehead.':'Genç lambukaların koyu çizgileri vardır. Yaşlı erkeklerin alnı yüksek ve köşeli olur.',
+ 'Young archerfish have golden spots on their backs that help them find each other in murky water.':'Genç okçu balıklarının sırtında altın renkli benekler vardır. Bulanık suda birbirlerini bunlarla bulurlar.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>Büyüme</em> · Balığın yedi boydan geçerek büyür. Yeşil çubuk yeni ava ne kadar kaldığını gösterir. Yem rehberinin tamamı için çubuğa dokun. En büyük üç tür avcıdır. Moss daha hızlı büyür.',
  '<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.':'<em>İnciler</em> · Dipteki açık bir istiridyeye gir, kapanmadan dışarı yüz. Kapalı istiridyeler ve kenarları zararsızdır.',
  '<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.':'<em>Atıl:</em> Boşluk tuşu, tıklama ya da Atıl düğmesi. Denizanası yönleri üç saniye ters çevirir. Düzeltmek için bir kez atıl. Kalp kaybedersen bir süre korunarak geri dönersin.',
@@ -10791,6 +10879,20 @@ tongues.fa={name:'فارسی',dir:'rtl',words:{
  'with the right stick or tap the reef. Use your left thumb for Dash, Burp and Gulp.':'با آنالوگ راست یا لمس صفحه. جهش، آروغ و هورت را با شست چپت بزن.',
  'with the mouse, arrow keys or WASD.':'با ماوس، کلیدهای جهت‌دار یا WASD.',
  'with the left stick or the D-pad.':'با آنالوگ چپ یا دکمه‌های جهت.',
+ 'Young':'جوان',
+ 'Grown':'بالغ',
+ 'Old':'پیر',
+ 'Age':'سن',
+ '<em>Growing up</em> · Your fish ages as it grows, and the view pulls back to show more sea. Hunters you have outgrown turn and swim away. Every lost heart leaves a scar until the dive ends.':'<em>بزرگ شدن</em> · ماهی تو هر چه بزرگ‌تر شود سنش بالاتر می‌رود و دوربین عقب می‌رود تا دریای بیشتری ببینی. شکارچی‌هایی که از آن‌ها بزرگ‌تر شده‌ای برمی‌گردند و فرار می‌کنند. هر قلبی که از دست بدهی تا پایان غواصی جای زخمی می‌گذارد.',
+ 'A clownfish family has one big mother. When she’s gone, the largest male turns into a female.':'خانوادهٔ دلقک‌ماهی یک مادر بزرگ‌جثه دارد. وقتی او نباشد، بزرگ‌ترین نر به ماده تبدیل می‌شود.',
+ 'Young blue tangs live close to branching coral and dart inside when something big swims by.':'جراح‌ماهی‌های آبی جوان کنار مرجان‌های شاخه‌دار زندگی می‌کنند و وقتی چیز بزرگی رد شود، تند می‌روند داخل آن.',
+ 'Many young butterflyfish wear a false eye near the tail, so hunters bite the wrong end.':'خیلی از پروانه‌ماهی‌های جوان نزدیک دم یک چشم دروغی دارند تا شکارچی‌ها سر اشتباه را گاز بگیرند.',
+ 'Royal grammas start out as females. The largest one in the group can turn into a male.':'گراماهای سلطنتی اول ماده‌اند. بزرگ‌ترین ماهی گروه می‌تواند به نر تبدیل شود.',
+ 'A very young lionfish is almost see-through. The bold stripes darken with age.':'خروس‌ماهی خیلی جوان تقریباً شفاف است. خط‌هایش با بالا رفتن سن تیره‌تر می‌شوند.',
+ 'Young char wear a row of dark thumbprints called parr marks. They fade as the fish grows up.':'روی بدن چارهای جوان یک ردیف لکهٔ تیره مثل اثر انگشت شست هست. با بزرگ شدن ماهی محو می‌شوند.',
+ 'Many young parrotfish are plain with pale stripes. The bright colors come with age.':'خیلی از طوطی‌ماهی‌های جوان ساده‌اند و خط‌های کم‌رنگ دارند. رنگ‌های شاد با سن می‌آیند.',
+ 'Young mahi-mahi have dark bars. Old males grow a tall, square forehead.':'ماهی‌ماهی‌های جوان نوارهای تیره دارند. نرهای پیر پیشانی بلند و چهارگوشی پیدا می‌کنند.',
+ 'Young archerfish have golden spots on their backs that help them find each other in murky water.':'ماهی‌های تیرانداز جوان روی پشتشان لکه‌های طلایی دارند که کمک می‌کند در آب گل‌آلود همدیگر را پیدا کنند.',
  '<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.':'<em>رشد</em> · ماهی‌ات هفت اندازه بزرگ می‌شود. نوار سبز نشان می‌دهد تا طعمه‌ی جدید چقدر مانده. رویش بزن تا راهنمای کامل غذا را ببینی. سه نوع بزرگ‌تر شکارچی‌اند. ماس سریع‌تر بزرگ می‌شود.',
  '<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.':'<em>مروارید</em> · کف دریا برو توی یک صدف باز و قبل از بسته شدن بیا بیرون. صدف بسته و لبه‌اش خطری ندارند.',
  '<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.':'<em>جهش</em> با Space، کلیک یا دکمه‌ی جهش. عروس دریایی سه ثانیه فرمانت را برعکس می‌کند. یک بار جهش بزن تا خوب شوی. وقتی قلبی از دست می‌دهی، با محافظ به آب برمی‌گردی.',
@@ -11765,14 +11867,14 @@ function lanternVines(){
  c.restore()
 }
 function reefGuide(){
- if(W<=viewW||drop)return
+ if(W<=viewW&&near.k<1.01||drop)return
  const g=objective()
  const what={Rings:'Ring',Shells:'Shell',Rescues:cargo?'Shelter':'Fry',Tags:'Courier'}[g]
  if(!what)return
- const p=waypoint(),right=p.x>camX+viewW
- if(!right&&p.x>=camX)return
- const x=camX+(right?viewW-47:47),y=clamp(p.y,55,H-(touch&&!deck.offsetHeight?172:112))
- c.save()
+ const p=waypoint(),at=screenX(p.x-camX),up=screenY(p.y),right=at>viewW*.5
+ if(at>=0&&at<=viewW&&up>=0&&up<=H)return
+ const x=camX+clamp(at,47,viewW-47),y=clamp(up,55,H-(touch&&!deck.offsetHeight?172:112))
+ c.save();stepBack()
  c.fillStyle='#002237ca';c.beginPath();c.roundRect(x-42,y-15,84,30,15);c.fill()
  // Right-to-left words turn the arrow and the order around.
  label(right!==rtl?tr(what)+'  ›':'‹  '+tr(what),x,y+5,14,'#ffe598')
@@ -14998,8 +15100,23 @@ function buildReef(){
  uniform float hinge;uniform float tug; // pulled in tail first
  uniform float paunch; // a heavy meal
  uniform float cut; // swallowed up to here
+ uniform vec3 life; // how young, how old, and which kind. Zero leaves the fish as it was painted.
+ // A youngster is mostly head and has stubby fins. An old fish is deep in the shoulders, with long fins.
+ vec3 ripen(vec3 p){
+ float young=life.x,old=life.y,x=p.x,head=smoothstep(.52,.80,x),tail=1.-smoothstep(0.,.25,x),shoulder=exp(-26.*(x-.62)*(x-.62));
+ bool rim=abs(p.z)<1e-5&&abs(facing.z)>.99&&abs(abs(halfJaw)-1.)<.001;
+ float back=smoothstep(.02,-.05,p.y);
+ if(rim)p.y*=1.-.20*young+.17*old;
+ p.yz*=1.+young*(.19*head-.09*(1.-head));
+ p.y*=1.+old*shoulder*(.05+.08*back)+tail*(.13*old-.16*young);
+ p.z*=1.+.17*old*shoulder;
+ p.x=.55+(p.x-.55)*(1.-.11*young+.03*old)-tail*(.05*old-.02*young);
+ if(life.z==12.)p.y-=old*.085*back*exp(-95.*(x-.87)*(x-.87));
+ if(life.z==11.)p.y-=old*.040*back*exp(-120.*(x-.86)*(x-.86));
+ return p;
+ }
  vec3 swim(vec3 pos){
- vec3 p=pos;
+ vec3 p=life.x+life.y>0.?ripen(pos):pos;
  float s=1.-pos.x;
  float stroke=motion.x-s*gait.y;
  // Head stays steady while the wave travels down the spine.
@@ -15096,6 +15213,60 @@ function buildReef(){
  sum+=textureLod(skinMap,vec2(a.x,b.y),0.)*w0.x*mid.y+textureLod(skinMap,vec2(d.x,b.y),0.)*w3.x*mid.y;
  return clamp(sum/(mid.x*mid.y+mid.x*(w0.y+w3.y)+mid.y*(w0.x+w3.x)),0.,1.);
  }
+ uniform vec3 life;
+ float blot(vec2 e,float r){return 1.-smoothstep(r*.72,r,length(e));}
+ // Many fish wear other colours when they are young. Old ones darken, and their skin shows its years.
+ vec3 aged(vec3 rgb){
+ float young=life.x,old=life.y,lum=dot(rgb,vec3(.3,.59,.11)),x=skinPoint.x,y=skinPoint.y,flank=smoothstep(.004,.03,abs(bend));
+ int k=int(life.z+.5);
+ float ruffle=sin(x*61.+2.*sin(y*47.))*sin(y*53.+1.7*sin(x*39.));
+ if(young>0.){
+ vec3 fresh=mix(vec3(lum),rgb,1.28)*1.07+.035;
+ if(k==4)fresh=mix(fresh,fresh*vec3(1.05,1.22,.80),.6*smoothstep(.08,.3,rgb.r-rgb.b));
+ if(k==2)fresh=mix(fresh,fresh*vec3(.92,1.10,1.12)+vec3(.0,.03,.05),.8);
+ if(k==6){
+ // A false eye near the tail.
+ vec2 e=(skinPoint-vec2(.235,-.135))*vec2(1.,1.05);
+ fresh=mix(fresh,vec3(.97,.95,.84),blot(e,.064)*.9);fresh=mix(fresh,vec3(.03,.03,.05),blot(e,.046));fresh=mix(fresh,vec3(.65,.80,.92),blot(e-vec2(.012,-.014),.011));
+ }
+ if(k==8)fresh=mix(fresh,fresh+vec3(.06,.05,.08),.8);
+ if(k==9)fresh=mix(fresh,vec3(.93,.86,.80),.26);
+ if(k==10){
+ // Parr marks, like a row of thumbprints.
+ float u=(x-.13)/.083,cell=floor(u);vec2 e=vec2((fract(u)-.5)*.083*1.55,(y-.004+.006*sin(cell*2.3)));
+ float oval=1.-smoothstep(.70,1.,length(e/vec2(.047,.066*(1.-.35*abs(x-.45)))));
+ fresh=mix(fresh,fresh*vec3(.34,.42,.50),oval*step(.13,x)*step(x,.72)*flank*.78);
+ }
+ if(k==11){
+ float line=max(exp(-pow((y+.062+.03*(x-.5))/.013,2.)),exp(-pow((y-.052+.01*sin(x*7.))/.013,2.)));
+ fresh=mix(mix(fresh,vec3(lum)*vec3(1.05,.92,.72),.42),vec3(.98,.93,.74),line*flank*.75);
+ }
+ if(k==12){
+ float bar=smoothstep(.15,.75,sin(x*52.+.8*sin(y*9.)));
+ fresh=mix(fresh,fresh*vec3(.30,.40,.52),bar*flank*.55*smoothstep(.06,.16,x)*(1.-smoothstep(.72,.80,x)));
+ }
+ if(k==24){
+ float gold=0.;for(int i=0;i<4;i++)gold=max(gold,blot((skinPoint-vec2(.27+.125*float(i),-.105-.012*float(i%2)))*vec2(1.,1.25),.036));
+ fresh=mix(fresh,vec3(1.,.83,.25),gold*.88);
+ }
+ rgb=mix(rgb,fresh,young);
+ }
+ if(old>0.){
+ float back=smoothstep(.05,-.17,y);
+ vec3 dusk=pow(max(rgb,0.),vec3(1.22))*(1.-.24*back)*(.97+.05*ruffle);
+ // A mother clownfish burns dark between her white bars.
+ if(k==4)dusk=mix(dusk,dusk*vec3(.27,.20,.24),smoothstep(-.02+.02*ruffle,-.10,y)*smoothstep(.12,.34,rgb.r-rgb.b)*(1.-smoothstep(.72,.80,x))*.92);
+ if(k==8)dusk=mix(dusk,dusk*vec3(.92,.66,1.10),.7);
+ if(k==9)dusk*=vec3(.78,.66,.68);
+ if(k==10)dusk=mix(dusk,dusk*vec3(1.75,.72,.42)+vec3(.10,0.,0.),smoothstep(-.01,.09,y)*flank*.85);
+ if(k==12)dusk=mix(dusk,vec3(.12,.30,.62),step(.83,fract(sin(dot(floor(skinPoint*vec2(46.,46.)),vec2(12.9,78.2)))*437.5))*blot(fract(skinPoint*46.)-.5,.36)*flank*.7);
+ // Thin pale scrapes from years among the rocks.
+ float scrape=0.;for(int i=0;i<4;i++){float n=float(i);vec2 e=skinPoint-vec2(.33+.115*n,.03-.055*sin(n*2.4));float a=.35*sin(n*5.1);e=mat2(cos(a),sin(a),-sin(a),cos(a))*e;scrape=max(scrape,(1.-smoothstep(.0012,.0034,abs(e.y+.10*e.x*e.x)))*(1.-smoothstep(.030,.046,abs(e.x))));}
+ dusk=mix(dusk,vec3(.80,.79,.76),scrape*flank*.42);
+ rgb=mix(rgb,dusk,old);
+ }
+ return max(rgb,0.);
+ }
  // The same painting, softened, for the relief of the skin.
  float softTone(vec2 at){
  vec2 size=vec2(textureSize(skinMap,0)),p=at*size-.5,f=fract(p),i=floor(p)+.5;
@@ -15183,6 +15354,7 @@ function buildReef(){
  }
  }
  float body=cloth?1.:smoothstep(.0,.05,abs(bend));
+ if(!cloth&&!paired&&life.x+life.y>0.)albedo.rgb=mix(albedo.rgb,aged(albedo.rgb),smoothstep(1.05,1.55,length((skinPoint-eyeSpot.xy)/eyeSpot.z)));
  if(flesh>0.){
  // Pale muscle in fine layers under the torn skin. On a fin, only a frayed rim.
  float grain=sin(skinPoint.x*171.+3.*sin(skinPoint.y*97.))*sin(skinPoint.y*143.+2.*sin(skinPoint.x*61.));
@@ -15260,7 +15432,7 @@ function buildReef(){
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
  gl.useProgram(prog)
  let loc=name=>gl.getUniformLocation(prog,name)
- const wounded=loc('wounds'),cutAt=loc('cut'),unhurt=new Float32Array(12)
+ const lifeAt=loc('life'),wounded=loc('wounds'),cutAt=loc('cut'),unhurt=new Float32Array(12)
  const tugging=loc('tug'),fedness=loc('paunch')
  const crop=loc('crop'),upClose=loc('upClose'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor'),rim=loc('rim'),curve=loc('curve'),gill=loc('gill')
  let pose=loc('pose'),motion=loc('motion'),scene=loc('scene'),clock=loc('clock')
@@ -15503,7 +15675,7 @@ function buildReef(){
  for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,[3,2,1,3][i],gl.FLOAT,false,36,[0,12,20,24][i])}
  gl.enable(gl.DEPTH_TEST)
  function viewport(){
- let viewportOrigin=mode==="play"?camX:0,d=Math.min(canvas.width/viewW,2)*sharp
+ let viewportOrigin=mode==="play"?camX:0,d=Math.min(canvas.width/viewW,2)*sharp*closeDetail()
  const wide=lens?lens.wide:Math.round(viewW*d),high=lens?lens.high:Math.round(H*d)
  if(schoolLayer.width!==wide||schoolLayer.height!==high){schoolLayer.width=wide;schoolLayer.height=high}
  gl.viewport(0,0,schoolLayer.width,schoolLayer.height)
@@ -15566,7 +15738,8 @@ function buildReef(){
  gl.uniform3f(gait,amp*(queue[i].still?1:alive.swing*(1+.16*sin(t*.83+phase*2.3))),waves,roll);gl.uniform1f(hinge,jawHinge(k));gl.uniform1f(tugging,queue[i].tug||0);gl.uniform1f(fedness,queue[i].belly||0);gl.uniform3fv(finColor,finTints[k])
  gl.uniform3f(eyeSpot,spot[0],(spot[1]-spine)*cellH/cellW,spot[2])
  gl.uniform2f(eyeScale,cellW/skin.width,cellW/(k<16?skin.height:shoalAtlas.height))
- gl.uniform4f(mood,Math.max(lid[0],wink),lid[1],lid[2],lid[3])
+ const [young,old]=queue[i].years??yearsOf(queue[i].age);gl.uniform3f(lifeAt,young,old,k)
+ gl.uniform4f(mood,Math.max(lid[0],wink),lid[1],lid[2]+.30*young-.05*old,lid[3])
  gl.drawElements(gl.TRIANGLES,part[1],gl.UNSIGNED_INT,part[0]+(cos(yaw)<0?part[1]*4:0))
  const gift=queue[i].keepsake&&keepsakes[k]
  if(gift){
@@ -15657,7 +15830,8 @@ function flushFish(){
  else if(skin.naturalWidth)for(let item of queue){
  let [x,y,r,dir,k,pitch,phase,u,jaw,,,look,fade]=item,mark=item.mark
  let [sx,sy,w,h,l,axis]=forms[k],size=l*r
- c.save();c.globalAlpha*=fade;c.translate(x,y);c.scale(dir*(1+.3*(item.tug||0)),1-.25*(item.tug||0));c.rotate(pitch+.023*sin(t*7+phase));cutFlat(item,size)
+ c.save();c.globalAlpha*=fade;c.translate(x,y);const [young,old]=item.years??yearsOf(item.age)
+ c.scale(dir*(1+.3*(item.tug||0))*(1-.10*young+.04*old),(1-.25*(item.tug||0))*(1+.04*young+.06*old));c.rotate(pitch+.023*sin(t*7+phase));cutFlat(item,size)
  if(reefAtlas(k).naturalWidth||reefAtlas(k).ready)outlined(c,mark,1.2*canvas.width/viewW/S,()=>flatFish(look?dress(k,look):reefAtlas(k),sx,sy,w,h,size,axis,k,u+.6*(item.belly||0),phase,jaw,item.stroke));c.restore()
  }
  queue.length=0
@@ -16705,10 +16879,10 @@ function openJournal(focus=null){
 }
 // A fish opens in the gallery tank, in one of the habitats where it lives.
 function openPage(k){
- gallery.index=k;gallery.zone=fishHomes(k)[0]??Math.max(0,crew.findIndex(v=>v[2]===k))
+ gallery.index=k;gallery.age=1;gallery.zone=fishHomes(k)[0]??Math.max(0,crew.findIndex(v=>v[2]===k))
  openGallery()
 }
-const gallery={index:4,zone:0,turn:.48,pitch:0,drag:null,spin:0}
+const gallery={index:4,zone:0,age:1,turn:.48,pitch:0,drag:null,spin:0}
 function openGallery(reset=true){
  unlockAudio()
  if(reset){gallery.turn=.48;gallery.pitch=gallery.spin=0;gallery.drag=null}
@@ -16719,12 +16893,13 @@ function openGallery(reset=true){
  <div id="turnFish" aria-label="${tr('Turn the fish')}"></div>
  <div class="tankNav">
  <button id="prevFish" aria-label="${tr('Previous fish')}">‹</button>
- <div aria-live="polite"><div id="ordinal" class="tag"></div><h2 id="fishName"></h2><p id="fishNote"></p><small id="fishLog"></small></div>
+ <div aria-live="polite"><div id="ordinal" class="tag"></div><h2 id="fishName"></h2><div id="ages" class="ages" role="group" aria-label="${tr('Age')}"></div><p id="fishNote"></p><small id="fishLog"></small></div>
  <button id="nextFish" aria-label="${tr('Next fish')}">›</button>
  </div>
  <footer><small id="spinHint">${tr(renderer?'Drag to rotate':'Use the arrows to browse')} · ${tr('Choose a reef below')}</small>
  <div class="path">${tabs}</div><button id="swimHere">${tr('Free swim  ›')}</button></footer>`)
  galleryCaption()
+ $('#ages').onclick=e=>{const v=e.target.closest('[data-age]');if(v){gallery.age=+v.dataset.age;galleryCaption();menu.querySelector('[data-age="'+gallery.age+'"]')?.focus({preventScroll:true})}}
  const area=$('#turnFish')
  area.onpointerdown=e=>{
  if(!renderer||gallery.drag)return
@@ -16746,11 +16921,13 @@ function galleryCaption(){
  put('#ordinal',inOrder(String(gallery.index+1).padStart(2,'0')+' / '+fishNames.length))
  const k=gallery.index,seen=metFish(k)
  put('#fishName',tr(fishNames[k]))
- put('#fishNote',seen?tr(fieldNotes[k][1]):tr('Not in your journal yet.')+' '+fishClue(k))
+ const tale=lifeTales[k];$('#ages').hidden=!tale
+ if(tale)$('#ages').innerHTML=['Young','Grown','Old'].map((v,i)=>'<button data-age="'+i+'" aria-pressed="'+(gallery.age===i)+'">'+tr(v)+'</button>').join('')
+ put('#fishNote',tale&&gallery.age!==1?tr(tale):seen?tr(fieldNotes[k][1]):tr('Not in your journal yet.')+' '+fishClue(k))
  put('#fishLog',seen?fishRecord(k)+'\n'+fishGoal(k):'')
 }
 function selectGallery(step){
- gallery.index=(gallery.index+step+fishNames.length)%fishNames.length
+ gallery.index=(gallery.index+step+fishNames.length)%fishNames.length;gallery.age=1
  gallery.turn=.46;gallery.pitch=gallery.spin=0;galleryCaption()
 }
 function galleryFish(){
@@ -16762,7 +16939,11 @@ function galleryFish(){
  const dir=cos(angle)>=0?1:-1
  const x=W*.5+.047*l*cos(angle)
  const bubble=sin(t*1.4)*Math.min(l*.03,9)
- drawFish(x,y+bubble,l/ratio,dir,k,g.pitch+.042*sin(t*1.52),k*.41,k===7?.24+.23*sin(t*.95):0,.12+.12*sin(t*2.7),angle)
+ // The switch is smooth, so you can watch a fish grow up.
+ g.shown??=g.age/2;g.shown+=(g.age/2-g.shown)*(calm.matches?1:.09)
+ const size=lifeTales[k]?.72+.28*g.shown+.05*(1-Math.abs(g.shown*2-1)):1
+ const item=drawFish(x,y+bubble,l/ratio*size,dir,k,g.pitch+.042*sin(t*1.52),k*.41,k===7?.24+.23*sin(t*.95):0,.12+.12*sin(t*2.7),angle)
+ if(item&&lifeTales[k])item.years=[clamp(1-g.shown*2,0,1),clamp(g.shown*2-1,0,1)]
  flushFish()
 }
 
@@ -17020,6 +17201,7 @@ function helpScreen(){
  screen('help','panel help',`<div class="tag">${tr('Field notes')}</div><h2>${tr('How to play')}</h2>
  <p>${tr('<em>Swim</em> {how} Compare nose to tail. Bite shorter fish headfirst. Longer fish eat you and each other. Slip past their tails to escape.',{how:tr(byInput(stickRight?'with the right stick or tap the reef. Use your left thumb for Dash, Burp and Gulp.':'with the left stick or tap the reef. Use your right thumb for Dash, Burp and Gulp.','with the mouse, arrow keys or WASD.','with the left stick or the D-pad.'))})}</p>
  <p>${tr('<em>Growth</em> · Your fish grows through seven sizes. The green bar counts down to new prey. Tap it for the full food guide. The three largest kinds are hunters. Moss grows faster.')}</p>
+ <p>${tr('<em>Growing up</em> · Your fish ages as it grows, and the view pulls back to show more sea. Hunters you have outgrown turn and swim away. Every lost heart leaves a scar until the dive ends.')}</p>
  <p>${tr('<em>Pearls</em> · Enter an open clam on the seabed, then swim out before it snaps. Closed shells and the rim are safe.')}</p>
  <p>${tr('<em>Dash</em> with Space, a click or the Dash button. A jellyfish reverses steering for three seconds. Tap Dash once to clear it. A lost heart gives you a protected drop back in.')}</p>
  <p>${tr('<em>Burp</em> after four bites with Shift, B, right-click or the Burp button. Hunters follow the bubble. Ten quick bites make you giant. Marble Gate and The Leviathan need six. Wait for the blue bar before your next chain.')}</p>
@@ -18018,7 +18200,7 @@ function growFish(){
  hero.r=bodySize[stage]
  reach('size',stage+1)
  if(hero.r>before){
- glow=1.35
+ glow=1.35;if(!duo)outgrow(before)
  if(stage===5)quest('grow')
  sample(5,.54,1.04)
  if(deepHunt()){apexAfter=elapsed+2.5;tell('Size 7 · Only Giant can eat the deep shark!',3)}
@@ -18038,6 +18220,93 @@ function foodKinds(){
  used.add(next);return next
  })
 }
+// Growing up. Your swimmer starts a dive as a youngster and ages with every size: the
+// body, the colours and the scars all follow. Other fish keep the look they were painted with.
+const ageing=true
+const lifeTales={
+ 4:'A clownfish family has one big mother. When she’s gone, the largest male turns into a female.',
+ 2:'Young blue tangs live close to branching coral and dart inside when something big swims by.',
+ 6:'Many young butterflyfish wear a false eye near the tail, so hunters bite the wrong end.',
+ 8:'Royal grammas start out as females. The largest one in the group can turn into a male.',
+ 9:'A very young lionfish is almost see-through. The bold stripes darken with age.',
+ 10:'Young char wear a row of dark thumbprints called parr marks. They fade as the fish grows up.',
+ 11:'Many young parrotfish are plain with pale stripes. The bright colors come with age.',
+ 12:'Young mahi-mahi have dark bars. Old males grow a tall, square forehead.',
+ 24:'Young archerfish have golden spots on their backs that help them find each other in murky water.'
+}
+const ageAt=r=>Math.max(0,bodySize.indexOf(r))/(bodySize.length-1)
+// The painted fish is the grown one, at size 5. Before that it is young, after that it gets old.
+const yearsOf=age=>age===undefined?[0,0]:[clamp(1-age*1.5,0,1)**.85,clamp((age-.66)*3,0,1)]
+const shownSize=a=>a.shown??a.r
+function ripen(a,dt){
+ if(!ageing)return
+ const goal=ageAt(a.r)
+ if(a.shown===undefined||a.age===undefined||calm.matches){a.age=goal;a.shown=a.r;return}
+ a.age+=(goal-a.age)*-Math.expm1(-dt*2.6)
+ // The new size arrives with a little stretch.
+ a.shownSpeed=(a.shownSpeed||0)+((a.r-a.shown)*190-(a.shownSpeed||0)*17)*dt
+ a.shown=Math.abs(a.r-a.shown)<.05&&Math.abs(a.shownSpeed)<.5?a.r:a.shown+a.shownSpeed*dt
+}
+// Each bite that costs a heart leaves its mark on the body. Two more come with old age.
+const oldAge=[{...{place:2,size:.042},healed:1},{scar:[.36,.045],size:.050}]
+function earnScar(a){
+ const n=(a.scars??=[]).length
+ if(n<3)a.scars.push({scar:[[.30,.005],[.52,.055],[.44,-.06]][n],size:.062-.004*n})
+}
+const scarsOf=a=>[...(a.scars||[]).slice().reverse(),...(a.age>.95?oldAge:a.age>.78?oldAge.slice(0,1):[])]
+// The one who chased you knows when the tables have turned.
+const wasHunter=f=>f.r>=fishSizes[2]
+const shies=f=>ageing&&!duo&&!air&&giant<=0&&!(f.stun>0)&&!(f.nips>2)&&wasHunter(f)&&f.r<hero.r
+function backDown(f,dx,D){
+ if(f.awe>0||dx*f.v<=0||D>185)return
+ f.v*=-1;f.turn=1;f.awe=4;f.wary=0;startle(f,hero.x,hero.y,.8)
+}
+function outgrow(before){
+ if(!ageing)return
+ let told=false
+ for(const f of fish){
+  if(f.r<before||f.r>=hero.r||!wasHunter(f)||f.x<camX-40||f.x>camX+viewW+40)continue
+  const D=Math.hypot(hero.x-f.x,hero.y-f.y)
+  f.lock=null
+  if(D>420)continue
+  f.awe=0;backDown(f,hero.x-f.x,0)
+  f.wary=0;startle(f,hero.x,hero.y,1)
+  if(!told){told=true;splash(f.x,f.y-f.r,'!')}
+ }
+}
+// The camera swims close to a small fish and draws back as it grows. It only changes the
+// picture: the sea, its currents and everyone in it are the same size as ever.
+const near={k:1,x:0,y:0,set:false}
+// Puzzle dives keep the whole picture in view, with their clues at the edges.
+const roomy=['Bites','Hunters','Streaks','Survival','Rings','Shells','Rescues','Tags']
+function closeness(){
+ if(!ageing||duo||calm.matches||boss||rival||clams.length||!freeSwim()&&!roomy.includes(mission()))return 1
+ const room=clamp(Math.min(viewW/560,H/370),1.12,1.28)
+ return 1+(room-1)*(panRoom(mission())>.5||freeSwim()?1:.45)
+}
+function followClose(dt){
+ const goal=1+(closeness()-1)*(1-Math.min(1,ageAt(hero.r)*1.2)),x=clamp(hero.x-camX,0,viewW),y=clamp(hero.y,0,H)
+ if(!near.set){near.set=true;near.k=goal;near.x=x;near.y=y;return}
+ near.k+=(goal-near.k)*-Math.expm1(-dt*1.5)
+ if(Math.abs(goal-near.k)<.0005)near.k=goal
+ const follow=-Math.expm1(-dt*9)
+ near.x+=(x-near.x)*follow;near.y+=(y-near.y)*follow
+}
+const screenX=x=>near.x+(x-near.x)*near.k,screenY=y=>near.y+(y-near.y)*near.k
+const seaX=x=>near.x+(x-near.x)/near.k,seaY=y=>near.y+(y-near.y)/near.k
+function closeUp(){
+ if(near.k===1)return
+ c.beginPath();c.rect(0,0,viewW,H);c.clip()
+ c.translate(near.x,near.y);c.scale(near.k,near.k);c.translate(-near.x,-near.y)
+}
+// Undo that for words and shades that belong to the screen.
+function stepBack(){
+ if(near.k===1||lens)return
+ const x=camX+near.x
+ c.translate(x,near.y);c.scale(1/near.k,1/near.k);c.translate(-x,-near.y)
+}
+// Paint the 3D layer a little finer while the view is close. Whole steps, so it rarely resizes.
+const closeDetail=()=>mode==='play'&&!lens&&near.k>1.02?Math.min(1.2,Math.ceil(near.k*10-.01)/10):1
 let diet=[],glow=0
 function tickGiant(amount){
  const active=giant>0
@@ -18251,7 +18520,7 @@ function swimSchool(dt,current){
  for(let f of fish){
  if(f.eaten)continue
  f.stun=(f.stun||0)-dt;f.turn=(f.turn||0)-dt;f.full=(f.full||0)-dt;f.jaw=(f.jaw||0)-dt
- f.fright=(f.fright||0)-dt;f.wary=(f.wary||0)-dt;f.tug=Math.max(0,(f.tug||0)-dt*5)
+ f.fright=(f.fright||0)-dt;f.wary=(f.wary||0)-dt;if(f.awe>0)f.awe-=dt;f.tug=Math.max(0,(f.tug||0)-dt*5)
  if(duo)take(heeds(f))
  let prey=f.lock
  if(prey&&prey!==hero&&prey!==decoy&&(prey.eaten||!fish.includes(prey)))f.lock=prey=null
@@ -18274,6 +18543,7 @@ function swimSchool(dt,current){
  startle(f,hero.x,hero.y,.25)
  f.x-=surge*dx/D;f.y=clamp(f.y-surge*dy/D,topEdge(),H-35)
  }
+ if(f!==hunter&&!prey&&D<230&&shies(f)){vy-=Math.sign(dy||1)*(D<150?74:30);speed*=D<150?1.24:1.1;backDown(f,dx,D)}
  if(f!==hunter&&D<128&&!air){
  if(f.r>hero.r&&giant<=0&&!prey)vy-=Math.sign(dy||1)*(128-D)*1.23
  else if((giant>0||f.r<hero.r)&&D<85){vy-=Math.sign(dy||1)*40;speed*=1.1}
@@ -18744,6 +19014,7 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  luck=tideSeed===null?Math.random:dice(tideSeed);arrivals=0;perks=[];offer=null
  pilot=as;bait=spa=null;crossingHint=0;lostHearts=0;energy=0;cargo=false;trail=[];pulse=markerTime=0
 
+ near.set=false
  resetSteering()
  drop=null;shield=jellyContact=false;mirror=null;stingGrace=0
  level=preview=i;frameReef();mode='play';heads.hidden=false;menu.hidden=true;pause.hidden=burst.hidden=burp.hidden=sip.hidden=false;volume()
@@ -19415,14 +19686,14 @@ function jellyEffects(){
 }
 function pointAt(e){
  if(mode!=='play'||drop||duo)return
- const x=e.clientX/S+camX,y=(e.clientY-barHeight)/S
+ const x=seaX(e.clientX/S)+camX,y=seaY((e.clientY-barHeight)/S)
  if(sting>0){
  // Reflect pointer travel around the fish, with no drift when the pointer stops.
  if(!mirror)mirror={x:hero.x,y:hero.y}
  target={x:clamp(2*mirror.x-x,18,W-18),y:clamp(2*mirror.y-y,30,H-23)}
  // Re-center after hitting a boundary so the next movement can steer away.
  mirror={x:(x+target.x)/2,y:(y+target.y)/2}
- }else target={x,y,edge:Math.abs((x-camX)/viewW-.5)>.435}
+ }else target={x,y,edge:Math.abs(e.clientX/S/viewW-.5)>.435}
 }
 function endPan(){if(target)target.edge=false}
 canvas.onpointerleave=e=>{if(e.pointerType==='mouse')endPan()}
@@ -20575,6 +20846,7 @@ function offerGulp(){
  tell(byInput('New! Hold GULP to suck in small fish','New! Hold E or the mouse wheel to suck in small fish','New! Hold {button} to suck in small fish'),3.6,{button:padName(4)})
 }
 function swimStroke(a,dt){
+ ripen(a,dt)
  if(swell>0&&(swell-=dt)<=0){swell=0;popPuff(a)}
  digest(a,dt);holdBreath(a,dt);stirWater(a,dt)
  if(boost>0){
@@ -20643,7 +20915,7 @@ function damage(why='Lunch has been promoted to dinner.',hard=false){
  beginDrop()
  return
  }
- releaseHunter();lostHearts++;hero.hp--;chain=giant=timer=0;flash=FLASH_TIME;splash(hero.x,hero.y,"−1 ♥")
+ releaseHunter();lostHearts++;hero.hp--;if(ageing)earnScar(hero);chain=giant=timer=0;flash=FLASH_TIME;splash(hero.x,hero.y,"−1 ♥")
  impact={x:hero.x,y:hero.y,r:hero.r,dir:hero.dir,life:FLASH_TIME}
  sinceHold=1;punch(.11,-hero.dir,.35,11);buzz(hero.hp>0?[70,40,90]:[90,40,160])
  if(!calm.matches)$('#hearts').animate([{transform:'none'},{transform:'translateX(-5px) scale(1.25)'},{transform:'translateX(5px) scale(1.15)'},{transform:'none'}],{duration:380})
@@ -21709,7 +21981,7 @@ function drawMarks(){
 function render(){
  const zone=zoneOf(level)
  if(shore?.zone!==zone)shore=makeShore(zone)
- let a=hero,r=a.r+(90-a.r)*bulk,[name,goal,n]=stages[level],limit=limitFor(stages[level])
+ let a=hero,r=shownSize(a)+(90-shownSize(a))*bulk,[name,goal,n]=stages[level],limit=limitFor(stages[level])
  for(const f of fish)bedShade(f.x,f.y,f.r,f.heading)
  if(!drop)bedShade(a.x,a.y,r,a.heading)
  if(duo){bedShade(mate().hero.x,mate().hero.y,mate().hero.r,mate().hero.heading);sizeUpDuo()}
@@ -21738,17 +22010,17 @@ function render(){
  // The task's rings, arrows and tokens stay out of a photo. Its fish may stay.
  fishOnly=!!lens;drawTask();stageProps();fishOnly=false;if(freeSwim())drawSpa()
  eachSwimmer(()=>{
- const a=hero,r=a.r+(90-a.r)*bulk
+ const a=hero,r=shownSize(a)+(90-shownSize(a))*bulk
  let halo=c.createRadialGradient(a.x,a.y,r*.4,a.x,a.y,r*1.74)
  halo.addColorStop(0,giant>0?'#ffe849ba':'#ffffdb77');halo.addColorStop(1,'#fffada00')
  if(!lens&&!(duo&&pal().out))oval(a.x,a.y,1.8*r,1.8*r,halo)
  drawWake(worn('trail'),wakePath,r);drawSuction(a)
  drawMouthful(a,r);if(a.meal&&!drop)drawMeal(a,a.x,a.y,r,tilt,swimmerKind(),a.heading)
  const seen=limber(drawHero(heroFace(),a.x,a.y-(calm.matches?0:r*.2*hic()),r,a.dir,swimmerKind(),tilt+waddle(a),0,puffedUp(),feedingJaw(a,r),a.heading,a.bank,worn('look')),a)
- if(seen){seen.belly=a.paunch;seen.wounds=woundsOf(a.marks,swimmerKind())}
+ if(seen){seen.belly=a.paunch;seen.age=a.age;seen.wounds=woundsOf([...a.marks||[],...scarsOf(a)],swimmerKind())}
  if(duo)dressDuo(a)
  // During the hold, keep the swimmer where the hit landed, then let it vanish.
- if(impact&&impact.life>FLASH_TIME-.2)drawHero([0,0,.55,0],impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind(),0,0,0,0,impact.dir>0?0:pi,0,worn('look'))
+ if(impact&&impact.life>FLASH_TIME-.2){const hit=drawHero([0,0,.55,0],impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind(),0,0,0,0,impact.dir>0?0:pi,0,worn('look'));if(hit)hit.age=a.age}
  })
  flushFish()
  drawLair();drawForeground();nightGlow();if(!lens)drawLesson()
@@ -21768,7 +22040,7 @@ function render(){
  }
  markLair();markBed();drawMarks()
  eachSwimmer(()=>{
- const a=hero,r=a.r+(90-a.r)*bulk
+ const a=hero,r=shownSize(a)+(90-shownSize(a))*bulk
  if(duo)drawBubbleDuo()
  if(swim&&!(duo&&pal().out))for(let i=0;i<8;i++){let q=(i*.123+t*2)%1;(lens?bubble:oval)(a.x-aimX*(r+q*58),a.y-aimY*(r+q*58)+sin(i*4)*9,3*(1-q),3*(1-q),'#ffffff99')}
  if(lens||duo&&pal().out)return
@@ -21791,9 +22063,8 @@ function render(){
  })
  for(let p of particles)drawBubble(p)
  if(lens)return
- warmEdges()
- if(duo)return drawDuo()
- drawFlash()
+ if(duo){warmEdges();return drawDuo()}
+ c.save();stepBack();warmEdges();drawFlash();c.restore()
  updateBar()
  let help=noticeTime>0?notice:lessonHint()||targetHint()
  if(touch){
@@ -21808,7 +22079,7 @@ function render(){
  sip.classList.toggle('near',far<175&&(H-hero.y-hero.r)*S<175&&!deck.offsetHeight)
  }else if(help){
  let y=rival?.kind==='captain'?74:seated().length?28:H-(viewW<660?102:37)
- label(help,camX+viewW/2,y,Math.min(17,(viewW-(seated().length||viewW<660?30:205))/help.length*1.6))
+ c.save();stepBack();label(help,camX+viewW/2,y,Math.min(17,(viewW-(seated().length||viewW<660?30:205))/help.length*1.6));c.restore()
  }
  const airy=charge===4||hero.stuffed
  let msg=airy?tr('BURP!'):tr('BURP')+(touch?'\n':' ')+charge+'/4'
@@ -22870,10 +23141,10 @@ function frame(now){
   const held=Math.min(hold,dt)
   duo?duoFeel(dt):feelMotion(dt);hold-=held;dt-=held
  }
- t+=dt;reefMotion(dt);tailTime+=dt*(mode==='play'?7+swim*8:6)
+ t+=dt;reefMotion(dt);if(mode==='play')followClose(dt);tailTime+=dt*(mode==='play'?7+swim*8:6)
  while(mode==='play'&&dt>0){let sub=Math.min(dt,1/100);update(sub);if(mode==='play')trackReef(sub);dt-=sub}
  if(mode==='play'){
- c.save();c.translate(0,barHeight/S);cameraKick();c.translate(-camX,0);background();render();reefGuide();c.restore()
+ c.save();c.translate(0,barHeight/S);cameraKick();closeUp();c.translate(-camX,0);background();render();reefGuide();c.restore()
  }else{
  let playHeight=H,worldWidth=W;W=viewW;H=(innerHeight-(mode==='nursery'?nestDock():0))/S; background()
  const z=backdrop(),home=mode==='menu',large=W>680,compact=H<470
