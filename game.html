@@ -469,8 +469,7 @@ body.pad button:focus,body.pad a:focus{outline:3px solid #fff;outline-offset:3px
 #kits .selected{border-color:var(--gold);background:#36615390;box-shadow:0 0 0 1px var(--gold)}
 #planSays{display:block;min-height:1.4em}
 .dials{display:grid;gap:6px}
-.dials>div{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(96px,1.25fr) 38px;align-items:center;gap:6px;padding:4px 6px 4px 14px;border-radius:14px;background:#052f45b8}
-[dir=rtl] .dials>div{padding:4px 14px 4px 6px}
+.dials>div{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(96px,1.25fr) 38px;align-items:center;gap:6px;padding-block:4px;padding-inline:14px 6px;border-radius:14px;background:#052f45b8}
 .dials>[hidden]{display:none}
 .dials span{text-align:start;color:#cdeff4;font-size:14px;font-weight:600}
 .dials b{text-align:center;font-size:15px;line-height:1.15}
@@ -488,14 +487,14 @@ body.pad button:focus,body.pad a:focus{outline:3px solid #fff;outline-offset:3px
  .builder.panel{padding-top:12px}.builder:not(.result)>.tag{display:none}.builder:not(.result) h2{font-size:25px;margin:0}#rename{width:34px;height:34px;padding:7px}
  .bench{grid-template-columns:minmax(0,1fr);gap:7px;margin:7px 0 0}#board{--h:35vh}
  #kits{gap:4px;margin:7px 0 3px}#kits button{padding:6px 8px;font-size:12.5px;border-radius:12px}#kits small{font-size:11px}#planSays{font-size:12.5px}
- .dials{grid-template-columns:1fr 1fr;gap:5px}.dials>div,[dir=rtl] .dials>div{grid-template-columns:32px minmax(0,1fr) 32px;gap:0 4px;padding:4px 5px 5px}
+ .dials{grid-template-columns:1fr 1fr;gap:5px}.dials>div{grid-template-columns:32px minmax(0,1fr) 32px;gap:0 4px;padding:4px 5px 5px}
  .dials span{grid-column:1/-1;text-align:center;font-size:11px;line-height:1.2}.dials b{font-size:13px}.dials button{width:32px;height:32px}
- .builder .actions{position:sticky;bottom:-20px;z-index:2;margin-top:5px;padding:4px 0;background:#04283bf5;border-radius:16px}
+ .builder .actions{position:sticky;bottom:-16px;z-index:2;margin-top:5px;padding:4px 0;background:#04283bf5;border-radius:16px}
 }
 @media(max-height:500px){
  .builder>.tag{display:none}.builder h2{font-size:20px;margin:0}#rename{width:32px;height:32px;padding:7px}
- #board{--h:38vh}#board.small{--h:30vh}.bench{gap:12px;margin:4px 0;grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr)}
- .dials{gap:3px}.dials>div{padding-block:1px;grid-template-columns:minmax(0,1fr) 32px minmax(86px,1.3fr) 32px}.dials button{width:32px;height:32px}.dials span,.dials b{font-size:13px}
+ #board{--h:36vh}#board.small{--h:30vh}.bench{gap:12px;margin:4px 0;grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr)}
+ .dials{gap:2px}.dials>div{padding-block:0;grid-template-columns:minmax(0,1fr) 30px minmax(86px,1.3fr) 30px}.dials button{width:30px;height:30px}.dials span,.dials b{font-size:13px}
  #kits{margin:6px 0 2px;gap:4px}#kits button{padding:5px 8px;font-size:12px}
 }
 @media(max-width:760px) and (min-height:501px) and (max-height:640px){#board.small{--h:24vh}#board{--h:31vh}.result.builder p{margin:6px auto}.result.builder .goal{margin:7px 0;padding:8px}.result.builder .goal p{margin:2px 0 0}}
@@ -910,6 +909,7 @@ kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 2
 .globe{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;vertical-align:-3px;margin-inline-end:6px}
 .tongues>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px}
 @media(max-width:600px) and (min-height:501px){.tongues>div,.touch .tongues>div{grid-template-columns:repeat(4,1fr);gap:6px}.tongues button,.touch .tongues button{padding:7px 2px;font-size:13px}}
+@media(min-width:601px) and (min-height:501px){.tongues>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tongues button{padding:7px 3px}}
 .tongues button[dir=rtl]{font-family:var(--joined)}
 .tongues button{padding:9px 6px;font-size:14px;background:#02283ca0}
 .tongues [aria-pressed=true]{border-color:var(--gold);background:#36615390;box-shadow:0 0 0 1px var(--gold);color:#ffe490}
@@ -928,7 +928,9 @@ kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 2
 :root[dir=rtl] .voyage:before{transform:rotate(17deg)}:root[dir=rtl] .voyage:after{inset:auto auto -42% -29%;transform:rotate(-22deg)}
 :root[dir=rtl] :is(#duoBar,.seats,.controls,textarea){direction:ltr}:root[dir=rtl] kbd{direction:rtl}:root[dir=rtl] .tool1{padding-inline:3px}
 @media(max-width:380px){:root:lang(ckb) .tool1{font-size:9.5px;padding-inline:1px}:root:lang(ckb) .tools{gap:2px}}
-@media(max-height:500px) and (max-width:600px){.setting.tongues{gap:8px}.tongues>div{gap:4px}.tongues button{padding:6px 7px;font-size:12.5px}}
+@media(max-height:500px) and (max-width:600px){.setting.tongues{gap:6px}.tongues>div,.touch .tongues>div{gap:3px}.tongues button,.touch .tongues button{padding:5px 4px;font-size:11.5px}}
+@media(max-height:500px){.setting.tongues h3{display:flex;font-size:0}.setting.tongues h3 svg{width:18px;height:18px;margin:0}}
+@media(max-height:500px) and (min-width:601px){.tongues>div{gap:4px}.tongues button{padding:6px 6px;font-size:12.5px}}
 @media(max-width:600px){:root[dir=rtl] .controls{zoom:.7}}
 :root[dir=rtl] :is(.seats,#duoBar) :is(b,strong,span,small,h3,p,em){unicode-bidi:plaintext}
 /* Vazirmatn, copyright 2015 The Vazirmatn Project Authors, SIL Open Font License 1.1 (scripts.sil.org/OFL).
@@ -10041,7 +10043,7 @@ tongues.fa={name:'فارسی',dir:'rtl',words:{
  'Menu':'منو',
  'Options':'گزینه‌ها',
  '{n}%':'{n}%',
- 'Off':'خاموش',
+ 'Off':'قطع',
  'Water sounds':'صدای آب',
  'Effects':'جلوه‌های صوتی',
  'Fish markers':'علامت ماهی‌ها',
