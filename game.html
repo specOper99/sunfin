@@ -459,7 +459,7 @@ body.pad button:focus,body.pad a:focus{outline:3px solid #fff;outline-offset:3px
 .bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:20px;align-items:start;margin:12px 0 4px}
 .plot{min-width:0}
 #board{position:relative;width:min(100%,calc(var(--h,46vh)*var(--r)));aspect-ratio:var(--r);margin:auto;border:2px solid #9ff1ef80;border-radius:16px;overflow:hidden;touch-action:none;cursor:crosshair;direction:ltr;-webkit-user-select:none;user-select:none}
-#board.small{--h:30vh;touch-action:auto;cursor:default}
+#board.small{--h:30vh;margin-top:6px;touch-action:auto;cursor:default}
 .builder .goal{margin:12px 0}
 #map{display:block;width:100%;height:100%}
 #pieces button{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;pointer-events:none}
@@ -484,12 +484,13 @@ body.pad button:focus,body.pad a:focus{outline:3px solid #fff;outline-offset:3px
 .diveList em{font-style:normal;color:#ffe07a;font-size:13px;text-align:end}
 .diveList [data-drop]{flex:none;min-width:44px;padding:0 10px;border-radius:16px;background:#052f45d9;font-size:14px}.diveList .sure{border-color:#ff9b83;color:#ffc9bb}
 @media(max-width:760px) and (min-height:501px){
+ #board.small{--h:26vh}
  .builder.panel{padding-top:12px}.builder:not(.result)>.tag{display:none}.builder:not(.result) h2{font-size:25px;margin:0}#rename{width:34px;height:34px;padding:7px}
  .bench{grid-template-columns:minmax(0,1fr);gap:7px;margin:7px 0 0}#board{--h:35vh}
  #kits{gap:4px;margin:7px 0 3px}#kits button{padding:6px 8px;font-size:12.5px;border-radius:12px}#kits small{font-size:11px}#planSays{font-size:12.5px}
  .dials{grid-template-columns:1fr 1fr;gap:5px}.dials>div,[dir=rtl] .dials>div{grid-template-columns:32px minmax(0,1fr) 32px;gap:0 4px;padding:4px 5px 5px}
  .dials span{grid-column:1/-1;text-align:center;font-size:11px;line-height:1.2}.dials b{font-size:13px}.dials button{width:32px;height:32px}
- .builder:not(.result) .actions{position:sticky;bottom:-20px;z-index:2;margin-top:5px;padding:4px 0;background:#04283bf5;border-radius:16px}
+ .builder .actions{position:sticky;bottom:-20px;z-index:2;margin-top:5px;padding:4px 0;background:#04283bf5;border-radius:16px}
 }
 @media(max-height:500px){
  .builder>.tag{display:none}.builder h2{font-size:20px;margin:0}#rename{width:32px;height:32px;padding:7px}
