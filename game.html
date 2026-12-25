@@ -14165,13 +14165,16 @@ function biteSpots(k){
 }
 // A gap in the edge of a fin or the back. The centre lies a little outside.
 const gap=(place,size)=>({place,size,healed:0})
-// A few of the big ones bring an old scar with them.
+// A few of the big ones bring an old scar with them. It follows from the fish itself,
+// and stays off it, so that drawing never changes a dive.
+const oldScars=new WeakMap()
 function marksOf(f){
- if(!f.marks){
+ if(f.marks)return f.marks
+ if(!oldScars.has(f)){
   const luck=Math.abs(sin(f.phase*77.7)*43.7)%1
-  f.marks=!realBites||f.r<45||luck>.42?[]:luck<.2?[{scar:[.42+luck,.05*sin(f.phase*9)],size:.052+.05*luck}]:[{...gap(luck<.31?1:2,.05),healed:1}]
+  oldScars.set(f,!realBites||f.r<45||luck>.42?[]:luck<.2?[{scar:[.42+luck,.05*sin(f.phase*9)],size:.052+.05*luck}]:[{...gap(luck<.31?1:2,.05),healed:1}])
  }
- return f.marks
+ return oldScars.get(f)
 }
 // What the shader needs: place, size (below zero for a scar) and how far it has healed.
 function woundsOf(marks,k){
@@ -14194,6 +14197,7 @@ function munch(e,f,whole){
 function crumble(x,y,dir,n,r){
  for(let i=0;i<n&&crumbs.length<56;i++)crumbs.push({x:x-dir*rand()*8,y:y+(rand()-.4)*10,vx:dir*(20+rand()*50)*(rand()<.3?-1:1),vy:-26+rand()*40,r:r*(.55+.7*rand()),wait:i*.09*rand()+i*.05,age:0,spin:rand()*6,art:Math.floor(rand()*4),floor:bedY(rand()),lie:0})
 }
+const reaches=new WeakMap(),reachOf=f=>reaches.get(f)?.y||0
 // Crumbs sink and sway. Small fish pick them up, and the rest settle on the sand.
 function crumbsUpdate(dt,current){
  for(const q of duo?duo.pals.map(p=>p.hero):[hero]){
@@ -14212,17 +14216,20 @@ function crumbsUpdate(dt,current){
   q.vx+=(current*.5-q.vx)*Math.min(1,dt*2.6);q.vy+=(17+q.r*4-q.vy)*Math.min(1,dt*2.4)
   q.x+=(q.vx+9*sin(q.age*2.3+q.spin))*dt;q.y+=q.vy*dt
  }
- if(crumbs.length)for(const f of fish){
-  if(f.r>26||f.eaten||f.lock||f.fright>0||f.tug>0||f.stun>0)continue
+ // Reaching for a crumb is for the eye only: crumbs fall at random, and a dive must not.
+ for(const f of fish){
+  if(f.r>26)continue
+  let p=reaches.get(f)
+  if(!p&&!crumbs.length)continue
+  if(!p)reaches.set(f,p={y:0,open:0})
   let best=null,near=95
-  for(const q of crumbs){
-   if(q.wait>0||q.age<.35)continue
-   const dx=(q.x-f.x)*Math.sign(f.v),d=Math.hypot(dx,(q.y-f.y)*1.3)
+  if(!(f.eaten||f.lock||f.fright>0||f.tug>0||f.stun>0))for(const q of crumbs){
+   if(q.wait>0||q.age<.35||q.gone)continue
+   const dx=(q.x-f.x)*Math.sign(f.v),d=Math.hypot(dx,(q.y-f.y-p.y)*1.3)
    if(dx>-f.r*.5&&d<near){near=d;best=q}
   }
-  if(!best)continue
-  if(near<f.r+best.r+3){best.gone=true;f.jaw=.12;continue}
-  f.y=clamp(f.y+clamp((best.y-f.y)*2,-34,34)*dt,topEdge(),H-35)
+  p.open=Math.max(0,p.open-dt);p.y+=((best?clamp(best.y-f.y,-10,10):0)-p.y)*Math.min(1,dt*5)
+  if(best&&near<f.r+best.r+4){best.gone=true;p.open=.12}
  }
  crumbs=crumbs.filter(q=>!q.gone&&q.lie<2.6&&q.x>-20&&q.x<W+20)
 }
@@ -15079,7 +15086,7 @@ function heroFace(){
 }
 // A hunter opens its mouth as it closes in on a meal, bites, and chews.
 function reefJaw(f){
- let open=Math.max(0,sin(Math.max(0,f.jaw||0)*16),chewing(f),mealJaw(f))
+ let open=Math.max(0,sin(Math.max(0,f.jaw||0)*16),chewing(f),mealJaw(f),sin((reaches.get(f)?.open||0)*16))
  const p=f.lock
  if(p&&p!==hero&&p.r&&!(f.stun>0||f.full>0)&&(p.x-f.x)*f.v>0){
  const gap=Math.hypot(p.x-f.x,(p.y-f.y)*1.3)-f.r*1.02-p.r*.6
@@ -15174,7 +15181,7 @@ function render(){
  if(f.x<camX-120||f.x>camX+viewW+120)continue
  if(duo)take(closest(f))
  if(f.meal)drawMeal(f,f.x,f.y,f.r,clamp((f.vy||0)/385,-.38,.38),f.kind,f.heading)
- const seen=drawFish(f.x,f.y,f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38),f.phase,0,reefJaw(f),f.heading,f.bank)
+ const seen=drawFish(f.x,f.y+reachOf(f),f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38),f.phase,0,reefJaw(f),f.heading,f.bank)
  limber(seen,f)
  if(seen&&f.tug>0){seen.tug=f.tug*(.25+.75*f.near);seen[2]*=1-.42*f.tug*f.near**2}
  if(seen){seen.wounds=woundsOf(marksOf(f),f.kind);seen.face=fishFace(f);mark(duo?duoFace(f):markOf(f),seen)}
