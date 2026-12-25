@@ -452,6 +452,53 @@ body.pad button:focus,body.pad a:focus{outline:3px solid #fff;outline-offset:3px
 @media(max-height:600px){.newBadges:has(+.newBadges),.newBadges+.newBadges{flex-wrap:nowrap;gap:6px;margin:3px auto;font-size:13px;line-height:1.25;text-align:start}.newBadges:has(+.newBadges) .medal{width:22px;height:22px;flex:none}.newBadges+.newBadges .find{width:26px;flex:none}}
 @media(max-width:400px) and (max-height:600px){.result:has(.newBadges) .actions{position:sticky;bottom:0;z-index:1;padding:5px 0;background:#04283bf5;border-radius:16px}}
 .questPage .journalTip{margin-bottom:10px}
+/* Build your own dive. */
+.builder.panel{width:min(100%,1040px)}.result.builder{width:min(100%,620px)}
+.builder h2{display:flex;align-items:center;justify-content:center;gap:10px}
+#rename{width:38px;height:38px;padding:8px;flex:none;border-radius:50%}#rename svg{display:block;width:100%}
+.bench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:20px;align-items:start;margin:12px 0 4px}
+.plot{min-width:0}
+#board{position:relative;width:min(100%,calc(var(--h,46vh)*var(--r)));aspect-ratio:var(--r);margin:auto;border:2px solid #9ff1ef80;border-radius:16px;overflow:hidden;touch-action:none;cursor:crosshair;direction:ltr;-webkit-user-select:none;user-select:none}
+#board.small{--h:30vh;touch-action:auto;cursor:default}
+.builder .goal{margin:12px 0}
+#map{display:block;width:100%;height:100%}
+#pieces button{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;pointer-events:none}
+#pieces .lifted{outline:3px solid var(--gold)}
+#kits{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 6px}
+#kits button{padding:8px 12px;font-size:14px;border-radius:14px}#kits small{color:#cdeff4;font-size:12px}
+#kits .selected{border-color:var(--gold);background:#36615390;box-shadow:0 0 0 1px var(--gold)}
+#planSays{display:block;min-height:1.4em}
+.dials{display:grid;gap:6px}
+.dials>div{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(96px,1.25fr) 38px;align-items:center;gap:6px;padding:4px 6px 4px 14px;border-radius:14px;background:#052f45b8}
+[dir=rtl] .dials>div{padding:4px 14px 4px 6px}
+.dials>[hidden]{display:none}
+.dials span{text-align:start;color:#cdeff4;font-size:14px;font-weight:600}
+.dials b{text-align:center;font-size:15px;line-height:1.15}
+.dials button{width:38px;height:38px;padding:0;border-radius:50%}.dials svg{width:9px;height:15px;display:block;margin:auto}
+.dials [data-by="1"] svg,[dir=rtl] .dials [data-by="-1"] svg{transform:scaleX(-1)}[dir=rtl] .dials [data-by="1"] svg{transform:none}
+.diveList{display:grid;gap:7px;margin:14px 0}
+.diveList>div{display:flex;gap:7px}
+.diveList [data-plan]{flex:1;min-width:0;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:7px 14px;border-radius:16px;background:#052f45d9;text-align:start}
+.diveList canvas{width:44px;height:44px;border-radius:50%}
+.diveList strong{display:block;font-size:16px;line-height:1.25}.diveList small{color:#cdeff4;font-size:13px;font-weight:600}
+.diveList em{font-style:normal;color:#ffe07a;font-size:13px;text-align:end}
+.diveList [data-drop]{flex:none;min-width:44px;padding:0 10px;border-radius:16px;background:#052f45d9;font-size:14px}.diveList .sure{border-color:#ff9b83;color:#ffc9bb}
+@media(max-width:760px) and (min-height:501px){
+ .builder.panel{padding-top:12px}.builder:not(.result)>.tag{display:none}.builder:not(.result) h2{font-size:25px;margin:0}#rename{width:34px;height:34px;padding:7px}
+ .bench{grid-template-columns:minmax(0,1fr);gap:7px;margin:7px 0 0}#board{--h:35vh}
+ #kits{gap:4px;margin:7px 0 3px}#kits button{padding:6px 8px;font-size:12.5px;border-radius:12px}#kits small{font-size:11px}#planSays{font-size:12.5px}
+ .dials{grid-template-columns:1fr 1fr;gap:5px}.dials>div,[dir=rtl] .dials>div{grid-template-columns:32px minmax(0,1fr) 32px;gap:0 4px;padding:4px 5px 5px}
+ .dials span{grid-column:1/-1;text-align:center;font-size:11px;line-height:1.2}.dials b{font-size:13px}.dials button{width:32px;height:32px}
+ .builder:not(.result) .actions{position:sticky;bottom:-20px;z-index:2;margin-top:5px;padding:4px 0;background:#04283bf5;border-radius:16px}
+}
+@media(max-height:500px){
+ .builder>.tag{display:none}.builder h2{font-size:20px;margin:0}#rename{width:32px;height:32px;padding:7px}
+ #board{--h:38vh}#board.small{--h:30vh}.bench{gap:12px;margin:4px 0;grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr)}
+ .dials{gap:3px}.dials>div{padding-block:1px;grid-template-columns:minmax(0,1fr) 32px minmax(86px,1.3fr) 32px}.dials button{width:32px;height:32px}.dials span,.dials b{font-size:13px}
+ #kits{margin:6px 0 2px;gap:4px}#kits button{padding:5px 8px;font-size:12px}
+}
+@media(max-width:760px) and (min-height:501px) and (max-height:640px){#board.small{--h:24vh}#board{--h:31vh}.result.builder p{margin:6px auto}.result.builder .goal{margin:7px 0;padding:8px}.result.builder .goal p{margin:2px 0 0}}
+@media(max-width:400px) and (min-height:501px) and (max-height:600px){.duoJoin .actions,.panel:has(>.school) .actions{position:sticky;bottom:-15px;z-index:2;margin-top:7px;padding:4px 0;background:#04283bf5;border-radius:16px}}
 .questList{display:grid;gap:7px;width:min(720px,100%);margin:auto}
 .questList button{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:12px;padding:9px 14px;border-radius:16px;background:#052f45d9;text-align:start}
 .questList canvas,.questList img,.questList .medal{width:100%;height:46px;object-fit:contain}
@@ -861,6 +908,7 @@ kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 2
 /* The language comes first on Settings, with a globe that needs no reading. */
 .globe{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;vertical-align:-3px;margin-inline-end:6px}
 .tongues>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px}
+@media(max-width:600px) and (min-height:501px){.tongues>div,.touch .tongues>div{grid-template-columns:repeat(4,1fr);gap:6px}.tongues button,.touch .tongues button{padding:7px 2px;font-size:13px}}
 .tongues button[dir=rtl]{font-family:var(--joined)}
 .tongues button{padding:9px 6px;font-size:14px;background:#02283ca0}
 .tongues [aria-pressed=true]{border-color:var(--gold);background:#36615390;box-shadow:0 0 0 1px var(--gold);color:#ffe490}
@@ -2169,6 +2217,86 @@ tongues.es={name:'Español',words:{
  'Message in a bottle':'Mensaje en una botella',
  'It says “Hello.” So I wrote back.':'Dice «Hola». Así que le he contestado.',
  '<em>Dot’s quests</em> · Three new goals every Monday, the same for everyone. Each one you finish puts a find on Dot’s shelf. Miss a week and nothing is lost.':'<em>Retos de Dot</em> · Tres objetivos nuevos cada lunes, iguales para todos. Cada uno que completes añade un hallazgo al estante de Dot. Si te saltas una semana, no pierdes nada.',
+ 'Build a dive':'Crea una inmersión',
+ 'Your dives':'Tus inmersiones',
+ 'Your dive':'Tu inmersión',
+ 'A dive from a friend':'Inmersión recibida',
+ 'From a friend':'Recibida',
+ 'Adjusted to your screen.':'Ajustado a tu pantalla.',
+ 'Another name':'Otro nombre',
+ 'Chain six quick bites to go giant. Repeat.':'Encadena seis bocados rápidos para volverte gigante. Repite.',
+ 'Cleared in <em>{time}</em>.':'Completada en <em>{time}</em>.',
+ 'Cleared in <em>{time}</em>. Your friend needed {theirs}.':'Completada en <em>{time}</em>. Tu rival tardó {theirs}.',
+ 'Cleared! You can share it now.':'¡Completada! Ya puedes compartirla.',
+ 'Delete {name}':'Borrar {name}',
+ 'Delete?':'¿Borrar?',
+ 'Dives stay on this device. Send yourself the link to keep a copy.':'Las inmersiones se quedan en este dispositivo. Envíate el enlace para guardar una copia.',
+ 'Edit':'Editar',
+ 'Goal':'Objetivo',
+ 'Habitat':'Hábitat',
+ 'How many':'Cantidad',
+ 'Time':'Tiempo',
+ 'Water':'Agua',
+ 'Swimmer':'Nadador',
+ 'Pieces':'Piezas',
+ 'Hot vent':'Fumarola',
+ 'Jellyfish':'Medusa',
+ 'Roots':'Raíces',
+ 'Remove':'Quitar',
+ 'Still':'En calma',
+ 'Gentle drift':'Corriente suave',
+ 'Whirlpool':'Remolino',
+ 'Strong gusts':'Ráfagas fuertes',
+ 'Sleepy':'Con sueño',
+ 'Hungry':'Con hambre',
+ 'Fierce':'Feroces',
+ '{piece} {n}, column {x}, row {y}':'{piece} {n}, columna {x}, fila {y}',
+ 'It takes at least this long to get round.':'Recorrerla lleva al menos este tiempo.',
+ 'Let go to remove it.':'Suelta para quitarlo.',
+ 'Move it with the arrow keys or the stick.':'Muévelo con las flechas o el stick.',
+ 'Tap the map to add trouble. Drag to move it.':'Toca el mapa para añadir problemas. Arrastra para moverlos.',
+ 'Tap the map to place things. Drag to move them.':'Toca el mapa para colocar cosas. Arrastra para moverlas.',
+ 'That’s all there is room for.':'No cabe ninguno más.',
+ 'This goal needs at least this many.':'Este objetivo necesita al menos estos.',
+ 'Test dive  ›':'Probar  ›',
+ 'Share':'Compartir',
+ 'Share it  ›':'Compartir  ›',
+ 'New dive  ›':'Nueva  ›',
+ 'Send your time  ›':'Enviar tu tiempo  ›',
+ 'Make it yours':'Hazla tuya',
+ 'Keep it':'Guardarla',
+ '✓ Kept':'✓ Guardada',
+ 'Not cleared yet':'Sin completar',
+ 'Your shelf is full. Delete a dive to make room for a new one.':'Tu estante está lleno. Borra una inmersión para hacer sitio a otra.',
+ 'Your friend cleared it. Time to beat: <em>{time}</em>.':'Ya la han completado. Tiempo a batir: <em>{time}</em>.',
+ 'You both needed <em>{time}</em>. What are the odds?':'Los dos tardasteis <em>{time}</em>. ¡Qué casualidad!',
+ 'You did it in <em>{time}</em>, so it can be done. Now it’s ready to share.':'Lo lograste en <em>{time}</em>, así que se puede. Ya está lista para compartir.',
+ 'You did it! To share it, clear it within {time}.':'¡Lo lograste! Para compartirla, complétala en {time} o menos.',
+ 'I built a dive in Sunfin: “{name}”. I cleared it in {time}. Your turn!':'He creado una inmersión en Sunfin: «{name}». La completé en {time}. ¡Te toca!',
+ 'I cleared “{name}” in {time} in Sunfin. Can you beat that?':'He completado «{name}» en {time} en Sunfin. ¿Puedes superarlo?',
+ 'That dive link didn’t work.<br>Ask your friend to send it again.':'Ese enlace de inmersión no funcionó.<br>Pide que te lo envíen de nuevo.',
+ 'That dive needs a newer Sunfin.<br>Reload this page to try again.':'Esa inmersión necesita una versión más nueva de Sunfin.<br>Recarga la página e inténtalo de nuevo.',
+ '<em>Build a dive</em> · Pick a habitat and a goal, then place rings, fry, roots, vents and jellyfish on the map. Clear it yourself, and you can send it to a friend as a link.':'<em>Crea una inmersión</em> · Elige un hábitat y un objetivo, y coloca aros, pececitos, raíces, fumarolas y medusas en el mapa. Cuando la completes, podrás enviarla en un enlace.',
+ 'The Soup Bowl':'El plato de sopa',
+ 'Grandma’s Shortcut':'El atajo de la abuela',
+ 'Left at the Clam':'En la ostra, a la izquierda',
+ 'Do Not Touch':'No tocar',
+ 'The Wobbly Mile':'La milla temblorosa',
+ 'Lunch With Teeth':'Almuerzo con dientes',
+ 'Nobody’s Fault':'Culpa de nadie',
+ 'The Long Way Round':'El camino largo',
+ 'Bubble Trouble':'Lío de burbujas',
+ 'Quiet, Please':'Silencio, por favor',
+ 'Eleven Regrets':'Once arrepentimientos',
+ 'The Good Spot':'El buen sitio',
+ 'My First Volcano':'Mi primer volcán',
+ 'Wrong Turn':'Giro equivocado',
+ 'The Big Yawn':'El gran bostezo',
+ 'Mind the Jelly':'Ojo con la medusa',
+ 'Nearly There':'Ya casi',
+ 'The Secret Door':'La puerta secreta',
+ 'Two Left Fins':'Dos aletas izquierdas',
+ 'Easy, They Said':'Es fácil, decían',
  'Reed':'Reed',
  'Archerfish':'Pez arquero',
  'Water jet':'Chorro de agua',
@@ -3597,6 +3725,86 @@ tongues.fr={name:'Français',words:{
  'Message in a bottle':'Message dans une bouteille',
  'It says “Hello.” So I wrote back.':'Il dit « Bonjour ». Alors j’ai répondu.',
  '<em>Dot’s quests</em> · Three new goals every Monday, the same for everyone. Each one you finish puts a find on Dot’s shelf. Miss a week and nothing is lost.':'<em>Quêtes de Dot</em> · Trois nouveaux objectifs chaque lundi, les mêmes pour tout le monde. Chaque quête terminée ajoute une trouvaille à l’étagère de Dot. Si tu rates une semaine, tu ne perds rien.',
+ 'Build a dive':'Crée ta plongée',
+ 'Your dives':'Tes plongées',
+ 'Your dive':'Ta plongée',
+ 'A dive from a friend':'Une plongée à relever',
+ 'From a friend':'Reçue',
+ 'Adjusted to your screen.':'Adapté à ton écran.',
+ 'Another name':'Un autre nom',
+ 'Chain six quick bites to go giant. Repeat.':'Enchaîne six bouchées rapides pour devenir géant. Recommence.',
+ 'Cleared in <em>{time}</em>.':'Réussie en <em>{time}</em>.',
+ 'Cleared in <em>{time}</em>. Your friend needed {theirs}.':'Réussie en <em>{time}</em>. L’autre joueur a mis {theirs}.',
+ 'Cleared! You can share it now.':'Réussie ! Tu peux la partager.',
+ 'Delete {name}':'Supprimer {name}',
+ 'Delete?':'Supprimer ?',
+ 'Dives stay on this device. Send yourself the link to keep a copy.':'Les plongées restent sur cet appareil. Envoie-toi le lien pour en garder une copie.',
+ 'Edit':'Modifier',
+ 'Goal':'Objectif',
+ 'Habitat':'Habitat',
+ 'How many':'Combien',
+ 'Time':'Temps',
+ 'Water':'Courant',
+ 'Swimmer':'Nageur',
+ 'Pieces':'Éléments',
+ 'Hot vent':'Cheminée',
+ 'Jellyfish':'Méduse',
+ 'Roots':'Racines',
+ 'Remove':'Enlever',
+ 'Still':'Calme',
+ 'Gentle drift':'Léger',
+ 'Whirlpool':'Tourbillon',
+ 'Strong gusts':'Rafales',
+ 'Sleepy':'Endormis',
+ 'Hungry':'Affamés',
+ 'Fierce':'Féroces',
+ '{piece} {n}, column {x}, row {y}':'{piece} {n}, colonne {x}, ligne {y}',
+ 'It takes at least this long to get round.':'Il faut au moins ce temps pour faire le tour.',
+ 'Let go to remove it.':'Lâche pour l’enlever.',
+ 'Move it with the arrow keys or the stick.':'Déplace-le avec les flèches ou le stick.',
+ 'Tap the map to add trouble. Drag to move it.':'Touche la carte pour ajouter des ennuis. Glisse pour les déplacer.',
+ 'Tap the map to place things. Drag to move them.':'Touche la carte pour placer des choses. Glisse pour les déplacer.',
+ 'That’s all there is room for.':'Il n’y a plus de place.',
+ 'This goal needs at least this many.':'Cet objectif en demande au moins autant.',
+ 'Test dive  ›':'Essayer  ›',
+ 'Share':'Partager',
+ 'Share it  ›':'Partager  ›',
+ 'New dive  ›':'Nouvelle  ›',
+ 'Send your time  ›':'Envoyer ton temps  ›',
+ 'Make it yours':'Modifier à ta façon',
+ 'Keep it':'La garder',
+ '✓ Kept':'✓ Gardée',
+ 'Not cleared yet':'Pas encore réussie',
+ 'Your shelf is full. Delete a dive to make room for a new one.':'Ton étagère est pleine. Supprime une plongée pour en créer une autre.',
+ 'Your friend cleared it. Time to beat: <em>{time}</em>.':'L’autre joueur l’a réussie. Temps à battre : <em>{time}</em>.',
+ 'You both needed <em>{time}</em>. What are the odds?':'Vous avez mis <em>{time}</em> tous les deux. Quel hasard !',
+ 'You did it in <em>{time}</em>, so it can be done. Now it’s ready to share.':'Tu l’as réussie en <em>{time}</em>, donc c’est possible. Elle est prête à partager.',
+ 'You did it! To share it, clear it within {time}.':'Réussie ! Pour la partager, termine-la en {time} maximum.',
+ 'I built a dive in Sunfin: “{name}”. I cleared it in {time}. Your turn!':'J’ai créé une plongée dans Sunfin : « {name} ». Je l’ai réussie en {time}. À toi !',
+ 'I cleared “{name}” in {time} in Sunfin. Can you beat that?':'J’ai réussi « {name} » en {time} dans Sunfin. Tu peux faire mieux ?',
+ 'That dive link didn’t work.<br>Ask your friend to send it again.':'Ce lien de plongée n’a pas marché.<br>Demande qu’on te le renvoie.',
+ 'That dive needs a newer Sunfin.<br>Reload this page to try again.':'Cette plongée demande une version plus récente de Sunfin.<br>Recharge la page et réessaie.',
+ '<em>Build a dive</em> · Pick a habitat and a goal, then place rings, fry, roots, vents and jellyfish on the map. Clear it yourself, and you can send it to a friend as a link.':'<em>Crée ta plongée</em> · Choisis un habitat et un objectif, puis place anneaux, alevins, racines, cheminées et méduses sur la carte. Réussis-la toi-même, et tu pourras l’envoyer par un lien.',
+ 'The Soup Bowl':'Le bol de soupe',
+ 'Grandma’s Shortcut':'Le raccourci de mamie',
+ 'Left at the Clam':'À gauche après la palourde',
+ 'Do Not Touch':'Ne pas toucher',
+ 'The Wobbly Mile':'Le mille qui tangue',
+ 'Lunch With Teeth':'Le déjeuner à dents',
+ 'Nobody’s Fault':'La faute à personne',
+ 'The Long Way Round':'Le grand détour',
+ 'Bubble Trouble':'Bulles et embrouilles',
+ 'Quiet, Please':'Silence, s’il vous plaît',
+ 'Eleven Regrets':'Onze regrets',
+ 'The Good Spot':'Le bon coin',
+ 'My First Volcano':'Mon premier volcan',
+ 'Wrong Turn':'Mauvais virage',
+ 'The Big Yawn':'Le grand bâillement',
+ 'Mind the Jelly':'Gare à la méduse',
+ 'Nearly There':'On y est presque',
+ 'The Secret Door':'La porte secrète',
+ 'Two Left Fins':'Deux nageoires gauches',
+ 'Easy, They Said':'Facile, qu’ils disaient',
  'Reed':'Reed',
  'Archerfish':'Poisson-archer',
  'Water jet':'Jet d’eau',
@@ -5025,6 +5233,86 @@ tongues.ar={name:'العربية',dir:'rtl',words:{
  'Message in a bottle':'رسالة في زجاجة',
  'It says “Hello.” So I wrote back.':'مكتوب فيها «مرحبًا». فكتبت الرد.',
  '<em>Dot’s quests</em> · Three new goals every Monday, the same for everyone. Each one you finish puts a find on Dot’s shelf. Miss a week and nothing is lost.':'<em>مهام دوت</em> · ثلاثة أهداف جديدة كل يوم اثنين، وهي نفسها للجميع. كل مهمة تكملها تضيف لقية إلى رف دوت. وإن فاتك أسبوع فلن تخسر شيئًا.',
+ 'Build a dive':'ابنِ غوصة',
+ 'Your dives':'غوصاتك',
+ 'Your dive':'غوصتك',
+ 'A dive from a friend':'غوصة من صديق',
+ 'From a friend':'من صديق',
+ 'Adjusted to your screen.':'مُعدّل ليناسب شاشتك.',
+ 'Another name':'اسم آخر',
+ 'Chain six quick bites to go giant. Repeat.':'تابع ست قضمات سريعة لتصبح عملاقًا. وكرر.',
+ 'Cleared in <em>{time}</em>.':'أكملتها في <em>{time}</em>.',
+ 'Cleared in <em>{time}</em>. Your friend needed {theirs}.':'أكملتها في <em>{time}</em>. صديقك احتاج إلى {theirs}.',
+ 'Cleared! You can share it now.':'أكملتها! يمكنك مشاركتها الآن.',
+ 'Delete {name}':'حذف {name}',
+ 'Delete?':'أتحذفها؟',
+ 'Dives stay on this device. Send yourself the link to keep a copy.':'تبقى الغوصات على هذا الجهاز. أرسل الرابط إلى نفسك لتحتفظ بنسخة.',
+ 'Edit':'تعديل',
+ 'Goal':'الهدف',
+ 'Habitat':'الموطن',
+ 'How many':'العدد',
+ 'Time':'الوقت',
+ 'Water':'الماء',
+ 'Swimmer':'السبّاح',
+ 'Pieces':'القطع',
+ 'Hot vent':'فوهة ساخنة',
+ 'Jellyfish':'قنديل',
+ 'Roots':'جذور',
+ 'Remove':'إزالة',
+ 'Still':'ساكن',
+ 'Gentle drift':'تيار خفيف',
+ 'Whirlpool':'دوّامة',
+ 'Strong gusts':'هبّات قوية',
+ 'Sleepy':'ناعسة',
+ 'Hungry':'جائعة',
+ 'Fierce':'شرسة',
+ '{piece} {n}, column {x}, row {y}':'{piece} {n}، العمود {x}، الصف {y}',
+ 'It takes at least this long to get round.':'تحتاج هذه الجولة إلى هذا الوقت على الأقل.',
+ 'Let go to remove it.':'أفلتها لإزالتها.',
+ 'Move it with the arrow keys or the stick.':'حرّكها بمفاتيح الأسهم أو بالعصا.',
+ 'Tap the map to add trouble. Drag to move it.':'المس الخريطة لتضيف المتاعب. واسحبها لتحريكها.',
+ 'Tap the map to place things. Drag to move them.':'المس الخريطة لتضع الأشياء. واسحبها لتحريكها.',
+ 'That’s all there is room for.':'لا يتسع المكان لأكثر من ذلك.',
+ 'This goal needs at least this many.':'يحتاج هذا الهدف إلى هذا العدد على الأقل.',
+ 'Test dive  ›':'جرّبها  ›',
+ 'Share':'مشاركة',
+ 'Share it  ›':'شاركها  ›',
+ 'New dive  ›':'غوصة جديدة  ›',
+ 'Send your time  ›':'أرسل وقتك  ›',
+ 'Make it yours':'عدّلها على ذوقك',
+ 'Keep it':'احتفظ بها',
+ '✓ Kept':'✓ محفوظة',
+ 'Not cleared yet':'لم تكتمل بعد',
+ 'Your shelf is full. Delete a dive to make room for a new one.':'رفك ممتلئ. احذف غوصة لتفسح مكانًا لأخرى.',
+ 'Your friend cleared it. Time to beat: <em>{time}</em>.':'أكملها صديقك. الوقت المطلوب تجاوزه: <em>{time}</em>.',
+ 'You both needed <em>{time}</em>. What are the odds?':'كلاكما احتاج إلى <em>{time}</em>. يا للمصادفة!',
+ 'You did it in <em>{time}</em>, so it can be done. Now it’s ready to share.':'أكملتها في <em>{time}</em>، إذن هي ممكنة. وهي الآن جاهزة للمشاركة.',
+ 'You did it! To share it, clear it within {time}.':'أحسنت! لتشاركها، أكملها خلال {time}.',
+ 'I built a dive in Sunfin: “{name}”. I cleared it in {time}. Your turn!':'بنيت غوصة في Sunfin: «{name}». أكملتها في {time}. حان دورك!',
+ 'I cleared “{name}” in {time} in Sunfin. Can you beat that?':'أكملت «{name}» في {time} في Sunfin. هل تستطيع أن تتفوق عليّ؟',
+ 'That dive link didn’t work.<br>Ask your friend to send it again.':'لم يعمل رابط الغوصة.<br>اطلب من صديقك أن يرسله ثانية.',
+ 'That dive needs a newer Sunfin.<br>Reload this page to try again.':'هذه الغوصة تحتاج إلى إصدار أحدث من Sunfin.<br>أعد تحميل الصفحة وحاول ثانية.',
+ '<em>Build a dive</em> · Pick a habitat and a goal, then place rings, fry, roots, vents and jellyfish on the map. Clear it yourself, and you can send it to a friend as a link.':'<em>ابنِ غوصة</em> · اختر موطنًا وهدفًا، ثم ضع الحلقات والصغار والجذور والفوهات والقناديل على الخريطة. أكملها بنفسك، ثم أرسلها إلى صديق برابط.',
+ 'The Soup Bowl':'وعاء الحساء',
+ 'Grandma’s Shortcut':'طريق جدتي المختصر',
+ 'Left at the Clam':'يسارًا عند المحارة',
+ 'Do Not Touch':'ممنوع اللمس',
+ 'The Wobbly Mile':'الميل المترنح',
+ 'Lunch With Teeth':'غداء بأسنان',
+ 'Nobody’s Fault':'لا ذنب لأحد',
+ 'The Long Way Round':'الطريق الطويل',
+ 'Bubble Trouble':'ورطة الفقاعات',
+ 'Quiet, Please':'الهدوء من فضلكم',
+ 'Eleven Regrets':'أحد عشر ندمًا',
+ 'The Good Spot':'المكان الجيد',
+ 'My First Volcano':'بركاني الأول',
+ 'Wrong Turn':'منعطف خاطئ',
+ 'The Big Yawn':'التثاؤب الكبير',
+ 'Mind the Jelly':'احذر القنديل',
+ 'Nearly There':'كدنا نصل',
+ 'The Secret Door':'الباب السري',
+ 'Two Left Fins':'زعنفتان يسريان',
+ 'Easy, They Said':'قالوا إنها سهلة',
  'Reed':'ريد',
  'Archerfish':'سمكة الرامي',
  'Water jet':'نفثة ماء',
@@ -6464,6 +6752,86 @@ tongues.ckb={name:'کوردی',dir:'rtl',tags:['ckb','ku-arab','ku-iq','ku-ir'],
  'Message in a bottle':'نامەیەک لە بوتڵدا',
  'It says “Hello.” So I wrote back.':'تێیدا نووسراوە «سڵاو». منیش وەڵامم دایەوە.',
  '<em>Dot’s quests</em> · Three new goals every Monday, the same for everyone. Each one you finish puts a find on Dot’s shelf. Miss a week and nothing is lost.':'<em>ئەرکەکانی دۆت</em> · هەموو دووشەممەیەک سێ ئامانجی نوێ، بۆ هەمووان وەک یەک. هەر ئەرکێک تەواوی بکەیت شتێکی دۆزراوە دەخاتە سەر ڕەفەکەی دۆت. ئەگەر هەفتەیەکت لەدەست چوو، هیچ لەدەست نادەیت.',
+ 'Build a dive':'گەشتێک دروست بکە',
+ 'Your dives':'گەشتەکانت',
+ 'Your dive':'گەشتەکەت',
+ 'A dive from a friend':'گەشتێک لە هاوڕێیەکەوە',
+ 'From a friend':'لە هاوڕێوە',
+ 'Adjusted to your screen.':'بۆ شاشەکەت گونجێنراوە.',
+ 'Another name':'ناوێکی تر',
+ 'Chain six quick bites to go giant. Repeat.':'شەش گازی خێرا بەدوای یەکدا بگرە تا ببیت بە زەبەلاح. دووبارەی بکەوە.',
+ 'Cleared in <em>{time}</em>.':'لە <em>{time}</em> تەواوت کرد.',
+ 'Cleared in <em>{time}</em>. Your friend needed {theirs}.':'لە <em>{time}</em> تەواوت کرد. هاوڕێکەت {theirs} پێویست بوو.',
+ 'Cleared! You can share it now.':'تەواوت کرد! ئێستا دەتوانیت هاوبەشی بکەیت.',
+ 'Delete {name}':'سڕینەوەی {name}',
+ 'Delete?':'بیسڕمەوە؟',
+ 'Dives stay on this device. Send yourself the link to keep a copy.':'گەشتەکان لەسەر ئەم ئامێرە دەمێننەوە. بەستەرەکە بۆ خۆت بنێرە تا کۆپییەکت هەبێت.',
+ 'Edit':'دەستکاری',
+ 'Goal':'ئامانج',
+ 'Habitat':'ژینگە',
+ 'How many':'چەند دانە',
+ 'Time':'کات',
+ 'Water':'ئاو',
+ 'Swimmer':'مەلەوان',
+ 'Pieces':'پارچەکان',
+ 'Hot vent':'کونی گەرم',
+ 'Jellyfish':'قەندیل',
+ 'Roots':'ڕەگ',
+ 'Remove':'لابردن',
+ 'Still':'هێمن',
+ 'Gentle drift':'تەوژمی نەرم',
+ 'Whirlpool':'گێژاو',
+ 'Strong gusts':'شەپۆلی بەهێز',
+ 'Sleepy':'خەواڵوو',
+ 'Hungry':'برسی',
+ 'Fierce':'دڕندە',
+ '{piece} {n}, column {x}, row {y}':'{piece} {n}، ستوونی {x}، ڕیزی {y}',
+ 'It takes at least this long to get round.':'بۆ تەواوکردنی، لانیکەم ئەوەندە کاتە پێویستە.',
+ 'Let go to remove it.':'بەری بدە تا لابچێت.',
+ 'Move it with the arrow keys or the stick.':'بە دوگمەی تیرەکان یان دەسکەکە بیجووڵێنە.',
+ 'Tap the map to add trouble. Drag to move it.':'دەست لە نەخشەکە بدە تا کێشە زیاد بکەیت. ڕایبکێشە بۆ جووڵاندنی.',
+ 'Tap the map to place things. Drag to move them.':'دەست لە نەخشەکە بدە بۆ دانانی شتەکان. ڕایانبکێشە بۆ جووڵاندنیان.',
+ 'That’s all there is room for.':'جێگەی زیاتر نییە.',
+ 'This goal needs at least this many.':'ئەم ئامانجە لانیکەم ئەوەندەی دەوێت.',
+ 'Test dive  ›':'تاقی بکەوە  ›',
+ 'Share':'هاوبەشکردن',
+ 'Share it  ›':'هاوبەشی بکە  ›',
+ 'New dive  ›':'گەشتی نوێ  ›',
+ 'Send your time  ›':'کاتەکەت بنێرە  ›',
+ 'Make it yours':'بیکە بە هی خۆت',
+ 'Keep it':'هەڵیبگرە',
+ '✓ Kept':'✓ هەڵگیرا',
+ 'Not cleared yet':'هێشتا تەواو نەکراوە',
+ 'Your shelf is full. Delete a dive to make room for a new one.':'ڕەفەکەت پڕە. گەشتێک بسڕەوە تا جێگە بۆ یەکێکی نوێ بکرێتەوە.',
+ 'Your friend cleared it. Time to beat: <em>{time}</em>.':'هاوڕێکەت تەواوی کردووە. کاتێک کە دەبێت لێی ببەیتەوە: <em>{time}</em>.',
+ 'You both needed <em>{time}</em>. What are the odds?':'هەردووکتان <em>{time}</em> پێویست بوو. چ ڕێکەوتێک!',
+ 'You did it in <em>{time}</em>, so it can be done. Now it’s ready to share.':'لە <em>{time}</em> تەواوت کرد، کەواتە دەکرێت. ئێستا ئامادەیە بۆ هاوبەشکردن.',
+ 'You did it! To share it, clear it within {time}.':'تەواوت کرد! بۆ هاوبەشکردنی، لە ماوەی {time} تەواوی بکە.',
+ 'I built a dive in Sunfin: “{name}”. I cleared it in {time}. Your turn!':'گەشتێکم لە Sunfin دروست کرد: «{name}». لە {time} تەواوم کرد. نۆرەی تۆیە!',
+ 'I cleared “{name}” in {time} in Sunfin. Can you beat that?':'«{name}» لە Sunfin: لە {time} تەواوم کرد. دەتوانیت لەوە خێراتر بیت؟',
+ 'That dive link didn’t work.<br>Ask your friend to send it again.':'بەستەری گەشتەکە کاری نەکرد.<br>داوا لە هاوڕێکەت بکە دووبارە بینێرێت.',
+ 'That dive needs a newer Sunfin.<br>Reload this page to try again.':'ئەو گەشتە پێویستی بە وەشانێکی نوێتری Sunfin هەیە.<br>پەڕەکە نوێ بکەوە و دووبارە هەوڵ بدەوە.',
+ '<em>Build a dive</em> · Pick a habitat and a goal, then place rings, fry, roots, vents and jellyfish on the map. Clear it yourself, and you can send it to a friend as a link.':'<em>گەشتێک دروست بکە</em> · ژینگەیەک و ئامانجێک هەڵبژێرە، پاشان ئەڵقە، بێچوو، ڕەگ، کونی گەرم و قەندیل لەسەر نەخشەکە دابنێ. خۆت تەواوی بکە، ئینجا دەتوانیت بە بەستەرێک بۆ هاوڕێیەکی بنێریت.',
+ 'The Soup Bowl':'قاپی شۆربا',
+ 'Grandma’s Shortcut':'ڕێگا کورتەکەی داپیرە',
+ 'Left at the Clam':'لای سەدەفەکە بۆ چەپ',
+ 'Do Not Touch':'دەستی لێ مەدە',
+ 'The Wobbly Mile':'میلە لەرزۆکەکە',
+ 'Lunch With Teeth':'نانی نیوەڕۆی بەددان',
+ 'Nobody’s Fault':'خەتای کەس نییە',
+ 'The Long Way Round':'ڕێگا درێژەکە',
+ 'Bubble Trouble':'کێشەی بڵقەکان',
+ 'Quiet, Please':'بێدەنگ بن، تکایە',
+ 'Eleven Regrets':'یازدە پەشیمانی',
+ 'The Good Spot':'شوێنە خۆشەکە',
+ 'My First Volcano':'یەکەم گڕکانم',
+ 'Wrong Turn':'پێچی هەڵە',
+ 'The Big Yawn':'باوێشکە گەورەکە',
+ 'Mind the Jelly':'ئاگات لە قەندیل بێت',
+ 'Nearly There':'خەریکە دەگەین',
+ 'The Secret Door':'دەرگا نهێنییەکە',
+ 'Two Left Fins':'دوو پەڕەی چەپ',
+ 'Easy, They Said':'وتیان ئاسانە',
  'Reed':'ڕید',
  'Archerfish':'ماسیی تیرهاوێژ',
  'Water jet':'فیچقەی ئاو',
@@ -6731,12 +7099,12 @@ let duo=null
 let W,H,S,t=0,last=0,mode='menu',fish=[],particles=[],hero,score,immune,boost,cool,chain,timer,giant,target,keys={},best=0,audio,reefAudio=true
 try{best=+localStorage.sunfin||0}catch{}
 let barHeight=0,camX=0,viewW=0,iceFloor=0
-function frameReef(){
- const g=mission()
- // A short pan keeps the full pearl bed visible. Two-ended races stay fixed.
- const extra=duo?0:['Bites','Hunters','Streaks','Fireflies','Survival'].includes(g)?.62:
+// A short pan keeps the full pearl bed visible. Two-ended races stay fixed.
+const panRoom=g=>['Bites','Hunters','Streaks','Fireflies','Survival'].includes(g)?.62:
   g==='Pearls'?Math.min(.12,Math.max(0,(viewW*S-420)/3600)):
   ['Rings','Shells','Rescues','Tags','Homecoming'].includes(g)?.32:0
+function frameReef(){
+ const extra=duo?0:panRoom(mission())
  W=viewW*(1+extra)
  camX=(W-viewW)*.5
 }
@@ -7404,6 +7772,10 @@ function reveal(){
 parSeconds[8]=46;parSeconds[23]=26;parSeconds[34]=52
 // The way home ends the story. END is the last dive there is.
 const FINALE=39,END=stages.length-2,SURV=END+1
+// One more place after High Tide holds the dive that somebody built, and built is its plan.
+const MINE=SURV+1
+stages[MINE]=['','Bites',20,'',60,'',0,0]
+let built={zone:0,goal:0,n:20,time:12,flow:0,foes:1,pilot:0,name:0,best:0,par:0,spots:[],den:[27,10],jelly:[],vent:[],root:[]}
 // High Tide, the Daily Tide and challenge links go round the first eight habitats.
 const TIDES=8
 let freeHabitat=null,visitor=null
@@ -7481,7 +7853,7 @@ function openLog(day){
 }
 const saveLog=()=>{try{localStorage.sunfinDaily=JSON.stringify(logbook)}catch{}}
 const freeSwim=()=>level===SURV&&freeHabitat!==null
-const zoneOf=i=>i===SURV?(freeHabitat??tideZone(Math.floor((elapsed||0)/22))):Math.floor(i/5)
+const zoneOf=i=>i===MINE?built.zone:i===SURV?(freeHabitat??tideZone(Math.floor((elapsed||0)/22))):Math.floor(i/5)
 const mission=()=>stages[level][1]
 const inDark=()=>zoneOf(level)===3&&level!==SURV&&mission()!=='Giant hits'
 let pilot=0,preview=0,chapterView=0,picked=0,previous='',lostHearts=0,finished=false
@@ -8021,7 +8393,7 @@ const saveSights=()=>{try{localStorage.sunfinSights=JSON.stringify(sightLog)}cat
 // Which events suit this dive. None in lessons, boss dives, chapter turning points or the finale.
 function sightsFor(i=level){
  const zone=zoneOf(i),free=freeSwim()
- if(tideSeed!==null||!free&&(i===SURV||i===FINALE||point(i)||bossDive(i)||lesson<4||newcomer))return []
+ if(tideSeed!==null||!free&&(i===SURV||i===FINALE||i===MINE||point(i)||bossDive(i)||lesson<4||newcomer))return []
  return Object.keys(sights).filter(k=>sights[k].zones.includes(zone)&&(free||sights[k].tasks.includes(stages[i][1]))&&
   (k!=='run'||diet[0]===0&&swimmerKind()!==0))
 }
@@ -10687,7 +11059,7 @@ const chewing=f=>.2*Math.min(1,(f.chew||0)*4)*Math.max(0,sin((f.chew||0)*17))
 function loaded(){
  const ready=skin.naturalWidth&&skin2.naturalWidth&&reed.naturalWidth
  if(ready)makeShoal()
- iconsKey='';thumbs()
+ iconsKey='';thumbs();if(mode==='build'||mode==='guest')paintMap()
  if(!renderer&&ready)try{renderer=buildReef()}catch(e){console.error(e)}
  if(mode==='gallery'&&renderer)put('#spinHint',tr('Drag to rotate')+' · '+tr('Choose a reef below'))
 }
@@ -10752,7 +11124,7 @@ function flushFish(){
  queue.length=0
 }
 const surface=()=>Math.min(177,H*.32),topEdge=()=>mission()==='Flies'||canopy()?surface()+20:40
-function intensity(){if(freeSwim())return .1;if(duo)return duo.race?.6+elapsed/360:Math.min(3.2,.66+elapsed/100);return (hard()?.43:0)+(level===SURV?Math.min(daily?1.7:2.6,.74+elapsed/110):.16+Math.min(oldRead(level),15)*.042+Math.max(0,oldRead(level)-15)*.012)}
+function intensity(){if(freeSwim())return .1;if(level===MINE)return [.16,.56,1.02][built.foes]+(hard()?.35:0);if(duo)return duo.race?.6+elapsed/360:Math.min(3.2,.66+elapsed/100);return (hard()?.43:0)+(level===SURV?Math.min(daily?1.7:2.6,.74+elapsed/110):.16+Math.min(oldRead(level),15)*.042+Math.max(0,oldRead(level)-15)*.012)}
 function windowTime(){return (pilot===2?1:0)+(perk('chain')?1:0)+Math.max(1.1,2.1-.48*intensity())}
 let expert=false,easy=false,flawless=false,fast=false,runStars=0,fromChart=false
 try{expert=localStorage.sunfinExpert==='yes';easy=localStorage.sunfinExpert==='easy';reefAudio=localStorage.sunfinSound!=='off'}catch{}
@@ -11722,6 +12094,7 @@ function noteStart(){
  if(duo)return
  if(freeSwim())note('free_swim',{habitat:chapters[freeHabitat][0],with:playedWith()})
  else if(level===SURV)note('tide_start',{mode:tideName(),with:playedWith()})
+ else if(level===MINE)note('built_start',{mode:guest?'Friend':'Own',goal:mission(),with:playedWith()})
  else note('dive_start',{dive:diveName(level),pace:paceName(),with:playedWith()})
 }
 function noteEnd(state){
@@ -12026,7 +12399,7 @@ async function copyCode(){
 const sendCode=()=>navigator.share({text:tr('My Sunfin save code. In the game, open Back up or restore and paste it.')+'\n\n'+$('#myCode').value}).catch(()=>{})
 
 function landing(){
- leaveDare();endSight();leaveDuo()
+ leaveDare();endSight();leaveDuo();guest=false
  freeHabitat=visitor=daily=dare=null
  preview=bookmark??unlocked
  let i=preview,atEnd=finished&&bookmark===null
@@ -12060,7 +12433,7 @@ function landing(){
 </svg></h1><div class="tag sub">${tr('The Lost Current')}</div></div>
  <p class="blurb">${dareWord()||(atEnd?tr('The school is home. Which dives can you perfect?'):i?tr('Dive {n} · {name}',{n:i+1,name:tr(stages[i][0])}):tr('A storm silenced the nursery shells.<br>Pip’s little sister is calling from inside a shell.'))}</p>
  ${button('go',atEnd?'Replay the finale':i?'Continue  ›':'Start story  ›')}
- <div class="row">${button('daily',tr('Daily Tide')+(openLog(dayNumber()).best?' ✓':''),'dailyLink')}${unlocked||tally.quests?button('quests',tr('Dot’s quests')+' '+questsDone()+'/3','dailyLink'):''}${button('route','Chapter map')}${button('wild','High Tide · Survival')}${button('free','Free swim')}${canDuo()?button('duo','Two players'):''}${button('gifts','★ Star rewards')}${button('nursery','Nursery')}</div>
+ <div class="row">${button('daily',tr('Daily Tide')+(openLog(dayNumber()).best?' ✓':''),'dailyLink')}${unlocked||tally.quests?button('quests',tr('Dot’s quests')+' '+questsDone()+'/3','dailyLink'):''}${button('route','Chapter map')}${button('wild','High Tide · Survival')}${button('free','Free swim')}${canDuo()?button('duo','Two players'):''}${unlocked||shelf.length?button('dives','Build a dive'):''}${button('gifts','★ Star rewards')}${button('nursery','Nursery')}</div>
  ${i?button('begin','Play from the beginning · keep progress','textlink'):''}
 ${expert||easy?'<div class="note pace">'+tr(easy?'<b>Relaxed</b> · No timer and four hearts in Story':'<b>Expert</b> · Two hearts and a shorter clock in Story')+'</div>':''}
  <div class="note">${saved?tr('{n} / 135 stars',{n:starSum()})+' &nbsp;·&nbsp; '+tr('{n} / 9 swimmers',{n:zoneOf(unlocked)+1})+' &nbsp;·&nbsp; '+tr('{n} / {need} badges',{n:earned.length,need:badges.length}):tr('Progress is available for this session only')}</div>
@@ -12134,6 +12507,7 @@ function helpScreen(){
   <p>${tr('<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.')}</p>
   <p>${tr('<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.',{wasd:cap(...handKeys()),space:cap('Space'),left:cap('Left Shift'),enter:cap('Enter'),right:cap('Right Shift')})}</p>
   <p>${tr('<em>Challenges</em> · After a High Tide run, choose Challenge a friend to send a link. It opens the same run, with your time to beat.')}</p>
+  <p>${tr('<em>Build a dive</em> · Pick a habitat and a goal, then place rings, fry, roots, vents and jellyfish on the map. Clear it yourself, and you can send it to a friend as a link.')}</p>
   <p>${tr('<em>Daily Tide</em> · One High Tide a day with the same swimmer, twist and habitats for everyone. Try as often as you like, then share your best card. No boosts here, so every score is fair.')}</p>
  ${statsReady()?'<p>'+tr('<em>Play counts</em> · Sunfin counts dives started, won and lost to find the unfair ones. No names, no cookies.')+' '+(browserSaysNo()?tr('Your browser asks us not to, so this is off.'):button('counts',countsLabel(),'counts'))+'</p>':''}
  ${button('go','Got it')}`)
@@ -12389,7 +12763,7 @@ function startDare(){
 // Once the player leaves, the same link can be opened again and a reload shows the title.
 function leaveDare(){
  if(mode!=='menu')dareNote=''
- if(dare&&location.hash.slice(6)===writeDare(dare))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ if(dare&&location.hash.slice(6)===writeDare(dare)||guest&&location.hash.startsWith('#dive='))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
 }
 const seconds=n=>tr('{n} second|{n} seconds',{n})
 const dareWord=()=>dareNote&&tr(dareNote)||(heldDare?button('held','A friend’s challenge is waiting  ›','dailyLink'):'')
@@ -12425,8 +12799,8 @@ function readDareLink(entry){
 // A link that arrives during a dive waits on the title screen.
 function holdDare(){
  const entry=location.hash.slice(1)
- if(!entry.startsWith('dare='))return
- const found=readDare(entry.slice(5))
+ if(!/^d(are|ive)=/.test(entry))return
+ const found=(entry[1]==='i'?readPlan:readDare)(entry.slice(5))
  if(!found||found==='later')return
  heldDare=found
  clearToasts()
@@ -12435,11 +12809,368 @@ function holdDare(){
  el.style.top=barHeight+10+'px';el.hidden=false
  toastTimer=setTimeout(clearToasts,4000)
 }
+// Build your own dive. A plan holds a habitat, a goal, a few dials and things placed on a map of
+// 32 by 16 steps. All of it fits in a link, so a friend opens the same dive. A plan can only be
+// shared after its builder has cleared it, which proves that it can be done.
+const goals=[
+ ['Bites',5,60,25,'Bite shorter fish headfirst. Avoid the mouths of longer fish.'],
+ ['Rings',3,16,'Ring','Swim through the gold rings. Pale rings come next.'],
+ ['Rescues',1,8,'Fry','Touch a lost fry, then lead it to the green shelter.'],
+ ['Tags',1,8,'Courier','Eat two fish to call the courier, then tag it. Repeat.'],
+ ['Pearls',2,12,5,'Enter an open clam. Swim out before it snaps!'],
+ ['Shells',1,6,3,'Eat three fish, then touch the golden shell. Repeat.'],
+ ['Streaks',1,6,2,'Chain six quick bites to go giant. Repeat.'],
+ ['Hunters',1,8,3,'Chain ten bites to go giant and eat the biggest fish.']
+ // A goal with a piece takes its number from the pieces on the map.
+].map(([id,least,most,v,hint])=>typeof v==='string'?{id,least,most,piece:v,hint}:{id,least,most,usual:v,hint})
+// Dives get a name from this list, so no typed text ever travels in a link. Only add at the end.
+const planNames=['The Soup Bowl','Grandma’s Shortcut','Left at the Clam','Do Not Touch','The Wobbly Mile','Lunch With Teeth','Nobody’s Fault','The Long Way Round','Bubble Trouble','Quiet, Please','Eleven Regrets','The Good Spot','My First Volcano','Wrong Turn','The Big Yawn','Mind the Jelly','Nearly There','The Secret Door','Two Left Fins','Easy, They Said']
+const flows=['Still','Gentle drift','Whirlpool','Strong gusts'],moods=['Sleepy','Hungry','Fierce']
+const MAP_X=31,MAP_Y=15,extras={jelly:['Jellyfish',4],vent:['Hot vent',3],root:['Roots',3]}
+const goalOf=p=>goals[p.goal],placed=p=>goalOf(p).piece?p.spots.length:p.n
+function newPlan(){
+ return {zone:zoneOf(unlocked),goal:1,n:5,time:8,flow:0,foes:1,pilot:zoneOf(unlocked),name:Math.floor(rand()*planNames.length),best:0,par:0,
+  spots:[[5,4],[11,11],[17,4],[23,11],[28,5]],den:[27,10],jelly:[[20,8]],vent:[],root:[]}
+}
+// The first letter is the version and the last three catch a damaged link, as in challenge links.
+const PLAN_VERSION=1
+function writePlan(p){
+ let bits=''
+ const put=(v,n)=>bits+=v.toString(2).padStart(n,'0'),spots=(list,n)=>{put(list.length,n);for(const [x,y] of list){put(x,5);put(y,4)}}
+ put(p.zone,4);put(p.goal,4);put(p.n,6);put(p.time,5);put(p.flow,2);put(p.foes,2);put(p.pilot,4);put(p.name,6);put(p.best,9);put(p.par,8)
+ spots(goalOf(p).piece?p.spots:[],5);if(goalOf(p).id==='Rescues')spots([p.den],1)
+ spots(p.jelly,3);spots(p.vent,2);spots(p.root,2)
+ const text=codeLetters[PLAN_VERSION]+bits.padEnd(Math.ceil(bits.length/5)*5,'0').match(/.{5}/g).map(v=>codeLetters[parseInt(v,2)]).join('')
+ return text+codeCheck(text).slice(0,3)
+}
+// Returns the plan, 'later' for one from a newer game, or null.
+function readPlan(code){
+ code=code.toUpperCase()
+ const text=code.slice(0,-3)
+ if(code.length<14||code.length>120||[...code].some(v=>!codeLetters.includes(v))||codeCheck(text).slice(0,3)!==code.slice(-3))return null
+ if(codeLetters.indexOf(text[0])>PLAN_VERSION)return 'later'
+ const bits=[...text.slice(1)].map(v=>codeLetters.indexOf(v).toString(2).padStart(5,'0')).join('')
+ let at=0
+ const get=n=>{const v=parseInt(bits.slice(at,at+n)||'0',2);at+=n;return v},spots=n=>Array.from({length:get(n)},()=>[get(5),get(4)])
+ const p={};for(const [key,n] of [['zone',4],['goal',4],['n',6],['time',5],['flow',2],['foes',2],['pilot',4],['name',6],['best',9],['par',8]])p[key]=get(n)
+ // A habitat, goal, swimmer or name that this copy does not have yet comes from a newer one.
+ if(!chapters[p.zone]||!goals[p.goal]||!crew[p.pilot]||!planNames[p.name]||!moods[p.foes])return 'later'
+ p.spots=spots(5);p.den=goalOf(p).id==='Rescues'&&spots(1)[0]||[27,10]
+ p.jelly=spots(3);p.vent=spots(2);p.root=spots(2)
+ const {least,most}=goalOf(p),many=placed(p)
+ if(at>bits.length||bits.length-at>4||many<least||many>most||p.jelly.length>extras.jelly[1]||p.time<4||p.time>30)return null
+ return p
+}
+const mapSpot=([x,y],wide=W)=>({x:wide*(.05+.9*x/MAP_X),y:100+(H-185)*y/MAP_Y})
+// How long the way between the pieces takes on this screen. Wide screens have more sea to cross.
+function routeTime(p){
+ const {id,piece}=goalOf(p);if(!piece)return 0
+ const wide=viewW*1.32,den=mapSpot(p.den,wide);let from={x:wide/2,y:H/2},far=0
+ const go=to=>{far+=Math.hypot(to.x-from.x,to.y-from.y);from=to}
+ for(const s of p.spots){go(mapSpot(s,wide));if(id==='Rescues')go(den)}
+ return Math.ceil(far/430+2+(id==='Tags'?p.spots.length*3:0))
+}
+const leastTime=p=>Math.min(150,Math.max(20,Math.ceil((routeTime(p)*1.3+5)/5)*5)),planTime=p=>Math.max(p.time*5,leastTime(p))
+// The time to beat, stretched or shrunk to this screen in the same way.
+const planTarget=p=>p.best&&Math.max(1,Math.round(p.par?p.best*routeTime(p)/p.par:p.best))
+let guest=false,shelfAt=-1,planStart=0
+function setPlan(p){
+ built=p
+ stages[MINE]=[planNames[p.name],goalOf(p).id,placed(p),goalOf(p).hint,planTime(p),'',0,p.flow];parSeconds[MINE]=planTarget(p)||undefined
+}
+function startPlan(){
+ setPlan(built);start(MINE,built.pilot);beginDrop()
+}
+// Where the pieces are in the water. The courier circles its place and lost fry bob a little.
+function planPoint(step,type){
+ if(type==='Rescues'&&cargo)return mapSpot(built.den)
+ const {x,y}=mapSpot(built.spots[step%built.spots.length]),age=elapsed-markerTime,tag=type==='Tags'
+ return {x:clamp(x+sin(tag?age*2.35+step:elapsed*1.6+step)*(tag?Math.min(W*.08,70):5),51,W-51),y:clamp(y+cos(tag?age*3.1:elapsed*2)*(tag?Math.min(48,H*.08):5),84,H-70)}
+}
+// Up to twelve dives stay in this browser, the player's own and those kept from friends.
+const SHELF=12
+let shelf=[]
+function readShelf(){
+ try{shelf=JSON.parse(localStorage.sunfinDives||'[]').filter(v=>v&&readPlan(String(v.code))?.spots).map(v=>({code:String(v.code),friend:!!v.friend})).slice(0,SHELF)}catch{shelf=[]}
+}
+const saveShelf=()=>{try{localStorage.sunfinDives=JSON.stringify(shelf)}catch{}}
+function keepPlan(){
+ if(shelfAt<0){if(shelf.length>=SHELF)return;shelfAt=shelf.length}
+ shelf[shelfAt]={code:writePlan(built),friend:false};saveShelf()
+}
+const planGoal=p=>tr(goalOf(p).id)+' × '+placed(p)
+function openDives(){
+ daily=dare=null;guest=false;dropping=-1
+ if(!shelf.length)return openBuilder()
+ const cards=shelf.map(({code,friend},i)=>{
+  const p=readPlan(code)
+  return `<div><button data-plan="${i}"><canvas data-zone="${p.zone}" width="128" height="128"></canvas><span><strong>${tr(planNames[p.name])}</strong><small>${planGoal(p)} · ${secs(planTime(p))}</small></span><em>${friend?tr('From a friend'):p.best?'✓ '+secs(planTarget(p)):tr('Not cleared yet')}</em></button><button data-drop="${i}" aria-label="${tr('Delete {name}',{name:tr(planNames[p.name])})}">✕</button></div>`
+ }).join('')
+ preview=bookmark??unlocked
+ screen('dives','panel result divesPage',`<div class="tag">${tr('Build a dive')}</div><h2>${tr('Your dives')}</h2>
+ <div class="diveList">${cards}</div>
+ <p class="talent">${tr(shelf.length<SHELF?'Dives stay on this device. Send yourself the link to keep a copy.':'Your shelf is full. Delete a dive to make room for a new one.')}</p>
+ <div class="actions">${back()}${shelf.length<SHELF?button('go','New dive  ›'):''}</div>`)
+}
+let dropping=-1
+function dropPlan(i,el){
+ // The first press asks, the second one deletes.
+ if(dropping!==i){
+  menu.querySelectorAll('[data-drop]').forEach(b=>{b.textContent='✕';b.classList.remove('sure')})
+  dropping=i;el.textContent=tr('Delete?');el.classList.add('sure');return
+ }
+ shelf.splice(i,1);saveShelf();sample(1,.5,.8)
+ if(!shelf.length)return landing()
+ openDives();(menu.querySelector(`[data-plan="${Math.min(i,shelf.length-1)}"]`)).focus({preventScroll:true})
+}
+function openPlan(i){
+ const {code,friend}=shelf[i],p=readPlan(code)
+ if(friend)return openGuest(p)
+ openBuilder(p,i)
+}
+// The workbench: a map to place things on, and a dial for everything else.
+let kit='spot',chosen=null,grab=null,lifted=false,planNote=''
+const dials=['zone','goal','n','time','flow','foes','pilot'],dialNames={zone:'Habitat',goal:'Goal',n:'How many',time:'Time',flow:'Water',foes:'Hunters',pilot:'Swimmer'}
+const dialText=id=>({zone:()=>tr(chapters[built.zone][0]),goal:()=>tr(goalOf(built).id),n:()=>String(built.n),time:()=>secs(planTime(built)),flow:()=>tr(flows[built.flow]),foes:()=>tr(moods[built.foes]),pilot:()=>tr(crew[built.pilot][0])})[id]()
+const chevron='<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+const pieceList=k=>k==='spot'?built.spots:built[k]
+const pieceName=k=>tr(k==='spot'?goalOf(built).piece:k==='den'?'Shelter':extras[k][0]),pieceRoom=k=>k==='spot'?goalOf(built).most:extras[k][1]
+const pieces=()=>[...(goalOf(built).piece?built.spots.map((v,i)=>['spot',i,v]):[]),...(goalOf(built).id==='Rescues'?[['den',0,built.den]]:[]),...['root','vent','jelly'].flatMap(k=>built[k].map((v,i)=>[k,i,v]))]
+function openBuilder(p=newPlan(),i=-1){
+ endSight();freeHabitat=visitor=null;daily=dare=null;guest=false;setPlan(p);shelfAt=i;chosen=grab=null;lifted=false;preview=MINE
+ kit=goalOf(p).piece?'spot':'jelly';planNote=''
+ screen('build','panel builder',`<div class="tag">${tr('Build a dive')}</div>
+ <h2><span id="planName"></span><button id="rename" aria-label="${tr('Another name')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h2>
+ <div class="bench"><div class="plot"><div id="board"><canvas id="map" data-card></canvas><div id="pieces"></div></div>
+ <div id="kits" role="group" aria-label="${tr('Pieces')}"></div><small id="planSays" aria-live="polite"></small></div>
+ <div class="dials">${dials.map(id=>`<div data-row="${id}" role="group" aria-label="${tr(dialNames[id])}"><span>${tr(dialNames[id])}</span><button data-dial="${id}" data-by="-1" aria-label="${tr(dialNames[id])} −">${chevron}</button><b aria-live="polite"></b><button data-dial="${id}" data-by="1" aria-label="${tr(dialNames[id])} +">${chevron}</button></div>`).join('')}</div></div>
+ <div class="actions">${button('shelf',shelf.length?'Your dives':'Home','textlink')}${button('go','Test dive  ›')}${button('sendPlan','Share','textlink')}</div><small id="shareNote" aria-live="polite"></small>`)
+ const board=$('#board')
+ board.onpointerdown=pressBoard;board.onpointermove=dragPiece;board.onpointerup=board.onpointercancel=dropPiece
+ showPlan()
+}
+// Everything on the page that depends on the plan. Buttons keep their place, so focus stays put.
+function showPlan(){
+ const at=document.activeElement?.dataset?.piece,goal=goalOf(built)
+ setPlan(built);put('#planName',tr(planNames[built.name]))
+ for(const id of dials){const row=menu.querySelector(`[data-row="${id}"]`);row.hidden=id==='n'&&!!goal.piece;put(`[data-row="${id}"] b`,dialText(id))}
+ const list=[...(goal.piece?['spot']:[]),'jelly','vent','root']
+ const focus=document.activeElement?.dataset?.kit
+ $('#kits').innerHTML=list.map(k=>`<button data-kit="${k}" aria-pressed="${k===kit}" class="${k===kit?'selected':''}">${pieceName(k)} <small>${inOrder(pieceList(k).length+' / '+pieceRoom(k))}</small></button>`).join('')+`<button id="bin" ${chosen&&canRemove(chosen)?'':'disabled'}>${tr('Remove')}</button>`
+ if(focus)menu.querySelector(`[data-kit="${focus}"]`)?.focus({preventScroll:true})
+ $('#pieces').innerHTML=pieces().map(([k,i,[x,y]])=>`<button data-piece="${k}${i}" class="${lifted&&chosen===k+i?'lifted':''}" style="left:${(5+90*x/MAP_X).toFixed(2)}%;top:${mapTop(y).toFixed(2)}%" aria-label="${tr('{piece} {n}, column {x}, row {y}',{piece:pieceName(k),n:i+1,x:x+1,y:y+1})}"></button>`).join('')
+ if(at)menu.querySelector(`[data-piece="${at}"]`)?.focus({preventScroll:true})
+ put('#planSays',tr(planNote||(built.best?'Cleared! You can share it now.':goal.piece?'Tap the map to place things. Drag to move them.':'Tap the map to add trouble. Drag to move it.')))
+ $('#sendPlan').hidden=!built.best
+ paintMap()
+}
+const mapTop=y=>100*(100+(H-185)*y/MAP_Y)/H
+const canRemove=id=>{const [k]=pieceAt(id);return k!=='den'&&(k!=='spot'||built.spots.length>goalOf(built).least)}
+// Any change means that the dive has to be cleared again before it can be shared.
+function changed(note=''){
+ built.best=built.par=0;planNote=note;built.time=clamp(Math.max(built.time,leastTime(built)/5),4,30);keepPlan();showPlan()
+}
+function turnDial(id,by){
+ const round={zone:chapters.length,goal:goals.length,flow:flows.length,foes:moods.length,pilot:crew.length}[id]
+ if(round)built[id]=(built[id]+by+round)%round
+ else if(id==='time')built.time=clamp(planTime(built)/5+by,4,30)
+ else built.n=clamp(built.n+by*(goalOf(built).id==='Bites'?5:1),goalOf(built).least,goalOf(built).most)
+ if(id==='goal'){
+  const {piece,most,least,usual}=goalOf(built);chosen=null
+  if(piece){while(built.spots.length<least)built.spots.push(freeSpot());built.spots.length=Math.min(built.spots.length,most);kit='spot'}
+  else{built.n=usual;if(kit==='spot')kit='jelly'}
+ }
+ sample(1,.25,1+.03*by)
+ changed(id==='time'&&by<0&&built.time*5<=leastTime(built)?'It takes at least this long to get round.':'')
+}
+// Somewhere that no other piece is near.
+function freeSpot(){
+ const all=pieces().map(v=>v[2]);let best=[16,8],room=-1
+ for(let i=0;i<40;i++){
+  const p=[2+Math.floor(rand()*28),1+Math.floor(rand()*14)],near=Math.min(99,...all.map(([x,y])=>Math.hypot(x-p[0],(y-p[1])*1.6)))
+  if(near>room){room=near;best=p}
+ }
+ return best
+}
+function addPiece(k,spot){
+ const list=pieceList(k)
+ if(list.length>=pieceRoom(k)){planNote='That’s all there is room for.';showPlan();return false}
+ list.push(spot);chosen=k+(list.length-1);sample(1,.5,1.1);changed();return true
+}
+const pieceAt=id=>{const [,k,i]=/^(\D+)(\d+)$/.exec(id);return k==='den'?[k,0,built.den]:[k,+i,pieceList(k)[i]]}
+function movePiece(id,x,y){
+ const spot=pieceAt(id)[2],to=[clamp(x,0,MAP_X),clamp(y,0,MAP_Y)]
+ if(spot[0]===to[0]&&spot[1]===to[1])return
+ spot[0]=to[0];spot[1]=to[1];changed()
+}
+function removePiece(){
+ if(!chosen||!canRemove(chosen)){planNote=chosen&&chosen!=='den0'?'This goal needs at least this many.':'';return showPlan()}
+ const [k,i]=pieceAt(chosen);pieceList(k).splice(i,1);chosen=null;lifted=false;sample(1,.5,.8);changed()
+}
+function boardPoint(e){
+ const r=$('#board').getBoundingClientRect(),u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height
+ return {u,v,r,x:Math.round((u-.05)/.9*MAP_X),y:Math.round((v*H-100)/(H-185)*MAP_Y)}
+}
+function pressBoard(e){
+ if(grab||e.button>0)return
+ e.preventDefault()
+ const q=boardPoint(e);let near=null,least=e.pointerType==='mouse'?20:27
+ for(const [k,i,[x,y]] of pieces()){
+  const dx=(.05+.9*x/MAP_X-q.u)*q.r.width,dy=(mapTop(y)/100-q.v)*q.r.height,d=Math.hypot(dx,dy)
+  if(d<least){least=d;near=k+i}
+ }
+ lifted=false
+ if(near){chosen=near;planNote='';showPlan()}
+ else if(!addPiece(kit,[clamp(q.x,0,MAP_X),clamp(q.y,0,MAP_Y)]))return
+ grab=e.pointerId;try{$('#board').setPointerCapture(grab)}catch{}
+}
+const offBoard=({u,v,r})=>Math.max(-u*r.width,(u-1)*r.width,-v*r.height,(v-1)*r.height)>26
+function dragPiece(e){
+ if(e.pointerId!==grab||!chosen)return
+ const q=boardPoint(e)
+ if(offBoard(q)&&canRemove(chosen)){put('#planSays',tr('Let go to remove it.'));return}
+ movePiece(chosen,q.x,q.y)
+}
+function dropPiece(e){
+ if(e.pointerId!==grab)return
+ grab=null;if(e.type==='pointerup'&&chosen&&offBoard(boardPoint(e))&&canRemove(chosen))removePiece();else showPlan()
+}
+// Arrow keys move the piece in focus. A controller lifts it first, so the stick can also walk the page.
+function nudge(dx,dy){
+ const id=document.activeElement?.dataset?.piece
+ if(mode!=='build'||!id)return false
+ const [,,[x,y]]=pieceAt(id);chosen=id;movePiece(id,x+dx,y+dy);showPlan();return true
+}
+function boardKey(k,e){
+ const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k]
+ if(!e.target.dataset?.piece||!step&&k!=='Delete'&&k!=='Backspace')return false
+ e.preventDefault()
+ if(step)nudge(...step);else{chosen=e.target.dataset.piece;const [kind]=pieceAt(chosen);removePiece();menu.querySelector(`[data-kit="${kind}"]`)?.focus()}
+ return true
+}
+// The map uses the game's own pictures, at about the size they have in the dive.
+function drawFlat(g,k,x,y,wide,flip=1){
+ const img=reefAtlas(k),[sx,sy,w,h]=forms[k]
+ if(!img.naturalWidth&&!img.ready)return
+ g.save();g.translate(x,y);g.scale(flip,1);g.drawImage(img,sx,sy,w,h,-wide/2,-wide*h/w/2,wide,wide*h/w);g.restore()
+}
+function paintMap(){
+ const el=$('#map');if(!el)return
+ $('#board').style.setProperty('--r',clamp(viewW*(1+panRoom(goalOf(built).id))/H,.9,2).toFixed(3))
+ if(!el.clientWidth)return
+ const p=built,k=Math.min(2,devicePixelRatio||1),w=el.clientWidth,h=el.clientHeight,g=el.getContext('2d'),wide=viewW*(1+panRoom(goalOf(p).id)),s=h/H
+ el.width=w*k;el.height=h*k;g.scale(k,k)
+ const [img,ix,iy,iw,ih]=seaTile(p.zone),fit=Math.max(w/iw,h/ih)
+ g.fillStyle='#06405c';g.fillRect(0,0,w,h)
+ if(img.naturalWidth)g.drawImage(img,ix+(iw-w/fit)/2,iy+(ih-h/fit)/2,w/fit,h/fit,0,0,w,h)
+ g.fillStyle='#02203455';g.fillRect(0,0,w,h)
+ const at=([x,y])=>[w*(.05+.9*x/MAP_X),h*mapTop(y)/100],size=v=>Math.max(v*s,v*.3)
+ const circle=(x,y,r,line,fill,thick=3)=>{g.beginPath();g.arc(x,y,r,0,2*pi);if(fill){g.fillStyle=fill;g.fill()}if(line){g.lineWidth=thick;g.strokeStyle=line;g.stroke()}}
+ const word=(text,x,y,px,tint)=>{g.font=`900 ${px}px ${typeface}`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=3;g.strokeStyle='#04202fd0';g.strokeText(text,x,y);g.fillStyle=tint;g.fillText(text,x,y)}
+ if(grab!==null){g.fillStyle='#e8ffff38';for(let x=0;x<=MAP_X;x++)for(let y=0;y<=MAP_Y;y++)g.fillRect(...at([x,y]).map(v=>v-.7),1.4,1.4)}
+ for(const spot of p.root){
+  const [x,y]=at(spot),gap=clamp(H*.145,56,94)*s,{hang,grow}=LAIR_ART,rw=Math.min(230,wide*.25)*w/wide
+  if(hang.naturalWidth&&grow.naturalWidth){const long=v=>Math.max(v,rw*600/230),a=long(y-gap),b=long(h-y-gap);g.save();g.beginPath();g.rect(0,0,w,h);g.clip();g.drawImage(hang,x-rw/2,y-gap-a,rw,a);g.drawImage(grow,x-rw/2,y+gap,rw,b);g.restore()}
+  for(const v of [-1,1]){g.fillStyle='#ffe9a8';g.fillRect(x-10,y+v*gap-1,20,2)}
+ }
+ for(const spot of p.vent){
+  const [x,y]=at(spot),a=g.createLinearGradient(0,y,0,h),r=Math.max(6,26*w/wide);a.addColorStop(0,'#ff8a2a00');a.addColorStop(.25,'#ff8a2a90');a.addColorStop(1,'#ffcf6ad0')
+  g.fillStyle=a;g.fillRect(x-r,y,2*r,h-y);g.fillStyle='#3b2430';g.beginPath();g.ellipse(x,h,r*1.7,r*.9,0,pi,2*pi);g.fill();word('▲',x,y+7,13,'#ffb33f')
+ }
+ const task=goalOf(p),list=task.piece?p.spots.map(at):[]
+ g.setLineDash([3,7]);g.lineWidth=2;g.strokeStyle='#eaffffa0';g.beginPath()
+ if(task.id==='Rings')list.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))
+ if(task.id==='Rescues')for(const [x,y] of list){g.moveTo(x,y);g.lineTo(...at(p.den))}
+ g.stroke();g.setLineDash([])
+ drawFlat(g,crew[p.pilot][2],w/2,h/2,Math.max(26,60*s))
+ if(task.id==='Rescues'){const [x,y]=at(p.den);circle(x,y,Math.max(13,34*s),'#80ffdc','#0eb88a70');word(tr('SHELTER'),x,y-Math.max(13,34*s)-8,10,'#80ffdc')}
+ for(const spot of p.jelly){const [x,y]=at(spot),r=Math.max(24,56*s);if(coast.naturalWidth)g.drawImage(coast,127,0,370,409,x-r/2,y-r*.43,r,r*1.07)}
+ list.forEach(([x,y],i)=>{
+  if(task.id==='Rings'){const r=Math.max(12,32*s);circle(x,y,r,'#764c18',0,5);circle(x,y,r,'#ffdc60',0,3);word(i+1,x,y+1,12,'#ffdc60');return}
+  circle(x,y,15,'#ffdc60','#02294070',2);drawFlat(g,task.id==='Tags'?13:14,x,y,27);word(i+1,x+13,y-12,11,'#ffdc60')
+ })
+ if(chosen&&mode==='build'){const [x,y]=at(pieceAt(chosen)[2]);g.setLineDash(lifted?[]:[5,4]);circle(x,y,Math.max(21,40*s),'#fff',0,2);g.setLineDash([])}
+}
+// A dive that came in a link, or one kept from a friend.
+function openGuest(p){
+ freeHabitat=visitor=daily=dare=heldDare=null;guest=true;setPlan(p);chosen=null;preview=MINE;picked=p.pilot
+ const [name,species,,,talent]=crew[p.pilot],target=planTarget(p),fitted=Math.abs(target-p.best)>1
+ screen('guest','panel result builder',`<div class="tag">${tr('A dive from a friend')}</div><h2>${tr(planNames[p.name])}</h2>
+ <div class="plot"><div id="board" class="small"><canvas id="map" data-card role="img" aria-label="${tr(chapters[p.zone][0])}"></canvas></div></div>
+ <div class="goal"><h3>${planGoal(p)} · ${easy?tr('No timer'):secs(limitFor(stages[MINE]))}</h3><p>${tr(goalOf(p).hint)}</p></div>
+ <p><em>${tr(name)} · ${tr(species)}</em> · ${tr(talent)}</p>
+ ${target?`<p>${tr('Your friend cleared it. Time to beat: <em>{time}</em>.',{time:secs(target)})}${fitted?' <small>'+tr('Adjusted to your screen.')+'</small>':''}</p>`:''}
+ <div class="actions">${back()}${button('go','Dive in  ›')}${keepButton()}</div>`)
+ paintMap()
+}
+const plain=code=>{const p=readPlan(code);p.best=p.par=0;return writePlan(p)}
+const isKept=()=>shelf.some(v=>plain(v.code)===plain(writePlan(built)))
+const keepButton=()=>isKept()||shelf.length>=SHELF?'':button('keepPlan','Keep it','textlink')
+function keepGuest(el){
+ if(isKept()||shelf.length>=SHELF)return
+ shelf.push({code:writePlan(built),friend:true});saveShelf();sample(1,.6,1.2)
+ el.textContent=tr('✓ Kept');el.disabled=true
+}
+let planResult=null
+function stopPlan(state){
+ preview=MINE
+ const own=!guest,name=tr(planNames[built.name])
+ const head=(title,style='')=>`<div class="tag">${tr(own?'Your dive':'A dive from a friend')} · ${name}</div><h2>${tr(title)}</h2>`
+ if(state==='paused'){
+  screen('paused','panel result',`${head('Paused')}
+ <div class="actions">${back()}${button('go','Resume')}${own?button('edit','Edit','textlink'):''}${photoButton()}</div>${guide()}<p class="talent">${tr(crew[pilot][0])} · ${tr(crew[pilot][4])}</p>
+ ${mixer()+markerSwitch()+stickSides()}`)
+  return
+ }
+ const time=Math.max(1,Math.ceil(elapsed)),target=planTarget(built),won=state==='clear'
+ let line='',main='Retry',more=''
+ if(won){
+  wash()
+  if(own){
+   // Relaxed pace has no timer, so the time still has to fit.
+   const proof=elapsed<=planTime(built)&&time<512
+   if(proof&&(!target||time<target)){built.best=time;built.par=Math.min(255,routeTime(built));keepPlan()}
+   line=proof?tr('You did it in <em>{time}</em>, so it can be done. Now it’s ready to share.',{time:secs(time)}):tr('You did it! To share it, clear it within {time}.',{time:secs(planTime(built))})
+   main=proof?'Share it  ›':'Replay';planResult=proof?built:null
+  }else{
+   const gap=target-time,faster=!target||gap>0
+   line=!target?tr('Cleared in <em>{time}</em>.',{time:secs(time)}):gap>0?tr('<em>{time}</em> beats your friend’s {theirs} by {gap}.',{time:secs(time),theirs:secs(target),gap:seconds(gap)}):gap?tr('Cleared in <em>{time}</em>. Your friend needed {theirs}.',{time:secs(time),theirs:secs(target)}):tr('You both needed <em>{time}</em>. What are the odds?',{time:secs(time)})
+   main=faster?'Send your time  ›':'Replay';planResult=faster&&time<512?{...built,best:time,par:Math.min(255,routeTime(built))}:null
+  }
+  if(main!=='Replay')more=button('again','Replay','textlink')
+ }else{line=whyLost();planResult=null}
+ note('built_end',{mode:own?'Own':'Friend',result:won?'Cleared':'Lost'})
+ screen(state,'panel result',`${head(won?!own&&target&&time<target?'You beat it!':'Dive complete':'Try again')}
+ <p>${line}</p><p>${won?tr('Score {n}',{n:score}):tr(objective())+' '+inOrder(progress+' / '+placed(built))+' &nbsp; · &nbsp; '+tr('Score {n}',{n:score})}</p>${badgeLine()}
+ <div class="actions">${back()}${button('go',main)}${more}${own?button('edit','Edit','textlink'):button('remix','Make it yours','textlink')+keepButton()}</div><small id="shareNote" aria-live="polite"></small>`)
+}
+async function sendPlan(p=built){
+ if(!p?.best)return
+ const slots={name:tr(planNames[p.name]),time:secs(p.best)},link='https://sunfin.soft-y.org/game.html#dive='+writePlan(p)
+ const text=tr(guest?'I cleared “{name}” in {time} in Sunfin. Can you beat that?':'I built a dive in Sunfin: “{name}”. I cleared it in {time}. Your turn!',slots)+'\n'+link
+ note('built_share',{mode:guest?'Friend':'Own',goal:goalOf(p).id})
+ if(navigator.share){
+  try{await navigator.share({text});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ const copied=await copyText(text)
+ if($('#shareNote'))put('#shareNote',copied?tr('Copied. Paste it in a message to your friend.'):tr('Copy this link: {link}',{link}))
+}
+function remixPlan(){
+ if(shelf.length>=SHELF){openDives();return}
+ const p=structuredClone(built);p.best=p.par=0;openBuilder(p)
+}
+function readPlanLink(entry){
+ const found=readPlan(entry.slice(5))
+ dareNote=found==='later'?'That dive needs a newer Sunfin.<br>Reload this page to try again.':found?'':'That dive link didn’t work.<br>Ask your friend to send it again.'
+ return found==='later'?null:found
+}
 // The reason is kept in English, because the rules look at it. Only this line is translated.
 const whyLost=()=>reason.startsWith('Out of time')?tr('Out of time.')+' '+tr(stages[level][3]):reason&&tr(reason)
 function stop(state){
  if(duo)return duoStop()
  if(state!=='paused')endSight()
+ if(level===MINE)saveJournal()
  if(state==='clear'||state==='won'){
   logFish('swum',swimmerKind())
   if(level===19)logBoss('ferry')
@@ -12456,6 +13187,7 @@ function stop(state){
  ${mixer()+markerSwitch()+stickSides()}`)
  return
  }
+ if(level===MINE)return stopPlan(state)
  preview=level
  let win=state==='clear'||state==='won',survive=level===SURV,chapter=zoneOf(level),handoff=level%5===4,won=null,grew=''
  let [name,goal,n,hint]=stages[level];hint=storyHint(level)
@@ -12535,6 +13267,9 @@ function takePerk(id){
 }
 function play(){
  unlockAudio()
+ if(mode==='guest'||mode==='build')return startPlan()
+ if(mode==='dives')return openBuilder()
+ if(level===MINE&&(mode==='clear'||mode==='lost'))return planResult?sendPlan(planResult):startPlan()
  if(mode==='paused')return offer?showOffer():resume()
  if(mode==='perk')return void $('.perks button').focus()
  if(mode==='photo')return photo.shot?void sharePhoto():takePhoto()
@@ -12569,6 +13304,16 @@ menu.onclick=e=>{
  if(d.find!==undefined){sample(1,.4,1.3);return aboutFind(+d.find)}
  if(d.prize!==undefined)return wearPrize(d.prize)
  if(d.answer!==undefined)return advanceScene(+d.answer)
+ if(d.plan!==undefined)return openPlan(+d.plan)
+ if(d.drop!==undefined)return dropPlan(+d.drop,b)
+ if(d.dial)return turnDial(d.dial,+d.by)
+ if(d.kit){
+  kit=d.kit;planNote=''
+  // Without a pointer there is no place to tap, so the piece comes to a free one.
+  if(!e.detail){if(addPiece(kit,freeSpot())){menu.querySelector('[data-piece="'+chosen+'"]').focus({preventScroll:true});lifted=padOn;put('#planSays',tr('Move it with the arrow keys or the stick.'))}return}
+  return showPlan()
+ }
+ if(d.piece){lifted=!lifted;chosen=d.piece;return showPlan()}
  if(d.dive!==undefined)return openDive(+d.dive)
  if(d.cove!==undefined){freeHabitat=+d.cove;return chooseCrew(SURV,picked)}
  if(d.fish!==undefined)return chooseCrew(preview,+d.fish)
@@ -12588,7 +13333,14 @@ menu.onclick=e=>{
   case 'duoSwap':openDuo(true);break
   case 'share':shareCard();break
   case 'dare':sendDare();break
-  case 'held':openDare(heldDare);break
+  case 'held':heldDare.spots?openGuest(heldDare):openDare(heldDare);break
+  case 'dives':case 'shelf':shelf.length||b.id==='dives'?openDives():landing();break
+  case 'rename':built.name=(built.name+1+Math.floor(rand()*(planNames.length-1)))%planNames.length;keepPlan();showPlan();break
+  case 'bin':removePiece();break
+  case 'edit':openBuilder(built,shelfAt);break
+  case 'remix':remixPlan();break
+  case 'sendPlan':sendPlan();break
+  case 'keepPlan':keepGuest(b);break
   case 'photo':openPhoto();break
   case 'photoBack':photoBack();break
   case 'photoSave':savePhoto();break
@@ -12629,7 +13381,7 @@ menu.onclick=e=>{
  case 'wild':chooseCrew(SURV,zoneOf(unlocked));break
  case 'swap':chooseCrew(preview,mode==='brief'?picked:pilot);break
  case 'cancel':briefing(preview,picked);break
- case 'again':briefing(level,pilot);break
+ case 'again':level===MINE?startPlan():briefing(level,pilot);break
  }
 }
 const heads=$('#heads')
@@ -12657,7 +13409,7 @@ function updateBar(){
  put('#points',num(score))
  $('#starTime').classList.toggle('dare',!!dare)
  put('#starTime',dare?dareGoal():!total&&clock<parSeconds[level]?'★ '+secs(Math.ceil(parSeconds[level]-clock)):'')
- put('#diveName',relaxed?tr('Free swim'):total?tr(tideName()):(level+1)+' · '+tr(name))
+ put('#diveName',relaxed?tr('Free swim'):total?tr(tideName()):(level===MINE?'':level+1+' · ')+tr(name))
  put('#taskText',relaxed?(spa?.spots?tr('Ferry’s Spa · {n}/3',{n:3-spa.spots.length}):tr(chapters[zoneOf(level)][0])):total?tr('Tide {tide} · {n} bites',{tide:wave+1,n:kills}):tr(goal)+' '+inOrder(phase[0]+' / '+phase[1]))
  put('#timeLeft',relaxed?'':total?secs(Math.floor(elapsed)):limit?secs(time):'')
  $('#timeLeft').classList.toggle('urgent',!total&&limit>0&&time<11)
@@ -13800,6 +14552,7 @@ function pathPoint(index){
 function waypoint(step=progress){
  let type=objective()
  if(type==='Shells'){const q=goldShells()[goldStep()+step-progress];if(q)return {x:q.x,y:q.y}}
+ if(level===MINE)return planPoint(step,type)
  let p=pathPoint(step+(type==='Rescues'?5:0)),age=elapsed-markerTime
  if(type==='Rescues'){
  if(cargo)return {x:(step%2?.17:.83)*W,y:H*.66}
@@ -13822,6 +14575,7 @@ function currents(){
  return [type?sin(elapsed*1.35)*force:0,0]
 }
 function vents(){
+ if(level===MINE)return built.vent.map((v,i)=>({...mapSpot(v),beat:(elapsed+i*1.76)%5.4}))
  if(zoneOf(level)!==6||level===SURV||mission()==='Saves')return []
  const count=W<600?2:3
  return Array.from({length:count},(_,i)=>({x:W*(i+1)/(count+1),y:H*(.28+.17*(i%2)),beat:act?.chill>elapsed&&act.vent===(i+1)/(count+1)?0:(elapsed+i*1.76)%5.4}))
@@ -14083,6 +14837,7 @@ function recoverSting(amount){
 function makeJellies(count){
  const pair=mission()==='Sparks'
  if(twist('jellies'))return [.2,.5,.8].map((lane,i)=>({x:lane*W,y:H*(.2+i*.34),lane,phase:i*pi*.7}))
+ if(level===MINE)return built.jelly.map((home,i)=>({...mapSpot(home),home,phase:i*1.9}))
  const n=freeSwim()?0:Math.min(count,pair?2:1)
  return Array.from({length:n},(_,i)=>{
  const lane=pair?(i?.74:.26):(level!==SURV&&level%2?.32:.68)
@@ -14092,6 +14847,8 @@ function makeJellies(count){
 function driftJellies(dt,pressure){
  for(const j of jellies){
  const angle=elapsed*1.14+j.phase
+ // In a built dive they stay near the place they were given.
+ if(j.home){const {x,y}=mapSpot(j.home);j.x=x+24*sin(angle);j.y=y+26*sin(angle*.8);continue}
  j.x=W*j.lane+Math.min(viewW*.04,28)*sin(angle)
  j.y-=dt*(32+pressure*28)*(1+.25*sin(2*angle))
  if(j.y< -56){
@@ -16078,7 +16835,7 @@ function seedlings(dt){
  a.hint=tr(a.pod?'Dash over the glowing mud to plant it!':'Catch a falling seed pod')
 }
 // The Root Maze. Roots hang from the trees and grow up from the mud. The gaps stay where they are.
-const rootWalls=()=>mission()==='Rescues'&&zoneOf(level)===8?[.39,.61].map((u,i)=>({x:W*u,y:H*(i?.67:.35),gap:Math.max(56,Math.min(H*.145,94))*(expert?.86:1)})):[]
+const rootWalls=()=>level===MINE?built.root.map(v=>({...mapSpot(v),gap:Math.max(56,Math.min(H*.145,94))*(expert?.86:1)})):mission()==='Rescues'&&zoneOf(level)===8?[.39,.61].map((u,i)=>({x:W*u,y:H*(i?.67:.35),gap:Math.max(56,Math.min(H*.145,94))*(expert?.86:1)})):[]
 function passRoots(from){
  for(const g of rootWalls()){
   if(boost>0||Math.abs(hero.y-g.y)<g.gap||(hero.x-g.x)*(from-g.x)>0||Math.abs(from-g.x)<=.01)continue
@@ -16089,7 +16846,7 @@ function passRoots(from){
 let rootArt={key:'',list:[]}
 // A root is a row of short lit slices, so bark, light and taper follow its bends.
 function rootPainting(walls){
- const {hang,grow}=LAIR_ART,scale=Math.min(2,canvas.width/viewW),key=[W,H,scale,expert].join()
+ const {hang,grow}=LAIR_ART,scale=Math.min(2,canvas.width/viewW),key=[W,H,scale,expert,...walls.map(v=>v.y)].join()
  if(rootArt.key===key||!hang.naturalWidth||!grow.naturalWidth)return rootArt.list
  const wide=Math.min(230,W*.25)
  rootArt={key,list:walls.map(({y,gap},n)=>{
@@ -17638,6 +18395,8 @@ function goBack(){
  else if(mode==='brief')chart(zoneOf(preview))
  else if(mode==='crew'&&preview!==SURV)briefing(preview,picked)
  else if(mode==='gallery')openJournal(gallery.index)
+ else if(mode==='build'&&lifted){lifted=false;showPlan()}
+ else if(mode==='build'&&shelf.length)openDives()
  else landing()
 }
 function setPad(on){
@@ -17655,7 +18414,7 @@ const padTargets=()=>[...menu.querySelectorAll('button:not(:disabled),a[href]:no
 function padFocus(el){
  if(!el)return
  el.focus()
- const d=Object.entries(el.dataset).find(([k])=>['page','badge','gift','reef','part','cove','fish','dive','mix','tongue','stick'].includes(k))
+ const d=Object.entries(el.dataset).find(([k])=>['page','badge','gift','reef','part','cove','fish','dive','mix','tongue','stick','plan','drop','dial','kit','piece'].includes(k))
  padSpot={mode,find:el.id?'#'+el.id:d?'[data-'+d[0]+'="'+d[1]+'"]':null}
 }
 // Screens are rebuilt after a choice, so return to the same control if it is still there.
@@ -17668,7 +18427,7 @@ function padHome(){
  return first
 }
 function padStep(dx,dy){
- const from=padHome();if(!from)return
+ const from=padHome();if(!from||lifted&&nudge(dx,dy))return
  if(dx&&from.dataset.mix){setLevel(from.dataset.mix,clamp(+from.value+(rtl?-dx:dx),0,10));return}
  const a=from.getBoundingClientRect();let best=null,least=Infinity
  for(const el of padTargets()){
@@ -17796,6 +18555,7 @@ addEventListener('keydown',e=>{
  return
  }
  if(mode==='photo'&&photoKey(k,e))return
+ if(mode==='build'&&boardKey(k,e))return
  keys[k]=true
  if([' ','Enter','Escape','p','Shift','b'].includes(k)){e.preventDefault();if(e.repeat)return
  if(mode==='scene'&&k==='Escape'){goBack();return}
@@ -17818,17 +18578,23 @@ function openEntry(){
   const found=readDareLink(entry)
   return found?openDare(found):landing()
  }
+ if(entry.startsWith('dive=')){
+  const found=readPlanLink(entry)
+  return found?openGuest(found):landing()
+ }
  if(entry==='story')openDive(preview)
  else if(entry==='gallery')openPage(crew[zoneOf(preview)][2])
  else if(['route','journal','free','wild','daily'].includes(entry))document.getElementById(entry).click()
  else if(entry==='badges')openBadges()
  else if(entry==='quests')openQuests()
+ else if(entry==='dives')openDives()
  else if(entry==='nursery')openNursery()
  else if(entry==='duo'&&canDuo())openDuo()
 }
 localize()
 readJournal()
 readBadges()
+readShelf()
 openEntry()
 // A shortcut can reuse a window. Keep a dive in progress until the player exits.
 addEventListener('hashchange',()=>{
