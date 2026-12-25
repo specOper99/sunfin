@@ -75,6 +75,8 @@ Three hunters wait in ambush. A moray lunges from a hole in a rock on the seabed
 
 The seabed is worth a visit too. Gulp or dash at a mound of sand to dig up shrimp or a crab. A dash along the bottom raises a cloud that hides you from every hunter for a few seconds, and then the sand has to settle. Crabs pinch, so flip them with a dash or a burp before you bite.
 
+Bites leave their mark. A big mouthful goes down head first with its tail still kicking, and scales and crumbs drift off for small fish to pick up. Dash at the tail of a fish that is too big for you to take a piece out of it. After three bites it is worn out, and you can eat it. Only the deep shark never tires. If something bigger catches you, your own tail is torn for a while.
+
 Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
 
 On pearl dives, wait for a clam to open, swim inside and get out before it snaps shut. Its rim and closed shell are safe to touch.
