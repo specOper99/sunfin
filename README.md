@@ -10,21 +10,23 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 
 ## Pick a dive
 
-- **Story** follows eight swimmers across 40 dives in eight habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
+- **Story** follows nine swimmers across 45 dives in nine habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 135 stars.
 - **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run. Afterwards, choose **Challenge a friend** to send a link that opens the same run with your time to beat. They get the same swimmer, fish arrivals and boosts to pick from, even if they haven’t unlocked that swimmer yet.
 - **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. There are no boosts here, so every score is fair. Retry as often as you like, then share your result card.
 - **Two players** share one screen on a computer, or on any device with two controllers. **Together** lasts until you are both caught: touch a friend’s bubble to free them. **Race** gives you both the same water for 90 seconds, and the most bites wins. These runs don’t change your progress, records or stars.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
 - **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
-- **Reef Gallery** lets you inspect all 24 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
-- **English, Spanish, French, Arabic and Sorani Kurdish** cover the whole game. Arabic and Kurdish turn the menus from right to left. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
+- **Dot’s quests** bring three new goals every Monday, the same for everyone. Each one you finish puts a find on Dot’s shelf, 18 in all, and some unlock something to wear. Miss a week and nothing is lost.
+- **Build a dive** is a workshop for your own. Pick a habitat, a goal, the water, the hunters and a swimmer, then place rings, lost fry, roots, hot vents and jellyfish on the map. Clear it once to prove it can be done, and send it to a friend as a link with your time to beat. They can keep it, or change it and send theirs back.
+- **Reef Gallery** lets you inspect all 25 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
+- **English, Spanish, French, Arabic, Kurdish (Sorani and Kurmanji), Turkish and Persian** cover the whole game. Arabic, Sorani and Persian turn the menus from right to left. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
 
 New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. Tap **Standard** on the title screen to change the pace of Story: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
 
 Four dives have a boss, each with its own weakness: Old Silver (9), the Leviathan (20), the Captain (24) and Cinder (35).
 
-Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, from 4 stars up to all 120. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
+Stars unlock eleven rewards in **Star rewards**: six trails and five fish colors, from 4 stars up to 130. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
 
 **Nursery** on the title screen shows the home reef growing back, piece by piece, from bare rock at 0 stars to a full garden at 120. Friends visit once you finish their chapter. Tap, or use the arrow keys and Enter, to say hello.
 
@@ -35,6 +37,7 @@ Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, 
 | Swim | WASD or arrow keys | Move the pointer | Use the left stick, tap or drag | Left stick or D-pad |
 | Dash | Space | Left-click | Tap Dash | A or right trigger |
 | Burp a decoy | Shift or B | Right-click | Tap Burp | X or left trigger |
+| Gulp | Hold E or G | Hold the wheel button | Hold Gulp | Hold Y or left bumper |
 | Pause or resume | P or Esc | Click Pause or Resume | Tap Pause or Resume | Menu |
 
 Controller buttons use Xbox names. PlayStation and Nintendo controllers use the same positions, and the game shows their own names. Move through menus with the stick or D-pad, **A** to select and **B** to go back.
@@ -46,8 +49,9 @@ With two players, each of you presses dash on the controls you want to use:
 | Swim | WASD | Arrow keys | Left stick or D-pad |
 | Dash | Space or F | Enter or . | A or right trigger |
 | Burp a decoy | Left Shift or Q | Right Shift or / | X or left trigger |
+| Gulp | Hold E or G | Hold L or , | Hold Y or left bumper |
 
-On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp** with your right thumb while steering. To steer with your right thumb instead, choose **Stick on the right** under **Settings** or on the pause screen. Turn your device for a wider view. You can rotate mid-dive without restarting.
+On phones and tablets, slide your left thumb a little to creep up on prey or push farther to swim at full speed. Tap **Dash** or **Burp**, or hold **Gulp**, with your right thumb while steering. To steer with your right thumb instead, choose **Stick on the right** under **Settings** or on the pause screen. Turn your device for a wider view. You can rotate mid-dive without restarting.
 
 Pause any dive and choose **Photo** to take a picture of it. Drag or use the arrow keys to move, and scroll, pinch or press + and - to zoom. Pick a frame, then save or share the photo. The dive stays exactly as you left it, and nothing is uploaded.
 
@@ -60,6 +64,20 @@ The water and the effects each have a volume slider. Find them under **Settings*
 Check **Eat now** for fish you can swallow. Swim into them headfirst to bite automatically. The green growth bar shows how many bites you need for the next size. Tap it to see which prey unlock at each of the seven sizes.
 
 After four bites, **Burp** releases a bubble that draws hunters away. A jellyfish reverses your steering for three seconds. Use **Dash** to clear the sting immediately.
+
+Hold **Gulp** to suck in smaller fish just ahead. You swim slower while you gulp, and it all runs on one breath. The ring behind your fish shows how much is left. Run out and you get the hiccups.
+
+Quick bites build your appetite: peckish, then ravenous, then giant. Each step makes you a little faster while the fish around you panic. A giant can eat every size for a couple of seconds.
+
+Some lunches fight back. Swallow a puffer and it blows you up like a balloon: you float up, and hunters bounce off until you burp it out. Dash to let the air out sooner. Old boots and tins sink through most later dives. Bite one and you spit it out again, so turn to aim. One in the face stuns a hunter.
+
+Big meals show, too. After a feast as a giant, your belly drags, and you waddle and swim slower for a few seconds. Burp it off, and the blast stuns the hunters around you.
+
+Three hunters wait in ambush. A moray lunges from a hole in a rock on the seabed. An octopus sits on the same kind of rock in its colors; startle it and it leaves a cloud of ink where nothing can bite you. In dark water, an anglerfish hangs behind a light that looks like prey. A burp scares each of them, and a big swimmer can nip the moray and the anglerfish.
+
+The seabed is worth a visit too. Gulp or dash at a mound of sand to dig up shrimp or a crab. A dash along the bottom raises a cloud that hides you from every hunter for a few seconds, and then the sand has to settle. Crabs pinch, so flip them with a dash or a burp before you bite.
+
+Bites leave their mark. A big mouthful goes down head first with its tail still kicking, and scales and crumbs drift off for small fish to pick up. Dash at the tail of a fish that is too big for you to take a piece out of it. After three bites it is worn out, and you can eat it. Only the deep shark never tires. If something bigger catches you, your own tail is torn for a while.
 
 Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
 
@@ -77,13 +95,17 @@ WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playab
 
 ## Back up your progress
 
-Choose **Back up or restore** on the title screen to get a save code. It holds your stars, scores, journal, badges, Daily Tide streak and rewards. Copy it somewhere safe, then paste it on another device or in a downloaded copy. There is no account, and nothing is sent anywhere unless you share the code.
+Choose **Back up or restore** on the title screen to get a save code. It holds your stars, scores, journal, badges, quests, Daily Tide streak and rewards. Copy it somewhere safe, then paste it on another device or in a downloaded copy. There is no account, and nothing is sent anywhere unless you share the code.
 
 Restoring never removes progress. If both devices have played, the better result stays for each dive, fish and badge.
+
+The weekly quests are in `questPool`. The week’s number picks them, so changing the lists changes the current week’s quests too.
 
 Codes store positions, so when you edit the game, add new fish, bosses, badges, tallies and rewards at the end of their lists. For any other change to what a code holds, raise `CODE_VERSION` and keep reading the older layout.
 
 A challenge link holds only a run number, a time, the pace and a swimmer. If you change swimmers, boosts, fish arrivals or habitat order, raise `DARE_VERSION` so older links don’t open a different run.
+
+A dive link holds the whole plan: habitat, goal, dials, the place of each piece on a map of 32 by 16 steps, and a name from `planNames`. No typed text travels in it. Add new names and goals at the end of their lists, and raise `PLAN_VERSION` if the layout of the link changes. Built dives stay in the browser and are not part of a save code.
 
 ## Add or correct a language
 
@@ -104,13 +126,13 @@ tongues.es={name:'Español',words:{
 - Some browsers don’t know every language. For those, give `months:[…]` with twelve names, `plural:n=>n===1?'one':'other'` and `locale:'en-GB'` for the look of numbers. With your own `plural`, write two forms.
 - Leave a line out and the game shows it in English. If you change an English line in the code, change it on the left of every table too.
 
-Keep lines about as long as the English so they fit on a phone. Save codes, challenge links and scores work the same in every language.
+Keep lines about as long as the English so they fit on a phone. Save codes, challenge links, dive links and scores work the same in every language.
 
 ## Play counts
 
 The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
 
-The tracker address and website ID are in `STATS`, in both `game.html` and `index.html`. If you host your own copy, change both or leave them empty to turn counting off. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge link is never sent.
+The tracker address and website ID are in `STATS`, in both `game.html` and `index.html`. If you host your own copy, change both or leave them empty to turn counting off. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end`, `free_swim`, `quest_done`, `built_start`, `built_end` and `built_share`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge or dive link is never sent.
 
 ## Font credit
 
