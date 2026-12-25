@@ -15041,7 +15041,7 @@ function drawBreath(a,r){
  c.restore()
 }
 function feedingJaw(a,r){
- if(a.meal)return mealJaw(a)
+ if(mealJaw(a)>.25)return mealJaw(a)
  if(stuck)return .8+(calm.matches?0:.14*sin(stuck.held*26))
  if(swell>0&&bite<=0)return SWELL-swell<.2?.9:.04
  if(suck>.05)return suck*(bite>.08?.6:.98)
