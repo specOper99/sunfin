@@ -9450,16 +9450,18 @@ function buildReef(){
  return dot(c.rgb,vec3(.3,.55,.15))/max(c.a,.02);
  }
  void scales(){
+ vec4 albedo=painted(tex);float soft=max(.0012,length(fwidth(skinPoint)));
  if(skinPoint.x>cut)discard;
- vec4 albedo=painted(tex);
  bool cloth=eyeSpot.z<0.,paired=!cloth&&abs(seam)>1.5;
  float whole=1.,flesh=0.,scar=0.,healed=0.,fin=0.;
  if(!cloth&&!paired)for(int i=0;i<3;i++){
  vec4 w=wounds[i];if(w.z==0.)break;
- vec2 e=skinPoint-w.xy;float s=abs(w.z),d=length(e),a=atan(e.y,e.x);
+ vec2 e=skinPoint-w.xy;float s=abs(w.z),d=length(e);
+ if(d>s*2.5)continue;
+ float a=atan(e.y,e.x);
  if(w.z>0.){
  // Each tooth leaves its own small bay in the edge.
- float rag=s*(.90+.11*sqrt(abs(sin(a*4.+w.x*31.)))+.022*sin(a*19.+w.y*40.)*(1.-w.w)),soft=max(.0012,fwidth(d));
+ float rag=s*(.90+.11*sqrt(abs(sin(a*4.+w.x*31.)))+.022*sin(a*19.+w.y*40.)*(1.-w.w));
  whole=min(whole,smoothstep(rag-soft,rag+soft,d));
  float band=1.-smoothstep(s*.06,s*.40+s*.10*sin(a*7.),d-rag);if(normal.z<0.&&w.x>.2)band=max(band,.6*(1.-smoothstep(s*1.6,s*2.4,d)));
  if(band>flesh){flesh=band;healed=w.w;fin=1.-smoothstep(.12,.22,w.x);}
