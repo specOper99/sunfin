@@ -118,7 +118,7 @@
 <script>
 // Save the site for offline visits. The game itself is saved when it is first
 // opened, or right away in the installed app.
-navigator.serviceWorker?.register('sw.js?v=7bcaf1994',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(({active})=>{
+navigator.serviceWorker?.register('sw.js?v=16f796398',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(({active})=>{
   const save=()=>active.postMessage('check')
   if(navigator.standalone||matchMedia('(display-mode:standalone)').matches)save()
   addEventListener('appinstalled',save)

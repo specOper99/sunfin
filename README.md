@@ -109,18 +109,27 @@ A challenge link holds only a run number, a time, the pace and a swimmer. If you
 
 A dive link holds the whole plan: habitat, goal, dials, the place of each piece on a map of 32 by 16 steps, and a name from `planNames`. No typed text travels in it. Add new names and goals at the end of their lists, and raise `PLAN_VERSION` if the layout of the link changes. Built dives stay in the browser and are not part of a save code.
 
+## How the game opens
+
+`game.html` is one file, in the order the player needs it. The code comes first, then the pictures for the title, the words of each language, and the remaining pictures and sounds. The title opens as soon as its own pictures are there, and the rest is prepared behind it. To add a picture, create the `Image` in the code, set its `src` in a block at the end of the file, and add it to `pictures()`. Keep `everythingIn()` as the last call in the file.
+
 ## Add or correct a language
 
-All translations sit near the top of `game.html`, in the `tongues` table. Each language has its own name and a list of lines, with the English on the left and the translation on the right:
+The languages are listed near the top of `game.html`, in the `tongues` table. Their lines sit further down, one block for each language, with the English on the left and the translation on the right:
 
 ```js
-tongues.es={name:'Español',words:{
+// Near the top
+tongues.es={name:'Español',wait:'Al agua …',words:{}}
+
+// In its own block after the game
+learn('es',{
  'Dive in  ›':'¡Al agua!  ›',
  '{n} more star to unlock|{n} more stars to unlock':'Falta {n} estrella para desbloquearlo|Faltan {n} estrellas para desbloquearlo',
-}}
+})
+begin()
 ```
 
-- To correct a line, edit the right side. To add a language, copy a table, give it its two-letter code and translate the right side. It then appears in **Settings** by itself.
+- To correct a line, edit the right side. To add a language, copy its line at the top and its block, give both the same two-letter code and translate the right side. `wait` is the text shown while the game opens. It then appears in **Settings** by itself.
 - Keep words in braces such as `{n}` or `{name}`, and tags such as `<em>`, as they are. You can move them within the sentence.
 - `|` separates singular from plural. Languages with more forms list them in order, from the smallest number to “other”.
 - For a language that is read from right to left, add `dir:'rtl'` after its name. Menus, sliders and arrows then turn around, and Arabic letters come from a font inside the game. The sea and its controls stay as they are.
