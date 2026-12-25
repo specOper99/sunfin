@@ -17,6 +17,7 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
 - **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
+- **Dot’s quests** bring three new goals every Monday, the same for everyone. Each one you finish puts a find on Dot’s shelf, 18 in all, and some unlock something to wear. Miss a week and nothing is lost.
 - **Reef Gallery** lets you inspect all 25 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
 - **English, Spanish, French, Arabic and Sorani Kurdish** cover the whole game. Arabic and Kurdish turn the menus from right to left. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
 
@@ -93,9 +94,11 @@ WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playab
 
 ## Back up your progress
 
-Choose **Back up or restore** on the title screen to get a save code. It holds your stars, scores, journal, badges, Daily Tide streak and rewards. Copy it somewhere safe, then paste it on another device or in a downloaded copy. There is no account, and nothing is sent anywhere unless you share the code.
+Choose **Back up or restore** on the title screen to get a save code. It holds your stars, scores, journal, badges, quests, Daily Tide streak and rewards. Copy it somewhere safe, then paste it on another device or in a downloaded copy. There is no account, and nothing is sent anywhere unless you share the code.
 
 Restoring never removes progress. If both devices have played, the better result stays for each dive, fish and badge.
+
+The weekly quests are in `questPool`. The week’s number picks them, so changing the lists changes the current week’s quests too.
 
 Codes store positions, so when you edit the game, add new fish, bosses, badges, tallies and rewards at the end of their lists. For any other change to what a code holds, raise `CODE_VERSION` and keep reading the older layout.
 
@@ -126,7 +129,7 @@ Keep lines about as long as the English so they fit on a phone. Save codes, chal
 
 The website can count dives started, won and lost with a self-hosted [Umami](https://umami.is). This shows which dives are too hard. It uses no names or cookies, respects Do Not Track, and can be turned off in How to play. Offline play and downloaded copies are never counted.
 
-The tracker address and website ID are in `STATS`, in both `game.html` and `index.html`. If you host your own copy, change both or leave them empty to turn counting off. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end` and `free_swim`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge link is never sent.
+The tracker address and website ID are in `STATS`, in both `game.html` and `index.html`. If you host your own copy, change both or leave them empty to turn counting off. The events are `dive_start`, `dive_won`, `dive_lost`, `tide_start`, `tide_end`, `free_swim` and `quest_done`. The two tide events say whether it was High Tide, Daily Tide or a Challenge. The code in a challenge link is never sent.
 
 ## Font credit
 
