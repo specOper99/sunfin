@@ -10,21 +10,21 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 
 ## Pick a dive
 
-- **Story** follows eight swimmers across 40 dives in eight habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 120 stars.
+- **Story** follows nine swimmers across 45 dives in nine habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 135 stars.
 - **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run. Afterwards, choose **Challenge a friend** to send a link that opens the same run with your time to beat. They get the same swimmer, fish arrivals and boosts to pick from, even if they haven’t unlocked that swimmer yet.
 - **Daily Tide** is one High Tide a day. Everyone playing that date gets the same swimmer, twist and habitat order. There are no boosts here, so every score is fair. Retry as often as you like, then share your result card.
 - **Two players** share one screen on a computer, or on any device with two controllers. **Together** lasts until you are both caught: touch a friend’s bubble to free them. **Race** gives you both the same water for 90 seconds, and the most bites wins. These runs don’t change your progress, records or stars.
 - **Free Swim** lets you explore at your own pace. If you get eaten, you drop back in.
 - **Fish Journal** adds a page for every fish you bite, or that bites you. Each has a note from Dot and a goal to finish. Tap one to see it in the Reef Gallery.
 - **Badges** set 24 goals across Story, High Tide and Daily Tide. Find them in the journal, with your progress on each.
-- **Reef Gallery** lets you inspect all 24 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
+- **Reef Gallery** lets you inspect all 25 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
 - **English, Spanish, French, Arabic and Sorani Kurdish** cover the whole game. Arabic and Kurdish turn the menus from right to left. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
 
 New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. Tap **Standard** on the title screen to change the pace of Story: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
 
 Four dives have a boss, each with its own weakness: Old Silver (9), the Leviathan (20), the Captain (24) and Cinder (35).
 
-Stars unlock ten rewards in **Star rewards**: five trails and five fish colors, from 4 stars up to all 120. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
+Stars unlock eleven rewards in **Star rewards**: six trails and five fish colors, from 4 stars up to 130. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
 
 **Nursery** on the title screen shows the home reef growing back, piece by piece, from bare rock at 0 stars to a full garden at 120. Friends visit once you finish their chapter. Tap, or use the arrow keys and Enter, to say hello.
 
