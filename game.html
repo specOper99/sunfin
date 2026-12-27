@@ -1280,6 +1280,7 @@ function resize(){
  if(obj?.x!=null)obj.x*=sx
  if(obj?.y!=null)obj.y*=sy
  }
+ if(weeds){for(const s of weeds.spots)s.x*=sx;const q=weeds.lurker;if(q){q.x*=sx;q.y*=sy;if(q.state!=='flee')q.state='wait'}}
  for(const point of trail){point[0]*=sx;point[1]*=sy}
  wakePath=[]
  if(spa?.spots){
@@ -2127,7 +2128,7 @@ const gills=[
  [.795,.02,.07,.03,0],[.758,.02,.06,.035,.01],[.765,.02,.09,.04,.015],[.722,.03,.06,.02,.006],[.767,.01,.06,.03,.01],[.765,0,.09,.04,.015],[.795,.01,.06,.028,0],[.743,.015,.028,-1,0],
  [.772,.01,.075,.035,.012]
 ]
-const calmFace=[0,0,0,0]
+const calmFace=[0,0,0,0],clear=[0,0,0,0]
 const curveAt=(list,u,n=1)=>{
  let i=1;while(i<list.length-1&&list[i][0]<u)i++
  const p=list[i-1],q=list[i],f=clamp((u-p[0])/(q[0]-p[0]),0,1)
@@ -3529,7 +3530,7 @@ function buildHabitat(gl){
  let guests=null
  try{guests=paintGuests(gl,program,pass,light)}catch(e){console.error(e)}
  const sheets=[]
- let lastKey='',count=0,solid=0,sources=[],ledges=[]
+ let lastKey='',count=0,solid=0,sources=[],ledges=[],groves=[],view=null
  function pass(mat,z,eye){
  const nook=mode==='nursery',env=nook?nestWater():waters[z].map((v,i)=>i<3?rgb3(v):v),u=mat.u
  gl.useProgram(mat.p)
@@ -3541,6 +3542,17 @@ function buildHabitat(gl){
  gl.uniform4fv(u.eye,eye);gl.uniform4f(u.crop,...lens?[lens.x/viewW,lens.y/H,lens.w/viewW,lens.h/H]:[0,0,1,1]);gl.uniform3fv(u.mist,env[0]);gl.uniform3fv(u.glint,env[1])
  gl.uniform4f(u.sun,...env[2],env[3]);gl.uniform1i(u.zone,z)
  return u
+ }
+ function relief(su){
+ for(const [i,art] of [wideArt,fineArt].entries()){gl.activeTexture(gl.TEXTURE1+i);gl.bindTexture(gl.TEXTURE_2D,art);gl.uniform1i(i?su.fineArt:su.wideArt,i+1)}
+ gl.activeTexture(gl.TEXTURE0)
+ }
+ function plant(su,part){
+ for(const q of weedSeats()){
+ const at=groves[q.look%2]?.[part],z=1.13;if(!at||q.x<camX-q.w||q.x>camX+viewW+q.w)continue
+ gl.uniform4f(su.seat,view[1][1]+(q.x-camX-viewW*.5)/H*z,(.5-q.base/H)*z-view[1][2],z,q.w/H*z)
+ gl.drawElements(gl.TRIANGLES,at[1],gl.UNSIGNED_INT,at[0]*4)
+ }
  }
  function paint(z,img){
  const playing=mode==='play',origin=playing?camX:0
@@ -3554,7 +3566,7 @@ function buildHabitat(gl){
  if(grown!==null)nest.spots=mesh.spots
  gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,mesh.buffer,gl.STATIC_DRAW)
  gl.bindVertexArray(vao);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,mesh.links,gl.STATIC_DRAW);gl.bindVertexArray(null)
- count=mesh.whole;ledges=mesh.seats;solid=mesh.reefCount;sources=mesh.sources;lastKey=key
+ count=mesh.whole;ledges=mesh.seats;groves=mesh.thickets;solid=mesh.reefCount;sources=mesh.sources;lastKey=key
  }
  const idx=z>>2
  if(!sheets[idx]){
@@ -3575,8 +3587,7 @@ function buildHabitat(gl){
  gl.drawArrays(gl.TRIANGLES,0,3)
  gl.enable(gl.DEPTH_TEST)
  gl.bindVertexArray(vao);const su=pass(stone,z,eye)
- for(const [i,art] of [wideArt,fineArt].entries()){gl.activeTexture(gl.TEXTURE1+i);gl.bindTexture(gl.TEXTURE_2D,art);gl.uniform1i(i?su.fineArt:su.wideArt,i+1)}
- gl.activeTexture(gl.TEXTURE0)
+ view=[z,eye];relief(su)
  gl.uniform4f(su.seat,0,0,0,0)
  gl.drawElements(gl.TRIANGLES,solid,gl.UNSIGNED_INT,0)
  if(playing)seated().forEach((q,i)=>{
@@ -3584,6 +3595,7 @@ function buildHabitat(gl){
  gl.uniform4f(su.seat,eye[1]+(q.x-camX-viewW*.5)/H*z,(.5-(q.base-q.w*.045)/H)*z-eye[2],z,q.w/H*z)
  gl.drawElements(gl.TRIANGLES,at[1],gl.UNSIGNED_INT,at[0]*4)
  })
+ if(playing)plant(su,0)
  gl.uniform4f(su.seat,0,0,0,0)
  gl.colorMask(false,false,false,false)
  gl.drawElements(gl.TRIANGLES,count-solid,gl.UNSIGNED_INT,solid*4)
@@ -3597,6 +3609,18 @@ function buildHabitat(gl){
  layDown(origin)
  if(playing)reefStreams(z,origin,sources,eye)
  return count
+ }
+ // The stems in front of the swimmers, copied over them.
+ paint.front=()=>{
+ if(!view||!count)return
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND)
+ gl.bindVertexArray(vao);const su=pass(stone,...view);relief(su);plant(su,1);gl.uniform4f(su.seat,0,0,0,0);gl.bindVertexArray(null)
+ if(lens)return layDown(camX)
+ const d=schoolLayer.width/viewW
+ for(const q of weedSeats()){
+ const x=clamp(q.x-camX-q.w,0,viewW),w=clamp(q.x-camX+q.w,0,viewW)-x,y=clamp(q.base-q.w*1.15,0,H),h=H-y
+ if(w>1&&h>1)c.drawImage(schoolLayer,x*d,y*d,w*d,h*d,camX+x,y,w,h)
+ }
  }
  return paint
 }
@@ -4401,7 +4425,66 @@ function makeHabitat(zone,dive,aspect,span,grown=null){
  }
  return source
  })
- return {buffer:data.subarray(0,cursor),links:links.subarray(0,joined),reefCount,whole,seats,sources:emitters,spots}
+ // Thickets to hide in, one unit tall. The first part stands behind the swimmers, the second in front.
+ // Everything starts below the sand, so no foot ever shows.
+ const thickets=[],deepFoot=.22
+ if(grown===null)for(let n=0;n<2;n++){
+ const parts=[]
+ const ribbon=(x,z,h,w,tint,lean,curl,low=.34,glow=0)=>{
+ stuff=LEAF
+ const blade=[],turn=r(-.5,.5),side=r(0,6)
+ for(let j=0;j<=12;j++){
+ const f=j/12,wind=f*f*.13*h,dx=x+h*(lean*f*f+curl*sin(f*5+side)*f*.07),dy=(h+deepFoot)*f-deepFoot-.10*h*lean*lean*f*f,dz=z+.05*h*sin(side+f*3)*f
+ const half=w*(f>.86?Math.sqrt(Math.max(0,1-((f-.86)/.145)**2)):.72+.28*Math.min(1,f*3)),a=turn+curl*f*1.1,cx=cos(a)*half,cz=sin(a)*half,b=low+(1.12-low)*f**.8
+ blade.push([point(dx-cx,dy,dz-cz,tint,b*.86,wind,glow*f*f),point(dx,dy,dz-half*.35,tint,b*1.08,wind,glow*f*f*.6),point(dx+cx,dy,dz+cz,tint,b,wind,glow*f*f)])
+ }
+ weave(blade)
+ }
+ for(const front of [false,true]){
+ const from=joined,spots=(count,deep=front?-.10:.11)=>Array.from({length:count},(_,i)=>{const u=((i+.5+r(-.4,.4))/count-.5)*2;return [u,u*.50,deep*(1-.45*u*u)+r(-.045,.045),1-.36*u*u]})
+ if(!front){
+ // Roots hold on to low stones that go down into the sand.
+ const was=detail;detail=1
+ rock(-.24,-.44,.02,.36,.50);rock(.22,-.46,.05,.38,.50);rock(.01,-.42,.11,.40,.52);rock(-.47,-.48,.03,.22,.42);rock(.48,-.50,.0,.24,.44)
+ detail=was
+ }else{rock(-.14,-.47,-.13,.26,.44);rock(.25,-.49,-.12,.22,.42)}
+ if(zone===1){
+ // Young kelp, still bushy near the ground.
+ const was=detail;detail=.6
+ for(const [u,x,z,k] of spots(front?3:7)){stuff=LEAF;kelpForest(x*.95,-deepFoot,z,(front?.58:.92)*k+deepFoot,1)}
+ detail=was
+ for(const [u,x,z,k] of spots(front?12:24))ribbon(x,z,(front?r(.30,.54):r(.42,.84))*k,r(.018,.030),pick(['#a3a02c','#b89a2c','#83a238','#9c8a28']),u*.3+r(-.16,.16),r(-1,1))
+ }else if(zone===6){
+ // Giant tube worms: pale tubes, red plumes.
+ for(const [u,x,z,k] of spots(front?12:28)){
+ const h=(front?r(.22,.50):r(.40,.92))*k,lean=u*.16+r(-.07,.07),w=r(.013,.020);let prev=null
+ stuff=LEAF
+ for(let j=0;j<=6;j++){const f=j/6,p=[x+lean*f*f*h*1.4+.014*sin(f*7+x*40),(h+deepFoot)*f-deepFoot,z+r(-.004,.004)];if(prev)stem(prev,p,w*(1.05-f*.08),w*(1.05-(f+.17)*.08),pick(['#d9cfbd','#cfc3b0','#e0d6c4']),.40+.72*f,0,8,f*f*.05*h,((j-1)/6)**2*.05*h);prev=p}
+ const [a,b,d]=prev,s=.05*h
+ lathe(a,b-.004,d,'#efe6d6',[[0,w*1.02,1,0,s],[.010,w*1.22,1.2,0,s],[.011,w*.7,.5,0,s]],9)
+ for(let i=0;i<13;i++){
+ const q=i*2.4,l=r(.062,.10),o=.35+.65*((i*7)%6)/6,red=i%4?'#d0202e':'#f0574d',leaf=[]
+ for(let m=0;m<=5;m++){const f=m/5,out=l*.50*o*f**1.3,half=w*.62*Math.sin(Math.min(1,f*1.15+.1)*pi*.86);leaf.push([-1,1].map(v=>point(a+cos(q)*out-sin(q)*half*v,b+l*f*(1-.18*o*f),d+sin(q)*out+cos(q)*half*v,red,.62+.75*f,s+l*f*.6,.10+.08*f)))}
+ weave(leaf)
+ }
+ }
+ }else if(zone===5){
+ // Dulse and other red weeds of cold water.
+ for(const [u,x,z,k] of spots(front?14:30))ribbon(x,z,(front?r(.3,.56):r(.46,.95))*k,r(.028,.052),pick(['#7d2b3a','#93383c','#6a2c45','#8a4a34']),u*.34+r(-.18,.18),r(-1.6,1.6))
+ }else{
+ const greens=zone===3?['#3f8fe0','#5b6df0','#3fc0e8','#9a6cf0']:zone===4?['#7a6a34','#8a5a34','#5f6f3c','#94733a']:zone===8?['#7c8a32','#93913a','#5f7a34','#a08a40']:zone===2?['#4d8f5f','#3f8a70','#7aa04a','#5a9a58']:['#4f9a48','#3d8a50','#86ab3e','#5fa850','#a59a48']
+ for(const [u,x,z,k] of spots(front?19:46))ribbon(x,z,(front?r(.26,.60):r(.48,1.0))*k,r(.011,.021),pick(greens),u*.32+r(-.17,.17),r(-1.2,1.2),.30,zone===3?.75:0)
+ if(zone===7||zone===4){
+ // Sea fans and whips grow in between.
+ const c=zone===7?['#ff7a5c','#f075b5','#ffbf4d']:['#c8552f','#d98a3a','#a8423a']
+ for(const [u,x,z,k] of spots(front?2:4)){const was=detail;detail=.8;branching(x*(front?1.5:1.05),front?-.17:-.09,z,(front?.36:.64)*k,pick(c),true);detail=was}
+ }
+ }
+ parts.push([from,joined-from])
+ }
+ thickets.push(parts)
+ }
+ return {buffer:data.subarray(0,cursor),links:links.subarray(0,joined),reefCount,whole,seats,thickets,sources:emitters,spots}
 }
 
 // Copy the 3D layer onto the picture right away: it does not keep its content.
@@ -4529,7 +4612,7 @@ function buildReef(){
  uniform sampler2D skinMap;
  uniform float clock;
  uniform vec4 crop;uniform vec3 skylight;
- uniform float fade;
+ uniform float fade;uniform vec4 veil;
  uniform vec3 eyeSpot; // place and size of the eye. A negative size marks a keepsake.
  uniform vec4 curve;uniform vec4 gill;
  uniform vec4 mood; // upper lid, lower lid, wide eyes, slant of the brow
@@ -4766,6 +4849,7 @@ function buildReef(){
  if(eyeSpot.z>0.&&abs(abs(seam)-1.)<.001)edge=contour(u,v);
  }
  scales();color=mix(color,vec4(mix(rim.rgb,vec3(1.,.93,.8),.5*edge*edge*edge),1.),edge)*fade;
+ color.rgb=mix(color.rgb,veil.rgb*(.45+.9*dot(color.rgb,vec3(.3,.6,.1))),veil.a*color.a);
  }`)
  gl.linkProgram(prog)
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog))
@@ -4773,7 +4857,7 @@ function buildReef(){
  let loc=name=>gl.getUniformLocation(prog,name)
  const lifeAt=loc('life'),wounded=loc('wounds'),cutAt=loc('cut'),unhurt=new Float32Array(12)
  const tugging=loc('tug'),fedness=loc('paunch')
- const crop=loc('crop'),upClose=loc('upClose'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor'),rim=loc('rim'),curve=loc('curve'),gill=loc('gill')
+ const crop=loc('crop'),upClose=loc('upClose'),lean=loc('lean'),skylight=loc('skylight'),fading=loc('fade'),veiled=loc('veil'),gait=loc('gait'),eyeSpot=loc('eyeSpot'),mood=loc('mood'),eyeScale=loc('eyeScale'),hinge=loc('hinge'),finColor=loc('finColor'),rim=loc('rim'),curve=loc('curve'),gill=loc('gill')
  let pose=loc('pose'),motion=loc('motion'),scene=loc('scene'),clock=loc('clock')
  const upload=image=>{gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false)}
  const crisp=gl.getExtension('EXT_texture_filter_anisotropic')
@@ -5034,6 +5118,7 @@ function buildReef(){
  try{
  const world=buildHabitat(gl)
  habitat=(z,img)=>{viewport();return world(z,img)}
+ habitat.front=()=>{viewport();world.front()}
  }catch(e){console.error(e)}
  function portrait(g,k,look=null){
  const long=Math.min(viewW,H*2)*.72,wide=long*1.3,x=(mode==='play'?camX:0)+viewW/2,others=queue.splice(0)
@@ -5057,7 +5142,7 @@ function buildReef(){
  let [x,y,r,dir,k,pitch,phase,inflation,jaw,heading,bank,look,fade]=queue[i],part=shape(k)
  if(!part)continue
  gl.bindVertexArray(part.vao)
- gl.uniform1f(fading,fade);gl.uniform1f(cutAt,queue[i].cut??9)
+ gl.uniform1f(fading,fade);gl.uniform4f(veiled,...queue[i].veil??clear);gl.uniform1f(cutAt,queue[i].cut??9)
  const hurt=queue[i].wounds;if(hurt){const all=new Float32Array(12);hurt.forEach((w,j)=>all.set(w,j*4));gl.uniform4fv(wounded,all)}else gl.uniform4fv(wounded,unhurt)
  gl.bindTexture(gl.TEXTURE_2D,look?dressTexture:textures[Math.min(2,k>>3)])
   if(look&&dressKey!==k+look){
@@ -6606,6 +6691,7 @@ function helpScreen(){
  <p>${tr('<em>Bad lunch</em> · A swallowed puffer blows you up like a balloon. You float up, and hunters bounce off you until the burp. Dash to let the air out sooner. Old boots and tins get spat out again. Turn to aim, because one in the face stuns a hunter.')}</p>
  <p>${tr('<em>Too full</em> · Big meals show. After a feast as a giant, your belly drags: you waddle and swim slower until it settles. Burp it off, and the blast stuns the hunters around you.')}</p>
  <p>${tr('<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.')}</p>
+ <p>${tr('<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.')}</p>
  <p>${tr('<em>Seabed</em> · Gulp or dash at a mound of sand to dig up shrimp, or a crab. A dash along the bottom raises a cloud: while it hangs there, no hunter can see or bite you. Then the sand needs a moment to settle. Crabs pinch, so flip them with a dash or a burp before you bite.')}</p>
  <p>${tr('<em>Big fish</em> · Dash at the tail of a fish that is too big for you and take a bite out of it. After three bites it is worn out, and you can eat it. Only the deep shark never tires. Stay clear of the mouth.')}</p>
  <p>${tr('<em>Controller</em> · Left stick to swim, {dash} or the right trigger to dash, {burp} or the left trigger to burp, {menu} to pause.',{dash:padName(0),burp:padName(2),menu:padName(3)})}</p>
@@ -7742,7 +7828,7 @@ function updateBait(dt){
  const near=p=>Math.hypot(p.x-b.x,p.y-b.y)<83+p.r
  if(b.panic)b.panic+=dt
  else if(b.x>camX+50&&b.x<camX+viewW-50&&
- ((!air&&near(hero))||fish.some(p=>p.r>fishSizes[0]&&p.full<=0&&p.stun<=0&&near(p)))){
+ ((!air&&!(hero.sly>0)&&near(hero))||fish.some(p=>p.r>fishSizes[0]&&p.full<=0&&p.stun<=0&&near(p)))){
  b.panic=dt
  if(!freeSwim()&&rand()<.38)splash(b.x,b.y-28,'Split the bill!')
  }
@@ -7829,6 +7915,7 @@ function populate(){
 }
 function releaseHunter(){
  if(!hunter)return
+ lostTrack(hunter)
  hunter.lock=null;hunter.warn=0;hunter.turn=1.1
  hunter=null;huntDelay=clamp(5.2-2*intensity(),2.3,4.8)+(perk('calm')?3:0)
 }
@@ -7933,14 +8020,15 @@ function swimSchool(dt,current){
  speed=f===hunter?(f.warn>0?.42:1.55):1.24
  vy+=clamp(ty*2.55,-123,123)
  }
- if(boost>0&&D<105&&f.r<hero.r&&D>1){
+ if(f.puzzled>0&&!prey){f.puzzled-=dt;speed*=.42;vy+=34*sin(f.puzzled*7)}
+ if(boost>0&&D<105&&f.r<hero.r&&D>1&&!(hero.sly>0)){
  // The dash displaces water and pushes small swimmers away from its wake.
  const surge=(1-D/105)*dt*195
  startle(f,hero.x,hero.y,.25)
  f.x-=surge*dx/D;f.y=clamp(f.y-surge*dy/D,topEdge(),H-35)
  }
- if(f!==hunter&&!prey&&D<230&&shies(f)){vy-=Math.sign(dy||1)*(D<150?74:30);speed*=D<150?1.24:1.1;backDown(f,dx,D)}
- if(f!==hunter&&D<128&&!air){
+ if(f!==hunter&&!prey&&D<230&&!(hero.sly>0)&&shies(f)){vy-=Math.sign(dy||1)*(D<150?74:30);speed*=D<150?1.24:1.1;backDown(f,dx,D)}
+ if(f!==hunter&&D<128&&!air&&!(hero.sly>0)){
  if(f.r>hero.r&&giant<=0&&!prey)vy-=Math.sign(dy||1)*(128-D)*1.23
  else if((giant>0||f.r<hero.r)&&D<85){vy-=Math.sign(dy||1)*40;speed*=1.1}
  }
@@ -8416,7 +8504,7 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  level=preview=i;frameReef();mode='play';heads.hidden=false;menu.hidden=true;pause.hidden=burst.hidden=burp.hidden=sip.hidden=false;volume()
  hero={x:W/2,y:H/2,r:bodySize[0],hp:i===SURV?(twist('heart')?2:1):maxHearts(),dir:1,vx:0,vy:0,heading:0,bank:0}
  score=boost=cool=chain=timer=giant=progress=elapsed=flash=spawnClock=wave=0;resetFeel();openLesson()
- freshBreath();heat=0;gulpHint=false;openLitter(tideSeed);openLair(tideSeed);openBed(tideSeed);crumbs=[]
+ freshBreath();heat=0;gulpHint=false;openLitter(tideSeed);openLair(tideSeed);openBed(tideSeed);openWeeds(tideSeed);crumbs=[]
  puff=null;nextPuff=level===0?10:6;primed=false;tilt=charge=kills=bite=recovery=sting=0;light=1;reason=''
  decoy=air=boss=rival=fly=gull=null;diet=foodKinds();glow=0;clams=[]
  immune=1.35;target=null;fish=[];particles=[];jets=[];keys={};aimX=1;aimY=0
@@ -9471,7 +9559,7 @@ function spook(q,word,points=0,by=0,shy=false){
  q.state='hide';q.time=0;return true
 }
 function scareLair(x,y,reach){
- rockBed(x,y,reach)
+ rockBed(x,y,reach);scareWeeds(x,y,reach)
  const q=lair
  if(!q||['wait','hide','leave','jet'].includes(q.state)||Math.hypot((q.sx??q.x)-x,(q.sy??q.y)-y)>reach)return
  if(q.kind==='octopus'){if(q.state==='rest'){q.state='flash';q.time=0}}else spook(q)
@@ -9579,7 +9667,8 @@ function octoUpdate(q,dt){
 }
 const INK_TIME=8
 const inkSize=q=>q.size*(1-Math.exp(-q.age*3.4))*(1+.05*q.age)
-const inInk=h=>inDust(h)||ink.some(q=>q.age<INK_TIME-1.4&&Math.hypot(h.x-q.x,(h.y-q.y)*1.12)<inkSize(q)*.86)
+// Small fish are safe in the weed as well.
+const inInk=h=>!!h.hid||h.kind!==undefined&&h.r<=fishSizes[2]&&!!thicketOf(h)||inDust(h)||ink.some(q=>q.age<INK_TIME-1.4&&Math.hypot(h.x-q.x,(h.y-q.y)*1.12)<inkSize(q)*.86)
 function anglerUpdate(q,dt){
  if(q.state==='rest'||q.state==='warn'){
   q.homeX+=q.side*7*dt;const k=Math.min(1,dt*2.2)
@@ -10001,6 +10090,216 @@ function markBed(){
  for(const q of bed.crabs)marked.push({mark:big||q.state==='flip'?EAT:DANGER,0:q.x,1:bedY(q.v)-22-q.up,2:20,4:7,7:0})
  for(const q of bed.shrimps)if(q.age>.3)marked.push({mark:EAT,0:q.x,1:q.y,2:11,4:7,7:0})
 }
+// Thickets of weed on the seabed. Whoever keeps still in one can't be seen, until the breath runs
+// out. That goes for hunters too: one of them may lie in there already, with only its eye showing.
+// The thickets have a clock and dice of their own.
+const hideouts=true,WEED_FOOT=30,HOLD_TIME=6,LURK_REACH=205
+let weeds=null,sprouts=null
+// The color a body takes on in there, for each habitat.
+const weedTints=[[.25,.42,.24],[.42,.42,.14],[.24,.40,.30],[.16,.30,.62],[.42,.27,.17],[.36,.16,.19],[.50,.26,.22],[.56,.30,.25],[.38,.36,.16]]
+const newWeeds=()=>({turn:-1,spots:[],lurker:null})
+function openWeeds(seed){sprouts=hideouts?dice((seed??Math.floor(Math.random()*2**32))^0x6d1b35):null;weeds=newWeeds()}
+const weedsShown=()=>{
+ if(!weeds?.spots.length||!sandy())return 0
+ const at=elapsed%BED_TIME
+ return level===SURV?clamp(Math.min(at/.9,(BED_TIME-at)/.9),0,1):clamp(elapsed/.6,0,1)
+}
+// Room for a thicket: clear of the rock, the mounds and the other one.
+function weedSpot(u,tall,spots){
+ const half=tall*.6,rock=denShown()||!deepLair()&&lurking();let best=0,most=-Infinity
+ for(let i=0;i<24;i++){
+  const x=W*(.16+.68*((u+i*.382)%1));let gap=26
+  if(rock)gap=Math.min(gap,Math.abs(x-rockX*W)-ROCK*.46-half)
+  for(const s of spots)gap=Math.min(gap,Math.abs(x-s.x)-2*half-90)
+  for(const m of bed.mounds)gap=Math.min(gap,Math.abs(x-m.u*W)-half-14)
+  if(gap>most+1){most=gap;best=x}
+ }
+ return most>-46?{x:best,tall,look:spots.length}:null
+}
+function weedsUpdate(dt){
+ if(!sprouts)return
+ const n=Math.floor(elapsed/BED_TIME)
+ if(n>weeds.turn){
+  // Six throws each time, whether or not anyone moves in.
+  const d=Array.from({length:6},()=>sprouts()),tall=clamp(H*.43,150,225)
+  if(level===SURV||weeds.turn<0){
+   weeds.spots=[];weeds.lurker=null
+   if(sandy())for(const u of [d[0],d[1]]){const s=weedSpot(u,tall,weeds.spots);if(s)weeds.spots.push(s)}
+  }
+  const calmStart=level===SURV?n<1:duo?n<1:level<5
+  if(weeds.spots.length&&!weeds.lurker&&!calmStart&&d[2]<.6){
+   const spot=weeds.spots[Math.floor(d[3]*weeds.spots.length)]
+   weeds.lurker={spot,r:fishSizes[5],kind:diet[5],side:d[4]<.5?1:-1,state:'wait',time:0,age:d[5]*3,cool:3,x:spot.x,y:lurkY(spot),pitch:0,jaw:0,veil:1,beat:0}
+  }
+  weeds.turn=n
+ }
+ if(waiting())return
+ for(const i of duo?[0,1]:[0])lairAs(i,()=>keepStill(dt))
+ if(weeds.lurker&&weedsShown()>.95)lurk(weeds.lurker,dt)
+}
+const lurkY=s=>H-WEED_FOOT-s.tall*.40
+// The thicket this one is inside, if any.
+function thicketOf(h){
+ if(!weeds?.spots.length||weedsShown()<.9)return null
+ for(const s of weeds.spots)if(Math.abs(h.x-s.x)<s.tall*.47&&h.y>H-WEED_FOOT-s.tall*.80)return s
+ return null
+}
+const lurkerIn=s=>weeds.lurker?.spot===s&&weeds.lurker.state!=='flee'
+function keepStill(dt){
+ const a=hero,s=bedFree()?thicketOf(a):null
+ a.held??=1;a.hush??=0
+ const loud=boost>0||suck>.25||swell>0||hiccup>0||giant>0||a.r>=BIG||Math.hypot(a.vx,a.vy)>190
+ if(s&&!loud&&!a.spent&&!lurkerIn(s))a.hush=Math.min(1,a.hush+dt/.4)
+ else a.hush=Math.max(0,a.hush-dt/(loud?.1:.3))
+ const was=!!a.hid;a.hid=a.hush>=1||was&&a.hush>.5
+ if(a.hid){
+  a.sly=1
+  a.held-=dt/(HOLD_TIME*(easy?1.4:hard()?.8:1))
+  if(!was){waterSound(2);if(!s.used){s.used=true;lairTell('still','Hidden! Keep still, and no one can see you.')}}
+  if(a.held<=0){
+   a.held=0;a.spent=true;a.hid=false;a.hush=a.sly=0
+   sample(1,.8,1.3)
+   for(let i=0;i<14;i++)particles.push({x:a.x+a.dir*a.r*.9+(rand()-.5)*18,y:a.y-rand()*14,rise:60+rand()*60,spin:rand()*6,r:1.6+rand()*3.4,life:1.3,span:1.3})
+   lairTell('spent','Out of breath! Your bubbles gave you away.')
+  }
+ }else{
+  a.sly=Math.max(0,(a.sly||0)-dt)
+  // Fresh water is outside.
+  if(!s)a.held=Math.min(1,a.held+dt/5)
+  if(a.held>=1)a.spent=false
+  if(!s&&bedFree()&&giant<=0&&a.r<BIG&&weedsShown()>.9&&weeds.spots.some(q=>!lurkerIn(q)&&Math.hypot(q.x-a.x,H-90-a.y)<190))lairTell('weeds','Thick weed! Slip in and keep still to hide.')
+ }
+}
+// A hunter that loses its meal slows down and looks around.
+function lostTrack(f){
+ if(!hero.hid)return
+ f.puzzled=1.7;splash(f.x,f.y-f.r,'?')
+}
+function lurk(q,dt){
+ const homeY=lurkY(q.spot)
+ q.time+=dt;q.age+=dt;q.cool-=dt
+ const ease=(k,v,s)=>q[k]+=(v-q[k])*Math.min(1,dt*s)
+ if(q.state==='flee'){
+  q.vx+=(q.side*430-q.vx)*Math.min(1,dt*5);q.x+=q.vx*dt;q.y+=(H*.42-homeY)*.5*dt;q.beat+=dt*22;ease('veil',0,8);ease('jaw',0,8);ease('pitch',-.2,6)
+  if(q.x<-160||q.x>W+160)weeds.lurker=null
+  return
+ }
+ if(level===SURV&&elapsed%BED_TIME>BED_TIME-2.2&&q.state==='wait')return flush(q)
+ const who=lairTarget(q.x,q.y),h=who?.h,big=who&&lairAs(who.i,()=>giant>0||hero.r>q.r)
+ if(q.state==='wait'){
+  ease('x',q.spot.x,3);ease('y',homeY+3*sin(q.age*.9),3);ease('veil',1,3);ease('jaw',0,6);ease('pitch',.04*sin(q.age*.7),3);q.beat+=dt*2.2
+  if(h&&who.gap<340&&Math.abs(h.x-q.x)>30)q.side=Math.sign(h.x-q.x)
+  // A big swimmer is no meal. It holds its breath and hopes.
+  if(q.cool>0||big&&who.gap<LURK_REACH+60)return void nabbed(q)
+  if(h&&who.gap<LURK_REACH+h.r*.4&&Math.abs(h.y-q.y)<165&&lairFree(who.i)){
+   q.state='warn';q.time=0;q.by=who.i;q.prey=null;sample(3,.5,.65);waterSound(3)
+   lairTell('lurk','Something was hiding in there!')
+  }else if(!h||who.gap>300){
+   const f=lairPrey(q.x,q.y,150,21)
+   if(f&&(f.x-q.x)*q.side>20&&!(f.stun>0)){q.state='warn';q.time=.2;q.prey=f}else q.cool=.5
+  }
+ }else if(q.state==='warn'){
+  const mark=q.prey||(duo?duo.pals[q.by].hero:hero),span=q.prey?.5:hard()?.52:.68
+  ease('veil',.35,7);ease('jaw',.55,8);q.beat+=dt*9
+  if(q.time<span-.16||!q.aim){
+   // It aims a little ahead of whoever swims past.
+   const lead=q.prey?[(mark.v||0)*.2,0]:[mark.vx*.2,mark.vy*.2]
+   q.aim={x:mark.x+clamp(lead[0],-70,70),y:mark.y+clamp(lead[1],-50,50)};if(Math.abs(mark.x-q.x)>20)q.side=Math.sign(mark.x-q.x)
+  }
+  const dx=q.aim.x-q.x,dy=q.aim.y-q.y
+  ease('pitch',clamp(Math.atan2(dy,Math.abs(dx)),-.75,.75),12)
+  // It draws back a little first.
+  q.x-=q.side*26*dt
+  if(q.time>=span){
+   const l=Math.hypot(dx,dy)||1,far=clamp(l-q.r*.7,20,LURK_REACH+10)
+   Object.assign(q,{state:'lunge',time:0,x0:q.x,y0:q.y,tx:q.x+dx/l*far,ty:clamp(q.y+dy/l*far,topEdge(),H-40)})
+   sample(5,.7,1.1);waterSound(5)
+  }
+ }else if(q.state==='lunge'){
+  const u=Math.min(1,q.time/.3),e=1-(1-u)**2.2
+  q.x=q.x0+(q.tx-q.x0)*e;q.y=q.y0+(q.ty-q.y0)*e;q.beat+=dt*30;ease('veil',0,20);q.jaw=u<.8?1:q.jaw*.7
+  const mx=q.x+q.side*q.r*1.15*cos(q.pitch),my=q.y+q.r*1.15*sin(q.pitch)
+  if(q.prey){
+   if(fish.includes(q.prey)&&Math.hypot(q.prey.x-mx,q.prey.y-my)<q.r*.62+q.prey.r){lairEats(q.prey,mx);q.prey=null;q.jaw=0;q.state='back';q.time=0;q.cool=7}
+  }else for(const i of duo?[0,1]:[0])if(lairCatch(q,i,q.x,q.y,mx,my,q.r*.30,'A hunter was hiding in the weed. Look for its eye!')){q.jaw=0;q.state='back';q.time=0;return}
+  if(q.time>.42){q.state='back';q.time=0;q.cool=Math.max(q.cool,3.2)}
+ }else{
+  const dx=q.spot.x-q.x;if(Math.abs(dx)>34)q.side=Math.sign(dx)
+  ease('x',q.spot.x,2.1);ease('y',homeY,2.1);ease('jaw',0,7);ease('pitch',0,5);ease('veil',Math.hypot(dx,homeY-q.y)<50?1:.1,3);q.beat+=dt*11
+  if(q.time>1.9){q.state='wait';q.time=0;q.aim=null}
+ }
+ nabbed(q)
+}
+// A dash, a burp or a flung boot sends it off. A bigger swimmer simply eats it.
+function flush(q,word,points=0,by=0){
+ if(word)lairAs(by,()=>{score+=points;splash(q.x,q.y-q.r,word);sample(3,.7,.8)})
+ q.side=Math.sign(q.x-(word?lairAs(by,()=>hero.x):W/2))||1;q.state='flee';q.time=0;q.vx=q.side*180
+}
+function nabbed(q){
+ for(const k of litter)if(k.flung>0&&Math.hypot(k.vx,k.vy)>170&&Math.hypot(k.x-q.x,k.y-q.y)<k.r+q.r*.9){clonk(k.kind,1);k.vx*=-.3;k.vy=-90;return flush(q,'Bonk!',300,k.by||0)}
+ for(const i of duo?[0,1]:[0])if(lairAs(i,()=>{
+  if(!bedFree())return false
+  const a=hero,m=mouthOf(a)
+  if(giant>0||a.r>q.r)return Math.hypot(m.x-q.x,(m.y-q.y)*1.15)<m.r*.5+q.r*.75&&snack(a,q.r,q.x,q.y,()=>{weeds.lurker=null;splash(q.x,q.y-q.r,'Found you!')})
+  if(boost>0&&q.state!=='lunge'&&Math.hypot(a.x-q.x,a.y-q.y)<a.r+q.r*1.1){flush(q,'Flushed out!',300,i);return true}
+ }))return
+}
+function scareWeeds(x,y,reach){const q=weeds?.lurker;if(q&&q.state!=='flee'&&Math.hypot(q.x-x,q.y-y)<reach)flush(q,'Flushed out!',300,duo?duo.at:0)}
+const veilOf=a=>[...weedTints[zoneOf(level)],a]
+function drawLurker(){
+ const q=weeds?.lurker;if(!q||weedsShown()<.95&&q.state==='wait')return
+ const seen=drawFish(q.x,q.y,q.r,q.side,q.kind,q.pitch,0,0,q.jaw,q.side>0?0:pi)
+ if(seen){seen.veil=veilOf(.72*q.veil);seen.stroke=q.beat;seen.face=[0,.5,.45,.2]}
+}
+// The eye is the one thing it can't hide.
+function lurkerEye(){
+ const q=weeds?.lurker;if(!q||q.state!=='wait'||weedsShown()<.95)return
+ const near=lairTarget(q.x,q.y)?.gap??999,wait=q.age%3.4,open=clamp(Math.min(wait/.18,(near<330?2.5:1.5)-wait)*(wait<2.5?1:0)/.3,0,1)
+ if(open<=0)return
+ const e=eyeSpots[q.kind],[,,w,h,,axis]=forms[q.kind],long=2.49*q.r,x=q.x+q.side*(e[0]-.55)*long,y=q.y+(e[1]-axis)*long*h/w,r=clamp(e[2]*long*1.25,2.6,4.6)
+ c.save();c.translate(x,y);c.scale(1,open)
+ const iris=c.createRadialGradient(0,0,r*.3,0,0,r);iris.addColorStop(0,'#e8b64a');iris.addColorStop(.75,'#f4d98c');iris.addColorStop(1,'#3a2a14')
+ c.globalAlpha=.95;c.fillStyle=iris;c.beginPath();c.arc(0,0,r,0,2*pi);c.fill()
+ c.fillStyle='#0a0d10';c.beginPath();c.arc(q.side*r*.12,0,r*.52,0,2*pi);c.fill()
+ c.fillStyle='#ffffffe0';c.beginPath();c.arc(-r*.2,-r*.32,r*.2,0,2*pi);c.fill();c.restore()
+}
+// How long the breath will last.
+function drawHeld(a,r){
+ if(lens||!(a.hid||a.spent&&a.held<1)||duo&&pal().out||drop)return
+ const u=a.held,x=a.x,y=a.y-r*1.02-13,w=17
+ c.save();c.lineCap='round';c.lineWidth=5;c.strokeStyle='#02222fb0';c.beginPath();c.moveTo(x-w,y);c.lineTo(x+w,y);c.stroke()
+ if(u>.01){c.lineWidth=3;c.strokeStyle=a.spent?'#9fb6bd':u<.3?'#ffb35c':'#a8f4ff';c.beginPath();c.moveTo(x-w,y);c.lineTo(x-w+2*w*u,y);c.stroke()}
+ c.restore()
+}
+// Where the 3D reef sets its thickets.
+const weedSeats=()=>{const shown=weedsShown();return shown?weeds.spots.map(s=>({x:s.x,base:H-WEED_FOOT+(1-shown)*(s.tall+40),w:s.tall,look:s.look})):[]}
+function drawWeeds(front){
+ const seats=weedSeats();if(!seats.length)return
+ if(front&&renderer?.habitat?.front&&seaTile(zoneOf(level))[0].naturalWidth)renderer.habitat.front()
+ else if(!renderer?.habitat)for(const q of seats)flatWeeds(q,front)
+ if(front)lurkerEye()
+}
+// The same thicket, painted flat for a browser without WebGL.
+function flatWeeds(q,front){
+ if(q.x<camX-160||q.x>camX+viewW+160)return
+ const mix=weedTints[zoneOf(level)],n=front?15:30,now=calm.matches?0:t
+ c.save();c.lineCap='round'
+ if(!front)melt(q.x,q.base+8,q.w*.62,20,[0,'#0c1c1ed0'],[.7,'#0c1c1e80'],[1,'#0c1c1e00'])
+ for(let i=0;i<n;i++){
+  const u=((i*.618+q.look*.31+(front?.2:0))%1-.5)*1.05,k=i*2.4+q.look*5,tall=q.w*(front?.42+.30*Math.abs(sin(k*3)):.62+.36*Math.abs(sin(k*3)))*(1-.35*Math.abs(u)),x=q.x+u*q.w*.95
+  const near=clamp(1-Math.hypot(hero.x-x,hero.y-(q.base-tall*.6))/70,0,1),lean=u*tall*.3+tall*.10*sin(now*1.15+k)+(x>hero.x?1:-1)*near*16,wide=(front?5.2:4.4)*(1+.5*sin(k*7))
+  const lit=(front?1.02:.80)+.18*sin(k*5),shade=c.createLinearGradient(0,q.base,0,q.base-tall),tone=v=>'rgb('+mix.map(p=>Math.round(clamp(p*v,0,1)*255))+')'
+  shade.addColorStop(0,tone(.55*lit));shade.addColorStop(1,tone(1.8*lit));c.fillStyle=shade
+  c.beginPath();c.moveTo(x-wide*.5,q.base+34);c.bezierCurveTo(x-wide*.7+lean*.05,q.base-tall*.4,x-wide*.6+lean*.4,q.base-tall*.75,x+lean,q.base-tall)
+  c.bezierCurveTo(x+wide*.6+lean*.4,q.base-tall*.72,x+wide*.7+lean*.05,q.base-tall*.4,x+wide*.5,q.base+34);c.fill()
+ }
+ c.restore()
+}
+function markWeeds(){
+ const q=weeds?.lurker;if(!q||lens||!markers.on||q.state==='flee'||weedsShown()<.95)return
+ const i=lairTarget(q.x,q.y)?.i??0
+ marked.push({mark:lairAs(i,()=>giant>0||hero.r>q.r)?EAT:q.state==='wait'||q.prey?DANGER:HUNT,0:q.x,1:q.y,2:q.r*.8,4:7,7:0})
+}
 // Bites leave their mark. Scales and crumbs drift off, a big mouthful goes down head first with
 // its tail still kicking, and a dash at the tail of a bigger fish takes a piece out of it.
 const realBites=true,TIRED=3,MEAL_TIME=.78,HEAL_TIME=26
@@ -10338,7 +10637,7 @@ function update(dt){
  if(spawnClock<=0&&fish.length<population()){spawn(false,fate()<.29);spawnClock=.24}
  jetUpdate(dt);updateBait(dt);swimSchool(dt,current)
  if(freeSwim())swimSpa(dt)
- litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);crumbsUpdate(dt,current)
+ litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);crumbsUpdate(dt,current)
  if(drop||mode!=='play')return
  inhale(a,dt,sated(n));tasteLitter(a,dt)
  if(!chew(a,goal,n))finishStep(a,n,pressure,dt)
@@ -10365,7 +10664,7 @@ function chew(a,goal,n){
  // A gulped fish goes all the way in, and the next one can follow at once.
  const sucked=suck>.3&&f.tug>.3
  if(sucked?bite>.1||Math.hypot(mx,my)>r*.26+f.r*.22:bite>.026||Math.hypot(mx,my*1.18)>r*.53+f.r*.94||-dx*a.dir< -r*.09)continue
- if(f===hunter)releaseHunter();fish.splice(i,1);let pts=f.r*10*(1+chain);score+=pts
+ if(f===hunter)releaseHunter();fish.splice(i,1);const sneaky=a.sly>0;let pts=f.r*(sneaky?20:10)*(1+chain);score+=pts
  const wasGiant=giant>0,before=appetite()
   let step=0
   const newPage=logFish('bites',f.kind)
@@ -10386,6 +10685,7 @@ function chew(a,goal,n){
  if(sucked)sample(1,.8,1.15+.05*Math.min(step,9))
  if(giant<=0||wasGiant)crunch(f.r,step);else gulp(f.r,step)
  rouse(a,f,before);munch(a,f,sucked)
+  if(sneaky){a.sly=0;splash(f.x,f.y-30,'Sneak attack!')}
   splash(f.x,f.y,newPage?tr('New! {fish}',{fish:tr(fishNames[f.kind])}):'+'+pts)
  if(!freeSwim()&&!duo&&kills===5&&charge===4&&noticeTime<=0&&lesson>3)tell(padOn?'Press {button} to distract hunters!':'Shift or BURP to distract hunters!',2,{button:padName(2)})
  }
@@ -11345,7 +11645,7 @@ function render(){
  for(const f of fish)bedShade(f.x,f.y,f.r,f.heading)
  if(!drop)bedShade(a.x,a.y,r,a.heading)
  if(duo){bedShade(mate().hero.x,mate().hero.y,mate().hero.r,mate().hero.heading);sizeUpDuo()}
- drawWater();drawDen();drawBed();drawRoots();drawSpecial();drawBait()
+ drawWater();drawDen();drawBed();drawWeeds(false);drawRoots();drawSpecial();drawBait()
  for(let f of fish){
  if(f.x<camX-120||f.x>camX+viewW+120)continue
  if(duo)take(closest(f))
@@ -11356,6 +11656,7 @@ function render(){
  if(seen){seen.wounds=woundsOf(marksOf(f),f.kind);seen.face=fishFace(f);mark(duo?duoFace(f):markOf(f),seen)}
  }
  if(duo)take(0)
+ drawLurker()
  if(goal==='Sparks')flushFish()
  for(let j of jellies){
  let {x,y}=j
@@ -11372,17 +11673,17 @@ function render(){
  eachSwimmer(()=>{
  const a=hero,r=shownSize(a)+(90-shownSize(a))*bulk
  let halo=c.createRadialGradient(a.x,a.y,r*.4,a.x,a.y,r*1.74)
- halo.addColorStop(0,giant>0?'#ffe849ba':'#ffffdb77');halo.addColorStop(1,'#fffada00')
+ halo.addColorStop(0,giant>0?'#ffe849ba':a.hush>0?'#ffffdb'+Math.round(119*(1-a.hush)).toString(16).padStart(2,'0'):'#ffffdb77');halo.addColorStop(1,'#fffada00')
  if(!lens&&!(duo&&pal().out))oval(a.x,a.y,1.8*r,1.8*r,halo)
  drawWake(worn('trail'),wakePath,r);drawSuction(a)
  drawMouthful(a,r);if(a.meal&&!drop)drawMeal(a,a.x,a.y,r,tilt,swimmerKind(),a.heading)
  const seen=limber(drawHero(heroFace(),a.x,a.y-(calm.matches?0:r*.2*hic()),r,a.dir,swimmerKind(),tilt+waddle(a),0,puffedUp(),feedingJaw(a,r),a.heading,a.bank,worn('look')),a)
- if(seen){seen.belly=a.paunch;seen.age=a.age;seen.wounds=woundsOf([...a.marks||[],...scarsOf(a)],swimmerKind())}
+ if(seen){if(a.hush>0)seen.veil=veilOf(.46*a.hush);seen.belly=a.paunch;seen.age=a.age;seen.wounds=woundsOf([...a.marks||[],...scarsOf(a)],swimmerKind())}
  if(duo)dressDuo(a)
  // During the hold, keep the swimmer where the hit landed, then let it vanish.
  if(impact&&impact.life>FLASH_TIME-.2){const hit=drawHero([0,0,.55,0],impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind(),0,0,0,0,impact.dir>0?0:pi,0,worn('look'));if(hit)hit.age=a.age}
  })
- flushFish()
+ flushFish();drawWeeds(true)
  drawLair();drawForeground();nightGlow();if(!lens)drawLesson()
  if(rival)drawRivalFront()
  if(clams.length&&!lens)clamTimers()
@@ -11398,11 +11699,12 @@ function render(){
  darkness();if(angling)drawAngler(lair)
  if(goal==='Fireflies')for(let f of fish)if(litFish(f))ring(f.x,f.y,f.r+9,'#70faff',2,.95)
  }
- markLair();markBed();drawMarks()
+ markLair();markBed();markWeeds();drawMarks()
  eachSwimmer(()=>{
  const a=hero,r=shownSize(a)+(90-shownSize(a))*bulk
  if(duo)drawBubbleDuo()
  if(swim&&!(duo&&pal().out))for(let i=0;i<8;i++){let q=(i*.123+t*2)%1;(lens?bubble:oval)(a.x-aimX*(r+q*58),a.y-aimY*(r+q*58)+sin(i*4)*9,3*(1-q),3*(1-q),'#ffffff99')}
+ drawHeld(a,r)
  if(lens||duo&&pal().out)return
  c.save();c.shadowColor=giant>0?'#ffcd07':'#fffbd9';c.shadowBlur=giant>0?22:7
  if(!shield&&(immune>0||boost>0)){oval(a.x,a.y,r*1.47,r*1.14,'#bbffff13');c.strokeStyle='#cfffffd1';c.lineWidth=1.5;c.stroke()}
@@ -12184,7 +12486,7 @@ function updateDuo(dt){
  take(closest(bait?.school?bait:{x:W/2,y:H/2}))
  jetUpdate(dt);updateBait(dt);swimSchool(dt,current)
  take(puff?closest(puff):ahead);puffUpdate(dt)
- litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);crumbsUpdate(dt,current)
+ litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);crumbsUpdate(dt,current)
  driftJellies(dt,intensity())
  for(const i of order){
   take(i)
@@ -13981,6 +14283,15 @@ learn('es',{
  'That light was bait. An anglerfish was hiding behind it!':'Esa luz era un cebo. ¡Detrás se escondía un rape abisal!',
  'Nipped its nose!':'¡Mordisco en el hocico!',
  '<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.':'<em>Cazadores al acecho</em> · La morena ataca desde su agujero en la roca si te acercas. El pulpo se camufla allí: asústalo y escóndete en su tinta, donde nada puede morderte. En la oscuridad, no te fíes de todas las luces. Un eructo los espanta a todos.',
+ 'Hidden! Keep still, and no one can see you.':'¡A cubierto! Quédate quieto y nadie te verá.',
+ 'Out of breath! Your bubbles gave you away.':'¡Sin aliento! Las burbujas te delataron.',
+ 'Thick weed! Slip in and keep still to hide.':'¡Algas tupidas! Entra y quédate quieto para esconderte.',
+ 'Something was hiding in there!':'¡Había algo escondido ahí!',
+ 'A hunter was hiding in the weed. Look for its eye!':'Un cazador se escondía entre las algas. ¡Busca su ojo!',
+ 'Found you!':'¡Te encontré!',
+ 'Flushed out!':'¡Fuera de ahí!',
+ 'Sneak attack!':'¡Ataque sorpresa!',
+ '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>A plena vista</em> · Métete entre las algas tupidas y quédate quieto. Nadie te verá mientras te dure el aliento. Sal disparado hacia los peces pequeños para un ataque sorpresa. Pero antes busca un ojo: puede que un cazador también se esconda ahí.',
  'Something is buried here. Gulp or dash to dig it up!':'Aquí hay algo enterrado. ¡Sorbe o usa el turbo para sacarlo!',
  'Sand cloud! No one can see me in here.':'¡Nube de arena! Aquí dentro nadie me ve.',
  'It pinches! Dash into it to flip it over.':'¡Pellizca! Embístelo con el turbo para darle la vuelta.',
@@ -15506,6 +15817,15 @@ learn('fr',{
  'That light was bait. An anglerfish was hiding behind it!':'Cette lumière était un leurre. Une baudroie se cachait derrière !',
  'Nipped its nose!':'Mordue au museau !',
  '<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.':'<em>Chasseurs à l’affût</em> · La murène bondit de son trou dans la roche si tu t’approches. La pieuvre s’y camoufle : effraie-la, puis cache-toi dans son encre, où rien ne peut te mordre. Dans le noir, méfie-toi des lumières. Un rot les fait tous fuir.',
+ 'Hidden! Keep still, and no one can see you.':'Caché ! Ne bouge plus, personne ne te voit.',
+ 'Out of breath! Your bubbles gave you away.':'À bout de souffle ! Tes bulles t’ont trahi.',
+ 'Thick weed! Slip in and keep still to hide.':'Des algues épaisses ! Glisse-toi dedans et ne bouge plus.',
+ 'Something was hiding in there!':'Quelque chose se cachait là !',
+ 'A hunter was hiding in the weed. Look for its eye!':'Un chasseur se cachait dans les algues. Cherche son œil !',
+ 'Found you!':'Trouvé !',
+ 'Flushed out!':'Délogé !',
+ 'Sneak attack!':'Attaque surprise !',
+ '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>Caché sous leurs yeux</em> · Glisse-toi dans les algues épaisses et ne bouge plus. Personne ne te voit tant que tu as du souffle. Jaillis sur les petits poissons pour une attaque surprise. Mais cherche d’abord un œil : un chasseur s’y cache peut-être aussi.',
  'Something is buried here. Gulp or dash to dig it up!':'Quelque chose est enterré ici. Gobe ou turbo pour le déterrer !',
  'Sand cloud! No one can see me in here.':'Nuage de sable ! Personne ne me voit ici.',
  'It pinches! Dash into it to flip it over.':'Il pince ! Fonce dessus au turbo pour le retourner.',
@@ -17031,6 +17351,15 @@ learn('ar',{
  'That light was bait. An anglerfish was hiding behind it!':'كان ذلك الضوء طُعمًا، وخلفه سمكة أبو الشص!',
  'Nipped its nose!':'عضضت أنفها!',
  '<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.':'<em>صيادو الكمائن</em> · تنقضّ سمكة الموراي من جحرها في الصخرة إذا اقتربت. ويتخفّى الأخطبوط فوقها: أفزعه ثم اختبئ في حبره، فلا شيء يعضّك هناك. وفي الظلام لا تثق بكل ضوء. التجشؤ يطردهم جميعًا.',
+ 'Hidden! Keep still, and no one can see you.':'أنت مختبئ! اثبت مكانك فلا يراك أحد.',
+ 'Out of breath! Your bubbles gave you away.':'نفد نَفَسك! فضحتك فقاعاتك.',
+ 'Thick weed! Slip in and keep still to hide.':'أعشاب كثيفة! ادخلها واثبت لتختبئ.',
+ 'Something was hiding in there!':'كان شيء ما مختبئًا هناك!',
+ 'A hunter was hiding in the weed. Look for its eye!':'كان صياد مختبئًا بين الأعشاب. ابحث عن عينه!',
+ 'Found you!':'وجدتك!',
+ 'Flushed out!':'أخرجته من مخبئه!',
+ 'Sneak attack!':'هجوم مباغت!',
+ '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>الاختباء على مرأى الجميع</em> · ادخل بين الأعشاب الكثيفة واثبت مكانك. لن يراك أحد ما دام نَفَسك يكفيك. انقضّ منها على الأسماك الصغيرة في هجوم مباغت. لكن ابحث عن عين أولًا، فقد يكون صياد مختبئًا هناك أيضًا.',
  'Something is buried here. Gulp or dash to dig it up!':'شيء ما مدفون هنا. اشفط أو اندفع لتُخرجه!',
  'Sand cloud! No one can see me in here.':'سحابة رمل! لا أحد يراني هنا.',
  'It pinches! Dash into it to flip it over.':'إنه يقرص! اندفع نحوه لتقلبه.',
@@ -18566,6 +18895,15 @@ learn('ckb',{
  'That light was bait. An anglerfish was hiding behind it!':'ئەو ڕووناکییە تەڵە بوو. ماسییەکی قولاپدار لە پشتییەوە خۆی شاردبووەوە!',
  'Nipped its nose!':'گازم لە لووتی گرت!',
  '<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.':'<em>ڕاوچییانی بۆسە</em> · مۆرای لە کونی بەردەکەیەوە هێرش دەکات ئەگەر نزیک ببیتەوە. هەشتپێ لەسەری خۆی دەشارێتەوە: بیترسێنە و لە مەرەکەبەکەیدا خۆت بشارەوە، لەوێ هیچ شتێک گازت لێ ناگرێت. لە تاریکیدا متمانە بە هەموو ڕووناکییەک مەکە. قڕقێنە هەموویان دەترسێنێت.',
+ 'Hidden! Keep still, and no one can see you.':'شاراویتەوە! مەجووڵێ، کەس نابینێت.',
+ 'Out of breath! Your bubbles gave you away.':'هەناسەت نەما! بڵقەکانت ئاشکرایان کردیت.',
+ 'Thick weed! Slip in and keep still to hide.':'گیای چڕ! بچۆ ناوی و مەجووڵێ تا بشاردرێیتەوە.',
+ 'Something was hiding in there!':'شتێک لەوێ خۆی شاردبووەوە!',
+ 'A hunter was hiding in the weed. Look for its eye!':'ڕاوچییەک لەناو گیاکەدا خۆی شاردبووەوە. بۆ چاوی بگەڕێ!',
+ 'Found you!':'دۆزیمیتەوە!',
+ 'Flushed out!':'دەرپەڕێنرا!',
+ 'Sneak attack!':'هێرشی کتوپڕ!',
+ '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>خۆشاردنەوە لەبەرچاوان</em> · بچۆ ناو گیای چڕ و مەجووڵێ. تا هەناسەت مابێت کەس نابینێت. لەوێوە کتوپڕ هێرش بکە سەر ماسییە بچووکەکان. بەڵام سەرەتا بۆ چاوێک بگەڕێ: لەوانەیە ڕاوچییەکیش لەوێ خۆی شاردبێتەوە.',
  'Something is buried here. Gulp or dash to dig it up!':'شتێک لێرە نێژراوە. هەڵیبمژە یان هەڵمەت بدە تا دەری بهێنیت!',
  'Sand cloud! No one can see me in here.':'هەوری لم! لێرە کەس نامبینێت.',
  'It pinches! Dash into it to flip it over.':'نوقورچ دەگرێت! هەڵمەتی بۆ بدە تا هەڵیبگێڕیتەوە.',
@@ -20101,6 +20439,15 @@ learn('ku',{
  'That light was bait. An anglerfish was hiding behind it!':'Ew ronahî xefik bû. Masiyekî çengelvan xwe li pişt wê veşartibû!',
  'Nipped its nose!':'Min pozê wî gez kir!',
  '<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.':'<em>Nêçîrvanên kemînê</em> · Dema tu nêzîk dibî, marmasî ji qula xwe ya di zinar de êrîş dike. Heştpê xwe li wir vedişêre: wê bitirsîne, paşê xwe di hibra wê de veşêre, li wir tu tişt nikare te gez bike. Di tariyê de ji her ronahiyê bawer neke. Qirpikek hemûyan direvîne.',
+ 'Hidden! Keep still, and no one can see you.':'Tu veşartî yî! Nelive, kes te nabîne.',
+ 'Out of breath! Your bubbles gave you away.':'Bêhna te nema! Peqikên te tu eşkere kirî.',
+ 'Thick weed! Slip in and keep still to hide.':'Giyayê gur! Bikeve navê û nelive da ku xwe veşêrî.',
+ 'Something was hiding in there!':'Tiştek li wir xwe veşartibû!',
+ 'A hunter was hiding in the weed. Look for its eye!':'Nêçîrvanek di nav giya de xwe veşartibû. Li çavê wî bigere!',
+ 'Found you!':'Min tu dîtî!',
+ 'Flushed out!':'Hat derxistin!',
+ 'Sneak attack!':'Êrîşa ji nişka ve!',
+ '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>Veşartina li ber çavan</em> · Bikeve nav giyayê gur û nelive. Heta bêhna te hebe kes te nabîne. Ji wir ji nişka ve êrîşî masiyên biçûk bike. Lê pêşî li çavekî bigere: dibe ku nêçîrvanek jî li wir xwe veşartibe.',
  'Something is buried here. Gulp or dash to dig it up!':'Li vir tiştek veşartî ye. Hilmijîne an baz bide û derxe!',
  'Sand cloud! No one can see me in here.':'Ewrê qûmê! Li vir kes min nabîne.',
  'It pinches! Dash into it to flip it over.':'Ew diquncirîne! Bi bazekê lê bixe û wî bizivirîne.',
@@ -21626,6 +21973,15 @@ learn('tr',{
  'That light was bait. An anglerfish was hiding behind it!':'O ışık yemmiş. Arkasında bir fener balığı saklanıyormuş!',
  'Nipped its nose!':'Burnundan ısırdın!',
  '<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.':'<em>Pusudaki avcılar</em> · Yaklaşırsan müren kayadaki deliğinden üstüne fırlar. Ahtapot orada kılık değiştirip oturur: onu ürküt, sonra mürekkebine saklan, orada seni kimse ısıramaz. Karanlıkta her ışığa güvenme. Bir geğirti hepsini kaçırır.',
+ 'Hidden! Keep still, and no one can see you.':'Saklandın! Kıpırdama, kimse seni göremez.',
+ 'Out of breath! Your bubbles gave you away.':'Nefesin bitti! Kabarcıkların seni ele verdi.',
+ 'Thick weed! Slip in and keep still to hide.':'Sık yosun! İçine gir ve saklanmak için kıpırdama.',
+ 'Something was hiding in there!':'Orada bir şey saklanıyormuş!',
+ 'A hunter was hiding in the weed. Look for its eye!':'Yosunların içinde bir avcı saklanıyordu. Gözünü ara!',
+ 'Found you!':'Buldum seni!',
+ 'Flushed out!':'Dışarı fırladı!',
+ 'Sneak attack!':'Sinsi saldırı!',
+ '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>Göz önünde saklan</em> · Sık yosunların arasına gir ve kıpırdama. Nefesin yettiği sürece kimse seni göremez. Sinsi saldırı için küçük balıkların üstüne oradan fırla. Ama önce bir göz ara: orada bir avcı da saklanıyor olabilir.',
  'Something is buried here. Gulp or dash to dig it up!':'Burada bir şey gömülü. Çıkarmak için hüplet ya da atıl!',
  'Sand cloud! No one can see me in here.':'Kum bulutu! Burada beni kimse göremez.',
  'It pinches! Dash into it to flip it over.':'Çimdikliyor! Ters çevirmek için üstüne atıl.',
@@ -23151,6 +23507,15 @@ learn('fa',{
  'That light was bait. An anglerfish was hiding behind it!':'آن نور طعمه بود. یک قلاب‌ماهی پشتش قایم شده بود!',
  'Nipped its nose!':'دماغش را گاز گرفتم!',
  '<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.':'<em>شکارچی‌های کمین‌کرده</em> · نزدیک که بشوی، مورای از سوراخش در صخره می‌پرد سمتت. هشت‌پا آنجا خودش را قایم کرده: بترسانش و توی جوهرش پنهان شو، آنجا هیچ‌چیز نمی‌تواند گازت بگیرد. در تاریکی به هر نوری اعتماد نکن. یک آروغ همه‌شان را فراری می‌دهد.',
+ 'Hidden! Keep still, and no one can see you.':'پنهان شدی! تکان نخور تا کسی نبیندت.',
+ 'Out of breath! Your bubbles gave you away.':'نفست تمام شد! حباب‌ها لویت دادند.',
+ 'Thick weed! Slip in and keep still to hide.':'علف انبوه! برو داخلش و تکان نخور تا پنهان شوی.',
+ 'Something was hiding in there!':'یک چیزی آنجا قایم شده بود!',
+ 'A hunter was hiding in the weed. Look for its eye!':'یک شکارچی لای علف‌ها قایم شده بود. دنبال چشمش بگرد!',
+ 'Found you!':'پیدایت کردم!',
+ 'Flushed out!':'بیرونش کردی!',
+ 'Sneak attack!':'حملهٔ غافلگیرانه!',
+ '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>پنهان جلوی چشم همه</em> · برو لای علف‌های انبوه و تکان نخور. تا نفس داری کسی تو را نمی‌بیند. از آنجا برای حملهٔ غافلگیرانه به ماهی‌های کوچک بپر. اما اول دنبال یک چشم بگرد: شاید یک شکارچی هم آنجا قایم شده باشد.',
  'Something is buried here. Gulp or dash to dig it up!':'یک چیزی اینجا زیر شن است. هورت بکش یا جهش بزن تا بیرون بیاید!',
  'Sand cloud! No one can see me in here.':'ابر شن! اینجا هیچ‌کس مرا نمی‌بیند.',
  'It pinches! Dash into it to flip it over.':'نیشگون می‌گیرد! با جهش بهش بزن تا چپه شود.',
