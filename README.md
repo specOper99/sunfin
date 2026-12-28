@@ -79,6 +79,8 @@ Three hunters wait in ambush. A moray lunges from a hole in a rock on the seabed
 
 The seabed is worth a visit too. Gulp or dash at a mound of sand to dig up shrimp or a crab. A dash along the bottom raises a cloud that hides you from every hunter for a few seconds, and then the sand has to settle. Crabs pinch, so flip them with a dash or a burp before you bite.
 
+Thick weed grows on the seabed in High Tide, in two-player games and in eight story dives. Slip in and keep still, and after a moment no one can see you: hunters lose your trail and small fish don’t notice you. You can hold your breath for about six seconds. Then the bubbles give you away, and you need fresh water before you can hide again. A bite straight from cover is a sneak attack and pays double. In those dives, and from the second tide on, a hunter may lie in the weed itself. Its eye blinks now and then. It draws back before it lunges, so change direction. Send it off with a dash, a burp or a flung boot.
+
 Bites leave their mark. A big mouthful goes down head first with its tail still kicking, and scales and crumbs drift off for small fish to pick up. Dash at the tail of a fish that is too big for you to take a piece out of it. After three bites it is worn out, and you can eat it. Only the deep shark never tires. If something bigger catches you, your own tail is torn for a while.
 
 Now and then a Story or Free Swim dive brings a rare sight: a humpback whale, a sardine run or a night of glowing plankton. High Tide, Daily Tide and challenges never have them, so those runs stay fair.
