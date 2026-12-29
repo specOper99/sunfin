@@ -2024,7 +2024,7 @@ function background(){
  }
  }
  c.restore()
- nightWater()
+ nightWater();stormWater()
 }
 function bedShade(x,y,r,heading){
  const gap=H-y
@@ -2376,7 +2376,7 @@ function sightsFor(i=level){
  const zone=zoneOf(i),free=freeSwim()
  if(tideSeed!==null||!free&&(i===SURV||i===FINALE||i===MINE||point(i)||bossDive(i)||lesson<4||newcomer))return []
  return Object.keys(sights).filter(k=>sights[k].zones.includes(zone)&&(free||sights[k].tasks.includes(stages[i][1]))&&
-  (k!=='run'||diet[0]===0&&swimmerKind()!==0))
+  (k!=='run'||diet[0]===0&&swimmerKind()!==0)&&(k!=='night'||!openWater()))
 }
 // Decide at the start of a dive. The longer the wait has been, the likelier an event gets.
 // Under half the Story dives suit one, so those that do get a better chance than Free Swim.
@@ -2392,13 +2392,13 @@ const sightOn=kind=>mode==='play'&&sight?.age>=0&&sight.kind===kind
 const emptyWater=()=>sightOn('whale')||sightOn('run')?1-clamp(Math.min(sight.age,sight.end-sight.age)/1.5,0,1):1
 function sightQuiet(){
  const limit=limitFor(stages[level])
- return !drop&&!air&&!hunter&&!(giant>0)&&!primed&&!(sting>0)&&!(immune>0)&&!(flash>0)&&!(noticeTime>0)&&$('#toast').hidden&&!waiting()&&
+ return !drop&&!air&&!hunter&&!(giant>0)&&!primed&&!(sting>0)&&!(immune>0)&&!(flash>0)&&!(noticeTime>0)&&$('#toast').hidden&&!waiting()&&!weather&&
   progress<stages[level][2]&&(!limit||limit-elapsed>14)
 }
 // Also lets tests start an event at once.
 function startSight(kind){
  const aspect=viewW/H,dir=rand()<.5?1:-1
- sight={kind,age:0,dir,pan:(camX-(W-viewW)*.5)/H,seed:rand()*9,sparks:[],owed:0}
+ sight={kind,age:0,dir,pan:(camX-(W-viewW)*.5)/H,seed:rand()*9,owed:0};glowSea.sparks=[]
  if(kind==='whale'){
   // Seen from here the whale is most of a reef high in length, and it swims a body length in under seven seconds.
   sight.long=Math.min(.84,aspect*.76)*3.75
@@ -3044,7 +3044,7 @@ const hazyWhale=document.createElement('canvas')
 
 // Dusk, night and dawn over the reef: first the light turns warm, then deep blue.
 function nightLevel(){
- if(!sightOn('night'))return 0
+ if(!sightOn('night'))return skyLevel('night',3.2,2.4)
  const u=clamp(Math.min(sight.age/6,(sight.end-sight.age)/5.5),0,1)
  return u*u*(3-2*u)
 }
@@ -3064,15 +3064,16 @@ function nightWater(){
  moon.addColorStop(0,'#7fa6ff');moon.addColorStop(.35,'#3a5cc070');moon.addColorStop(1,'#1c2f7a00')
  c.globalCompositeOperation='screen';c.globalAlpha=.42*clamp((d-.5)*2,0,1);c.fillStyle=moon;c.fillRect(camX,0,viewW,r)
  c.restore()
+ if(zoneOf(level)===5)aurora(d)
 }
 // The corals nearest the camera are painted after the fish, so they get a dark copy of their own.
+const darkCopies=new WeakMap
 function nightCopy(art){
- sight.dark??=new Map
- let el=sight.dark.get(art)
+ let el=darkCopies.get(art)
  if(!el){
   el=document.createElement('canvas');el.width=art.width;el.height=art.height;const g=el.getContext('2d')
   g.drawImage(art,0,0);g.globalCompositeOperation='multiply';g.fillStyle='#3a4a86';g.fillRect(0,0,el.width,el.height)
-  g.globalCompositeOperation='destination-in';g.drawImage(art,0,0);sight.dark.set(art,el)
+  g.globalCompositeOperation='destination-in';g.drawImage(art,0,0);darkCopies.set(art,el)
  }
  return el
 }
@@ -3085,11 +3086,10 @@ function glowSprites(){
   for(const [at,color] of stops)tone.addColorStop(at,color);g.fillStyle=tone;g.fillRect(0,0,48,48);return el
  })
 }
-const PLANKTON=170,SPARKS=520
+const PLANKTON=170,SPARKS=520,glowSea={stir:new Float32Array(PLANKTON),sparks:[]}
 function stirPlankton(dt){
- const d=nightLevel(),{sparks}=sight
- sight.stir??=new Float32Array(PLANKTON)
- for(let i=0;i<PLANKTON;i++)sight.stir[i]*=Math.exp(-dt*1.5)
+ const d=nightLevel(),{sparks,stir}=glowSea
+ for(let i=0;i<PLANKTON;i++)stir[i]*=Math.exp(-dt*1.5)
  for(let i=sparks.length-1;i>=0;i--){
   const p=sparks[i];p.life-=dt/p.last
   if(p.life<=0){sparks[i]=sparks[sparks.length-1];sparks.pop();continue}
@@ -3108,7 +3108,8 @@ function stirPlankton(dt){
   }
  }
  for(const f of fish)shed(f.x,f.y,f.r,f.v,f.vy||0,10+f.r*.75)
- if(!drop&&!air)shed(hero.x,hero.y,giant>0?90:hero.r,hero.vx,hero.vy,120)
+ if(!drop&&!air)shed(hero.x,hero.y,giant>0?90:hero.r,hero.vx,hero.vy,hero.lit>0?260:120)
+ if(duo&&!mate().out){const a=mate().hero;shed(a.x,a.y,a.r,a.vx,a.vy,a.lit>0?260:120)}
 }
 // Laid over the finished scene, under the markers and words.
 function nightGlow(){
@@ -3125,13 +3126,13 @@ function nightGlow(){
   for(let i=0;i<PLANKTON;i++){
    const layer=(i%5)/5,x=((i*.754878%1)*W+t*(3+layer*6)+14*sin(t*.4+i))%W,y=((i*.569840%1)*H+9*sin(t*.55+i*2.1)+H)%H
    if(x<camX-9||x>camX+viewW+9)continue
-   let stir=sight.stir?.[i]||0
+   let stir=glowSea.stir[i]
    if(layer>.3)for(const f of near){const dx=f.x-x,dy=f.y-y,r=f.r*1.5+22;if(dx*dx+dy*dy<r*r){stir=1;break}}
-   if(sight.stir)sight.stir[i]=stir
+   glowSea.stir[i]=stir
    const twinkle=calm.matches?.5:(.5+.5*sin(t*(.8+layer)+i*4.7))**3
    dot(spark,x,y,(3.2+layer*3.4)*(1+stir*.8),lit*(.20+.34*twinkle+.6*stir))
   }
-  for(const p of sight.sparks)dot(p.soft?mist:spark,p.x,p.y,p.soft?p.size*(1.5-.5*p.life):p.size*(1.2+1.4*p.life),lit*p.life**1.3*(p.soft?.62:calm.matches?.8:.75+.35*sin(t*11+p.odd)))
+  for(const p of glowSea.sparks)dot(p.soft?mist:spark,p.x,p.y,p.soft?p.size*(1.5-.5*p.life):p.size*(1.2+1.4*p.life),lit*p.life**1.3*(p.soft?.62:calm.matches?.8:.75+.35*sin(t*11+p.odd)))
  }
  c.restore()
 }
@@ -3146,13 +3147,14 @@ function buildHabitat(gl){
  }
  gl.linkProgram(p)
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
- let u={};for(const k of ['silt','eye','swimmer','mist','glint','sun','tile','zone','sheet','view','wideArt','fineArt','crop','seat'])u[k]=gl.getUniformLocation(p,k)
+ let u={};for(const k of ['dim','silt','eye','swimmer','mist','glint','sun','tile','zone','sheet','view','wideArt','fineArt','crop','seat'])u[k]=gl.getUniformLocation(p,k)
  return {p,u}
  }
  const light=`
  uniform vec4 eye; // aspect, camera x, camera y, clock
  uniform vec3 mist,glint;
  uniform vec4 swimmer;
+ uniform vec3 dim;
  uniform float silt; // storm silt in the nursery, below 0 everywhere else
  uniform vec4 sun;
  uniform highp int zone;
@@ -3211,7 +3213,7 @@ function buildHabitat(gl){
  float angle=(dx+.035*sin(t*.54)+.016*cos(t*.93))/(uv.y+.48);
  float k=angle*12.+sin(angle*10.+t*.57)*.84;
  k+=.16*sin(angle*31.-t*1.1);
- float shafts=.43+.23*cos(k+t*.59)+.2*cos(k*2.54-t*.68)+.14*sin(k*5.56+t*.72);
+ float shafts=mix(.40,.43+.23*cos(k+t*.59)+.2*cos(k*2.54-t*.68)+.14*sin(k*5.56+t*.72),dim.x);
  float beam=shafts*shafts*(1.-uv.y*.82)/(1.+dx*dx*1.9);
  float glare=1./(1.+dx*dx*19.+uv.y*uv.y*28.);
  // The distant scenery is behind the moving light and water column.
@@ -3471,7 +3473,7 @@ function buildHabitat(gl){
  lit+=glint*rim*(.05+.34*through*gloss+.05*through);
  lit+=base*burn*(.70+.55*wide.r)*(.93+.18*sin(T()*1.8+rest.x*9.+rest.z*14.));
  float haze=1.-exp(-.52*max(0.,pt.z-.90));
- pixel=vec4(mix(lit,mist,haze*.94),1.);
+ pixel=vec4(mix(lit,mist,haze*.94)*dim,1.);
  }`)
  // Two tiling sheets of surface detail. The first holds broad relief and
  // cracks, the second grain and pores. Blue and alpha store their slopes.
@@ -3535,12 +3537,13 @@ function buildHabitat(gl){
  const nook=mode==='nursery',env=nook?nestWater():waters[z].map((v,i)=>i<3?rgb3(v):v),u=mat.u
  gl.useProgram(mat.p)
  const active=mode==='play'&&!drop
- gl.uniform1f(u.silt,nestSilt())
+ gl.uniform1f(u.silt,nestSilt());gl.uniform3f(u.dim,1,1,1)
+ const rough=1-.78*stormLevel()
  if(nook)gl.uniform4f(u.swimmer,...(nest.stir??[9,9,0,0]))
  else gl.uniform4f(u.swimmer,active?(hero.x-camX-viewW*.5)/H:9,active?.5-hero.y/H:9,
  wakeX+driftX*.32,wakeY)
- gl.uniform4fv(u.eye,eye);gl.uniform4f(u.crop,...lens?[lens.x/viewW,lens.y/H,lens.w/viewW,lens.h/H]:[0,0,1,1]);gl.uniform3fv(u.mist,env[0]);gl.uniform3fv(u.glint,env[1])
- gl.uniform4f(u.sun,...env[2],env[3]);gl.uniform1i(u.zone,z)
+ gl.uniform4fv(u.eye,eye);gl.uniform4f(u.crop,...lens?[lens.x/viewW,lens.y/H,lens.w/viewW,lens.h/H]:[0,0,1,1]);gl.uniform3fv(u.mist,env[0]);gl.uniform3fv(u.glint,env[1].map(v=>v*rough))
+ gl.uniform4f(u.sun,...env[2].map(v=>v*rough),env[3]);gl.uniform1i(u.zone,z)
  return u
  }
  function relief(su){
@@ -3577,7 +3580,7 @@ function buildHabitat(gl){
  gl.bindTexture(gl.TEXTURE_2D,sheets[idx])
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
  gl.disable(gl.DEPTH_TEST)
- const u=pass(water,z,eye)
+ const u=pass(water,z,eye),clear=1-.85*stormLevel();gl.uniform3f(u.dim,clear,clear,clear)
  // Scroll just the far scenery at a fraction of the camera speed.
  const width=Math.max(1.3,aspect+.30*span+.09)
  const crop=aspect/width,focus=aspect<1?(z===4?.22:z===2?.29:z===7?.64:.5):.5
@@ -3614,7 +3617,7 @@ function buildHabitat(gl){
  paint.front=()=>{
  if(!view||!count)return
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND)
- gl.bindVertexArray(vao);const su=pass(stone,...view);relief(su);plant(su,1);gl.uniform4f(su.seat,0,0,0,0);gl.bindVertexArray(null)
+ gl.bindVertexArray(vao);const su=pass(stone,...view);gl.uniform3f(su.dim,...gloomTint());relief(su);plant(su,1);gl.uniform4f(su.seat,0,0,0,0);gl.bindVertexArray(null)
  if(lens)return layDown(camX)
  const d=schoolLayer.width/viewW
  for(const q of weedSeats()){
@@ -6693,6 +6696,7 @@ function helpScreen(){
  <p>${tr('<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.')}</p>
  <p>${tr('<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.')}</p>
  <p>${tr('<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.')}</p>
+ <p>${tr('<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.')}</p>
  <p>${tr('<em>Seabed</em> · Gulp or dash at a mound of sand to dig up shrimp, or a crab. A dash along the bottom raises a cloud: while it hangs there, no hunter can see or bite you. Then the sand needs a moment to settle. Crabs pinch, so flip them with a dash or a burp before you bite.')}</p>
  <p>${tr('<em>Big fish</em> · Dash at the tail of a fish that is too big for you and take a bite out of it. After three bites it is worn out, and you can eat it. Only the deep shark never tires. Stay clear of the mouth.')}</p>
  <p>${tr('<em>Controller</em> · Left stick to swim, {dash} or the right trigger to dash, {burp} or the left trigger to burp, {menu} to pause.',{dash:padName(0),burp:padName(2),menu:padName(3)})}</p>
@@ -7955,7 +7959,7 @@ function foodChain(dt){
  // Nearby wild prey takes priority, even for the largest shark.
  if(freeSwim()||waiting()||f.lock||hunter||air||boss||rival||decoy||giant>0||immune>0||huntDelay>0||f.turn>0||f.r<=hero.r||inInk(hero))continue
  let d=Math.hypot(dx,dy)
- if(dx*dir>100&&Math.abs(dy)<85&&d<Math.min(nearest,135+f.r*2.15+(hard()?35:0))){
+ if(dx*dir>100&&Math.abs(dy)<85&&d<Math.min(nearest,(135+f.r*2.15+(hard()?35:0))*nightSight())){
  candidate=f;nearest=d
  }
  }
@@ -8033,6 +8037,7 @@ function swimSchool(dt,current){
  if(f.r>hero.r&&giant<=0&&!prey)vy-=Math.sign(dy||1)*(128-D)*1.23
  else if((giant>0||f.r<hero.r)&&D<85){vy-=Math.sign(dy||1)*40;speed*=1.1}
  }
+ const doze=drowse(f,dt);if(doze){vy+=(sin(elapsed*.9+f.phase)*9-vy)*doze;speed*=1-.8*doze}
  for(let other of fish){
  if(other===f||other.eaten)continue
  let gap=other.r+f.r,tx=other.x-f.x
@@ -8071,7 +8076,7 @@ function swimSchool(dt,current){
  // Tails beat faster in a chase or a fright, and rest while a meal settles.
  const effort=f.fright>0?1:clamp((f.pace-1)*2.4,-.6,1)
  f.effort=Math.max(0,f.full>0?.7:effort);f.beat=(f.beat||0)+dt*gaits[f.kind][0]*(f.fright>0?1.5:effort*.9);f.swing=(f.swing||1)+(1+.4*effort-(f.swing||1))*Math.min(1,dt*9)
- f.x+=(f.v*f.pace+current*.48)*dt
+ f.x+=(f.v*f.pace+(current+surgeAt(f.y)-surgeIn)*.48)*dt
  f.y=clamp(f.y+f.vy*dt,topEdge(),H-35)
  }
  }
@@ -8505,7 +8510,7 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  level=preview=i;frameReef();mode='play';heads.hidden=false;menu.hidden=true;pause.hidden=burst.hidden=burp.hidden=sip.hidden=false;volume()
  hero={x:W/2,y:H/2,r:bodySize[0],hp:i===SURV?(twist('heart')?2:1):maxHearts(),dir:1,vx:0,vy:0,heading:0,bank:0}
  score=boost=cool=chain=timer=giant=progress=elapsed=flash=spawnClock=wave=0;resetFeel();openLesson()
- freshBreath();heat=0;gulpHint=false;openLitter(tideSeed);openLair(tideSeed);openBed(tideSeed);openWeeds(tideSeed);openLunch(tideSeed);crumbs=[]
+ freshBreath();heat=0;gulpHint=false;openLitter(tideSeed);openLair(tideSeed);openBed(tideSeed);openWeeds(tideSeed);openLunch(tideSeed);openWeather(tideSeed);crumbs=[]
  puff=null;nextPuff=level===0?10:6;primed=false;tilt=charge=kills=bite=recovery=sting=0;light=1;reason=''
  decoy=air=boss=rival=fly=gull=null;diet=foodKinds();glow=0;clams=[]
  immune=1.35;target=null;fish=[];particles=[];jets=[];keys={};aimX=1;aimY=0
@@ -8865,9 +8870,10 @@ function waypoint(step=progress){
 function currents(){
  const type=stages[level][7],x=hero.x/W-.5,y=hero.y/H-.5
  let force=(87+intensity()*62)*(pilot===5?.25:1)*(twist('current')?2:1)
- if(type===2)return [-y*force*2.1,x*force*1.65]
- if(type===3)return [Math.tanh(sin(elapsed*1.17)*3)*force*1.37,cos(elapsed*1.17)*force*.34]
- return [type?sin(elapsed*1.35)*force:0,0]
+ const push=surgeIn=surgeAt(hero.y)
+ if(type===2)return [push-y*force*2.1,x*force*1.65]
+ if(type===3)return [push+Math.tanh(sin(elapsed*1.17)*3)*force*1.37,cos(elapsed*1.17)*force*.34]
+ return [push+(type?sin(elapsed*1.35)*force:0),0]
 }
 function vents(){
  if(level===MINE)return built.vent.map((v,i)=>({...mapSpot(v),beat:(elapsed+i*1.76)%5.4}))
@@ -9724,7 +9730,7 @@ function drawDen(){
  const x=rockX*W,w=ROCK,h=367*denScale
  c.save();c.globalAlpha=a
  melt(x+6,H-3,w*.66,17,[0,'#04141ed8'],[.6,'#04141e90'],[1,'#04141e00'])
- c.drawImage(art,x-w/2,denTop(),w,h)
+ drawDim(art,x-w/2,denTop(),w,h)
  c.restore()
  if(lair?.kind==='octopus'&&(lair.state==='rest'||lair.state==='flash'||lair.state==='leave'))drawOctopus(lair,a)
 }
@@ -9733,7 +9739,7 @@ function drawOctopus(q,a){
  const grow=clamp(q.age/1.2,0,1)*(q.fade??1),s=.225*(1+.02*sin(t*2.2)+.16*q.hue),w=432*s,h=375*s
  c.save();c.globalAlpha=a*grow;c.translate(q.x,denTop()+46);c.scale(q.side,1)
  if(q.hue&&!calm.matches)c.rotate(.05*sin(q.time*60))
- c.drawImage(hide,-w/2,-h,w,h)
+ drawDim(hide,-w/2,-h,w,h)
  if(q.hue){c.globalAlpha*=q.hue;c.drawImage(bare,-w/2,-h,w,h)}
  c.restore()
 }
@@ -10017,7 +10023,7 @@ function drawBed(){
   const art=inWater('mound');if(!art)break
   const w=150,h=56,x=k.u*W,y=bedY(k.v)+9,stir=calm.matches?0:twitch(k)+k.dug,shake=stir*1.6*sin(t*38)
   c.save();c.globalAlpha=a;melt(x+5,y-7,w*.46,12,[0,'#04141ea8'],[.6,'#04141e60'],[1,'#04141e00'])
-  c.drawImage(art,x-w/2+shake,y-h*(1+.06*stir),w,h*(1+.06*stir));c.restore()
+  drawDim(art,x-w/2+shake,y-h*(1+.06*stir),w,h*(1+.06*stir));c.restore()
  }
  for(const q of [...bed.crabs].sort((p,q)=>q.v-p.v))drawCrab(q,a)
  for(const q of bed.shrimps)drawShrimp(q,a)
@@ -10359,6 +10365,211 @@ function markLunch(){
  const q=lunch;if(!q||q.gone||q.tug||lens||!markers.on||q.ends.some(h=>typeof h==='number'))return
  marked.push({mark:EAT,0:q.x,1:q.y,2:q.r*.8,4:7,7:0})
 }
+// Weather and night. Some tides bring nightfall and some bring a storm, on dice of their own, so
+// everyone in one run gets the same sky. At night small fish doze and hunters see badly, unless a
+// dash lights up the water. In a storm the surge rocks everything near the surface, and lightning
+// knocks out whatever swims where the water crackles.
+const skies=true,SKY_TIME=22,CRACKLE=1.15,BOLT_WIDE=84
+let weather=null,omens=null,skyTurn=-1,skyNext=null,skyLast='',surgeIn=0
+function openWeather(seed){
+ omens=skies?dice((seed??Math.floor(Math.random()*2**32))^0x2f6e2b1):null
+ weather=skyNext=null;skyTurn=-1;skyLast='';surgeIn=0;glowSea.stir.fill(0);glowSea.sparks=[]
+}
+// Caves and the lava rift have no sky. Dives with a boss or a strong current of their own keep it calm.
+const openWater=()=>![3,6].includes(zoneOf(level))&&(duo||level===SURV&&!freeSwim()||level>4&&level<SURV&&!(boss||rival||fly||bossDive(level)||canopy())&&['Bites','Hunters','Streaks','Tags','Pearls','Shells'].includes(mission()))
+const skyLevel=(kind,rise,fall)=>{
+ if(weather?.kind!==kind||mode!=='play'&&mode!=='photo')return 0
+ const u=clamp(Math.min(weather.age/rise,(weather.end-weather.age)/fall),0,1);return u*u*(3-2*u)
+}
+const stormLevel=()=>skyLevel('storm',2.6,2)
+// Waves push hardest at the surface. Down at the sand it is almost still.
+const surgeAt=y=>weather?.kind==='storm'?stormLevel()*128*sin(weather.age*1.3)*(1-clamp(y/H,0,1))**1.25:0
+const boltDepth=()=>topEdge()+(H-topEdge())*.42
+function weatherUpdate(dt){
+ for(const i of duo?[0,1]:[0]){const a=duo?duo.pals[i].hero:hero;a.lit=lairAs(i,()=>boost>0)?1.7:Math.max(0,(a.lit||0)-dt)}
+ if(!omens)return
+ const n=Math.floor(elapsed/SKY_TIME),at=elapsed%SKY_TIME
+ if(n>skyTurn){
+  // Four throws each time, whatever the sky does.
+  const d=Array.from({length:4},()=>omens());skyTurn=n;weather=skyNext=null
+  if(d[0]<.62&&(n>0||duo||level!==SURV)&&openWater()){
+   let kind=d[1]<.5?'night':'storm'
+   if(kind===skyLast)kind=kind==='night'?'storm':'night'
+   // Under the ice there are no waves, and a dive with a current of its own has enough of them.
+   if(zoneOf(level)===5||level<SURV&&stages[level][7])kind='night'
+   skyLast=kind;skyNext={kind,at:.8+d[2]*1.6,seed:d[3]*2**32}
+  }
+ }
+ if(skyNext&&at>=skyNext.at&&!waiting()&&!(sight?.age>=0)){
+  const {kind,seed}=skyNext;skyNext=null
+  weather={kind,age:0,end:SKY_TIME-at-.15,luck:dice(seed),next:3.5,bolt:null,crackle:0,flash:0,roar:0,told:false}
+ }
+ if(!weather)return
+ weather.age+=dt
+ if(weather.age>=weather.end){weather=null;return}
+ // Wait for a quiet moment to say it, but not past the first bolt.
+ if(!weather.told&&(!(noticeTime>0)||weather.age>2.6)){weather.told=true;skyTell(weather.kind,weather.kind==='night'?'Night falls. Small fish doze. A dash lights you up!':'A storm! When the surface crackles, dive deep.')}
+ if(weather.kind==='night')stirPlankton(dt);else blow(weather,dt)
+}
+const skyTell=(key,text)=>duo?lairTold[key]||(lairTold[key]=1,shout(text,2.6)):lairTell(key,text)
+function blow(q,dt){
+ q.flash=Math.max(0,q.flash-dt*2.6)
+ if(q.bolt&&(q.bolt.age+=dt)>.42)q.bolt=null
+ if((q.roar-=dt)<=0&&reefAudio&&audio&&!document.hidden){q.roar=1.3+rand();waterSlice(6,.1+rand()*.7,1.5,.62+rand()*.2,.13*stormLevel(),1500,rand()-.5,effectBus)}
+ if(q.crackle>0){if((q.crackle-=dt)<=0)strike(q);return}
+ if(q.age<q.next||q.age>q.end-CRACKLE-1.6)return
+ // Half the bolts come down near a swimmer, the rest anywhere.
+ const near=q.luck()<.5,u=q.luck(),i=Math.floor(q.luck()*2),h=duo?duo.pals[i].hero:hero
+ q.next=q.age+CRACKLE+2.5+q.luck()*1.3
+ q.x=clamp(near?h.x+(u-.5)*220:W*(.08+.84*u),50,W-50);q.crackle=q.span=level===SURV?CRACKLE:CRACKLE+.2
+ sample(1,.35,1.9);sample(5,.25,1.9)
+}
+const underBolt=(q,x,y,r)=>Math.abs(x-q.x)<BOLT_WIDE+r*.35&&y-r*.4<boltDepth()
+function strike(q){
+ q.flash=1;q.bolt={age:0,x:q.x,forks:forkBolt(q.x)}
+ if(reefAudio&&audio&&!document.hidden)for(const [from,rate,level] of [[.05,.30,.62],[.45,.38,.4]])waterSlice(6,from,1.5,rate,level,240,(q.x-camX)/viewW-.5,effectBus)
+ sample(4,1,.42);punch(0,0,1,7)
+ let hit=0
+ for(const f of fish)if(!f.eaten&&underBolt(q,f.x,f.y,f.r)){
+  if(f===hunter)releaseHunter()
+  f.lock=null;f.stun=3.2;f.zap=3.2;f.fright=f.doze=0;hit=Math.max(hit,f.r>=hero.r?2:1)
+  splash(f.x,f.y,'');if(hit===2&&f.r>hero.r)splash(f.x,f.y-f.r,'Zapped!')
+ }
+ const v=lunch?.rival;if(v&&['come','hold','steal'].includes(v.state)&&underBolt(q,v.x,v.y,v.r))upset(lunch,duo?duo.at:0,'Dropped it!')
+ for(const i of duo?[0,1]:[0]){
+  if(mode!=='play')return
+  lairAs(i,()=>{if(!(drop||air||duo&&pal().out)&&underBolt(q,hero.x,hero.y,hero.r))damage('Lightning hit the water. Stay deep when it crackles!')})
+ }
+}
+// Knocked out, a fish rolls over until it comes round. Asleep, it only hangs its head.
+const rollOver=f=>f.zap>0&&f.stun>0?Math.min(1,f.stun*2.5)*(calm.matches?.5:.5+.22*sin(f.stun*4+f.phase)):.17*(f.doze||0)
+// A bolt runs down in jagged steps and throws off thinner branches.
+function forkBolt(x){
+ const all=[],run=(x,y,to,lean,wide)=>{
+  const path=[[x,y]]
+  while(y<to){y+=9+rand()*17;x+=(rand()-.5)*30+lean*9;path.push([x,y]);if(wide>1&&rand()<.24)run(x,y,Math.min(to,y+30+rand()*75),rand()<.5?-1.6:1.6,wide*.45)}
+  all.push([path,wide])
+ }
+ run(x,-14,boltDepth()-8,0,3);return all
+}
+// How far a hunter sees you, as a share of the usual distance.
+const nightSight=()=>nightLevel()<.5?1:hero.lit>0?1.45:.55
+// Most small fish doze through the night: they hang in the water, slow and unaware.
+function drowse(f,dt){
+ if(!(f.doze>0)&&weather?.kind!=='night'&&!sightOn('night'))return 0
+ const on=nightLevel()>.6&&f.r<(duo?duo.small:hero.r)&&!(f.fright>0||f.wary>0||f.stun>0||f.lock)&&f!==hunter&&f.x>50&&f.x<W-50&&Math.abs(sin(f.phase*41))>.38
+ return f.doze=clamp((f.doze||0)+(on?dt*1.1:-dt*3),0,1)
+}
+// Eyes shine back like a cat's. Only the ones to stay away from do.
+function eyeShine(){
+ const d=clamp((nightLevel()-.45)/.4,0,1);if(!d)return
+ const small=duo?duo.small:hero.r
+ c.save();c.globalCompositeOperation='lighter'
+ for(const f of fish){
+  const s=Math.sign(f.v),flat=Math.abs(cos(f.heading??0))
+  if(f.r<=small||giant>0||f.stun>0||flat<.55||f.x<camX-120||f.x>camX+viewW+120)continue
+  const [px,py]=eyePlace(f,s),r=clamp(f.r*.055,2,4.4),hot=f===hunter
+  const g=c.createRadialGradient(px,py,0,px,py,r*4.6);g.addColorStop(0,hot?'#fff0b8':'#dfffe2');g.addColorStop(.2,hot?'#ffcf5cd0':'#8dffb4c0');g.addColorStop(1,hot?'#ff9a2000':'#28d07800')
+  c.globalAlpha=d*(hot?1:.8);c.fillStyle=g;c.beginPath();c.arc(px,py,r*4.6,0,2*pi);c.fill()
+ }
+ c.restore()
+}
+function eyePlace(f,s){
+ const e=eyeSpots[f.kind],[,,w,h,,axis]=forms[f.kind],long=2.49*f.r,p=clamp((f.vy||0)/385,-.38,.38),ex=(e[0]-.55)*long,ey=(e[1]-axis)*long*h/w
+ return [f.x+s*(ex*cos(p)-ey*sin(p)),f.y+reachOf(f)+ex*sin(p)+ey*cos(p)]
+}
+const mixTint=(d,to)=>to.map(v=>255+(v-255)*d)
+const tintOf=v=>'rgb('+v.map(Math.round)+')'
+// What stands on the seabed darkens with the water around it.
+const gloom=()=>Math.max(nightLevel()*.92,stormLevel()*.56)
+const gloomTint=()=>mixTint(nightLevel(),[70,92,168]).map((v,i)=>v/255*(1-stormLevel()*[.42,.34,.34][i]))
+function drawDim(art,...at){
+ c.drawImage(art,...at)
+ const d=gloom();if(d){c.save();c.globalAlpha*=d;c.drawImage(nightCopy(art),...at);c.restore()}
+}
+// Seen from below: a dark, heaving surface pitted by rain, and foam that breaking waves push down.
+function stormWater(){
+ const d=stormLevel();if(!d)return
+ const s=weather.age,push=surgeAt(0)/128,at=(i,n)=>(i*.7549+n*.5698)%1
+ c.save();c.globalCompositeOperation='multiply'
+ const dim=renderer?1:.78
+ c.fillStyle=grad(0,H,...[[128,146,152],[104,126,130],[84,102,102]].map(v=>tintOf(mixTint(d,v.map(k=>k*dim)))));c.fillRect(camX,0,viewW,H)
+ // Rain clouds take the color out of the water.
+ if(renderer){c.globalCompositeOperation='saturation';c.globalAlpha=d*.42;c.fillStyle='#808080';c.fillRect(camX,0,viewW,H);c.globalAlpha=1}
+ c.globalCompositeOperation='source-over'
+ for(let j=0;j<5;j++){
+  const deep=H*(.020+.026*j),tall=H*(.030+.008*j),slide=push*(70-9*j)
+  c.beginPath();c.moveTo(camX,-4)
+  for(let i=0;i<=60;i++){const x=camX+viewW*i/60,k=(x-slide)*.0068*(1+.24*j)+j*1.9;c.lineTo(x,deep+tall*(1-Math.abs(sin(k+s*(.9-.13*j))))+tall*.4*sin(k*3.1-s*1.3))}
+  c.lineTo(camX+viewW,-4);c.closePath();c.globalAlpha=d*(.40-.05*j);c.fillStyle=j%2?'#123640':'#081f28';c.fill()
+  if(j<3){c.globalAlpha=d*(.34-.08*j);c.strokeStyle='#cfe6e6';c.lineWidth=2-.5*j;c.stroke()}
+ }
+ // Every drop leaves a ring.
+ c.strokeStyle='#e9fbff';c.lineWidth=1.2
+ for(let i=0;i<90;i++){
+  const u=s*1.7+i*.618,n=Math.floor(u),q=u-n,x=camX+viewW*at(i,n),y=3+H*.12*((i*.327+n*.271)%1)
+  c.globalAlpha=d*(1-q)*.6;c.beginPath();c.ellipse(x,y,1.5+q*14,.6+q*3.8,0,0,2*pi);c.stroke()
+ }
+ // Clouds of foam sink, spread and fade under each breaking wave.
+ for(let i=0;i<7;i++){
+  const u=s*.27+i*.37,n=Math.floor(u),q=u-n,x=camX+viewW*at(i*3+1,n)+push*70*(1-q),fade=sin(pi*Math.min(1,q+.06)),wide=26+66*q,deep=H*(.04+.17*Math.sqrt(q))
+  c.globalAlpha=d*.34*fade;melt(x,deep*.8,wide*1.3,deep*.9,[0,'#e4f6f4'],[.5,'#c6e4e460'],[1,'#c6e4e400'])
+  c.fillStyle='#ecfbfa';c.globalAlpha=d*.38*fade;c.beginPath()
+  for(let k=0;k<46;k++){const a=(k*.618+i*.21)%1,b=(k*.7549+n*.31)%1,r=.6+1.5*((k*.413)%1)**2,px=x+(a-.5)*2*wide*(1-.45*b),py=deep*(.25+1.35*b)-q*10;c.moveTo(px+r,py);c.arc(px,py,r,0,2*pi)}
+  c.fill()
+ }
+ c.restore()
+}
+// Northern lights over the ice, painted small and stretched so the curtains stay soft.
+let auroraArt=null
+function aurora(d){
+ const w=96,h=48,art=auroraArt??=Object.assign(document.createElement('canvas'),{width:w,height:h}),g=art.getContext('2d'),now=calm.matches?0:t
+ g.clearRect(0,0,w,h);g.globalCompositeOperation='lighter'
+ for(let j=0;j<3;j++)for(let i=0;i<w;i++){
+  const k=i/w*(5+j)+j*2.1+now*(.16+.05*j),y=2+j*3+4*sin(k),tall=h*(.52+.16*sin(k*1.7+j)),a=.20+.16*sin(k*3.1+i*.13)
+  const c2=g.createLinearGradient(0,y,0,y+tall);c2.addColorStop(0,'#1cffa000');c2.addColorStop(.2,j===1?'#58ffd0':'#38f59a');c2.addColorStop(.6,j===2?'#7d6bff60':'#2aa8c860');c2.addColorStop(1,'#4a2cff00')
+  g.globalAlpha=Math.max(0,a);g.fillStyle=c2;g.fillRect(i,y,1,tall)
+ }
+ c.save();c.globalCompositeOperation='screen';c.globalAlpha=d*.85;c.imageSmoothingQuality='high';c.drawImage(art,camX,0,viewW,H*.52);c.restore()
+}
+// In front of the fish: silt from below, the crackling patch and the bolt.
+function stormFront(){
+ const d=stormLevel();if(!d)return
+ const q=weather
+ c.save()
+ c.globalAlpha=d*.30;c.fillStyle=grad(H*.55,H*.45,'#3b4a3f00','#465043');c.fillRect(camX,H*.55,viewW,H*.45)
+ if(q.crackle>0&&!lens)crackle(q)
+ if(q.bolt){
+  const u=q.bolt.age/.42;c.globalCompositeOperation='lighter';c.lineCap=c.lineJoin='round'
+  for(const [width,color,a] of [[9,'#3f74ff',.22],[3.2,'#9fc6ff',.55],[1.15,'#ffffff',1]])for(const [path,wide] of q.bolt.forks){
+   c.globalAlpha=(1-u)**1.4*a;c.strokeStyle=color;c.lineWidth=width*wide*.62;c.beginPath();for(const p of path)c.lineTo(...p);c.stroke()
+  }
+ }
+ // One soft flash for each bolt, and none for anyone who asked for less motion.
+ if(q.flash>0&&!calm.matches){
+  c.globalCompositeOperation='screen';c.globalAlpha=.36*q.flash*q.flash
+  const g=c.createRadialGradient(q.x,0,20,q.x,0,Math.max(viewW,H)*.9);g.addColorStop(0,'#eaf5ff');g.addColorStop(.4,'#8fb4e0');g.addColorStop(1,'#2c425c');c.fillStyle=g;c.fillRect(camX,0,viewW,H)
+ }
+ c.restore()
+}
+// Where the next bolt lands, and how deep it reaches.
+function crackle(q){
+ const u=1-q.crackle/q.span,low=boltDepth(),x=q.x,w=BOLT_WIDE,beat=calm.matches?.8:.7+.3*sin(q.age*24)
+ c.save();c.globalCompositeOperation='screen'
+ const g=c.createLinearGradient(0,0,0,low);g.addColorStop(0,'#f4f0b8');g.addColorStop(.5,'#a9d6ff90');g.addColorStop(1,'#7fb4ff28')
+ c.globalAlpha=(.16+.40*u)*beat;c.fillStyle=g;c.beginPath();c.moveTo(x-w,0);c.lineTo(x+w,0);c.lineTo(x+w*.86,low);c.quadraticCurveTo(x,low+26,x-w*.86,low);c.closePath();c.fill()
+ c.restore()
+ c.save();c.globalAlpha=.55+.45*u;c.strokeStyle='#fff3a6';c.lineWidth=3;c.lineCap='round';c.setLineDash([9,9])
+ c.beginPath();c.moveTo(x-w*.86,low);c.quadraticCurveTo(x,low+26,x+w*.86,low);c.stroke();c.setLineDash([])
+ // Little sparks run along the surface.
+ c.strokeStyle='#ffffff';c.lineWidth=1.6;const n=calm.matches?1:Math.floor(q.age*16)
+ for(let i=0;i<5;i++){let sx=x+w*(((i*.618+n*.377)%1)*1.8-.9),sy=8+((i*.41+n*.23)%1)*20;c.beginPath();c.moveTo(sx,sy);for(let k=0;k<4;k++){sx+=6+((k*.7+i*.3+n*.61)%1)*9;sy+=((k*.53+i*.77+n*.29)%1-.5)*17;c.lineTo(sx,sy)}c.stroke()}
+ // The same warning sign for eyes that miss the light.
+ const y=low*.52,k=1+.10*(calm.matches?0:sin(q.age*12));c.translate(x,y);c.scale(k,k);c.globalAlpha=.95;c.lineJoin='round'
+ c.beginPath();for(const [a,b] of [[4,-19],[-10,3],[-1,3],[-5,19],[10,-5],[1,-5]])c.lineTo(a,b);c.closePath();c.strokeStyle='#052736';c.lineWidth=6;c.stroke();c.fillStyle='#ffe45c';c.fill()
+ c.restore()
+}
+
 // Thickets of weed on the seabed. Whoever keeps still in one can't be seen, until the breath runs
 // out. That goes for hunters too: one of them may lie in there already, with only its eye showing.
 // The thickets have a clock and dice of their own.
@@ -10551,7 +10762,7 @@ function drawWeeds(front){
 // The same thicket, painted flat for a browser without WebGL.
 function flatWeeds(q,front){
  if(q.x<camX-160||q.x>camX+viewW+160)return
- const mix=weedTints[zoneOf(level)],n=front?15:30,now=calm.matches?0:t
+ const dark=gloomTint(),mix=weedTints[zoneOf(level)].map((v,i)=>v*dark[i]),n=front?15:30,now=calm.matches?0:t
  c.save();c.lineCap='round'
  if(!front)melt(q.x,q.base+8,q.w*.62,20,[0,'#0c1c1ed0'],[.7,'#0c1c1e80'],[1,'#0c1c1e00'])
  for(let i=0;i<n;i++){
@@ -10907,7 +11118,7 @@ function update(dt){
  if(spawnClock<=0&&fish.length<population()){spawn(false,fate()<.29);spawnClock=.24}
  jetUpdate(dt);updateBait(dt);swimSchool(dt,current)
  if(freeSwim())swimSpa(dt)
- litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);lunchUpdate(dt);crumbsUpdate(dt,current)
+ litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);lunchUpdate(dt);weatherUpdate(dt);crumbsUpdate(dt,current)
  if(drop||mode!=='play')return
  inhale(a,dt,sated(n));tasteLitter(a,dt)
  if(!chew(a,goal,n))finishStep(a,n,pressure,dt)
@@ -11404,7 +11615,7 @@ function makeShore(zone){
  return {zone,bed,corners}
 }
 function drawForeground(){
- const z=shore.zone,rock=z===5||z===6,night=nightLevel()
+ const z=shore.zone,rock=z===5||z===6,night=gloom()
  const size=Math.min(viewW*.36,H*(rock ? .37 : .49))
  const pan=(camX-(W-viewW)*.5)*.32+reefLook*size*.26,gold=goldShells()
  for(let side=0;side<2;side++){
@@ -11838,6 +12049,7 @@ function fishFace(f){
  if(f.nips>2)return [.5,.2,0,-.45]
  if(f.sore>0&&f.sore<2)return [.7,.5,0,-.5]
  if(f.stun>0)return [.55,.3,0,-.3]
+ if(f.doze>.3)return [.92*f.doze,0,0,.05]
  if(f.fright>0)return [0,0,.55,-.35]
  if(f===hunter||f.warn>0)return [.34,.1,.12,.6]
  if(!canEat(f))return [.16,0,0,.34]
@@ -11921,7 +12133,7 @@ function render(){
  if(f.x<camX-120||f.x>camX+viewW+120)continue
  if(duo)take(closest(f))
  if(f.meal)drawMeal(f,f.x,f.y,f.r,clamp((f.vy||0)/385,-.38,.38),f.kind,f.heading)
- const seen=drawFish(f.x,f.y+reachOf(f),f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38),f.phase,0,reefJaw(f),f.heading,f.bank)
+ const seen=drawFish(f.x,f.y+reachOf(f),f.r,Math.sign(f.v),f.kind,clamp((f.vy||0)/385,-.38,.38)+rollOver(f),f.phase,0,reefJaw(f),f.heading,f.bank)
  limber(seen,f)
  if(seen&&f.tug>0){seen.tug=f.tug*(.25+.75*f.near);seen[2]*=1-.42*f.tug*f.near**2}
  if(seen){seen.wounds=woundsOf(marksOf(f),f.kind);seen.face=fishFace(f);mark(duo?duoFace(f):markOf(f),seen)}
@@ -11956,7 +12168,7 @@ function render(){
  if(impact&&impact.life>FLASH_TIME-.2){const hit=drawHero([0,0,.55,0],impact.x,impact.y,impact.r*clamp((impact.life-FLASH_TIME+.2)*11,.05,1),impact.dir,swimmerKind(),0,0,0,0,impact.dir>0?0:pi,0,worn('look'));if(hit)hit.age=a.age}
  })
  flushFish();drawWeeds(true)
- drawLair();drawForeground();nightGlow();if(!lens)drawLesson()
+ drawLair();drawForeground();nightGlow();eyeShine();stormFront();if(!lens)drawLesson()
  if(rival)drawRivalFront()
  if(clams.length&&!lens)clamTimers()
  if(boss&&!lens){
@@ -12758,7 +12970,7 @@ function updateDuo(dt){
  take(closest(bait?.school?bait:{x:W/2,y:H/2}))
  jetUpdate(dt);updateBait(dt);swimSchool(dt,current)
  take(puff?closest(puff):ahead);puffUpdate(dt)
- litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);lunchUpdate(dt);crumbsUpdate(dt,current)
+ litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);lunchUpdate(dt);weatherUpdate(dt);crumbsUpdate(dt,current)
  driftJellies(dt,intensity())
  for(const i of order){
   take(i)
@@ -14573,6 +14785,11 @@ learn('es',{
  'Dropped it!':'¡Lo soltó!',
  'Hey!':'¡Oye!',
  '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>Pelea por el almuerzo</em> · A veces baja un pez grande y un rival también lo quiere. Muerde un extremo y come rápido. Si el rival agarra el otro, nada en dirección contraria para tirar y usa el turbo cuando le falte el aire. Si te roba el almuerzo, embístelo con el turbo.',
+ 'Night falls. Small fish doze. A dash lights you up!':'Cae la noche. Los peces pequeños dormitan. ¡El turbo te ilumina!',
+ 'A storm! When the surface crackles, dive deep.':'¡Tormenta! Cuando la superficie chisporrotee, baja al fondo.',
+ 'Zapped!':'¡Chispazo!',
+ 'Lightning hit the water. Stay deep when it crackles!':'Cayó un rayo en el agua. ¡Quédate en el fondo cuando chisporrotee!',
+ '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>El tiempo y la noche</em> · De noche los peces pequeños dormitan y los cazadores ven mal, pero el turbo ilumina el agua a tu alrededor. En una tormenta las olas te mecen cerca de la superficie. Cuando la superficie chisporrotee, baja al fondo: el rayo aturde a todos los peces que alcanza.',
  'Something is buried here. Gulp or dash to dig it up!':'Aquí hay algo enterrado. ¡Sorbe o usa el turbo para sacarlo!',
  'Sand cloud! No one can see me in here.':'¡Nube de arena! Aquí dentro nadie me ve.',
  'It pinches! Dash into it to flip it over.':'¡Pellizca! Embístelo con el turbo para darle la vuelta.',
@@ -16116,6 +16333,11 @@ learn('fr',{
  'Dropped it!':'Il l’a lâché !',
  'Hey!':'Hé !',
  '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>Bagarre au déjeuner</em> · Parfois, un gros poisson coule devant toi, et un rival le veut aussi. Mords un bout et mange vite. Si le rival attrape l’autre bout, nage dans l’autre sens pour tirer, et lance le turbo quand il cherche son souffle. S’il vole le déjeuner, fonce dessus au turbo.',
+ 'Night falls. Small fish doze. A dash lights you up!':'La nuit tombe. Les petits poissons somnolent. Le turbo t’éclaire !',
+ 'A storm! When the surface crackles, dive deep.':'Un orage ! Quand la surface crépite, plonge au fond.',
+ 'Zapped!':'Foudroyé !',
+ 'Lightning hit the water. Stay deep when it crackles!':'La foudre a frappé l’eau. Reste au fond quand ça crépite !',
+ '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>Météo et nuit</em> · La nuit, les petits poissons somnolent et les chasseurs voient mal, mais le turbo illumine l’eau autour de toi. Pendant un orage, les vagues te ballottent près de la surface. Quand la surface crépite, plonge au fond : la foudre assomme tous les poissons qu’elle touche.',
  'Something is buried here. Gulp or dash to dig it up!':'Quelque chose est enterré ici. Gobe ou turbo pour le déterrer !',
  'Sand cloud! No one can see me in here.':'Nuage de sable ! Personne ne me voit ici.',
  'It pinches! Dash into it to flip it over.':'Il pince ! Fonce dessus au turbo pour le retourner.',
@@ -17659,6 +17881,11 @@ learn('ar',{
  'Dropped it!':'أفلته!',
  'Hey!':'مهلًا!',
  '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>معركة الغداء</em> · أحيانًا تغرق سمكة كبيرة أمامك، ويريدها منافس أيضًا. عضّ أحد طرفيها وكُل بسرعة. إن أمسك المنافس بالطرف الآخر فاسبح بعيدًا عنه لتسحب، واندفع حين يلهث. وإن خطف الغداء فاندفع نحوه.',
+ 'Night falls. Small fish doze. A dash lights you up!':'حلّ الليل. الأسماك الصغيرة تغفو. والاندفاع يضيء مكانك!',
+ 'A storm! When the surface crackles, dive deep.':'عاصفة! حين يطقطق سطح الماء، اغطس عميقًا.',
+ 'Zapped!':'صعقة!',
+ 'Lightning hit the water. Stay deep when it crackles!':'ضرب البرق الماء. ابقَ في العمق حين يطقطق السطح!',
+ '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>الطقس والليل</em> · في الليل تغفو الأسماك الصغيرة ويضعف بصر الصيادين، لكن الاندفاع يضيء الماء من حولك. وفي العاصفة تؤرجحك الأمواج قرب السطح. حين يطقطق السطح اغطس عميقًا، فالبرق يُفقد كل سمكة يصيبها وعيها.',
  'Something is buried here. Gulp or dash to dig it up!':'شيء ما مدفون هنا. اشفط أو اندفع لتُخرجه!',
  'Sand cloud! No one can see me in here.':'سحابة رمل! لا أحد يراني هنا.',
  'It pinches! Dash into it to flip it over.':'إنه يقرص! اندفع نحوه لتقلبه.',
@@ -19212,6 +19439,11 @@ learn('ckb',{
  'Dropped it!':'بەری دا!',
  'Hey!':'هێی!',
  '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>شەڕی نانی نیوەڕۆ</em> · هەندێک جار ماسییەکی گەورە نوقم دەبێت و ڕکابەرێکیش دەیەوێت. گاز لە سەرێکی بگرە و خێرا بیخۆ. ئەگەر ڕکابەرەکە سەرەکەی تری گرت، بۆ ڕاکێشان لێی دوور بکەوە و کە هەناسەبڕکێی کرد هەڵمەت بدە. ئەگەر نانەکەی دزی، هەڵمەتی بۆ بدە.',
+ 'Night falls. Small fish doze. A dash lights you up!':'شەو داهات. ماسییە بچووکەکان خەویان لێ دەکەوێت. هەڵمەت ڕووناکت دەکاتەوە!',
+ 'A storm! When the surface crackles, dive deep.':'زریان! کە ڕووی ئاو چرکەی هات، بچۆ قووڵایی.',
+ 'Zapped!':'برووسکە لێی دا!',
+ 'Lightning hit the water. Stay deep when it crackles!':'برووسکە لە ئاوەکەی دا. کە چرکەی هات لە قووڵایی بمێنەوە!',
+ '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>کەشوهەوا و شەو</em> · بە شەو ماسییە بچووکەکان خەویان لێ دەکەوێت و ڕاوچییەکان باش نابینن، بەڵام هەڵمەت ئاوی دەوروبەرت ڕووناک دەکاتەوە. لە زریاندا شەپۆلەکان لە نزیک ڕووی ئاو ڕاتدەژەنن. کە ڕووی ئاو چرکەی هات، بچۆ قووڵایی: برووسکە هەر ماسییەک بگرێتەوە لەهۆشی دەبات.',
  'Something is buried here. Gulp or dash to dig it up!':'شتێک لێرە نێژراوە. هەڵیبمژە یان هەڵمەت بدە تا دەری بهێنیت!',
  'Sand cloud! No one can see me in here.':'هەوری لم! لێرە کەس نامبینێت.',
  'It pinches! Dash into it to flip it over.':'نوقورچ دەگرێت! هەڵمەتی بۆ بدە تا هەڵیبگێڕیتەوە.',
@@ -20765,6 +20997,11 @@ learn('ku',{
  'Dropped it!':'Ji dev berda!',
  'Hey!':'Hêy!',
  '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>Şerê firavînê</em> · Carinan masiyekî mezin dadikeve û hevrikek jî wî dixwaze. Serekî wî gez bike û zû bixwe. Heke hevrik serê din bigire, ji bo kişandinê jê dûr bikeve û dema bêhna wî diçike baz bide. Heke firavînê bidize, bi bazekê lê bixe.',
+ 'Night falls. Small fish doze. A dash lights you up!':'Şev dadikeve. Masiyên biçûk dihênijin. Baz te ronî dike!',
+ 'A storm! When the surface crackles, dive deep.':'Bahoz! Dema rûyê avê çirkeçirkê bike, dakeve kûrahiyê.',
+ 'Zapped!':'Birûskê lê xist!',
+ 'Lightning hit the water. Stay deep when it crackles!':'Birûsk li avê ket. Dema çirkeçirk hebe, li kûrahiyê bimîne!',
+ '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>Hewa û şev</em> · Bi şev masiyên biçûk dihênijin û nêçîrvan baş nabînin, lê baz ava li dora te ronî dike. Di bahozê de pêl te li nêzî rûyê avê dihejînin. Dema rûyê avê çirkeçirkê bike, dakeve kûrahiyê: birûsk her masiyê ku lê dikeve bêhiş dike.',
  'Something is buried here. Gulp or dash to dig it up!':'Li vir tiştek veşartî ye. Hilmijîne an baz bide û derxe!',
  'Sand cloud! No one can see me in here.':'Ewrê qûmê! Li vir kes min nabîne.',
  'It pinches! Dash into it to flip it over.':'Ew diquncirîne! Bi bazekê lê bixe û wî bizivirîne.',
@@ -22308,6 +22545,11 @@ learn('tr',{
  'Dropped it!':'Düşürdü!',
  'Hey!':'Hey!',
  '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>Yemek kavgası</em> · Bazen büyük bir balık batarak geçer ve bir rakip de onu ister. Bir ucunu ısır ve hızlı ye. Rakip öbür ucu kaparsa çekmek için ondan uzağa yüz ve nefesi kesilince atıl. Yemeği çalarsa üstüne atıl.',
+ 'Night falls. Small fish doze. A dash lights you up!':'Gece çöküyor. Küçük balıklar uyukluyor. Atılmak seni aydınlatır!',
+ 'A storm! When the surface crackles, dive deep.':'Fırtına! Yüzey çıtırdayınca derine dal.',
+ 'Zapped!':'Çarpıldı!',
+ 'Lightning hit the water. Stay deep when it crackles!':'Suya yıldırım düştü. Yüzey çıtırdayınca derinde kal!',
+ '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>Hava ve gece</em> · Gece küçük balıklar uyuklar ve avcılar iyi göremez, ama atılmak çevrendeki suyu aydınlatır. Fırtınada dalgalar seni yüzeye yakınken sallar. Yüzey çıtırdayınca derine dal: yıldırım çarptığı her balığı bayıltır.',
  'Something is buried here. Gulp or dash to dig it up!':'Burada bir şey gömülü. Çıkarmak için hüplet ya da atıl!',
  'Sand cloud! No one can see me in here.':'Kum bulutu! Burada beni kimse göremez.',
  'It pinches! Dash into it to flip it over.':'Çimdikliyor! Ters çevirmek için üstüne atıl.',
@@ -23851,6 +24093,11 @@ learn('fa',{
  'Dropped it!':'ولش کرد!',
  'Hey!':'هی!',
  '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>دعوا سر ناهار</em> · گاهی یک ماهی بزرگ پایین می‌رود و یک رقیب هم آن را می‌خواهد. یک سرش را گاز بگیر و تند بخور. اگر رقیب سر دیگر را گرفت، برای کشیدن ازش دور شو و وقتی نفسش برید جهش بزن. اگر ناهار را دزدید، با جهش بهش بزن.',
+ 'Night falls. Small fish doze. A dash lights you up!':'شب شد. ماهی‌های کوچک چرت می‌زنند. جهش تو را روشن می‌کند!',
+ 'A storm! When the surface crackles, dive deep.':'طوفان! وقتی سطح آب جرقه زد، برو به عمق.',
+ 'Zapped!':'برق گرفت!',
+ 'Lightning hit the water. Stay deep when it crackles!':'صاعقه به آب خورد. وقتی سطح آب جرقه می‌زند در عمق بمان!',
+ '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>هوا و شب</em> · شب‌ها ماهی‌های کوچک چرت می‌زنند و شکارچی‌ها خوب نمی‌بینند، ولی جهش آب دورت را روشن می‌کند. در طوفان موج‌ها نزدیک سطح تکانت می‌دهند. وقتی سطح آب جرقه زد برو به عمق: صاعقه هر ماهی‌ای را که بزند بیهوش می‌کند.',
  'Something is buried here. Gulp or dash to dig it up!':'یک چیزی اینجا زیر شن است. هورت بکش یا جهش بزن تا بیرون بیاید!',
  'Sand cloud! No one can see me in here.':'ابر شن! اینجا هیچ‌کس مرا نمی‌بیند.',
  'It pinches! Dash into it to flip it over.':'نیشگون می‌گیرد! با جهش بهش بزن تا چپه شود.',
