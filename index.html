@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=contain">
   <title>Sunfin • The Lost Current — Play online</title>
-  <meta name="description" content="Help Pip find his sister across 45 underwater dives. Play Sunfin in your browser with a keyboard, mouse or touchscreen.">
+  <meta name="description" content="A storm took the nursery away, and Dot is calling from inside a shell. Eat, grow and dodge sharks across 45 dives. Free in your browser, on phone or computer.">
   <meta name="application-name" content="Sunfin">
   <meta name="apple-mobile-web-app-title" content="Sunfin">
   <meta name="theme-color" content="#031d39">
@@ -31,88 +31,93 @@
   <meta name="twitter:image" content="https://sunfin.soft-y.org/assets/sunfin-share.jpg?v=f28df36c3">
   <meta name="twitter:image:alt" content="Sunfin • The Lost Current in gold lettering beside Pip, an orange clownfish above a sunlit coral reef.">
   <link rel="preload" as="image" href="assets/reef.webp?v=091f82fb5">
-  <link rel="stylesheet" href="landing.css?v=ea860eea4">
+  <link rel="stylesheet" href="landing.css?v=1f0d76959">
+  <script defer src="landing.js?v=19b369b61"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="github" viewBox="0 0 24 24">
     <path stroke="none" fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.67 1.65.25 2.87.13 3.18a4.6 4.6 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.47 5.92.43.38.82 1.11.82 2.24v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/>
   </symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 4Q4 1 7 2.5L21 10q3 2 0 4L7 21.5Q4 23 4 20Z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
-  <symbol id="waves" viewBox="0 0 24 24"><path d="M2 6q2.5 2.6 5 0t5 0 5 0 5 0M2 12q2.5 2.6 5 0t5 0 5 0 5 0M2 18q2.5 2.6 5 0t5 0 5 0 5 0"/></symbol>
-  <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></symbol>
-  <symbol id="fish" viewBox="0 0 24 24"><path d="M6 12c4-7 12-8 16 0-4 8-12 7-16 0l-5-4v8zM16 6.7q-4 5.3 0 10.6m1.5-6.1h.1"/></symbol>
 </svg>
 <main>
   <section class="hero" id="top" aria-label="Sunfin">
     <header>
       <a class="brand" href="#top"><img src="assets/mark.svg?v=b2cc8f33f" width="46" height="38" alt="">Sunfin</a>
-      <nav aria-label="Main">
-        <a href="#modes">Game modes</a>
-        <a href="game.html#gallery">Reef gallery</a>
-        <a class="github" href="https://github.com/specOper99/sunfin" target="_blank" rel="noopener noreferrer">
-          <svg aria-hidden="true"><use href="#github"/></svg>GitHub
-          <svg class="external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
-      </nav>
+      <label class="tongue" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5.3 5-5.3 13 0 18M12 3c5.3 5 5.3 13 0 18"/></svg><select aria-label="Language" data-name></select></label>
     </header>
     <div class="intro">
-      <h1><img src="assets/sunfin.svg?v=7c4633232" alt="Sunfin" width="596" height="203"><span>The Lost Current</span></h1>
-      <p>Eat smaller fish, dodge hungry sharks, and help Pip find his sister across nine ocean worlds.</p>
-      <div class="actions">
-        <a class="play" href="game.html#story"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 4Q4 1 7 2.5L21 10q3 2 0 4L7 21.5Q4 23 4 20Z"/></svg>Play now</a>
-        <a class="help" href="#controls"><svg aria-hidden="true"><use href="#book"/></svg>How to play</a>
-      </div>
-      <ul class="stats" aria-label="Game features">
-        <li><svg aria-hidden="true"><use href="#waves"/></svg>45 dives</li>
-        <li><svg aria-hidden="true"><use href="#map"/></svg>8 worlds</li>
-        <li><svg aria-hidden="true"><use href="#fish"/></svg>25 species</li>
-      </ul>
+      <h1><img src="assets/sunfin.svg?v=7c4633232" alt="Sunfin" width="596" height="203"><span data-t>The Lost Current</span></h1>
+      <p data-t>A storm took the nursery away, and Dot is calling from inside a shell. Eat, grow and bring your little sister home.</p>
+      <a class="play" href="game.html#story"><svg aria-hidden="true"><use href="#play"/></svg><span data-t>Play now</span></a>
+      <small data-t>Free in your browser. No sign-up, on phone or computer.</small>
     </div>
-    <a class="scroll" href="#modes" aria-label="Explore game modes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></svg></a>
+    <a class="scroll" href="#story" aria-label="See what waits below" data-name><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></svg></a>
   </section>
-  <section class="wrap" id="modes">
-    <div class="heading"><h2>Choose your dive</h2><a href="game.html#route">Chapter map <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-    <div class="cards">
-      <a href="game.html#story"><img loading="lazy" src="assets/shoal.webp?v=621197d29" alt=""><img loading="lazy" class="swimmer" src="assets/pip.webp?v=f9ac3ae1a" alt=""><h3>Story <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>Follow Dot’s voice through the reef. Rescue lost fry and collect up to 135 stars.</p></a>
-      <a href="game.html#wild"><img loading="lazy" src="assets/grotto.webp?v=60db1bcea" alt=""><img loading="lazy" class="swimmer" src="assets/shark.webp?v=f6bf9247b" alt=""><h3>High Tide <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>One life. A new tide, and a new boost, every 22 seconds. How long can you stay off the menu?</p></a>
-      <a href="game.html#free"><img loading="lazy" src="assets/home.webp?v=f73b1230f" alt=""><img loading="lazy" class="swimmer" src="assets/kite.webp?v=84ffb0aad" alt=""><h3>Free Swim <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>Pick a swimmer and a habitat. Explore at your own pace with unlimited respawns.</p></a>
-    </div>
-    <div class="extras">
-      <a href="game.html#daily"><h3>Daily Tide <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>One tide a day, the same for everyone. Beat your best and share the card.</p></a>
-      <a href="game.html#wild"><h3>Challenge a friend <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>Send your High Tide run as a link and see if they can beat your time.</p></a>
-      <a href="game.html#dives"><h3>Build a dive <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>Place the rings, the roots and the jellyfish. Clear it once, then dare a friend with a link.</p></a>
-      <a href="game.html#quests"><h3>Dot’s quests <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>Three new goals every Monday. Each one puts a find on Dot’s shelf.</p></a>
-      <a href="game.html#duo"><h3>Two players <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>Bring a friend to your computer. Swim together or race for the most bites.</p></a>
-      <a href="game.html#nursery"><h3>The nursery <svg aria-hidden="true"><use href="#arrow"/></svg></h3><p>Every star helps your home reef grow back. Friends drop by to say hello.</p></a>
-    </div>
-    <a href="game.html#gallery" class="gallery">Meet all 25 fish in the Reef Gallery <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <section class="beat" id="story">
+    <img loading="lazy" src="assets/story-shell.webp?v=ddf67dfc2" width="1200" height="800" alt="">
+    <div><h2 data-t>It starts with a voice in a shell</h2><p data-t>Pip is a small clownfish in a very big sea. His sister Dot is lost out there with the whole nursery, and her voice is the only trail he has.</p></div>
   </section>
-  <section class="wrap guide" id="controls">
-    <div>
-      <h2>How to play</h2>
-      <p>Check <b>Eat now</b> for prey you can swallow. Swim into them headfirst to bite. Tap the green growth bar to see what you can eat next.</p>
-      <p>Jellyfish reverse your controls for three seconds. Dash to shake it off, or send a hungry hunter chasing a bubble with Burp.</p>
-      <p>New to the reef? Turn on fish markers in Settings to see who’s lunch and who’s hungry. Pause any dive to take a photo and share it.</p>
-      <p>Play in English, <span lang="es">Español</span>, <span lang="fr">Français</span>, <span lang="ar" dir="rtl">العربية</span>, <span lang="ckb" dir="rtl">کوردی</span>, <span lang="ku">Kurmancî</span>, <span lang="tr">Türkçe</span> or <span lang="fa" dir="rtl">فارسی</span>. Open the game once and it’s saved on your device, ready to play without internet.</p>
-      <a href="game.html" class="play">Open game menu <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
+  <section class="beat other">
+    <div class="clip"><img loading="lazy" src="assets/eat.webp?v=c62beece2" width="960" height="456" alt=""><video muted loop playsinline preload="none" width="840" height="399" aria-hidden="true" tabindex="-1"><source data-src="assets/eat.webm?v=214a74777" type="video/webm"><source data-src="assets/eat.mp4?v=d409228b3" type="video/mp4"></video></div>
+    <div><h2 data-t>Start as a snack. End as the hunter.</h2><p data-t>Eat what is smaller than you and keep away from everything else. You grow from a big-headed youngster into a scarred old giant, and the sharks that chased you turn and swim away.</p></div>
+  </section>
+  <section class="plans wrap">
+    <h2 data-t>The sea has its own plans</h2>
+    <p data-t>A light in the dark may have teeth behind it. Storms throw lightning, nights glow when you swim, and the weed that hides you may be hiding someone else.</p>
+    <div><img loading="lazy" src="assets/sea-lure.webp?v=50bf6163b" width="960" height="640" alt=""><img loading="lazy" src="assets/sea-storm.webp?v=089d263c5" width="960" height="640" alt=""><img loading="lazy" src="assets/sea-night.webp?v=d17661b40" width="960" height="640" alt=""></div>
+  </section>
+  <section class="waters wrap">
+    <h2 data-t>Nine waters to search</h2>
+    <p data-t>45 dives, from the sunlit shoal to a river of fire.</p>
+    <ol tabindex="0" aria-label="Nine waters to search" data-name>
+      <li><img loading="lazy" src="assets/water-shoal.webp?v=69181f766" width="660" height="440" alt=""><span data-t>Sunlit Shoal</span></li>
+      <li><img loading="lazy" src="assets/water-kelp.webp?v=46475dd6b" width="660" height="440" alt=""><span data-t>Kelp Forest</span></li>
+      <li><img loading="lazy" src="assets/water-marble.webp?v=f3b125339" width="660" height="440" alt=""><span data-t>Marble City</span></li>
+      <li><img loading="lazy" src="assets/water-grotto.webp?v=6a5df38a5" width="660" height="440" alt=""><span data-t>Lantern Grotto</span></li>
+      <li><img loading="lazy" src="assets/water-wreck.webp?v=484e29dcc" width="660" height="440" alt=""><span data-t>The Wreck</span></li>
+      <li><img loading="lazy" src="assets/water-ice.webp?v=3b683e1d7" width="660" height="440" alt=""><span data-t>Ice Passage</span></li>
+      <li><img loading="lazy" src="assets/water-lava.webp?v=8f1b2ac74" width="660" height="440" alt=""><span data-t>Ember Rift</span></li>
+      <li><img loading="lazy" src="assets/water-arch.webp?v=ca02eb91f" width="660" height="440" alt=""><span data-t>Home Reef</span></li>
+      <li><img loading="lazy" src="assets/water-mangrove.webp?v=28d413764" width="660" height="440" alt=""><span data-t>Mangrove Sunset</span></li>
+    </ol>
+  </section>
+  <section class="moves wrap" id="controls">
+    <h2 data-t>Learn it in one dive</h2>
+    <p data-t>The first dive shows you each move when you need it.</p>
     <dl>
-      <div><dt>Swim</dt><dd>Thumbstick on either side, tap, drag, mouse, WASD or arrow keys</dd></div>
-      <div><dt>Dash</dt><dd>Left-click, Space or tap Dash</dd></div>
-      <div><dt>Burp</dt><dd>After four bites, right-click, press B or tap Burp</dd></div>
-      <div><dt>Gulp</dt><dd>Hold E, the mouse wheel or Gulp to suck in small fish</dd></div>
-      <div><dt>Pause</dt><dd>Press Esc or tap Pause</dd></div>
+      <div><dt data-t>Swim</dt><dd data-t>Slide your thumb, move the mouse or use WASD</dd></div>
+      <div><dt data-t>Dash</dt><dd data-t>Tap the button, click or press Space</dd></div>
+      <div><dt data-t>Gulp</dt><dd data-t>Hold the button or E to suck in small fish</dd></div>
+      <div><dt data-t>Burp</dt><dd data-t>Tap the button or press B. Hunters chase the bubble</dd></div>
     </dl>
+  </section>
+  <section class="more wrap" id="modes">
+    <h2 data-t>When you want more</h2>
+    <ul>
+      <li><a href="game.html#wild"><b data-t>High Tide</b><span data-t>One life. How long can you last?</span></a></li>
+      <li><a href="game.html#daily"><b data-t>Daily Tide</b><span data-t>One tide a day, the same for everyone</span></a></li>
+      <li><a href="game.html#duo"><b data-t>Two players</b><span data-t>Share one screen with a friend</span></a></li>
+      <li><a href="game.html#dives"><b data-t>Build a dive</b><span data-t>Make your own and dare a friend</span></a></li>
+      <li><a href="game.html#quests"><b data-t>Dot’s quests</b><span data-t>Three new goals every Monday</span></a></li>
+      <li><a href="game.html#gallery"><b data-t>Reef gallery</b><span data-t>Turn all 25 fish around in 3D</span></a></li>
+    </ul>
+  </section>
+  <section class="last">
+    <img loading="lazy" class="pip" src="assets/pip.webp?v=f9ac3ae1a" width="388" height="202" alt="">
+    <h2 data-t>Dot is still calling</h2>
+    <a class="play" href="game.html#story"><span data-t>Answer the shell</span></a>
+    <small data-t>Open it once and it plays without internet too.</small>
   </section>
 </main>
 <footer class="wrap">
   <a class="brand" href="#top"><img src="assets/mark.svg?v=b2cc8f33f" width="38" height="32" alt="">Sunfin</a>
   <nav aria-label="Project">
-    <a href="game.html" download="Sunfin.html">Download offline</a>
-    <a href="https://github.com/specOper99/sunfin/issues" target="_blank" rel="noopener noreferrer">Report an issue</a>
-    <a href="https://github.com/specOper99/sunfin" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>Star on GitHub</a>
+    <a href="game.html" download="Sunfin.html" data-t>Download to play offline</a>
+    <a href="https://github.com/specOper99/sunfin/issues" target="_blank" rel="noopener noreferrer" data-t>Report a problem</a>
+    <a href="https://github.com/specOper99/sunfin" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
   </nav>
 </footer>
 <script>
