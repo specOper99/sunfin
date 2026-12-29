@@ -8,7 +8,13 @@ A storm has silenced the nursery shells. Then Pip hears his little sister Dot ca
 
 Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dodge bigger fish and grow until the hunters become lunch.
 
+## Your first visit
+
+The website and the game share one language choice. Pick it on the site, or the game asks once before anything else. Then Dot calls from inside a shell. While you talk, she asks how you like to swim, which thumb steers on a phone and whether to mark dangerous fish. The first dive starts right after that. **Settings** changes any of these answers later, except the pace, which is under **More ways to play**.
+
 ## Pick a dive
+
+Story starts from the title screen. Everything else is one tap away under **More ways to play**.
 
 - **Story** follows nine swimmers across 45 dives in nine habitats. Each one wears a keepsake of their own, and their faces react as you play. Listen for underwater knocks, rescue stranded fry and race the clock for up to 135 stars.
 - **High Tide** starts you with one life. The habitat changes every 22 seconds and the hunters get faster, but each new tide lets you pick one of three boosts for the rest of the run. Afterwards, choose **Challenge a friend** to send a link that opens the same run with your time to beat. They get the same swimmer, fish arrivals and boosts to pick from, even if they haven’t unlocked that swimmer yet.
@@ -20,15 +26,15 @@ Sunfin is a side-view arcade game for desktop and touchscreens. Start small, dod
 - **Dot’s quests** bring three new goals every Monday, the same for everyone. Each one you finish puts a find on Dot’s shelf, 18 in all, and some unlock something to wear. Miss a week and nothing is lost.
 - **Build a dive** is a workshop for your own. Pick a habitat, a goal, the water, the hunters and a swimmer, then place rings, lost fry, roots, hot vents and jellyfish on the map. Clear it once to prove it can be done, and send it to a friend as a link with your time to beat. They can keep it, or change it and send theirs back.
 - **Reef Gallery** lets you inspect all 25 fish. Drag to rotate one, choose a habitat and select **Free swim** to take it for a spin.
-- **English, Spanish, French, Arabic, Kurdish (Sorani and Kurmanji), Turkish and Persian** cover the whole game. Arabic, Sorani and Persian turn the menus from right to left. It starts in your browser’s language, and you can switch under **Settings**, beside the globe on the title screen.
+- **English, Spanish, French, Arabic, Kurdish (Sorani and Kurmanji), Turkish and Persian** cover the whole game. Arabic, Sorani and Persian turn the menus from right to left. You choose one on your first visit, and you can switch under **Settings**, beside the globe on the title screen.
 
-New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. Tap **Standard** on the title screen to change the pace of Story: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
+New to the reef? Dive 1 teaches one move at a time, and the clock and hunters wait for your first bite. To change the pace of Story later, tap **Standard** under **More ways to play**: **Relaxed** gives you four hearts and no timer, **Expert** gives you two hearts and a shorter clock.
 
 Four dives have a boss, each with its own weakness: Old Silver (9), the Leviathan (20), the Captain (24) and Cinder (35).
 
 Stars unlock eleven rewards in **Star rewards**: six trails and five fish colors, from 4 stars up to 130. They never change how a dive plays. Wear one of each, or tap a locked one to preview it.
 
-**Nursery** on the title screen shows the home reef growing back, piece by piece, from bare rock at 0 stars to a full garden at 120. Friends visit once you finish their chapter. Tap, or use the arrow keys and Enter, to say hello.
+**Nursery**, under **More ways to play**, shows the home reef growing back, piece by piece, from bare rock at 0 stars to a full garden at 120. Friends visit once you finish their chapter. Tap, or use the arrow keys and Enter, to say hello.
 
 ## Controls
 
@@ -103,7 +109,7 @@ WebGL 2 enables the 3D fish and scenery. A Canvas fallback keeps the game playab
 
 ## Back up your progress
 
-Choose **Back up or restore** on the title screen to get a save code. It holds your stars, scores, journal, badges, quests, Daily Tide streak and rewards. Copy it somewhere safe, then paste it on another device or in a downloaded copy. There is no account, and nothing is sent anywhere unless you share the code.
+Choose **Back up or restore** under **More ways to play** to get a save code. It holds your stars, scores, journal, badges, quests, Daily Tide streak and rewards. Copy it somewhere safe, then paste it on another device or in a downloaded copy. There is no account, and nothing is sent anywhere unless you share the code.
 
 Restoring never removes progress. If both devices have played, the better result stays for each dive, fish and badge.
 
@@ -118,6 +124,10 @@ A dive link holds the whole plan: habitat, goal, dials, the place of each piece 
 ## How the game opens
 
 `game.html` is one file, in the order the player needs it. The code comes first, then the pictures for the title, the words of each language, and the remaining pictures and sounds. The title opens as soon as its own pictures are there, and the rest is prepared behind it. To add a picture, create the `Image` in the code, set its `src` in a block at the end of the file, and add it to `pictures()`. Keep `everythingIn()` as the last call in the file.
+
+## The website
+
+`index.html`, `landing.css` and `landing.js` make up the page that introduces the game. Its words are in English in `index.html`, and `landing.js` holds the other languages, looked up by the English text. If you change a line on the page, change it on the left in `landing.js` too. The short clip has no sound. It loads only when it comes near, and not for visitors who prefer less motion or less data.
 
 ## Add or correct a language
 
@@ -135,7 +145,7 @@ learn('es',{
 begin()
 ```
 
-- To correct a line, edit the right side. To add a language, copy its line at the top and its block, give both the same two-letter code and translate the right side. `wait` is the text shown while the game opens. It then appears in **Settings** by itself.
+- To correct a line, edit the right side. To add a language, copy its line at the top and its block, give both the same two-letter code and translate the right side. `wait` is the text shown while the game opens. It then appears on the first screen and in **Settings** by itself. For the website, add it to `tongues` and `words` in `landing.js`.
 - Keep words in braces such as `{n}` or `{name}`, and tags such as `<em>`, as they are. You can move them within the sentence.
 - `|` separates singular from plural. Languages with more forms list them in order, from the smallest number to “other”.
 - For a language that is read from right to left, add `dir:'rtl'` after its name. Menus, sliders and arrows then turn around, and Arabic letters come from a font inside the game. The sea and its controls stay as they are.

@@ -58,7 +58,7 @@ button:disabled{cursor:default;opacity:.5}
 .title .row{gap:9px}
 .title #go{margin:0 0 6px;min-width:215px}
 .title .utility{position:fixed;top:15px;inset-inline-end:15px;display:flex;gap:7px}
-.utility button{font-size:13px;padding:10px 14px}
+.utility button{font-size:13px;padding:10px 14px;display:inline-flex;align-items:center;gap:7px}
 .note{font-size:13px;font-weight:700;color:#defafe;text-shadow:0 2px 4px #001b29;line-height:1.6}
 .panel{padding:clamp(18px,3.8vh,38px) clamp(15px,3.4vw,44px);background:linear-gradient(146deg,#062e42ee,#031e32ee);border:var(--edge);border-radius:29px;box-shadow:inset 0 1px #b3ffff21,0 18px 70px #00142254}
 .chart{width:min(880px,100%);margin-top:auto}
@@ -912,6 +912,25 @@ kbd{display:inline-grid;place-items:center;min-width:23px;height:23px;margin:0 2
 }
 /* The language comes first on Settings, with a globe that needs no reading. */
 .globe{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;vertical-align:-3px;margin-inline-end:6px}
+/* The first visit: a language, then the story. */
+main:has(.start),main:has(.hello){background:linear-gradient(180deg,#01223838,#02253830 42%,#03243b52)}
+.hello .panel{width:min(100%,560px);padding:22px 24px}
+.hello h2{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(20px,3vh,28px);letter-spacing:-.02em}
+.hello .globe{width:26px;height:26px}
+.hello.title .tongues>div{grid-template-columns:repeat(2,1fr);gap:9px;margin:16px 0 13px}
+.hello.title .tongues button{padding:13px 6px;font-size:16px;border-radius:16px}
+.more .ways{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 14px}
+.ways button{display:flex;align-items:center;gap:12px;text-align:start;border-radius:18px;padding:9px 14px;background:#02283ca0}
+.ways canvas{width:74px;height:37px;flex:none}
+.ways b{display:block;font-size:15px}.ways small{display:block;font-size:12.5px;line-height:1.3;margin-top:2px}
+.more .row{gap:8px}.more .note{margin-top:8px}.more .gameLinks{margin-top:12px;gap:4px 14px}.more .actions{margin-top:10px}
+.film button[data-answer]:has(small){display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 200px;font-size:17px}
+.film button small{font-size:13px;color:#c9f3ee}
+.film footer:has(small){justify-content:center}
+@media(max-width:600px),(max-height:600px){.more .actions{position:sticky;bottom:-14px;padding:14px 0 8px;margin-top:0;background:linear-gradient(#04243800,#042438 12px)}}
+@media(max-width:600px) and (max-height:640px){main>.film:has(footer small){gap:9vh;padding-top:3vh}.film:has(footer small) h2{font-size:25px}.film:has(footer small) article{padding:12px 14px}.film button[data-answer]:has(small){padding:8px 12px;font-size:16px}.film footer:has(small){gap:7px}.film footer:has(small) #skip{padding:5px 12px}}
+@media(max-width:600px){.ways button{flex-direction:column;text-align:center;gap:3px;padding:9px 8px;border-radius:16px}.ways canvas{width:64px;height:32px}.ways b{font-size:14px}.ways small{font-size:11.5px}.film button[data-answer]:has(small){flex:1 1 130px;width:auto}}
+@media(max-height:500px){.hello.title .tongues>div{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0 7px}.hello.title .tongues button{padding:8px 4px;font-size:14px}.hello .panel{padding:11px 16px}.hello.title h1 svg{width:min(34vw,28vh)}.hello .sub{display:none}.more .ways{grid-template-columns:repeat(3,1fr);gap:6px;margin:9px 0}.ways button{padding:5px 9px;gap:7px}.ways canvas{width:48px;height:24px}.ways b{font-size:13px}.ways small{font-size:11px}.film button[data-answer]:has(small){padding:5px 10px;font-size:15px}.film button small{font-size:12px}}
 .tongues>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px}
 @media(max-width:600px) and (min-height:501px){.tongues>div,.touch .tongues>div{grid-template-columns:repeat(4,1fr);gap:6px}.tongues button,.touch .tongues button{padding:7px 2px;font-size:13px}}
 @media(min-width:601px) and (min-height:501px){.tongues>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tongues button{padding:7px 3px}}
@@ -1391,8 +1410,10 @@ function markTip(state){
 }
 // The language comes first and has a globe, so it can be found without reading the page.
 const globe='<svg class="globe" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5.3 5-5.3 13 0 18M12 3c5.3 5 5.3 13 0 18M4.8 7.2c4.4 2.200 10 2.200 14.4 0M4.8 16.800c4.4-2.200 10-2.200 14.4 0"/></svg>'
-const languagePicker=()=>`<div class="setting tongues"><h3 id="tongueName">${globe}${tr('Language')}</h3><div role="group" aria-labelledby="tongueName">${Object.entries(tongues).map(([id,{name,dir}])=>`<button data-tongue="${id}" lang="${id}"${dir?` dir="${dir}"`:''} aria-pressed="${id===tongue}">${name}</button>`).join('')}</div></div>`
+const tongueButtons=()=>`<div role="group" aria-labelledby="tongueName">${Object.entries(tongues).map(([id,{name,dir}])=>`<button data-tongue="${id}" lang="${id}"${dir?` dir="${dir}"`:''} aria-pressed="${id===tongue}">${name}</button>`).join('')}</div>`
+const languagePicker=()=>`<div class="setting tongues"><h3 id="tongueName">${globe}${tr('Language')}</h3>${tongueButtons()}</div>`
 function pickTongue(id){
+ if(mode==='hello'){speak(id,true);picking=true;return moveOn()}
  if(id!==tongue){speak(id,true);localize();updateSoundIcon();iconsKey='';openSound()}
  menu.querySelector('[data-tongue="'+id+'"]').focus({preventScroll:true})
 }
@@ -1873,7 +1894,7 @@ const sea=new Image(),sea2=new Image(),sea3=new Image(),
  // The far scenery of a habitat: picture, corner and size. The ninth has a picture of its own.
  seaTile=z=>z===8?[sea3,2,2,1532,1020]:[z<4?sea:sea2,z%2*768+3,Math.floor((z%4)/2)*512+3,762,506],burp=$('#belch'),sip=$('#sip'),wild=$('#wild'),home=$('#home')
 readVoyage()
-function backdrop(){return duo?zoneOf(level):mode==='gallery'?gallery.zone:mode==='nursery'?7:mode==='play'?zoneOf(level):mode==='menu'||mode==='help'||mode==='backup'||mode==='sound'||mode==='restored'||mode==='duo'?zoneOf(bookmark??unlocked):preview===SURV?(freeHabitat??(daily||mode==='perk'?tideZone(wave):picked)):zoneOf(preview)}
+function backdrop(){return duo?zoneOf(level):mode==='gallery'?gallery.zone:mode==='nursery'?7:mode==='play'?zoneOf(level):mode==='menu'||mode==='hello'||mode==='more'||mode==='help'||mode==='backup'||mode==='sound'||mode==='restored'||mode==='duo'?zoneOf(bookmark??unlocked):preview===SURV?(freeHabitat??(daily||mode==='perk'?tideZone(wave):picked)):zoneOf(preview)}
 // Project the reef's vents and sponge openings with the same camera as the
 // opaque mesh. Bubble streams curl above their own anchors as the camera pans.
 function reefStreams(zone,origin,sources,eye){
@@ -5241,9 +5262,10 @@ function pump(){
 function refresh(){iconsKey='';thumbs();if(mode==='build'||mode==='guest')paintMap()}
 function loaded(){refresh();if(allIn())pump()}
 // What the open page can't do without. These fill in their own small pictures, so they only need the sea.
-const plainPages=['menu','sound','help','skill','backup','restored','chart','daily','crew','dives','brief','rewards','badges']
+const plainPages=['menu','hello','more','sound','help','skill','backup','restored','chart','daily','crew','dives','brief','rewards','badges']
 function lacking(){
  if(settled)return false
+ if(picking&&speechless())return true
  if(mode==='scene')return !here(sea)||!here(skin)||!here(skin2)
  if(!plainPages.includes(mode))return true
  const z=backdrop(),k=crew[z][2]
@@ -5899,7 +5921,10 @@ function scriptFor(i){
 function openDive(i){
  if(i===SURV)return chooseCrew(SURV,zoneOf(unlocked))
  if(i%5!==0&&!point(i))return briefing(i)
- preview=i;playScene(scriptFor(i),()=>briefing(i))
+ preview=i
+ // The first dive teaches as it goes, so it needs no briefing.
+ if(!i&&!met())return playScene(firstWords(),()=>{greet();start(0,0)})
+ playScene(scriptFor(i),()=>briefing(i))
 }
 function finale(){
  const dot=choices.lead===1
@@ -5917,26 +5942,51 @@ function playScene(lines,done){
 }
 function showLine(){
  const [side,text,key,a,b]=reel[beat],speaker=cast[reel[side]][0],z=zoneOf(preview)
+ const say=v=>Array.isArray(v)?`<b>${tr(v[0])}</b><small>${tr(v[1])}</small>`:tr(v)
  const last=beat===reel.length-1,ending=preview===FINALE
  screen('scene','film',`<header><div class="tag">${ending?tr('Epilogue'):tr('Chapter {n} · {name}',{n:z+1,name:tr(chapters[z][0])})}</div><h2>${tr(ending?(choices.lead===1?'Captain Dot':'A shell between two beds'):point(preview)?stages[preview][0]:chapters[z][1])}</h2></header>
  <article><div class="by"><em>${tr(speaker)}</em><small>${inOrder(beat-1+' / '+(reel.length-2))}</small></div>
  <p aria-live="polite">${tr(text)}</p>
- <footer>${key?`<button data-answer="0">${tr(a)}</button><button data-answer="1">${tr(b)}</button>`:`${!last?button('skip','Skip scene','textlink'):''}${button('go',last?ending?'The end  ›':'Continue  ›':'Next  ›')}`}</footer></article>`)
+ <footer>${key?`<button data-answer="0">${say(a)}</button><button data-answer="1">${say(b)}</button>${asks[key]?button('skip','Skip scene','textlink'):''}`:`${!last?button('skip','Skip scene','textlink'):''}${button('go',last?ending?'The end  ›':'Continue  ›':'Next  ›')}`}</footer></article>`)
 
 }
 function advanceScene(answer){
  let key=reel[beat][2]
  if(key){
  if(answer===undefined){menu.querySelector('[data-answer]').focus();return}
- choices[key]=answer;saveVoyage();sample(1,.7,1.26)
+ if(asks[key])asks[key](answer);else{choices[key]=answer;saveVoyage()}
+ sample(1,.7,1.26)
  }
  if(++beat<reel.length)showLine()
  else afterScene()
 }
 function skipScene(){
- while(beat+1<reel.length&&!reel[beat][2])beat++
+ while(beat+1<reel.length&&(!reel[beat][2]||asks[reel[beat][2]]))beat++
  if(reel[beat][2])showLine()
  else afterScene()
+}
+// A shell this heavy needs something to lie on.
+function shellRock(x,y,size){
+ const art=inWater('rock');if(!art)return
+ const h=Math.max(H*.82-y,size*4),w=h*526/367
+ melt(x,y+h-6,w*.6,h*.09,[0,'#04141ed8'],[.6,'#04141e90'],[1,'#04141e00'])
+ c.save();c.translate(x-w*.06,y);c.scale(-1,1);c.drawImage(art,-w/2,0,w,h);c.restore()
+}
+// The nursery shell, with Dot's voice coming out of it.
+function callingShell(x,y,w,loud=true){
+ const art=goldShell(true,1);if(!art)return
+ c.save()
+ c.globalCompositeOperation='screen'
+ const beat=calm.matches?.5:.5+.5*sin(t*2.6)
+ melt(x,y-w*.02,w*1.05,w*.8,[0,'rgba(255,226,150,'+(loud?.62+.2*beat:.4)+')'],[.35,'#ffc65c59'],[1,'#ffb03000'])
+ c.restore()
+ c.drawImage(art,x-w/2,y-w*.40,w,w*.73)
+ if(loud)for(let j=0;j<3;j++){
+ const v=calm.matches?.25+j*.25:(t*.34+j/3)%1
+ c.save();c.globalAlpha=.75*(1-v)*Math.min(1,v*6);c.strokeStyle='#fff0b8';c.lineWidth=2.4;c.lineCap='round'
+ for(const side of [-1,1]){c.beginPath();c.arc(x,y-w*.12,w*(.42+v*.5),side<0?pi-.55:-.55,side<0?pi+.55:.55);c.stroke()}
+ c.restore()
+ }
 }
 function actors(){
  const u=1-Math.exp(-4*(t-sceneAt)),talk=reel[beat][0]
@@ -5951,7 +6001,9 @@ function actors(){
  for(let j=0;j<4;j++){let v=(t*.74+j*.25)%1;ring(x+dir*size+sin(t*3+j)*5,y-v*size*.85,2+v*3,'#daffff',1,.84*(1-v))}
  }
  const speaker=[x,y,size,dir,cast[id][1],.055*sin(t*2+i),i,0,active?Math.max(0,sin(t*13))*.55:0]
- if(id===14)paintSnag(x-dir*size*.2,y,size*3.1,dir,0,active?.35*Math.max(0,sin(t*6)):0,calm.matches?0:t*1.6)
+ // At first Dot is only a voice in the shell.
+ if(i&&preview===0&&id===8){shellRock(x,y+size*1.2,size);callingShell(x,y+size*.62-sin(t*1.6+2)*6,size*3,active)}
+ else if(id===14)paintSnag(x-dir*size*.2,y,size*3.1,dir,0,active?.35*Math.max(0,sin(t*6)):0,calm.matches?0:t*1.6)
  else if(id<8||id===13)drawHero([0,active?.4:.1,.18,0],...speaker);else drawFish(...speaker)
  }
  if(preview===FINALE)for(let j=1;j<=7;j++)drawHero([0,.6,.15,0],W*(.12+j*.095),H*.21+sin(t+j)*8,Math.min(W*.032,H*.048),j<4?1:-1,cast[j][1],0,j)
@@ -6607,9 +6659,19 @@ function landing(){
  freeHabitat=visitor=daily=dare=null
  preview=bookmark??unlocked
  let i=preview,atEnd=finished&&bookmark===null
- screen('menu','title',`
- <div class="utility">${button('journal','Journal')}${button('help','How to play')}${button('skill',expert?'Expert ▾':easy?'Relaxed ▾':'Standard ▾')}</div>
- <div><h1><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 596 203" role="img" aria-label="Sunfin">
+ // The first visit shows the story and one way in. Everything else waits under More ways to play.
+ const old=met()
+ screen('menu',old?'title':'title start',`
+ <div class="utility">${old?button('journal','Journal'):''}${button('soundPage',globe+tr('Settings'))}</div>
+ ${logo()}
+ <p class="blurb">${dareWord()||(atEnd?tr('The school is home. Which dives can you perfect?'):i?tr('Dive {n} · {name}',{n:i+1,name:tr(stages[i][0])}):tr('A storm silenced the nursery shells.<br>Pip’s little sister is calling from inside a shell.'))}</p>
+ ${button('go',atEnd?'Replay the finale':i?'Continue  ›':old?'Start story  ›':'Answer the shell  ›')}
+ ${old?'<div class="row">'+(unlocked||openLog(dayNumber()).best?button('daily',tr('Daily Tide')+(openLog(dayNumber()).best?' ✓':''),'dailyLink'):'')+button('route','Chapter map')+button('more','More ways to play')+'</div>':button('more','More ways to play','textlink')}
+ ${!saved||old?'<div class="note">'+(saved?tr('{n} / 135 stars',{n:starSum()})+' &nbsp;·&nbsp; '+tr('{n} / 9 swimmers',{n:zoneOf(unlocked)+1})+' &nbsp;·&nbsp; '+tr('{n} / {need} badges',{n:earned.length,need:badges.length}):tr('Progress is available for this session only'))+'</div>':''}
+ ${newer?'<div class="gameLinks">'+button('update','↻ New version ready')+'</div>':''}`)
+ sayKept()
+}
+const logo=()=>`<div><h1><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 596 203" role="img" aria-label="Sunfin">
  <defs>
   <linearGradient id="sun" x2="0" y2="1">
    <stop stop-color="#fffab4"/><stop offset=".24" stop-color="#ffe85d"/><stop offset=".68" stop-color="#ffca22"/><stop offset="1" stop-color="#ffad13"/>
@@ -6634,21 +6696,58 @@ function landing(){
    <path d="M26 29Q45 11 78 17M128 53V48Q128 44 132 44H141M240 56V47Q240 44 246 44H253M359 27Q368 5 398 7M433 6Q436 1 442 1M466 55V48Q466 44 471 44H480"/>
   </g>
  </g>
-</svg></h1><div class="tag sub">${tr('The Lost Current')}</div></div>
- <p class="blurb">${dareWord()||(atEnd?tr('The school is home. Which dives can you perfect?'):i?tr('Dive {n} · {name}',{n:i+1,name:tr(stages[i][0])}):tr('A storm silenced the nursery shells.<br>Pip’s little sister is calling from inside a shell.'))}</p>
- ${button('go',atEnd?'Replay the finale':i?'Continue  ›':'Start story  ›')}
- <div class="row">${button('daily',tr('Daily Tide')+(openLog(dayNumber()).best?' ✓':''),'dailyLink')}${unlocked||tally.quests?button('quests',tr('Dot’s quests')+' '+questsDone()+'/3','dailyLink'):''}${button('route','Chapter map')}${button('wild','High Tide · Survival')}${button('free','Free swim')}${canDuo()?button('duo','Two players'):''}${unlocked||shelf.length?button('dives','Build a dive'):''}${button('gifts','★ Star rewards')}${button('nursery','Nursery')}</div>
- ${i?button('begin','Play from the beginning · keep progress','textlink'):''}
-${expert||easy?'<div class="note pace">'+tr(easy?'<b>Relaxed</b> · No timer and four hearts in Story':'<b>Expert</b> · Two hearts and a shorter clock in Story')+'</div>':''}
- <div class="note">${saved?tr('{n} / 135 stars',{n:starSum()})+' &nbsp;·&nbsp; '+tr('{n} / 9 swimmers',{n:zoneOf(unlocked)+1})+' &nbsp;·&nbsp; '+tr('{n} / {need} badges',{n:earned.length,need:badges.length}):tr('Progress is available for this session only')}</div>
+</svg></h1><div class="tag sub">${tr('The Lost Current')}</div></div>`
+// The other modes, each with a line on what it is, and the tools that don't need a place up front.
+function openMore(){
+ leaveDuo();daily=dare=null
+ const i=preview=bookmark??unlocked
+ const way=(id,kind,name,text)=>`<button id="${id}"><canvas data-kind="${kind}" width="320" height="160" aria-hidden="true"></canvas><span><b>${tr(name)}</b><small>${tr(text)}</small></span></button>`
+ screen('more','panel more',`<h2>${tr('More ways to play')}</h2>
+ <div class="ways">${way('route',2,'Chapter map','Replay a dive or pick a chapter')}${way('daily',10,tr('Daily Tide')+(openLog(dayNumber()).best?' ✓':''),'One tide a day, the same for everyone')}${way('wild',5,'High Tide','One life. How long can you last?')}${way('free',12,'Free swim','Explore at your own pace')}${canDuo()?way('duo',4,'Two players','Share one screen with a friend'):''}${unlocked||tally.quests?way('quests',14,tr('Dot’s quests')+' '+questsDone()+'/3','Three new goals every Monday'):''}${unlocked||shelf.length?way('dives',11,'Build a dive','Make your own and dare a friend'):''}${way('nursery',13,'Nursery','See your home reef grow back')}${way('gifts',6,'Star rewards','New looks for your swimmer')}${way('journal',3,'Journal','Every fish you have met')}</div>
+ <div class="row">${button('help','How to play')}${button('skill',expert?'Expert ▾':easy?'Relaxed ▾':'Standard ▾')}${i?button('begin','Play from the beginning · keep progress','textlink'):''}</div>
+ ${expert||easy?'<div class="note pace">'+tr(easy?'<b>Relaxed</b> · No timer and four hearts in Story':'<b>Expert</b> · Two hearts and a shorter clock in Story')+'</div>':''}
  <nav aria-label="${tr('Game links')}" class="gameLinks">
- ${newer?button('update','↻ New version ready'):''}
  ${button('soundPage',globe+tr('Settings'),'quiet')}
  ${button('backup','Back up or restore','quiet')}
  ${location.protocol==='file:'?'':'<a href="./">'+tr('‹ Back to site')+'</a>'}
  <a href="https://github.com/specOper99/sunfin" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.67 1.65.25 2.87.13 3.18a4.6 4.6 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.47 5.92.43.38.82 1.11.82 2.24v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>GitHub ↗</a>
- </nav>`)
- sayKept()
+ </nav>
+ <div class="actions">${button('home','Home')}</div>`)
+}
+// Someone who has never played picks a language first, then answers a few questions inside the first scene.
+let greeted=false,onward=null
+try{greeted=!!localStorage.sunfinMet}catch{}
+const met=()=>greeted||!!(unlocked||finished||bookmark!==null||best||record||starSum()||Object.keys(choices).length||shelf.length||daysPlayed())
+const daysPlayed=()=>!!logbook.best
+function greet(){greeted=true;try{localStorage.sunfinMet='yes'}catch{}}
+function asked(){try{return !!localStorage.sunfinLanguage}catch{return true}}
+function openHello(then){
+ onward=then
+ screen('hello','title hello',`${logo()}
+ <div class="panel tongues"><h2 id="tongueName">${globe}${tr('Choose your language')}</h2>${tongueButtons()}<small>${tr('You can change it later in Settings.')}</small></div>`)
+ menu.querySelector('[aria-pressed=true]').focus({preventScroll:true,focusVisible:false})
+}
+// The words of the chosen language may still be on their way.
+const speechless=()=>tongue!=='en'&&!Object.keys(tongues[tongue].words).length
+function moveOn(anyway){
+ if(!onward||mode!=='hello'||!asked()&&!picking||!anyway&&speechless())return
+ const then=onward;onward=null;picking=false
+ localize();updateSoundIcon();iconsKey='';then()
+}
+let picking=false
+const asks={
+ pace:n=>setPace(n?'no':'easy'),
+ thumb:n=>setStick(n?'right':'left'),
+ signs:n=>{markers.on=!n;saveMarkers()}
+}
+// The first scene again, with those questions in it. Skipping it keeps the usual settings.
+function firstWords(){
+ const [a,b,...lines]=scriptFor(0),last=lines.pop()
+ return [a,b,...lines,
+ [1,'Are you a careful swimmer or a fast one?','pace',['Careful','No clock, four hearts'],['Fast','Beat the clock, three hearts']],
+ ...touch?[[0,'I’m on my way. I’ll steer with my …','thumb',['Left thumb','Stick on the left'],['Right thumb','Stick on the right']]]:[],
+ [1,'Some fish out there are huge. Should I mark the ones that can eat you?','signs',['Yes, mark them','Marks show food and danger'],['No, I’ll spot them','Settings can turn marks on later']],
+ last]
 }
 // On the website, sw.js saves a copy so the game opens without internet.
 // A downloaded game.html already has everything and skips this.
@@ -6706,14 +6805,14 @@ function helpScreen(){
  <p>${tr('<em>Bosses</em> wait in dives 9, 20, 24, 35 and 45. Each one has a different weakness.')}</p>
  <p>${tr('<em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards, and each one helps the nursery grow back. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.')}</p>
   ${location.protocol==='file:'?'':'<p>'+tr(kept?'<em>Play offline</em> · The game is saved on this device, so it opens without internet.':'<em>Play offline</em> · After your first visit, the game opens without internet.')+'</p>'}
-  <p>${tr('<em>The nursery</em> · Open it from the title screen to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.')}</p>
+  <p>${tr('<em>The nursery</em> · Open it under More ways to play to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.')}</p>
   <p>${tr('<em>Photo</em> · Pause any dive and choose Photo. Drag to move, zoom in on your fish, then save or share the picture. The dive waits for you.')}</p>
   <p>${tr('<em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.')}</p>
   <p>${tr('<em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!')}</p>
   <p>${tr('<em>Language</em> · Switch in Settings on the title screen: {languages}.',{languages:Object.values(tongues).map(v=>'<bdi>'+v.name+'</bdi>').join(' · ')})}</p>
-  <p>${tr('<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.')}</p>
+  <p>${tr('<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore under More ways to play and keep the code somewhere safe.')}</p>
   <p>${tr('<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.')}</p>
-  <p>${tr('<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.',{wasd:cap(...handKeys()),space:cap('Space'),left:cap('Left Shift'),enter:cap('Enter'),right:cap('Right Shift')})}</p>
+  <p>${tr('<em>Two players</em> · Share one screen. Choose Two players under More ways to play, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.',{wasd:cap(...handKeys()),space:cap('Space'),left:cap('Left Shift'),enter:cap('Enter'),right:cap('Right Shift')})}</p>
   <p>${tr('<em>Challenges</em> · After a High Tide run, choose Challenge a friend to send a link. It opens the same run, with your time to beat.')}</p>
   <p>${tr('<em>Build a dive</em> · Pick a habitat and a goal, then place rings, fry, roots, vents and jellyfish on the map. Clear it yourself, and you can send it to a friend as a link.')}</p>
   <p>${tr('<em>Daily Tide</em> · One High Tide a day with the same swimmer, twist and habitats for everyone. Try as often as you like, then share your best card. No boosts here, so every score is fair.')}</p>
@@ -7535,6 +7634,7 @@ menu.onclick=e=>{
  switch(b.id){
  case 'gifts':openRewards();break
  case 'nursery':openNursery();break
+  case 'more':openMore();break
   case 'daily':openDaily();break
   case 'duo':openDuo();break
   case 'duoAgain':startDuo();break
@@ -7582,7 +7682,7 @@ menu.onclick=e=>{
   b.textContent=tr(countsLabel());break
  }
  case 'update':history.replaceState(null,'',location.pathname+location.search);location.reload();break
- case 'skill':setPace(expert?'easy':easy?'no':'yes');landing();$('#skill').focus({preventScroll:true});break
+ case 'skill':setPace(expert?'easy':easy?'no':'yes');openMore();$('#skill').focus({preventScroll:true});break
   case 'ease':setPace('easy');play();break
  case 'route':chart(preview===SURV?zoneOf(unlocked):zoneOf(preview));break
  case 'free':freeHabitat=zoneOf(unlocked);chooseCrew(SURV,freeHabitat);break
@@ -12654,9 +12754,9 @@ const hasKeys=()=>keysSeen||matchMedia('(hover:hover) and (pointer:fine)').match
 const canDuo=()=>hasKeys()||connectedPads().length>1
 function offerDuo(){
  if(mode==='duo')return joinScreen()
- if(mode!=='menu'||!!$('#duo')===canDuo())return
+ if(mode!=='more'||!!$('#duo')===canDuo())return
  const at=document.activeElement?.id
- landing();if(at)document.getElementById(at)?.focus({preventScroll:true})
+ openMore();if(at)document.getElementById(at)?.focus({preventScroll:true})
 }
 for(const v of ['gamepadconnected','gamepaddisconnected'])addEventListener(v,offerDuo)
 addEventListener('keydown',e=>{if(!keysSeen&&/^(Key|Arrow|Space|Enter|Shift|Tab)/.test(e.code)&&!e.target.closest?.('textarea')){keysSeen=true;offerDuo()}})
@@ -13296,7 +13396,7 @@ function frame(now){
  c.save();c.translate(0,barHeight/S);cameraKick();closeUp();c.translate(-camX,0);background();render();reefGuide();c.restore()
  }else{
  let playHeight=H,worldWidth=W;W=viewW;H=(innerHeight-(mode==='nursery'?nestDock():0))/S; background()
- const z=backdrop(),home=mode==='menu',large=W>680,compact=H<470
+ const z=backdrop(),home=mode==='menu'||mode==='hello',large=W>680,compact=H<470
  let k=crew[mode==='perk'?pilot:z][2]
  if(mode==='gallery')galleryFish()
   else if(mode==='rewards')rewardFish()
@@ -13305,10 +13405,14 @@ function frame(now){
   else if(mode==='journal'||mode==='badges'||mode==='quests'){}
  else if(mode==='scene')actors()
  else {
+ if(home&&!met()){
+ const x=W*(large?.785:.70),y=H*(large?.845:.86),w=Math.min(W*(large?.17:.34),H*.24)
+ melt(x,y+w*.27,w*.6,w*.13,[0,'#06121ce0'],[.55,'#08161fa0'],[1,'#0b1a2400']);callingShell(x,y,w)
+ }
  if(home||large){
  let size=Math.min(W*.095,H*.16)
  drawHero([0,.25,.12,0],W*(home?.16:.105),H*(large?.34:home?.14:.24)+sin(t*1.7)*10,size,1,k,.05,0,0,0,0,0,home?worn('look'):null)
- drawFish(W*(home?.866:.91),H*(large?.67:.8)+cos(t*1.5)*12,Math.min(W*.085,H*.14),-1,5,-.05)
+ if(!home||met())drawFish(W*(home?.866:.91),H*(large?.67:.8)+cos(t*1.5)*12,Math.min(W*.085,H*.14),-1,5,-.05)
  }
  for(let i=0;i<9;i++){
  let x=(i*67+t*18)%(W+550)-280
@@ -13533,6 +13637,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='pl
 function openEntry(){
  const entry=location.hash.slice(1)
  dare=null;landing()
+ // Whichever link brought them here, a new player chooses a language first.
+ if(!met()&&!asked())return openHello(openEntry)
  if(entry.startsWith('dare=')){
   const found=readDareLink(entry)
   return found?openDare(found):landing()
@@ -13543,7 +13649,7 @@ function openEntry(){
  }
  if(entry==='story')openDive(preview)
  else if(entry==='gallery')openPage(crew[zoneOf(preview)][2])
- else if(['route','journal','free','wild','daily'].includes(entry))document.getElementById(entry).click()
+ else if(['route','journal','free','wild','daily'].includes(entry)){openMore();document.getElementById(entry).click()}
  else if(entry==='badges')openBadges()
  else if(entry==='quests')openQuests()
  else if(entry==='dives')openDives()
@@ -13559,7 +13665,8 @@ try{renderer=buildReef()}catch(e){console.error(e)}
 // Opens the first page, once the words of the player's language are here.
 let startedUp=false
 function begin(anyway){
- if(startedUp||!anyway&&tongue!=='en'&&!Object.keys(tongues[tongue].words).length)return
+ if(startedUp)return moveOn(anyway)
+ if(!anyway&&speechless())return
  startedUp=true
  localize()
  readJournal()
@@ -14332,7 +14439,6 @@ learn('es',{
  'High Tide · Survival':'Marea alta · Supervivencia',
  'Free swim':'Nado libre',
  'Two players':'Dos jugadores',
- '★ Star rewards':'★ Premios',
  'Play from the beginning · keep progress':'Jugar desde el principio · sin perder nada',
  '<b>Relaxed</b> · No timer and four hearts in Story':'<b>Tranquilo</b> · Historia sin reloj y con cuatro corazones',
  '<b>Expert</b> · Two hearts and a shorter clock in Story':'<b>Experto</b> · Historia con dos corazones y menos tiempo',
@@ -14374,13 +14480,13 @@ learn('es',{
  '<em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards, and each one helps the nursery grow back. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.':'<em>Gana estrellas</em> por completar una inmersión, por no perder corazones y por superar su tiempo objetivo. Desbloquean estelas y colores en Premios, y cada una ayuda a que la guardería vuelva a crecer. Cambia de pez en inmersiones completadas o en Supervivencia. En Experto hay dos corazones, menos tiempo y corrientes más fuertes. En Tranquilo hay cuatro corazones y no hay reloj. Las estrellas funcionan igual en los tres niveles.',
  '<em>Play offline</em> · The game is saved on this device, so it opens without internet.':'<em>Sin conexión</em> · El juego está guardado en este dispositivo, así que se abre sin internet.',
  '<em>Play offline</em> · After your first visit, the game opens without internet.':'<em>Sin conexión</em> · Después de tu primera visita, el juego se abre sin internet.',
- '<em>The nursery</em> · Open it from the title screen to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>La guardería</em> · Ábrela desde la pantalla de inicio para ver lo que ha crecido con tus estrellas. Toca lo que quieras para saludar, o usa las flechas y Enter. Los amigos vienen de visita cuando terminas su capítulo.',
+ '<em>The nursery</em> · Open it under More ways to play to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>La guardería</em> · Ábrela en Más formas de jugar para ver lo que ha crecido con tus estrellas. Toca lo que quieras para saludar, o usa las flechas y Enter. Los amigos vienen de visita cuando terminas su capítulo.',
  '<em>Photo</em> · Pause any dive and choose Photo. Drag to move, zoom in on your fish, then save or share the picture. The dive waits for you.':'<em>Foto</em> · Pausa cualquier inmersión y elige Foto. Arrastra para moverte, acércate a tu pez y guarda o comparte la imagen. La inmersión te espera.',
  '<em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.':'<em>Sonido</em> · Ajusta el agua y los efectos por separado en Ajustes, desde la pantalla de inicio, o durante la pausa. El botón del altavoz enciende o apaga los dos.',
  '<em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!':'<em>Marcas en los peces</em> · Actívalas en Ajustes o durante la pausa. Una curva debajo de un pez indica que te lo puedes comer. Un contorno y una flecha encima indican que te puede comer. Dos flechas: ¡te persigue!',
- '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.':'<em>Código de guardado</em> · El progreso solo se guarda en este navegador. Para moverlo o protegerlo, elige Guardar copia en la pantalla de inicio y guarda el código en un lugar seguro.',
+ '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore under More ways to play and keep the code somewhere safe.':'<em>Código de guardado</em> · El progreso solo se guarda en este navegador. Para moverlo o protegerlo, elige Guardar copia en Más formas de jugar y guarda el código en un lugar seguro.',
  '<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.':'<em>Marea alta</em> · Empiezas con una vida. Cada vez que cambia la marea, elige una de tres mejoras. Duran hasta el final de la partida.',
- '<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>Dos jugadores</em> · Compartan una pantalla. Elige Dos jugadores en la pantalla de inicio y que cada uno pulse turbo en los controles que quiera: {wasd} con {space} y {left}, las flechas con {enter} y {right}, o un mando. Pueden nadar en equipo y liberarse de las burbujas, o competir por ver quién da más bocados en 90 segundos. Si una tecla no responde con otras pulsadas, usa F o el punto para el turbo y Q o el guion para eructar.',
+ '<em>Two players</em> · Share one screen. Choose Two players under More ways to play, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>Dos jugadores</em> · Compartan una pantalla. Elige Dos jugadores en Más formas de jugar y que cada uno pulse turbo en los controles que quiera: {wasd} con {space} y {left}, las flechas con {enter} y {right}, o un mando. Pueden nadar en equipo y liberarse de las burbujas, o competir por ver quién da más bocados en 90 segundos. Si una tecla no responde con otras pulsadas, usa F o el punto para el turbo y Q o el guion para eructar.',
  'Space':'Espacio',
  'Left Shift':'Shift izq.',
  'Enter':'Enter',
@@ -14792,6 +14898,33 @@ learn('es',{
  'Zapped!':'¡Chispazo!',
  'Lightning hit the water. Stay deep when it crackles!':'Cayó un rayo en el agua. ¡Quédate en el fondo cuando chisporrotee!',
  '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>El tiempo y la noche</em> · De noche los peces pequeños dormitan y los cazadores ven mal, pero el turbo ilumina el agua a tu alrededor. En una tormenta las olas te mecen cerca de la superficie. Cuando la superficie chisporrotee, baja al fondo: el rayo aturde a todos los peces que alcanza.',
+ 'Choose your language':'Elige tu idioma',
+ 'You can change it later in Settings.':'Puedes cambiarlo después en Ajustes.',
+ 'Answer the shell  ›':'Responder a la caracola  ›',
+ 'More ways to play':'Más formas de jugar',
+ 'Replay a dive or pick a chapter':'Repite una inmersión o elige un capítulo',
+ 'One tide a day, the same for everyone':'Una marea al día, igual para todos',
+ 'One life. How long can you last?':'Una sola vida. ¿Cuánto aguantarás?',
+ 'Explore at your own pace':'Explora a tu ritmo',
+ 'Share one screen with a friend':'Comparte pantalla con un amigo',
+ 'Three new goals every Monday':'Tres metas nuevas cada lunes',
+ 'Make your own and dare a friend':'Crea la tuya y reta a un amigo',
+ 'See your home reef grow back':'Mira cómo renace tu arrecife',
+ 'New looks for your swimmer':'Nuevos aspectos para tu nadador',
+ 'Every fish you have met':'Todos los peces que has conocido',
+ 'Are you a careful swimmer or a fast one?':'¿Nadas con cuidado o a toda velocidad?',
+ 'Careful':'Con cuidado',
+ 'No clock, four hearts':'Sin reloj, cuatro corazones',
+ 'Fast':'Rápido',
+ 'Beat the clock, three hearts':'Contra el reloj, tres corazones',
+ 'I’m on my way. I’ll steer with my …':'Voy para allá. Nadaré con el …',
+ 'Left thumb':'Pulgar izquierdo',
+ 'Right thumb':'Pulgar derecho',
+ 'Some fish out there are huge. Should I mark the ones that can eat you?':'Hay peces enormes ahí fuera. ¿Te marco los que pueden comerte?',
+ 'Yes, mark them':'Sí, márcalos',
+ 'Marks show food and danger':'Las marcas señalan comida y peligro',
+ 'No, I’ll spot them':'No, yo los veré',
+ 'Settings can turn marks on later':'Puedes activarlas luego en Ajustes',
  'Something is buried here. Gulp or dash to dig it up!':'Aquí hay algo enterrado. ¡Sorbe o usa el turbo para sacarlo!',
  'Sand cloud! No one can see me in here.':'¡Nube de arena! Aquí dentro nadie me ve.',
  'It pinches! Dash into it to flip it over.':'¡Pellizca! Embístelo con el turbo para darle la vuelta.',
@@ -15880,7 +16013,6 @@ learn('fr',{
  'High Tide · Survival':'Marée haute · Survie',
  'Free swim':'Nage libre',
  'Two players':'Deux joueurs',
- '★ Star rewards':'★ Récompenses',
  'Play from the beginning · keep progress':'Rejouer depuis le début · sans rien perdre',
  '<b>Relaxed</b> · No timer and four hearts in Story':'<b>Détente</b> · Histoire sans chrono, avec quatre cœurs',
  '<b>Expert</b> · Two hearts and a shorter clock in Story':'<b>Expert</b> · Histoire avec deux cœurs et moins de temps',
@@ -15922,13 +16054,13 @@ learn('fr',{
  '<em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards, and each one helps the nursery grow back. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.':'<em>Gagne des étoiles</em> en réussissant une plongée, en ne perdant aucun cœur et en battant son temps à battre. Elles débloquent des sillages et des couleurs dans Récompenses, et chacune aide la nurserie à repousser. Change de poisson dans les plongées réussies ou en Survie. Expert donne deux cœurs, moins de temps et des courants plus forts. Détente donne quatre cœurs et pas de chrono. Les étoiles se gagnent de la même façon dans les trois.',
  '<em>Play offline</em> · The game is saved on this device, so it opens without internet.':'<em>Hors ligne</em> · Le jeu est enregistré sur cet appareil : il s’ouvre sans Internet.',
  '<em>Play offline</em> · After your first visit, the game opens without internet.':'<em>Hors ligne</em> · Après ta première visite, le jeu s’ouvre sans Internet.',
- '<em>The nursery</em> · Open it from the title screen to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>La nurserie</em> · Ouvre-la depuis l’écran titre pour voir ce que tes étoiles ont fait pousser. Touche ce que tu veux pour dire bonjour, ou utilise les flèches et Entrée. Les amis passent te voir quand tu as fini leur chapitre.',
+ '<em>The nursery</em> · Open it under More ways to play to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>La nurserie</em> · Ouvre-la dans Autres façons de jouer pour voir ce que tes étoiles ont fait pousser. Touche ce que tu veux pour dire bonjour, ou utilise les flèches et Entrée. Les amis passent te voir quand tu as fini leur chapitre.',
  '<em>Photo</em> · Pause any dive and choose Photo. Drag to move, zoom in on your fish, then save or share the picture. The dive waits for you.':'<em>Photo</em> · Mets une plongée en pause et choisis Photo. Glisse pour te déplacer, zoome sur ton poisson, puis enregistre ou partage l’image. La plongée t’attend.',
  '<em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.':'<em>Son</em> · Règle l’eau et les effets séparément dans Réglages, sur l’écran titre, ou pendant la pause. Le bouton du haut-parleur allume ou coupe les deux.',
  '<em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!':'<em>Repères sur les poissons</em> · Active-les dans Réglages ou pendant la pause. Une courbe sous un poisson veut dire que tu peux le manger. Un contour et une flèche au-dessus veulent dire qu’il peut te manger. Deux flèches : il te poursuit !',
- '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.':'<em>Code de sauvegarde</em> · Ta progression reste uniquement dans ce navigateur. Pour la déplacer ou la protéger, choisis Sauvegarde sur l’écran titre et garde le code en lieu sûr.',
+ '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore under More ways to play and keep the code somewhere safe.':'<em>Code de sauvegarde</em> · Ta progression reste uniquement dans ce navigateur. Pour la déplacer ou la protéger, choisis Sauvegarde dans Autres façons de jouer et garde le code en lieu sûr.',
  '<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.':'<em>Marée haute</em> · Tu commences avec une vie. Chaque fois que la marée change, choisis un bonus parmi trois. Ils durent jusqu’à la fin de la partie.',
- '<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>Deux joueurs</em> · Partagez un écran. Choisis Deux joueurs sur l’écran titre, puis chacun appuie sur turbo sur les commandes de son choix : {wasd} avec {space} et {left}, les flèches avec {enter} et {right}, ou une manette. Nagez en équipe et libérez-vous des bulles, ou faites la course aux bouchées pendant 90 secondes. Si une touche ne répond pas quand d’autres sont enfoncées, utilise F ou les deux-points pour le turbo, et A ou le point d’exclamation pour roter.',
+ '<em>Two players</em> · Share one screen. Choose Two players under More ways to play, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>Deux joueurs</em> · Partagez un écran. Choisis Deux joueurs dans Autres façons de jouer, puis chacun appuie sur turbo sur les commandes de son choix : {wasd} avec {space} et {left}, les flèches avec {enter} et {right}, ou une manette. Nagez en équipe et libérez-vous des bulles, ou faites la course aux bouchées pendant 90 secondes. Si une touche ne répond pas quand d’autres sont enfoncées, utilise F ou les deux-points pour le turbo, et A ou le point d’exclamation pour roter.',
  'Space':'Espace',
  'Left Shift':'Maj gauche',
  'Enter':'Entrée',
@@ -16340,6 +16472,33 @@ learn('fr',{
  'Zapped!':'Foudroyé !',
  'Lightning hit the water. Stay deep when it crackles!':'La foudre a frappé l’eau. Reste au fond quand ça crépite !',
  '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>Météo et nuit</em> · La nuit, les petits poissons somnolent et les chasseurs voient mal, mais le turbo illumine l’eau autour de toi. Pendant un orage, les vagues te ballottent près de la surface. Quand la surface crépite, plonge au fond : la foudre assomme tous les poissons qu’elle touche.',
+ 'Choose your language':'Choisis ta langue',
+ 'You can change it later in Settings.':'Tu pourras la changer dans les Réglages.',
+ 'Answer the shell  ›':'Répondre au coquillage  ›',
+ 'More ways to play':'Autres façons de jouer',
+ 'Replay a dive or pick a chapter':'Rejoue une plongée ou choisis un chapitre',
+ 'One tide a day, the same for everyone':'Une marée par jour, la même pour tous',
+ 'One life. How long can you last?':'Une seule vie. Combien de temps tiendras-tu ?',
+ 'Explore at your own pace':'Explore à ton rythme',
+ 'Share one screen with a friend':'Partage l’écran avec un ami',
+ 'Three new goals every Monday':'Trois nouveaux objectifs chaque lundi',
+ 'Make your own and dare a friend':'Crée la tienne et défie un ami',
+ 'See your home reef grow back':'Regarde ton récif renaître',
+ 'New looks for your swimmer':'De nouveaux styles pour ton nageur',
+ 'Every fish you have met':'Tous les poissons croisés',
+ 'Are you a careful swimmer or a fast one?':'Tu nages plutôt prudemment ou à toute vitesse ?',
+ 'Careful':'Prudemment',
+ 'No clock, four hearts':'Sans chrono, quatre cœurs',
+ 'Fast':'À toute vitesse',
+ 'Beat the clock, three hearts':'Contre la montre, trois cœurs',
+ 'I’m on my way. I’ll steer with my …':'J’arrive. Je nagerai avec le …',
+ 'Left thumb':'Pouce gauche',
+ 'Right thumb':'Pouce droit',
+ 'Some fish out there are huge. Should I mark the ones that can eat you?':'Il y a des poissons énormes là-bas. Je te marque ceux qui peuvent te manger ?',
+ 'Yes, mark them':'Oui, marque-les',
+ 'Marks show food and danger':'Les marques montrent repas et dangers',
+ 'No, I’ll spot them':'Non, je les verrai',
+ 'Settings can turn marks on later':'Tu pourras les activer dans les Réglages',
  'Something is buried here. Gulp or dash to dig it up!':'Quelque chose est enterré ici. Gobe ou turbo pour le déterrer !',
  'Sand cloud! No one can see me in here.':'Nuage de sable ! Personne ne me voit ici.',
  'It pinches! Dash into it to flip it over.':'Il pince ! Fonce dessus au turbo pour le retourner.',
@@ -17428,7 +17587,6 @@ learn('ar',{
  'High Tide · Survival':'المد العالي · البقاء',
  'Free swim':'سباحة حرة',
  'Two players':'لاعبان',
- '★ Star rewards':'★ جوائز النجوم',
  'Play from the beginning · keep progress':'اللعب من البداية · مع حفظ التقدم',
  '<b>Relaxed</b> · No timer and four hearts in Story':'<b>هادئ</b> · القصة بلا مؤقت وبأربعة قلوب',
  '<b>Expert</b> · Two hearts and a shorter clock in Story':'<b>خبير</b> · القصة بقلبين ووقت أقصر',
@@ -17470,13 +17628,13 @@ learn('ar',{
  '<em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards, and each one helps the nursery grow back. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.':'<em>اجمع النجوم</em> بإكمال الغوصة، وبعدم خسارة أي قلب، وبالتغلب على الوقت المطلوب. إنها تفتح آثارًا وألوانًا في جوائز النجوم، وكل نجمة تساعد الحضانة على النمو. يمكنك تبديل السمكة في الغوصات المكتملة وفي البقاء. وضع الخبير: قلبان ووقت أقصر وتيارات أقوى. الوضع الهادئ: أربعة قلوب بلا وقت. والنجوم لا تختلف بين الأوضاع الثلاثة.',
  '<em>Play offline</em> · The game is saved on this device, so it opens without internet.':'<em>اللعب دون إنترنت</em> · اللعبة محفوظة على هذا الجهاز، فتعمل دون إنترنت.',
  '<em>Play offline</em> · After your first visit, the game opens without internet.':'<em>اللعب دون إنترنت</em> · بعد زيارتك الأولى، تعمل اللعبة دون إنترنت.',
- '<em>The nursery</em> · Open it from the title screen to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>الحضانة</em> · افتحها من شاشة البداية لترى ما أنبتته نجومك. المس أي شيء لتلقي التحية، أو استعمل الأسهم وEnter. ويزورها الأصدقاء بعد أن تكمل فصولهم.',
+ '<em>The nursery</em> · Open it under More ways to play to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>الحضانة</em> · افتحها من «طرق أخرى للعب» لترى ما أنبتته نجومك. المس أي شيء لتلقي التحية، أو استعمل الأسهم وEnter. ويزورها الأصدقاء بعد أن تكمل فصولهم.',
  '<em>Photo</em> · Pause any dive and choose Photo. Drag to move, zoom in on your fish, then save or share the picture. The dive waits for you.':'<em>صورة</em> · أوقف أي غوصة مؤقتًا واختر «صورة». اسحب للتحريك، وقرّب على سمكتك، ثم احفظ الصورة أو شاركها. الغوصة تنتظرك.',
  '<em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.':'<em>الصوت</em> · اضبط الماء والمؤثرات كلًا على حدة من الإعدادات في شاشة البداية، أو عند الإيقاف المؤقت. وزر السماعة يشغّلهما معًا أو يوقفهما.',
  '<em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!':'<em>علامات الأسماك</em> · شغّلها من الإعدادات أو عند الإيقاف المؤقت. القوس تحت السمكة يعني أنك تستطيع أكلها. والإطار مع سهم فوقها يعني أنها تستطيع أكلك. سهمان: إنها تطاردك!',
- '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.':'<em>رمز الحفظ</em> · التقدم محفوظ في هذا المتصفح فقط. لتنقله أو تحميه، اختر «النسخ والاستعادة» في شاشة البداية واحتفظ بالرمز في مكان آمن.',
+ '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore under More ways to play and keep the code somewhere safe.':'<em>رمز الحفظ</em> · التقدم محفوظ في هذا المتصفح فقط. لتنقله أو تحميه، اختر «النسخ والاستعادة» من «طرق أخرى للعب» واحتفظ بالرمز في مكان آمن.',
  '<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.':'<em>المد العالي</em> · تبدأ بحياة واحدة. ومع كل مد جديد تختار واحدة من ثلاث مزايا. وتبقى معك حتى نهاية الجولة.',
- '<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>لاعبان</em> · على شاشة واحدة. اختر «لاعبان» في شاشة البداية، ثم يضغط كل منكما زر الاندفاع في أداة التحكم التي يريدها: {wasd} مع {space} و{left}، أو الأسهم مع {enter} و{right}، أو ذراع تحكم. اسبحا معًا وليحرر كل منكما الآخر من الفقاعات، أو تسابقا على أكثر اللقمات في 90 ثانية. إن لم يستجب مفتاح أثناء الضغط على غيره، فاستعملا F أو مفتاح النقطة للاندفاع، وQ أو / للتجشؤ.',
+ '<em>Two players</em> · Share one screen. Choose Two players under More ways to play, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>لاعبان</em> · على شاشة واحدة. اختر «لاعبان» من «طرق أخرى للعب»، ثم يضغط كل منكما زر الاندفاع في أداة التحكم التي يريدها: {wasd} مع {space} و{left}، أو الأسهم مع {enter} و{right}، أو ذراع تحكم. اسبحا معًا وليحرر كل منكما الآخر من الفقاعات، أو تسابقا على أكثر اللقمات في 90 ثانية. إن لم يستجب مفتاح أثناء الضغط على غيره، فاستعملا F أو مفتاح النقطة للاندفاع، وQ أو / للتجشؤ.',
  'Space':'المسافة',
  'Left Shift':'Shift الأيسر',
  'Enter':'Enter',
@@ -17888,6 +18046,33 @@ learn('ar',{
  'Zapped!':'صعقة!',
  'Lightning hit the water. Stay deep when it crackles!':'ضرب البرق الماء. ابقَ في العمق حين يطقطق السطح!',
  '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>الطقس والليل</em> · في الليل تغفو الأسماك الصغيرة ويضعف بصر الصيادين، لكن الاندفاع يضيء الماء من حولك. وفي العاصفة تؤرجحك الأمواج قرب السطح. حين يطقطق السطح اغطس عميقًا، فالبرق يُفقد كل سمكة يصيبها وعيها.',
+ 'Choose your language':'اختر لغتك',
+ 'You can change it later in Settings.':'يمكنك تغييرها لاحقًا من الإعدادات.',
+ 'Answer the shell  ›':'أجب نداء الصدفة  ›',
+ 'More ways to play':'طرق أخرى للعب',
+ 'Replay a dive or pick a chapter':'أعد غطسة أو اختر فصلًا',
+ 'One tide a day, the same for everyone':'مد واحد كل يوم، وهو نفسه للجميع',
+ 'One life. How long can you last?':'حياة واحدة. كم ستصمد؟',
+ 'Explore at your own pace':'استكشف على راحتك',
+ 'Share one screen with a friend':'العب مع صديق على شاشة واحدة',
+ 'Three new goals every Monday':'ثلاثة أهداف جديدة كل اثنين',
+ 'Make your own and dare a friend':'اصنع غطستك وتحدَّ صديقًا',
+ 'See your home reef grow back':'شاهد شعابك تنمو من جديد',
+ 'New looks for your swimmer':'مظاهر جديدة لسباحك',
+ 'Every fish you have met':'كل سمكة قابلتها',
+ 'Are you a careful swimmer or a fast one?':'هل تسبح بحذر أم بسرعة؟',
+ 'Careful':'بحذر',
+ 'No clock, four hearts':'بلا مؤقت، أربعة قلوب',
+ 'Fast':'بسرعة',
+ 'Beat the clock, three hearts':'سابق الوقت، ثلاثة قلوب',
+ 'I’m on my way. I’ll steer with my …':'أنا في الطريق. سأوجّه بـ …',
+ 'Left thumb':'الإبهام الأيسر',
+ 'Right thumb':'الإبهام الأيمن',
+ 'Some fish out there are huge. Should I mark the ones that can eat you?':'هناك أسماك ضخمة. هل أضع علامة على التي قد تأكلك؟',
+ 'Yes, mark them':'نعم، ضعي علامات',
+ 'Marks show food and danger':'العلامات تبيّن الطعام والخطر',
+ 'No, I’ll spot them':'لا، سأنتبه بنفسي',
+ 'Settings can turn marks on later':'يمكن تشغيلها لاحقًا من الإعدادات',
  'Something is buried here. Gulp or dash to dig it up!':'شيء ما مدفون هنا. اشفط أو اندفع لتُخرجه!',
  'Sand cloud! No one can see me in here.':'سحابة رمل! لا أحد يراني هنا.',
  'It pinches! Dash into it to flip it over.':'إنه يقرص! اندفع نحوه لتقلبه.',
@@ -18986,7 +19171,6 @@ learn('ckb',{
  'High Tide · Survival':'شەپۆلی بەرز · مانەوە',
  'Free swim':'مەلەی ئازاد',
  'Two players':'دوو یاریزان',
- '★ Star rewards':'★ خەڵاتی ئەستێرەکان',
  'Play from the beginning · keep progress':'لە سەرەتاوە یاری بکە · پێشکەوتنەکەت دەمێنێت',
  '<b>Relaxed</b> · No timer and four hearts in Story':'<b>ئاسوودە</b> · لە چیرۆکدا بێ کات و بە چوار دڵ',
  '<b>Expert</b> · Two hearts and a shorter clock in Story':'<b>شارەزا</b> · لە چیرۆکدا دوو دڵ و کاتی کەمتر',
@@ -19028,13 +19212,13 @@ learn('ckb',{
  '<em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards, and each one helps the nursery grow back. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.':'<em>ئەستێرە بەدەست بهێنە</em> بە تەواوکردنی گەشت، لەدەستنەدانی دڵ و خێراتربوون لە کاتی دیاریکراوی گەشتەکە. لە خەڵاتی ئەستێرەکاندا ڕێچکە و ڕەنگی ماسی دەکەنەوە، و هەر یەکەیان یارمەتیی دایەنگەکە دەدات گەشە بکاتەوە. لە گەشتە تەواوکراوەکان یان لە مانەوەدا ماسییەکەت بگۆڕە. شارەزا دوو دڵ، کاتی کەمتر و تەوژمی بەهێزتری هەیە. ئاسوودە چوار دڵی هەیە و کاتی نییە. ئەستێرەکان لە هەر سێکیاندا وەک یەکن.',
  '<em>Play offline</em> · The game is saved on this device, so it opens without internet.':'<em>یاری بێ ئینتەرنێت</em> · یارییەکە لەسەر ئەم ئامێرە هەڵگیراوە، بۆیە بێ ئینتەرنێت دەکرێتەوە.',
  '<em>Play offline</em> · After your first visit, the game opens without internet.':'<em>یاری بێ ئینتەرنێت</em> · دوای یەکەم سەردانت، یارییەکە بێ ئینتەرنێت دەکرێتەوە.',
- '<em>The nursery</em> · Open it from the title screen to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>دایەنگەکە</em> · لە پەڕەی سەرەکییەوە بیکەرەوە تا ببینیت ئەستێرەکانت چییان گەشە پێ داوە. بۆ سڵاوکردن دەست لە هەر شتێک بدە، یان دوگمەکانی تیر و Enter بەکار بهێنە. هاوڕێکان دوای تەواوکردنی بەشەکەیان سەردان دەکەن.',
+ '<em>The nursery</em> · Open it under More ways to play to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>دایەنگەکە</em> · لە «شێوازی تری یاریکردن» بیکەرەوە تا ببینیت ئەستێرەکانت چییان گەشە پێ داوە. بۆ سڵاوکردن دەست لە هەر شتێک بدە، یان دوگمەکانی تیر و Enter بەکار بهێنە. هاوڕێکان دوای تەواوکردنی بەشەکەیان سەردان دەکەن.',
  '<em>Photo</em> · Pause any dive and choose Photo. Drag to move, zoom in on your fish, then save or share the picture. The dive waits for you.':'<em>وێنە</em> · هەر گەشتێک بوەستێنە و وێنە هەڵبژێرە. بۆ جووڵان ڕایبکێشە، ماسییەکەت نزیک بکەوە، پاشان وێنەکە هەڵبگرە یان بینێرە. گەشتەکە چاوەڕێت دەکات.',
  '<em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.':'<em>دەنگ</em> · لە پەڕەی سەرەکی لە ڕێکخستن، یان کاتێک یارییەکە دەوەستێنیت، دەنگی ئاو و دەنگی یاری بەجیا ڕێک بخە. دوگمەی بڵندگۆکە هەردووکیان پێ دەکات یان دەیانکوژێنێتەوە.',
  '<em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!':'<em>نیشانەی ماسی</em> · لە ڕێکخستن یان کاتێک یارییەکە دەوەستێنیت پێی بکە. کەوانەیەک لەژێر ماسییەکدا واتە دەتوانیت بیخۆیت. هێڵێک بە دەوریدا و تیرێک لەسەری واتە دەتوانێت بتخوات. دوو تیر: وا ڕاوت دەنێت!',
- '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.':'<em>کۆدی پاشەکەوت</em> · پێشکەوتنەکەت تەنها لەم وێبگەڕەدا هەڵدەگیرێت. بۆ گواستنەوە یان پاراستنی، لە پەڕەی سەرەکی «پاشەکەوت یان گەڕاندنەوە» هەڵبژێرە و کۆدەکە لە شوێنێکی سەلامەت دابنێ.',
+ '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore under More ways to play and keep the code somewhere safe.':'<em>کۆدی پاشەکەوت</em> · پێشکەوتنەکەت تەنها لەم وێبگەڕەدا هەڵدەگیرێت. بۆ گواستنەوە یان پاراستنی، لە «شێوازی تری یاریکردن» «پاشەکەوت یان گەڕاندنەوە» هەڵبژێرە و کۆدەکە لە شوێنێکی سەلامەت دابنێ.',
  '<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.':'<em>شەپۆلی بەرز</em> · بە یەک ژیان دەست پێ بکە. هەر جارێک شەپۆلەکە دەگۆڕێت، یەکێک لە سێ هێز هەڵبژێرە. تا کۆتایی یارییەکە دەمێننەوە.',
- '<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>دوو یاریزان</em> · پێکەوە لەسەر یەک شاشە. لە پەڕەی سەرەکی «دوو یاریزان» هەڵبژێرە، پاشان هەر یەکەتان لەو دوگمانەی دەیەوێت هەڵمەت دابگرێت: {wasd} لەگەڵ {space} و {left}، دوگمەکانی تیر لەگەڵ {enter} و {right}، یان دەسکی یاری. پێکەوە مەلە بکەن و یەکتر لە بڵق ڕزگار بکەن، یان پێشبڕکێ بکەن بۆ زۆرترین قەپ لە 90 چرکەدا. ئەگەر دوگمەیەک کاری نەکرد کاتێک دوگمەی تر داگیراون، بۆ هەڵمەت F یان دوگمەی خاڵ و بۆ قڕقێنە Q یان / بەکار بهێنە.',
+ '<em>Two players</em> · Share one screen. Choose Two players under More ways to play, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>دوو یاریزان</em> · پێکەوە لەسەر یەک شاشە. لە «شێوازی تری یاریکردن» «دوو یاریزان» هەڵبژێرە، پاشان هەر یەکەتان لەو دوگمانەی دەیەوێت هەڵمەت دابگرێت: {wasd} لەگەڵ {space} و {left}، دوگمەکانی تیر لەگەڵ {enter} و {right}، یان دەسکی یاری. پێکەوە مەلە بکەن و یەکتر لە بڵق ڕزگار بکەن، یان پێشبڕکێ بکەن بۆ زۆرترین قەپ لە 90 چرکەدا. ئەگەر دوگمەیەک کاری نەکرد کاتێک دوگمەی تر داگیراون، بۆ هەڵمەت F یان دوگمەی خاڵ و بۆ قڕقێنە Q یان / بەکار بهێنە.',
  'Space':'Space',
  'Left Shift':'Shift چەپ',
  'Enter':'Enter',
@@ -19446,6 +19630,33 @@ learn('ckb',{
  'Zapped!':'برووسکە لێی دا!',
  'Lightning hit the water. Stay deep when it crackles!':'برووسکە لە ئاوەکەی دا. کە چرکەی هات لە قووڵایی بمێنەوە!',
  '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>کەشوهەوا و شەو</em> · بە شەو ماسییە بچووکەکان خەویان لێ دەکەوێت و ڕاوچییەکان باش نابینن، بەڵام هەڵمەت ئاوی دەوروبەرت ڕووناک دەکاتەوە. لە زریاندا شەپۆلەکان لە نزیک ڕووی ئاو ڕاتدەژەنن. کە ڕووی ئاو چرکەی هات، بچۆ قووڵایی: برووسکە هەر ماسییەک بگرێتەوە لەهۆشی دەبات.',
+ 'Choose your language':'زمانەکەت هەڵبژێرە',
+ 'You can change it later in Settings.':'دواتر دەتوانیت لە ڕێکخستندا بیگۆڕیت.',
+ 'Answer the shell  ›':'وەڵامی گوێچکەماسییەکە بدەوە  ›',
+ 'More ways to play':'شێوازی تری یاریکردن',
+ 'Replay a dive or pick a chapter':'نوقمبوونێک دووبارە بکەرەوە یان بەشێک هەڵبژێرە',
+ 'One tide a day, the same for everyone':'ڕۆژی یەک شەپۆل، بۆ هەمووان وەک یەک',
+ 'One life. How long can you last?':'یەک ژیان. تا کەی خۆت ڕادەگریت؟',
+ 'Explore at your own pace':'بە ئارەزووی خۆت بگەڕێ',
+ 'Share one screen with a friend':'لەگەڵ هاوڕێیەک لەسەر یەک شاشە',
+ 'Three new goals every Monday':'هەموو دووشەممەیەک سێ ئامانجی نوێ',
+ 'Make your own and dare a friend':'هی خۆت دروست بکە و تەحەدای هاوڕێیەک بکە',
+ 'See your home reef grow back':'ببینە چۆن ماڵەکەت لەناو دەریا گەشە دەکاتەوە',
+ 'New looks for your swimmer':'ڕواڵەتی نوێ بۆ مەلەوانەکەت',
+ 'Every fish you have met':'هەموو ئەو ماسییانەی بینیوتن',
+ 'Are you a careful swimmer or a fast one?':'بە ئاگایی مەلە دەکەیت یان بە خێرایی؟',
+ 'Careful':'بە ئاگایی',
+ 'No clock, four hearts':'بێ کات، چوار دڵ',
+ 'Fast':'بە خێرایی',
+ 'Beat the clock, three hearts':'پێشبڕکێ لەگەڵ کات، سێ دڵ',
+ 'I’m on my way. I’ll steer with my …':'وا هاتم. ئاراستە دەکەم بە …',
+ 'Left thumb':'پەنجەگەورەی چەپ',
+ 'Right thumb':'پەنجەگەورەی ڕاست',
+ 'Some fish out there are huge. Should I mark the ones that can eat you?':'ماسی زۆر گەورە لەوێ هەن. نیشانە لەوانە بدەم کە دەتوانن بتخۆن؟',
+ 'Yes, mark them':'بەڵێ، نیشانەیان بکە',
+ 'Marks show food and danger':'نیشانەکان خۆراک و مەترسی پیشان دەدەن',
+ 'No, I’ll spot them':'نا، خۆم دەیانبینم',
+ 'Settings can turn marks on later':'دواتر لە ڕێکخستندا دایبگیرسێنە',
  'Something is buried here. Gulp or dash to dig it up!':'شتێک لێرە نێژراوە. هەڵیبمژە یان هەڵمەت بدە تا دەری بهێنیت!',
  'Sand cloud! No one can see me in here.':'هەوری لم! لێرە کەس نامبینێت.',
  'It pinches! Dash into it to flip it over.':'نوقورچ دەگرێت! هەڵمەتی بۆ بدە تا هەڵیبگێڕیتەوە.',
@@ -20544,7 +20755,6 @@ learn('ku',{
  'High Tide · Survival':'Pêla Bilind · Saxmayîn',
  'Free swim':'Avjeniya Azad',
  'Two players':'Du lîstikvan',
- '★ Star rewards':'★ Xelatên stêrkan',
  'Play from the beginning · keep progress':'Ji destpêkê ve bilîze · pêşketin dimîne',
  '<b>Relaxed</b> · No timer and four hearts in Story':'<b>Rihet</b> · Di Çîrokê de bê dem û bi çar dilan',
  '<b>Expert</b> · Two hearts and a shorter clock in Story':'<b>Pispor</b> · Di Çîrokê de du dil û demeke kurttir',
@@ -20586,13 +20796,13 @@ learn('ku',{
  '<em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards, and each one helps the nursery grow back. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.':'<em>Stêrkan bi dest bixe</em>: gerê biqedîne, tu dilî winda neke û ji dema armancê zûtir be. Ew di Xelatên stêrkan de şop û rengên masiyan vedikin, û her yek alîkariya dayîngehê dike ku ji nû ve şîn bibe. Di gerên qedandî an di Saxmayînê de masiyê xwe biguhere. Pispor du dilan, demeke kurttir û herikînên xurttir dide. Rihet çar dilan dide û dem tê de tune ye. Stêrk di her sêyan de wek hev in.',
  '<em>Play offline</em> · The game is saved on this device, so it opens without internet.':'<em>Lîstina bê înternet</em> · Lîstik li ser vê amûrê tomarkirî ye, loma bê înternet vedibe.',
  '<em>Play offline</em> · After your first visit, the game opens without internet.':'<em>Lîstina bê înternet</em> · Piştî serdana te ya yekem, lîstik bê înternet vedibe.',
- '<em>The nursery</em> · Open it from the title screen to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>Dayîngeh</em> · Wê ji rûpela destpêkê veke da ku bibînî stêrkên te çi şîn kiriye. Ji bo silavê dest bide her tiştî, an bişkokên tîran û Enter bi kar bîne. Heval piştî ku tu beşa wan diqedînî tên serdanê.',
+ '<em>The nursery</em> · Open it under More ways to play to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>Dayîngeh</em> · Wê di “Awayên din ên lîstinê” de veke da ku bibînî stêrkên te çi şîn kiriye. Ji bo silavê dest bide her tiştî, an bişkokên tîran û Enter bi kar bîne. Heval piştî ku tu beşa wan diqedînî tên serdanê.',
  '<em>Photo</em> · Pause any dive and choose Photo. Drag to move, zoom in on your fish, then save or share the picture. The dive waits for you.':'<em>Wêne</em> · Gerekê rawestîne û Wêne hilbijêre. Ji bo livandinê bikişîne, masiyê xwe nêzîk bike, paşê wêneyî tomar an parve bike. Ger li benda te dimîne.',
  '<em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.':'<em>Deng</em> · Dengê avê û dengê lîstikê ji hev cuda di Mîhengan de rast bike, li rûpela destpêkê an dema tu lîstikê radiwestînî. Bişkoka dengbilindker her duyan vedike an digire.',
  '<em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!':'<em>Nîşanên masiyan</em> · Wan di Mîhengan de an dema tu lîstikê radiwestînî veke. Kevanek li bin masî tê wateya ku tu dikarî wî bixwî. Xêzek li dorê û tîrek li jor tê wateya ku ew dikare te bixwe. Du tîr: ew dide pey te!',
- '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.':'<em>Koda tomarê</em> · Pêşketin tenê di vê gerokê de tê parastin. Ji bo veguhastin an parastinê, li rûpela destpêkê “Tomar û vegerandin” hilbijêre û kodê li cihekî ewle hilîne.',
+ '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore under More ways to play and keep the code somewhere safe.':'<em>Koda tomarê</em> · Pêşketin tenê di vê gerokê de tê parastin. Ji bo veguhastin an parastinê, di “Awayên din ên lîstinê” de “Tomar û vegerandin” hilbijêre û kodê li cihekî ewle hilîne.',
  '<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.':'<em>Pêla Bilind</em> · Bi yek canî dest pê bike. Her ku pêl diguhere, ji sê hêzan yekê hilbijêre. Ew heta dawiya lîstikê dimînin.',
- '<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>Du lîstikvan</em> · Ekranekê parve bikin. Li rûpela destpêkê “Du lîstikvan” hilbijêre, paşê bila her kes li ser bişkokên ku dixwaze pêl bazê bike: {wasd} bi {space} û {left}, bişkokên tîran bi {enter} û {right}, an destikek. Bi hev re avjenî bikin û hevdu ji bilqan rizgar bikin, an di 90 saniyeyan de ji bo herî zêde gezan bikevin pêşbirkê. Eger bişkokek nexebite dema yên din girtî ne, ji bo bazê F an bişkoka xalê, ji bo qirpikê Q an / bi kar bîne.',
+ '<em>Two players</em> · Share one screen. Choose Two players under More ways to play, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>Du lîstikvan</em> · Ekranekê parve bikin. Di “Awayên din ên lîstinê” de “Du lîstikvan” hilbijêre, paşê bila her kes li ser bişkokên ku dixwaze pêl bazê bike: {wasd} bi {space} û {left}, bişkokên tîran bi {enter} û {right}, an destikek. Bi hev re avjenî bikin û hevdu ji bilqan rizgar bikin, an di 90 saniyeyan de ji bo herî zêde gezan bikevin pêşbirkê. Eger bişkokek nexebite dema yên din girtî ne, ji bo bazê F an bişkoka xalê, ji bo qirpikê Q an / bi kar bîne.',
  'Space':'Space',
  'Left Shift':'Shift a çepê',
  'Enter':'Enter',
@@ -21004,6 +21214,33 @@ learn('ku',{
  'Zapped!':'Birûskê lê xist!',
  'Lightning hit the water. Stay deep when it crackles!':'Birûsk li avê ket. Dema çirkeçirk hebe, li kûrahiyê bimîne!',
  '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>Hewa û şev</em> · Bi şev masiyên biçûk dihênijin û nêçîrvan baş nabînin, lê baz ava li dora te ronî dike. Di bahozê de pêl te li nêzî rûyê avê dihejînin. Dema rûyê avê çirkeçirkê bike, dakeve kûrahiyê: birûsk her masiyê ku lê dikeve bêhiş dike.',
+ 'Choose your language':'Zimanê xwe hilbijêre',
+ 'You can change it later in Settings.':'Paşê dikarî wî di Mîhengan de biguherînî.',
+ 'Answer the shell  ›':'Bersiva guhmasiyê bide  ›',
+ 'More ways to play':'Awayên din ên lîstinê',
+ 'Replay a dive or pick a chapter':'Noqekê dubare bike an beşekê hilbijêre',
+ 'One tide a day, the same for everyone':'Rojê pêlek, ji bo her kesî yek',
+ 'One life. How long can you last?':'Jiyanek tenê. Tu yê heta kengî li ber xwe bidî?',
+ 'Explore at your own pace':'Bi dilê xwe bigere',
+ 'Share one screen with a friend':'Bi hevalekî re li ser ekranekê',
+ 'Three new goals every Monday':'Her duşem sê armancên nû',
+ 'Make your own and dare a friend':'Ya xwe çêke û hevalekî vexwîne pêşbaziyê',
+ 'See your home reef grow back':'Bibîne ka mala te çawa ji nû ve şîn dibe',
+ 'New looks for your swimmer':'Xuyangên nû ji bo avjenê te',
+ 'Every fish you have met':'Hemû masiyên ku te dîtine',
+ 'Are you a careful swimmer or a fast one?':'Tu bi baldarî avjenî dikî an bi lez?',
+ 'Careful':'Bi baldarî',
+ 'No clock, four hearts':'Bê dem, çar dil',
+ 'Fast':'Bi lez',
+ 'Beat the clock, three hearts':'Li dijî demê, sê dil',
+ 'I’m on my way. I’ll steer with my …':'Ez têm. Ez ê bi vê bi rê ve bibim …',
+ 'Left thumb':'Tiliya çepê',
+ 'Right thumb':'Tiliya rastê',
+ 'Some fish out there are huge. Should I mark the ones that can eat you?':'Li wir masiyên pir mezin hene. Ez yên ku dikarin te bixwin nîşan bikim?',
+ 'Yes, mark them':'Erê, nîşan bike',
+ 'Marks show food and danger':'Nîşan xwarin û xetereyê didin',
+ 'No, I’ll spot them':'Na, ez ê bibînim',
+ 'Settings can turn marks on later':'Paşê di Mîhengan de veke',
  'Something is buried here. Gulp or dash to dig it up!':'Li vir tiştek veşartî ye. Hilmijîne an baz bide û derxe!',
  'Sand cloud! No one can see me in here.':'Ewrê qûmê! Li vir kes min nabîne.',
  'It pinches! Dash into it to flip it over.':'Ew diquncirîne! Bi bazekê lê bixe û wî bizivirîne.',
@@ -22092,7 +22329,6 @@ learn('tr',{
  'High Tide · Survival':'Büyük Gelgit · Hayatta kalma',
  'Free swim':'Serbest yüzüş',
  'Two players':'İki oyuncu',
- '★ Star rewards':'★ Yıldız ödülleri',
  'Play from the beginning · keep progress':'Baştan oyna · ilerlemen kalır',
  '<b>Relaxed</b> · No timer and four hearts in Story':'<b>Rahat</b> · Hikâyede süre yok, dört kalp var',
  '<b>Expert</b> · Two hearts and a shorter clock in Story':'<b>Usta</b> · Hikâyede iki kalp ve daha az süre var',
@@ -22134,13 +22370,13 @@ learn('tr',{
  '<em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards, and each one helps the nursery grow back. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.':'Dalışı tamamlayarak, hiç kalp kaybetmeyerek ve hedef süreyi geçerek <em>yıldız kazan</em>. Yıldızlar, Yıldız ödüllerinde izler ve balık renkleri açar, her biri yuvanın büyümesine yardım eder. Tamamladığın dalışlarda ya da Hayatta kalma modunda balığını değiştir. Usta modunda iki kalp, daha az süre ve daha güçlü akıntılar var. Rahat modda dört kalp var, süre yok. Yıldızlar üçünde de aynı şekilde kazanılır.',
  '<em>Play offline</em> · The game is saved on this device, so it opens without internet.':'<em>Çevrimdışı oyna</em> · Oyun bu cihaza kaydedildi, internet olmadan da açılır.',
  '<em>Play offline</em> · After your first visit, the game opens without internet.':'<em>Çevrimdışı oyna</em> · İlk ziyaretinden sonra oyun internet olmadan da açılır.',
- '<em>The nursery</em> · Open it from the title screen to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>Yuva</em> · Yıldızlarınla neler büyüdüğünü görmek için onu başlangıç ekranından aç. Merhaba demek için bir şeye dokun ya da ok tuşlarını ve Enter tuşunu kullan. Bölümünü bitirdiğin arkadaşlar uğrar.',
+ '<em>The nursery</em> · Open it under More ways to play to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>Yuva</em> · Yıldızlarınla neler büyüdüğünü görmek için onu Başka oyun yolları’ndan aç. Merhaba demek için bir şeye dokun ya da ok tuşlarını ve Enter tuşunu kullan. Bölümünü bitirdiğin arkadaşlar uğrar.',
  '<em>Photo</em> · Pause any dive and choose Photo. Drag to move, zoom in on your fish, then save or share the picture. The dive waits for you.':'<em>Fotoğraf</em> · Bir dalışı duraklat ve Fotoğraf’ı seç. Sürükleyerek gezin, balığına yakınlaş, sonra resmi kaydet ya da paylaş. Dalış seni bekler.',
  '<em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.':'<em>Ses</em> · Su sesini ve efektleri, başlangıç ekranındaki Ayarlar’dan ya da oyunu duraklatınca ayrı ayrı ayarla. Hoparlör düğmesi ikisini birden açar ya da kapatır.',
  '<em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!':'<em>Balık işaretleri</em> · Ayarlar’dan ya da oyunu duraklatınca aç. Balığın altındaki kavis onu yiyebileceğini gösterir. Çevresindeki çizgi ve üstündeki ok, onun seni yiyebileceğini gösterir. İki ok varsa seni kovalıyor!',
- '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.':'<em>Kayıt kodu</em> · İlerlemen yalnızca bu tarayıcıda durur. Taşımak ya da korumak için başlangıç ekranında “Yedekle veya geri yükle”yi seç ve kodu güvenli bir yerde sakla.',
+ '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore under More ways to play and keep the code somewhere safe.':'<em>Kayıt kodu</em> · İlerlemen yalnızca bu tarayıcıda durur. Taşımak ya da korumak için Başka oyun yolları’nda “Yedekle veya geri yükle”yi seç ve kodu güvenli bir yerde sakla.',
  '<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.':'<em>Büyük Gelgit</em> · Tek canla başla. Gelgit her döndüğünde üç bonustan birini seç. Bonuslar tur bitene kadar sürer.',
- '<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>İki oyuncu</em> · Aynı ekranı paylaşın. Başlangıç ekranında İki oyuncu’yu seç, sonra herkes istediği kontrollerde atılma tuşuna bassın: {wasd} ile {space} ve {left}, ok tuşları ile {enter} ve {right} ya da bir oyun kolu. Birlikte yüzüp birbirinizi baloncuklardan kurtarın ya da 90 saniyede en çok lokma için yarışın. Başka tuşlar basılıyken bir tuş çalışmazsa atılmak için F ya da Ç, geğirmek için Q ya da nokta tuşunu kullanın.',
+ '<em>Two players</em> · Share one screen. Choose Two players under More ways to play, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>İki oyuncu</em> · Aynı ekranı paylaşın. Başka oyun yolları’nda İki oyuncu’yu seç, sonra herkes istediği kontrollerde atılma tuşuna bassın: {wasd} ile {space} ve {left}, ok tuşları ile {enter} ve {right} ya da bir oyun kolu. Birlikte yüzüp birbirinizi baloncuklardan kurtarın ya da 90 saniyede en çok lokma için yarışın. Başka tuşlar basılıyken bir tuş çalışmazsa atılmak için F ya da Ç, geğirmek için Q ya da nokta tuşunu kullanın.',
  'Space':'Boşluk',
  'Left Shift':'Sol Shift',
  'Enter':'Enter',
@@ -22552,6 +22788,33 @@ learn('tr',{
  'Zapped!':'Çarpıldı!',
  'Lightning hit the water. Stay deep when it crackles!':'Suya yıldırım düştü. Yüzey çıtırdayınca derinde kal!',
  '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>Hava ve gece</em> · Gece küçük balıklar uyuklar ve avcılar iyi göremez, ama atılmak çevrendeki suyu aydınlatır. Fırtınada dalgalar seni yüzeye yakınken sallar. Yüzey çıtırdayınca derine dal: yıldırım çarptığı her balığı bayıltır.',
+ 'Choose your language':'Dilini seç',
+ 'You can change it later in Settings.':'Sonra Ayarlar’dan değiştirebilirsin.',
+ 'Answer the shell  ›':'Kabuğa cevap ver  ›',
+ 'More ways to play':'Başka oyun yolları',
+ 'Replay a dive or pick a chapter':'Bir dalışı tekrarla ya da bölüm seç',
+ 'One tide a day, the same for everyone':'Günde bir gelgit, herkese aynısı',
+ 'One life. How long can you last?':'Tek can. Ne kadar dayanırsın?',
+ 'Explore at your own pace':'Kendi hızında keşfet',
+ 'Share one screen with a friend':'Bir arkadaşınla aynı ekranda',
+ 'Three new goals every Monday':'Her pazartesi üç yeni hedef',
+ 'Make your own and dare a friend':'Kendininkini yap, arkadaşına meydan oku',
+ 'See your home reef grow back':'Yuvandaki resifin büyümesini izle',
+ 'New looks for your swimmer':'Yüzücün için yeni görünümler',
+ 'Every fish you have met':'Tanıştığın bütün balıklar',
+ 'Are you a careful swimmer or a fast one?':'Dikkatli mi yüzersin, hızlı mı?',
+ 'Careful':'Dikkatli',
+ 'No clock, four hearts':'Süre yok, dört kalp',
+ 'Fast':'Hızlı',
+ 'Beat the clock, three hearts':'Süreye karşı, üç kalp',
+ 'I’m on my way. I’ll steer with my …':'Geliyorum. Yön vereceğim parmak …',
+ 'Left thumb':'Sol başparmak',
+ 'Right thumb':'Sağ başparmak',
+ 'Some fish out there are huge. Should I mark the ones that can eat you?':'Orada kocaman balıklar var. Seni yiyebilecekleri işaretleyeyim mi?',
+ 'Yes, mark them':'Evet, işaretle',
+ 'Marks show food and danger':'İşaretler yemeği ve tehlikeyi gösterir',
+ 'No, I’ll spot them':'Hayır, ben fark ederim',
+ 'Settings can turn marks on later':'Sonra Ayarlar’dan açabilirsin',
  'Something is buried here. Gulp or dash to dig it up!':'Burada bir şey gömülü. Çıkarmak için hüplet ya da atıl!',
  'Sand cloud! No one can see me in here.':'Kum bulutu! Burada beni kimse göremez.',
  'It pinches! Dash into it to flip it over.':'Çimdikliyor! Ters çevirmek için üstüne atıl.',
@@ -23640,7 +23903,6 @@ learn('fa',{
  'High Tide · Survival':'موج بلند · بقا',
  'Free swim':'شنای آزاد',
  'Two players':'دو نفره',
- '★ Star rewards':'★ جایزه‌های ستاره',
  'Play from the beginning · keep progress':'بازی از اول · پیشرفتت می‌ماند',
  '<b>Relaxed</b> · No timer and four hearts in Story':'<b>راحت</b> · در داستان بدون زمان و با چهار قلب',
  '<b>Expert</b> · Two hearts and a shorter clock in Story':'<b>حرفه‌ای</b> · در داستان دو قلب و زمان کمتر',
@@ -23682,13 +23944,13 @@ learn('fa',{
  '<em>Earn stars</em> for clearing a dive, losing no hearts and beating each dive’s time target. They unlock trails and fish colors in Star rewards, and each one helps the nursery grow back. Switch fish on completed dives or in Survival. Expert gives two hearts, a shorter clock and stronger currents. Relaxed gives four hearts and no clock. Stars work the same way in all three.':'<em>ستاره بگیر</em>: با تمام کردن شیرجه، از دست ندادن قلب و سریع‌تر بودن از زمان هدف. ستاره‌ها در جایزه‌های ستاره دنباله و رنگ ماهی باز می‌کنند و هر کدام کمک می‌کند مهدکودک دوباره سبز شود. در شیرجه‌های تمام‌شده یا در بقا ماهی‌ات را عوض کن. حالت حرفه‌ای دو قلب، زمان کمتر و جریان تندتر دارد. حالت راحت چهار قلب دارد و زمان ندارد. ستاره‌ها در هر سه حالت یکی‌اند.',
  '<em>Play offline</em> · The game is saved on this device, so it opens without internet.':'<em>بازی آفلاین</em> · بازی روی این دستگاه ذخیره شده، پس بدون اینترنت هم باز می‌شود.',
  '<em>Play offline</em> · After your first visit, the game opens without internet.':'<em>بازی آفلاین</em> · بعد از اولین بار، بازی بدون اینترنت هم باز می‌شود.',
- '<em>The nursery</em> · Open it from the title screen to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>مهدکودک</em> · از صفحه‌ی اصلی بازش کن و ببین ستاره‌هایت چه چیزهایی را سبز کرده‌اند. برای سلام کردن روی هر چیزی بزن، یا از کلیدهای جهت‌دار و Enter استفاده کن. دوست‌ها بعد از تمام شدن فصلشان سر می‌زنند.',
+ '<em>The nursery</em> · Open it under More ways to play to see what your stars have grown. Tap anything for a hello, or use the arrow keys and Enter. Friends drop by once you finish their chapter.':'<em>مهدکودک</em> · از «راه‌های دیگر بازی» بازش کن و ببین ستاره‌هایت چه چیزهایی را سبز کرده‌اند. برای سلام کردن روی هر چیزی بزن، یا از کلیدهای جهت‌دار و Enter استفاده کن. دوست‌ها بعد از تمام شدن فصلشان سر می‌زنند.',
  '<em>Photo</em> · Pause any dive and choose Photo. Drag to move, zoom in on your fish, then save or share the picture. The dive waits for you.':'<em>عکس</em> · وسط هر شیرجه مکث کن و «عکس» را انتخاب کن. بکش تا جابه‌جا شود، روی ماهی‌ات زوم کن، بعد عکس را ذخیره کن یا بفرست. شیرجه منتظرت می‌ماند.',
  '<em>Sound</em> · Set the water and the effects separately under Settings on the title screen, or when you pause. The speaker button turns both on or off.':'<em>صدا</em> · صدای آب و جلوه‌های صوتی را در تنظیمات صفحه‌ی اصلی یا موقع مکث جداگانه تنظیم کن. دکمه‌ی بلندگو هر دو را روشن یا خاموش می‌کند.',
  '<em>Fish markers</em> · Turn them on under Settings or when you pause. A curve under a fish means you can eat it. An outline and an arrow above mean it can eat you. Two arrows: it’s chasing you!':'<em>علامت ماهی‌ها</em> · در تنظیمات یا موقع مکث روشنش کن. کمان زیر ماهی یعنی می‌توانی بخوری‌اش. خط دورش و پیکان بالایش یعنی می‌تواند تو را بخورد. دو پیکان یعنی دنبالت است!',
- '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore on the title screen and keep the code somewhere safe.':'<em>کد ذخیره</em> · پیشرفتت فقط توی همین مرورگر می‌ماند. برای جابه‌جا کردن یا حفظش، در صفحه‌ی اصلی «پشتیبان و بازیابی» را بزن و کد را جای امنی نگه دار.',
+ '<em>Save code</em> · Progress is kept in this browser only. To move or protect it, choose Back up or restore under More ways to play and keep the code somewhere safe.':'<em>کد ذخیره</em> · پیشرفتت فقط توی همین مرورگر می‌ماند. برای جابه‌جا کردن یا حفظش، در «راه‌های دیگر بازی» «پشتیبان و بازیابی» را بزن و کد را جای امنی نگه دار.',
  '<em>High Tide</em> · Start with one life. Each time the tide turns, pick one of three boosts. They last until the run ends.':'<em>موج بلند</em> · با یک جان شروع کن. هر بار که موج عوض می‌شود، یکی از سه قدرت را انتخاب کن. قدرت‌ها تا آخر دور می‌مانند.',
- '<em>Two players</em> · Share one screen. Choose Two players on the title screen, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>دو نفره</em> · هر دو روی یک صفحه. در صفحه‌ی اصلی «دو نفره» را انتخاب کنید، بعد هر کس با کلیدهایی که می‌خواهد جهش بزند: {wasd} با {space} و {left}، کلیدهای جهت‌دار با {enter} و {right}، یا دسته‌ی بازی. با هم شنا کنید و همدیگر را از حباب نجات بدهید، یا 90 ثانیه سر بیشترین گاز مسابقه بدهید. اگر کلیدی وقت نگه داشتن کلیدهای دیگر کار نکرد، برای جهش F یا کلید نقطه و برای آروغ Q یا / را بزنید.',
+ '<em>Two players</em> · Share one screen. Choose Two players under More ways to play, then each press dash on the controls you want: {wasd} with {space} and {left}, the arrow keys with {enter} and {right}, or a controller. Swim together and free each other from bubbles, or race for the most bites in 90 seconds. If a key won’t react while others are held, use F or the period key to dash and Q or / to burp.':'<em>دو نفره</em> · هر دو روی یک صفحه. در «راه‌های دیگر بازی» «دو نفره» را انتخاب کنید، بعد هر کس با کلیدهایی که می‌خواهد جهش بزند: {wasd} با {space} و {left}، کلیدهای جهت‌دار با {enter} و {right}، یا دسته‌ی بازی. با هم شنا کنید و همدیگر را از حباب نجات بدهید، یا 90 ثانیه سر بیشترین گاز مسابقه بدهید. اگر کلیدی وقت نگه داشتن کلیدهای دیگر کار نکرد، برای جهش F یا کلید نقطه و برای آروغ Q یا / را بزنید.',
  'Space':'Space',
  'Left Shift':'Shift چپ',
  'Enter':'Enter',
@@ -24100,6 +24362,33 @@ learn('fa',{
  'Zapped!':'برق گرفت!',
  'Lightning hit the water. Stay deep when it crackles!':'صاعقه به آب خورد. وقتی سطح آب جرقه می‌زند در عمق بمان!',
  '<em>Weather and night</em> · At night small fish doze and hunters see badly, but a dash lights up the water around you. In a storm the waves rock you near the surface. When the surface crackles, dive deep: lightning knocks out every fish it hits.':'<em>هوا و شب</em> · شب‌ها ماهی‌های کوچک چرت می‌زنند و شکارچی‌ها خوب نمی‌بینند، ولی جهش آب دورت را روشن می‌کند. در طوفان موج‌ها نزدیک سطح تکانت می‌دهند. وقتی سطح آب جرقه زد برو به عمق: صاعقه هر ماهی‌ای را که بزند بیهوش می‌کند.',
+ 'Choose your language':'زبانت را انتخاب کن',
+ 'You can change it later in Settings.':'بعداً می‌توانی در تنظیمات عوضش کنی.',
+ 'Answer the shell  ›':'جواب گوش‌ماهی را بده  ›',
+ 'More ways to play':'راه‌های دیگر بازی',
+ 'Replay a dive or pick a chapter':'یک غواصی را تکرار کن یا فصلی انتخاب کن',
+ 'One tide a day, the same for everyone':'روزی یک موج، برای همه یکسان',
+ 'One life. How long can you last?':'یک جان. چقدر دوام می‌آوری؟',
+ 'Explore at your own pace':'هر جور دوست داری بگرد',
+ 'Share one screen with a friend':'با یک دوست روی یک صفحه',
+ 'Three new goals every Monday':'هر دوشنبه سه هدف تازه',
+ 'Make your own and dare a friend':'مال خودت را بساز و دوستت را به چالش بکش',
+ 'See your home reef grow back':'ببین خانه‌ات چطور دوباره سبز می‌شود',
+ 'New looks for your swimmer':'ظاهرهای تازه برای شناگرت',
+ 'Every fish you have met':'همه‌ی ماهی‌هایی که دیده‌ای',
+ 'Are you a careful swimmer or a fast one?':'با احتیاط شنا می‌کنی یا سریع؟',
+ 'Careful':'با احتیاط',
+ 'No clock, four hearts':'بدون زمان، چهار قلب',
+ 'Fast':'سریع',
+ 'Beat the clock, three hearts':'مسابقه با زمان، سه قلب',
+ 'I’m on my way. I’ll steer with my …':'دارم می‌آیم. هدایت می‌کنم با …',
+ 'Left thumb':'شست چپ',
+ 'Right thumb':'شست راست',
+ 'Some fish out there are huge. Should I mark the ones that can eat you?':'آن بیرون ماهی‌های خیلی بزرگی هست. آن‌هایی را که می‌توانند تو را بخورند علامت بزنم؟',
+ 'Yes, mark them':'بله، علامت بزن',
+ 'Marks show food and danger':'علامت‌ها غذا و خطر را نشان می‌دهند',
+ 'No, I’ll spot them':'نه، خودم می‌بینم',
+ 'Settings can turn marks on later':'بعداً از تنظیمات روشنش کن',
  'Something is buried here. Gulp or dash to dig it up!':'یک چیزی اینجا زیر شن است. هورت بکش یا جهش بزن تا بیرون بیاید!',
  'Sand cloud! No one can see me in here.':'ابر شن! اینجا هیچ‌کس مرا نمی‌بیند.',
  'It pinches! Dash into it to flip it over.':'نیشگون می‌گیرد! با جهش بهش بزن تا چپه شود.',
