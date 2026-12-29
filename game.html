@@ -1276,7 +1276,7 @@ function resize(){
  frameReef()
  const sx=W/oldW,sy=H/oldH
  camX=clamp(oldCam*sx,0,W-viewW)
- for(const obj of [hero,...fish,...jellies,...particles,...act?.bugs??[],...act?.pods??[],boss,rival,fly,gull,bait,puff,decoy,...duo?.pals?[mate().hero,...duo.lures.filter(d=>d!==decoy)]:[]]){
+ for(const obj of [hero,...fish,...jellies,...particles,...act?.bugs??[],...act?.pods??[],boss,rival,fly,gull,bait,puff,decoy,lunch,lunch?.rival,...duo?.pals?[mate().hero,...duo.lures.filter(d=>d!==decoy)]:[]]){
  if(obj?.x!=null)obj.x*=sx
  if(obj?.y!=null)obj.y*=sy
  }
@@ -6692,6 +6692,7 @@ function helpScreen(){
  <p>${tr('<em>Too full</em> · Big meals show. After a feast as a giant, your belly drags: you waddle and swim slower until it settles. Burp it off, and the blast stuns the hunters around you.')}</p>
  <p>${tr('<em>Ambush hunters</em> · A moray lunges from its hole in the rock when you come close. An octopus sits there in disguise: startle it, then hide in its ink, where nothing can bite you. In the dark, don’t trust every light. A burp sends them all away.')}</p>
  <p>${tr('<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.')}</p>
+ <p>${tr('<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.')}</p>
  <p>${tr('<em>Seabed</em> · Gulp or dash at a mound of sand to dig up shrimp, or a crab. A dash along the bottom raises a cloud: while it hangs there, no hunter can see or bite you. Then the sand needs a moment to settle. Crabs pinch, so flip them with a dash or a burp before you bite.')}</p>
  <p>${tr('<em>Big fish</em> · Dash at the tail of a fish that is too big for you and take a bite out of it. After three bites it is worn out, and you can eat it. Only the deep shark never tires. Stay clear of the mouth.')}</p>
  <p>${tr('<em>Controller</em> · Left stick to swim, {dash} or the right trigger to dash, {burp} or the left trigger to burp, {menu} to pause.',{dash:padName(0),burp:padName(2),menu:padName(3)})}</p>
@@ -8504,7 +8505,7 @@ function start(i=level,as=i===SURV?zoneOf(unlocked):zoneOf(i)){
  level=preview=i;frameReef();mode='play';heads.hidden=false;menu.hidden=true;pause.hidden=burst.hidden=burp.hidden=sip.hidden=false;volume()
  hero={x:W/2,y:H/2,r:bodySize[0],hp:i===SURV?(twist('heart')?2:1):maxHearts(),dir:1,vx:0,vy:0,heading:0,bank:0}
  score=boost=cool=chain=timer=giant=progress=elapsed=flash=spawnClock=wave=0;resetFeel();openLesson()
- freshBreath();heat=0;gulpHint=false;openLitter(tideSeed);openLair(tideSeed);openBed(tideSeed);openWeeds(tideSeed);crumbs=[]
+ freshBreath();heat=0;gulpHint=false;openLitter(tideSeed);openLair(tideSeed);openBed(tideSeed);openWeeds(tideSeed);openLunch(tideSeed);crumbs=[]
  puff=null;nextPuff=level===0?10:6;primed=false;tilt=charge=kills=bite=recovery=sting=0;light=1;reason=''
  decoy=air=boss=rival=fly=gull=null;diet=foodKinds();glow=0;clams=[]
  immune=1.35;target=null;fish=[];particles=[];jets=[];keys={};aimX=1;aimY=0
@@ -9248,7 +9249,7 @@ function holdBreath(a,dt){
   const before=Math.ceil(hiccup/HICCUPS*3);hiccup=Math.max(0,hiccup-dt)
   if(hiccup>0&&Math.ceil(hiccup/HICCUPS*3)<before)hiccupNow(a)
  }
- const on=want&&!winded&&hiccup<=0&&boost<=0&&swell<=0&&!stuck&&!drop&&!air
+ const on=want&&!winded&&hiccup<=0&&boost<=0&&swell<=0&&!stuck&&!a.grip&&!drop&&!air
  suck=on?Math.min(1,suck+dt*7):Math.max(0,suck-dt*9)
  if(!on){breath=Math.min(1,breath+dt/1.9);return}
  if(!sipped&&!duo){sipped=true;try{localStorage.sunfinGulp='yes'}catch{}}
@@ -9398,7 +9399,7 @@ function tasteLitter(a,dt){
   for(let i=0;i<8;i++)particles.push({x:m.x,y:m.y,v:(a.dir>0?0:pi)+(rand()-.5)*.9,speed:120+rand()*150,r:2+rand()*3,life:.37})
   return
  }
- if(swell>0||air||drop)return
+ if(swell>0||air||drop||a.grip)return
  const m=mouthOf(a)
  for(const q of litter){
   if(q.flung>0||q.spent||q.rest>0)continue
@@ -9559,7 +9560,7 @@ function spook(q,word,points=0,by=0,shy=false){
  q.state='hide';q.time=0;return true
 }
 function scareLair(x,y,reach){
- rockBed(x,y,reach);scareWeeds(x,y,reach)
+ rockBed(x,y,reach);scareWeeds(x,y,reach);scareLunch(x,y,reach)
  const q=lair
  if(!q||['wait','hide','leave','jet'].includes(q.state)||Math.hypot((q.sx??q.x)-x,(q.sy??q.y)-y)>reach)return
  if(q.kind==='octopus'){if(q.state==='rest'){q.state='flash';q.time=0}}else spook(q)
@@ -10090,6 +10091,274 @@ function markBed(){
  for(const q of bed.crabs)marked.push({mark:big||q.state==='flip'?EAT:DANGER,0:q.x,1:bedY(q.v)-22-q.up,2:20,4:7,7:0})
  for(const q of bed.shrimps)if(q.age>.3)marked.push({mark:EAT,0:q.x,1:q.y,2:11,4:7,7:0})
 }
+// Fight over lunch. Now and then a big fish sinks past, too much for one bite, and a rival wants it
+// too. Whoever gets there first starts eating. The other one grabs the far end, and they pull until
+// somebody lets go. In a race, two players pull against each other. Otherwise they share.
+const lunches=true,LUNCH_TIME=22,TUG_TIME=7.5,HEAD_HOLD=.36,TAIL_HOLD=.40
+let lunch=null,crusts=null,lunchTurn=0,lunchNext=null
+function openLunch(seed){crusts=lunches?dice((seed??Math.floor(Math.random()*2**32))^0x51c3e9):null;lunch=lunchNext=null;lunchTurn=-1}
+const lunchLong=q=>2.49*q.r
+const holdAt=(q,e)=>{const s=e?-TAIL_HOLD:HEAD_HOLD,l=lunchLong(q)*s;return {x:q.x+cos(q.a)*l,y:q.y+sin(q.a)*l,ox:cos(q.a)*Math.sign(s),oy:sin(q.a)*Math.sign(s)}}
+const eaterOf=h=>h==='rival'?lunch.rival:duo?duo.pals[h].hero:hero
+const eaters=()=>duo?[0,1]:[0]
+const nearHome=v=>{const b=cos(v)<0?pi:0;return b+Math.atan2(sin(v-b),cos(v-b))}
+function sinkLunch(d){
+ const heroes=eaters().filter(i=>!duo||!duo.pals[i].out).map(i=>eaterOf(i)),h=heroes[Math.floor(d[1]*heroes.length)]||hero,big=Math.max(...heroes.map(h=>h.r))
+ const size=fishSizes.find(r=>r>big*1.25&&r>=28)||fishSizes[7],side=d[2]<.5?-1:1
+ let x=h.x+side*(110+d[3]*90);if(x<130||x>W-130)x=h.x*2-x
+ const taken=[...duo?duoKinds():[swimmerKind()],...diet],kinds=crew.map(v=>v[2]).filter(k=>!taken.includes(k)),dir=d[3]<.5?1:-1
+ lunch={x:clamp(x,130,W-130),y:topEdge()-size,r:size,k:diet[fishSizes.indexOf(size)],dir,home:dir>0?pi:0,a:dir>0?pi:0,age:0,left:5,chew:0,ends:[null,null],edge:0,tug:0,lie:0,marks:[],vy:58,shy:0,
+  rival:duo?.race?null:{x:0,y:0,r:h.r,k:kinds[Math.floor(d[1]*7.99)%Math.max(1,kinds.length)]??crew[(pilot+1)%8][2],side:Math.sign(x-h.x)||side,state:'wait',time:0,vx:0,vy:0,dir:-1,tilt:0,beat:0,heading:0,phase:d[1]*6}}
+ lairTell('lunch','Lunch is sinking! Get there first!')
+ waterSound(4)
+}
+function lunchUpdate(dt){
+ if(!crusts)return
+ const n=Math.floor(elapsed/LUNCH_TIME),at=elapsed%LUNCH_TIME
+ if(n>lunchTurn){
+  // Five throws each time, whether or not anything sinks.
+  const d=Array.from({length:5},()=>crusts());lunchTurn=n
+  lunchNext=lurking()&&(level!==SURV||n>0||duo)&&d[0]<.58?{d,at:7+d[4]*5}:null
+ }
+ if(lunchNext&&!lunch&&at>=lunchNext.at&&!waiting()){const {d}=lunchNext;lunchNext=null;sinkLunch(d)}
+ if(!lunch)return
+ for(const i of eaters()){const a=eaterOf(i);a.grip=0}
+ lunchStep(lunch,dt)
+ if(!lunch)return
+ for(let e=0;e<2;e++)if(typeof lunch.ends[e]==='number')eaterOf(lunch.ends[e]).grip=lunch.tug>0?2:1
+}
+// Free to bite: not caught, floating, stung or with a mouth full already.
+const canHold=i=>lairAs(i,()=>!(drop||air||swell>0||stuck||sting>0||hero.nudge>0||duo&&pal().out||mode!=='play'))
+function lunchStep(q,dt){
+ q.age+=dt;q.shy-=dt
+ if(q.gone)return rivalSwim(q,dt)
+ for(let e=0;e<2;e++)if(typeof q.ends[e]==='number'&&!canHold(q.ends[e]))letGo(q,e)
+ for(const i of eaters()){
+  if(q.ends.includes(i)||q.shy>0||!canHold(i))continue
+  lairAs(i,()=>{
+   const a=hero,m=mouthOf(a),free=[0,1].filter(e=>q.ends[e]===null)
+   if(giant>0){if(Math.hypot(m.x-q.x,m.y-q.y)<90+q.r*.6)serve(q,i,3,'All yours!');return}
+   if(q.thief){if(boost>0&&Math.min(Math.hypot(a.x-q.rival.x,a.y-q.rival.y)-q.rival.r,Math.hypot(a.x-q.x,a.y-q.y)-q.r)<a.r*1.15)robbed(q,i);return}
+   let best=null,near=a.r*.55+q.r*.62
+   for(const e of free){const p=holdAt(q,e),d=Math.hypot(p.x-m.x,p.y-m.y);if(d<near){near=d;best=e}}
+   if(best===null)return
+   q.ends[best]=i;q.lie=0;a.yanked=boost>0;a.vx*=.2;a.vy*=.2;bite=.12;a.chew=.5
+   crunch(q.r*.6);buzz(14)
+  })
+  if(q.gone)return
+ }
+ rivalSwim(q,dt)
+ if(q.gone)return
+ const [p,o]=q.ends,holders=q.ends.filter(h=>h!==null).length
+ if(!holders)sinkOn(q,dt)
+ else if(q.thief)carry(q,q.ends.indexOf('rival'),dt)
+ else if(holders===1){
+  const e=p===null?1:0;q.tug=0;carry(q,e,dt)
+  if((q.chew+=dt)>=.7){q.chew=0;nibble(q,e,1)}
+ }else if(duo&&!duo.race&&p!=='rival'&&o!=='rival'){
+  // Friends share it.
+  q.tug=0;pullAlong(q,dt,0)
+  if((q.chew+=dt)>=.36){q.chew=0;nibble(q,q.left%2,1)}
+ }else tugOfWar(q,dt)
+}
+function letGo(q,e){q.ends[e]=null;q.tug=0;q.edge=0;q.vy=0;q.home=nearHome(q.a)}
+function sinkOn(q,dt){
+ q.vy+=(42-q.vy)*Math.min(1,dt*1.6);const floor=bedY(.25)-q.r*.45
+ q.y=Math.min(floor,q.y+q.vy*dt);if(q.y<floor)q.x+=10*sin(q.age*1.1)*dt
+ q.a+=(q.home+(q.y<floor?.24*sin(q.age*.9):.05)-q.a)*Math.min(1,dt*2.5)
+ if(q.y>=floor&&(q.lie+=dt)>9)lunchOver(q)
+}
+// One holder: the rest of it hangs from the mouth and swings round behind a turn.
+function carry(q,e,dt){
+ const h=q.ends[e],a=eaterOf(h),s=e?-1:1,pitch=h==='rival'?a.tilt:lairAs(h,()=>tilt),ux=a.dir*cos(pitch),uy=sin(pitch)
+ const goal=Math.atan2(-s*(uy+.18),-s*ux),turn=Math.atan2(sin(goal-q.a),cos(goal-q.a));q.a+=turn*Math.min(1,dt*9)
+ const l=lunchLong(q)*(e?-TAIL_HOLD:HEAD_HOLD),mx=a.x+ux*a.r*.86,my=a.y+uy*a.r*.86,k=Math.min(1,dt*22)
+ q.x+=(mx-cos(q.a)*l-q.x)*k;q.y+=(my-sin(q.a)*l-q.y)*k;q.vy=0
+}
+function nibble(q,e,n){
+ const h=q.ends[e],p=holdAt(q,e),a=eaterOf(h)
+ q.left-=n;a.chew=.6
+ if(q.marks.length<3)q.marks.push(gap([0,1,2][q.marks.length],.075))
+ if(realBites){shedScales({x:p.x,y:p.y,r:q.r,kind:q.k},2);crumble(p.x,p.y,-Math.sign(p.ox)||1,2,3.2)}
+ if(h==='rival')npcChomp(q.r*.7,p.x)
+ else lairAs(h,()=>{const pts=Math.round(q.r*3);score+=pts;bite=.12;crunch(q.r*.7);splash(p.x,p.y-20,'+'+pts)})
+ if(q.left>0)return
+ if(h==='rival'){a.meal={k:q.k,r:Math.min(q.r,a.r)*.8,time:0,phase:0};leave(a,.3);lunchOver(q);return}
+ const both=q.ends.filter(v=>typeof v==='number')
+ if(both.length>1)for(const i of both)serve(q,i,2,'Fair share!')
+ else serve(q,h,3,'All yours!')
+}
+// Lunch counts as a few bites at once.
+function serve(q,i,bites,word){
+ lairAs(i,()=>{
+  const a=hero,before=appetite(),pts=Math.round(q.r*10*bites)*(1+Math.min(3,chain));score+=pts;kills+=bites
+  if(duo)pal().eaten+=bites
+  feast(a,{r:Math.min(q.r,a.r)*(bites>1?1:.7)});charge=Math.min(charge+bites,4);light=Math.min(1,light+.4)
+  if(chain)timer=windowTime()
+  if(!duo&&objective()==='Bites'&&!sated(stages[level][2]))progress++
+  a.meal={k:q.k,r:Math.min(q.r,giant>0?90:a.r)*.84,time:0,phase:0};a.grip=0;a.chew=.6;smile=1.3;bite=.16
+  if(realBites){shedScales({x:q.x,y:q.y,r:q.r,kind:q.k},4+bites);crumble(q.x,q.y,a.dir,2+bites,4)}
+  crunch(q.r,2);rouse(a,{r:q.r,x:q.x,y:q.y,kind:q.k},before);buzz(bites>1?[20,30,50]:20)
+  splash(a.x,a.y-a.r-26,word);splash(q.x,q.y,'+'+pts);growFish()
+ })
+ lunchOver(q)
+}
+// The meal is gone. The rival still swims off.
+function lunchOver(q){
+ const v=q.rival;q.gone=true;q.ends=[null,null];q.tug=0;q.thief=false
+ if(!v||v.state==='wait')lunch=null
+ else if(!['dizzy','leave'].includes(v.state))leave(v,0)
+}
+// Losing a heart knocks lunch out of your mouth.
+function spillLunch(){const e=lunch?.ends.indexOf(0)??-1;if(e<0)return;letGo(lunch,e);lunch.shy=1.4;hero.grip=0}
+// A pull has a rhythm: the rival thrashes, then it has to breathe.
+const PULL=1.2,GASP=.9
+const gasping=q=>q.rival&&!q.thief&&q.beat>PULL
+function pullAlong(q,dt,push){
+ // Everyone's body follows its end. Steering up or down swings the whole knot.
+ let up=0
+ for(const e of [0,1])if(typeof q.ends[e]==='number'){const w=eaterOf(q.ends[e]).want;if(w){up+=w[1];q.a+=w[1]*Math.sign(holdAt(q,e).ox)*.5*dt}}
+ const base=nearHome(q.a),b=cos(q.a)<0?pi:0;q.a=b+clamp(base-b,-.42,.42)*(1-Math.min(1,dt*.8))
+ const wide=lunchLong(q)*.4+Math.max(...q.ends.map(h=>eaterOf(h).r))*1.7
+ q.x=clamp(q.x+push*dt,Math.min(W/2,wide),Math.max(W/2,W-wide));q.y=clamp(q.y+up*78*dt,topEdge()+q.r+30,H-62-q.r*.4)
+ const shake=calm.matches?0:q.shake||0
+ for(const e of [0,1]){
+  const h=q.ends[e],a=eaterOf(h),p=holdAt(q,e),k=Math.min(1,dt*16),x=p.x+p.ox*a.r*.80+shake*p.ox*3*sin(q.age*31+e*2),y=p.y+p.oy*a.r*.80
+  a.x+=(clamp(x,18,W-18)-a.x)*k;a.y+=(clamp(y,30,H-23)-a.y)*k;a.vx=a.vy=0;a.dir=-Math.sign(p.ox)||1
+  const level=Math.asin(clamp(-p.oy,-.6,.6))
+  if(h==='rival')a.tilt+=(level-a.tilt)*k;else lairAs(h,()=>{tilt+=(level-tilt)*k})
+ }
+}
+function tugOfWar(q,dt){
+ if(!q.tug){
+  q.edge=0;q.beat=0;q.shake=0
+  tellTug(duo?.race?'Pull! The stronger one gets lunch!':'Pull away! Dash when it gasps for air!')
+  sample(3,.7,.8)
+ }
+ huntDelay=Math.max(huntDelay,.6)
+ q.tug+=dt;q.beat=(q.beat||0)+dt
+ const [p,o]=q.ends,lead=typeof p==='number'&&(o==='rival'||p===0)?0:1,out=holdAt(q,lead)
+ // How hard one player pulls: away from the other, and a dash gives a yank.
+ const effort=e=>{
+  const i=q.ends[e],a=eaterOf(i),w=a.want,way=holdAt(q,e),away=w?w[0]*way.ox+w[1]*way.oy:0
+  const rush=lairAs(i,()=>boost>0);let yank=0
+  if(rush&&!a.yanked){yank=duo?.race?.17:gasping(q)?.44:.05;a.strain=.35;if(realBites)crumble(q.x,q.y,way.ox,2,3);crunch(20);if(yank>.3)buzz(24)}
+  a.yanked=rush;a.strain=Math.max(0,(a.strain||0)-dt)
+  return {pull:away>.25?.40:.12,yank}
+ }
+ const mine=effort(lead);let theirs
+ if(q.rival&&q.ends[1-lead]==='rival'){
+  if(q.beat>=PULL+GASP)q.beat-=PULL+GASP
+  const tired=gasping(q);if(tired&&!q.gasped){sample(1,.6,.8);gaspBubbles(q.rival)};q.gasped=tired
+  theirs={pull:tired?.06:(easy?.54:hard()?.74:.64)+Math.min(.1,level===SURV?wave*.015:0),yank:0}
+  q.rival.beat+=dt*(tired?5:24);q.shake=tired?.15:1
+ }else{theirs=effort(1-lead);q.shake=.7}
+ const net=(mine.pull-theirs.pull)*dt+mine.yank-theirs.yank
+ q.edge=clamp(q.edge+net,-1,1)
+ pullAlong(q,dt,out.ox*((mine.pull-theirs.pull)*95+(mine.yank-theirs.yank)*900))
+ if(q.tug>TUG_TIME&&Math.abs(q.edge)<1)return tearLunch(q)
+ if(Math.abs(q.edge)>=1)winLunch(q,q.edge>0?lead:1-lead)
+}
+const tellTug=text=>duo?lairTold[text]||(lairTold[text]=1,shout(text,2.6)):lairTell('tug',text)
+function gaspBubbles(a){for(let i=0;i<6;i++)particles.push({x:a.x+a.dir*a.r*.9+(rand()-.5)*14,y:a.y-rand()*10,rise:55+rand()*55,spin:rand()*6,r:1.5+rand()*3,life:1.1,span:1.1})}
+function tearLunch(q){
+ const ends=[...q.ends];waterSound(5)
+ for(const h of ends)if(h==='rival'){q.rival.meal={k:q.k,r:Math.min(q.r,q.rival.r)*.8,time:0,phase:0};leave(q.rival,.3)}
+ for(const h of ends)if(h!=='rival')serve(q,h,1,'Fair share!')
+}
+function winLunch(q,e){
+ const h=q.ends[e],o=q.ends[1-e],p=holdAt(q,1-e)
+ if(h==='rival'){
+  // It makes off with everything. A dash into it shakes the meal loose.
+  q.ends[1-e]=null;q.thief=true;q.tug=0;eaterOf(o).grip=0;Object.assign(q.rival,{state:'steal',time:0});sample(3,.8,1.2)
+  lairAs(o,()=>splash(hero.x,hero.y-hero.r-20,'Hey!'));lairTell('thief','It got your lunch! Dash into it!');return
+ }
+ if(o==='rival')Object.assign(q.rival,{state:'dizzy',time:0,vx:p.ox*330,vy:-60})
+ else{const a=eaterOf(o);a.grip=0;a.nudge=.2;a.away=[p.ox,-.25]}
+ punch(.05,-p.ox,0,6);serve(q,h,3,'All yours!')
+}
+function robbed(q,i){
+ const v=q.rival,way=Math.sign(v.x-eaterOf(i).x)||1
+ q.ends=[null,null];q.thief=false;q.vy=20;q.home=nearHome(q.a);Object.assign(v,{state:'dizzy',time:0,vx:way*330,vy:-90})
+ lairAs(i,()=>{score+=300;splash(v.x,v.y-v.r-14,'Dropped it!');crunch(26);punch(.05,way,0,6);buzz(24);hero.yanked=true})
+}
+const leave=(v,wait)=>Object.assign(v,{state:'leave',time:-wait})
+function scareLunch(x,y,reach){
+ const v=lunch?.rival
+ if(v&&['come','hold','steal'].includes(v.state)&&Math.hypot(v.x-x,v.y-y)<reach)upset(lunch,duo?duo.at:0,'Dropped it!')
+}
+function upset(q,by,word){
+ const v=q.rival,e=q.ends.indexOf('rival');if(e>=0)letGo(q,e);q.thief=false
+ Object.assign(v,{state:'dizzy',time:0,vx:(Math.sign(v.x-lairAs(by,()=>hero.x))||1)*280,vy:-70})
+ lairAs(by,()=>{score+=300;splash(v.x,v.y-v.r-14,e<0?'Bonk!':word);sample(3,.7,.8)})
+}
+function rivalSwim(q,dt){
+ const v=q.rival;if(!v)return
+ v.time+=dt;if(v.meal&&(v.meal.time+=dt)>MEAL_TIME)v.meal=null
+ for(const k of litter)if(k.flung>0&&['come','hold','steal'].includes(v.state)&&Math.hypot(k.vx,k.vy)>170&&Math.hypot(k.x-v.x,k.y-v.y)<k.r+v.r*.9){clonk(k.kind,1);k.vx*=-.3;k.vy=-90;upset(q,k.by||0,'Dropped it!')}
+ let speed=0,tx=v.x,ty=v.y
+ if(v.state==='wait'){
+  if(v.time<.3)return
+  v.state='come';v.x=clamp(v.side>0?Math.max(camX+viewW,q.x)+v.r*2.2:Math.min(camX,q.x)-v.r*2.2,-120,W+120);v.y=clamp(q.y+40,topEdge()+30,H-90);v.dir=-v.side;v.heading=v.dir<0?pi:0
+ }
+ if(v.state==='come'){
+  const free=[0,1].filter(e=>q.ends[e]===null);if(!free.length||q.gone)return void leave(v,0)
+  const e=free.length>1?(holdAt(q,0).ox*(v.x-q.x)>0?0:1):free[0],p=holdAt(q,e);tx=p.x+p.ox*v.r*.8;ty=p.y+p.oy*v.r*.8;speed=(easy?175:hard()?245:215)+(level===SURV?Math.min(40,wave*5):0)
+  // Come round to the far end instead of through the meal.
+  if((v.x-q.x)*p.ox<0&&Math.abs(v.y-q.y)<q.r+v.r)ty=q.y-(q.r+v.r)*1.3
+  if(Math.hypot(tx-v.x,ty-v.y)<v.r*.5+8&&(v.x-q.x)*p.ox>0){
+   q.ends[e]='rival';v.state='hold';v.dir=-Math.sign(p.ox)||1;v.vx=v.vy=0;q.lie=0;q.chew=0;npcChomp(q.r*.6,p.x);return
+  }
+ }else if(v.state==='hold'){
+  if(q.tug){v.vx=v.vy=0}
+  else{const away=lairTarget(v.x,v.y),s=away?Math.sign(v.x-away.h.x)||1:1;v.vx+=(s*46-v.vx)*Math.min(1,dt*2);v.x=clamp(v.x+v.vx*dt,60,W-60);v.y+=8*sin(q.age*2)*dt;v.dir=s;v.tilt*=1-Math.min(1,dt*4);v.beat+=dt*10}
+  return rivalBody(v,dt)
+ }else if(v.state==='dizzy'){
+  v.vx*=Math.exp(-dt*2.6);v.vy*=Math.exp(-dt*2.6);v.x+=v.vx*dt;v.y=clamp(v.y+v.vy*dt,topEdge()+10,H-60);v.beat+=dt*6;v.tilt=calm.matches?0:.5*sin(v.time*9)*Math.max(0,1-v.time/1.4)
+  if(v.time>1.4)leave(v,0);return rivalBody(v,dt)
+ }else{
+  // Off to the nearer side, with or without the meal.
+  const who=lairTarget(v.x,v.y);v.way??=who?Math.sign(v.x-who.h.x)||1:v.x<W/2?-1:1
+  if(v.state==='leave'&&v.time<0)return rivalBody(v,dt)
+  tx=v.x+v.way*200;ty=v.y+(H*.42-v.y)*.5;speed=v.state==='steal'?205:250
+  if(v.x<-110||v.x>W+110){q.rival=null;if(q.thief||q.gone){q.gone=true;lunch=null};return}
+ }
+ const dx=tx-v.x,dy=ty-v.y,l=Math.hypot(dx,dy)||1,k=Math.min(1,dt*5);v.vx+=(dx/l*speed-v.vx)*k;v.vy+=(dy/l*speed-v.vy)*k
+ v.x+=v.vx*dt;v.y=clamp(v.y+v.vy*dt,topEdge()+10,H-50);if(Math.abs(v.vx)>12)v.dir=Math.sign(v.vx)
+ v.tilt+=(clamp(v.vy*.0016,-.5,.5)-v.tilt)*k;v.beat+=dt*(9+speed*.03);rivalBody(v,dt)
+}
+function rivalBody(v,dt){bankFish(v,v.dir,dt,16);trailBody(v,v.tilt,dt);v.swing=v.state==='hold'?1.1:.9;v.effort=v.state==='steal'?1:.5}
+function drawLunch(){
+ const q=lunch;if(!q)return
+ if(!q.gone){
+  const fade=clamp((9-q.lie)/1.2,0,1),jerk=q.tug&&!calm.matches?.05*q.shake*sin(q.age*31):0
+  bedShade(q.x,q.y,q.r,0)
+  const seen=drawFish(q.x,q.y,q.r*(1+.03*(q.tug?1:0)),q.dir,q.k,(q.dir>0?q.a:pi-q.a)+jerk,0,0,.12,q.dir>0?0:pi,0,null,fade)
+  if(seen){seen.wounds=woundsOf(q.marks,q.k);seen.face=[.7,0,0,-.2];seen.alive={turn:q.tug&&!calm.matches?.22*q.shake*sin(q.age*23):.1*sin(q.age*1.3),climb:0,beat:q.age*1.5,swing:.12,effort:0}}
+ }
+ const v=q.rival;if(!v||v.state==='wait')return
+ if(v.meal)drawMeal(v,v.x,v.y,v.r,v.tilt,v.k,v.heading)
+ const jaw=v.meal?mealJaw(v):v.state==='hold'||v.state==='steal'?gasping(q)&&q.tug?.62+.12*sin(q.age*14):.40:v.state==='come'?clamp(1-Math.hypot(q.x-v.x,q.y-v.y)/(q.r*2+90),0,.6):0
+ const seen=limber(drawFish(v.x,v.y,v.r,v.dir,v.k,v.tilt,v.phase,0,jaw,v.heading,v.bank),v)
+ if(seen)seen.face=v.state==='dizzy'?[.2,.2,.7,-.6]:q.tug&&gasping(q)?[.5,.2,.5,-.7]:[.15,.05,.2,.95]
+}
+// Who is winning: the knob slides toward the stronger side. Arrows call for a dash.
+function drawTug(){
+ const q=lunch;if(!q?.tug||lens)return
+ const [p,o]=q.ends,lead=typeof p==='number'&&(o==='rival'||p===0)?0:1,s=Math.sign(holdAt(q,lead).ox)||1,w=46,x=q.x,up=q.y-Math.max(q.r*1.25,34)-26,y=up<topEdge()+12?q.y+Math.max(q.r*1.25,34)+26:up,go=gasping(q)
+ c.save();c.lineCap='round';c.lineWidth=11;c.strokeStyle='#02222fc0';c.beginPath();c.moveTo(x-w,y);c.lineTo(x+w,y);c.stroke()
+ c.lineWidth=5;c.strokeStyle=duo?.race?'#ffd36b':'#7fe8c8';c.beginPath();c.moveTo(x,y);c.lineTo(x+s*w,y);c.stroke();c.strokeStyle=duo?.race?'#b99bff':'#ff9b5c';c.beginPath();c.moveTo(x,y);c.lineTo(x-s*w,y);c.stroke()
+ c.fillStyle='#fff';c.strokeStyle='#02222f';c.lineWidth=2.5;c.beginPath();c.arc(x+s*w*q.edge,y,go?9:7.5,0,2*pi);c.fill();c.stroke()
+ if(go){
+  const on=calm.matches?1:.55+.45*sin(q.age*18);c.globalAlpha=on;c.strokeStyle='#fff';c.lineWidth=4;c.lineJoin='round'
+  for(const k of [0,1]){const u=x+s*(w+16+k*11);c.beginPath();c.moveTo(u-s*4,y-7);c.lineTo(u+s*3,y);c.lineTo(u-s*4,y+7);c.stroke()}
+ }
+ c.restore()
+}
+function markLunch(){
+ const q=lunch;if(!q||q.gone||q.tug||lens||!markers.on||q.ends.some(h=>typeof h==='number'))return
+ marked.push({mark:EAT,0:q.x,1:q.y,2:q.r*.8,4:7,7:0})
+}
 // Thickets of weed on the seabed. Whoever keeps still in one can't be seen, until the breath runs
 // out. That goes for hunters too: one of them may lie in there already, with only its eye showing.
 // The thickets have a clock and dice of their own.
@@ -10148,7 +10417,7 @@ const lurkerIn=s=>weeds.lurker?.spot===s&&weeds.lurker.state!=='flee'
 function keepStill(dt){
  const a=hero,s=bedFree()?thicketOf(a):null
  a.held??=1;a.hush??=0
- const loud=boost>0||suck>.25||swell>0||hiccup>0||giant>0||a.r>=BIG||Math.hypot(a.vx,a.vy)>190
+ const loud=!!a.grip||boost>0||suck>.25||swell>0||hiccup>0||giant>0||a.r>=BIG||Math.hypot(a.vx,a.vy)>190
  if(s&&!loud&&!a.spent&&!lurkerIn(s))a.hush=Math.min(1,a.hush+dt/.4)
  else a.hush=Math.max(0,a.hush-dt/(loud?.1:.3))
  const was=!!a.hid;a.hid=a.hush>=1||was&&a.hush>.5
@@ -10514,7 +10783,8 @@ function swimStroke(a,dt){
  const speed=680+660*boost/.15
  a.vx=aimX*speed;a.vy=aimY*speed
  }else{
- const d=steer(),moving=d>.2,top=crew[pilot][5]*(perk('swift')?1.15:1)*(1-.48*suck)*(hiccup>0?.8:1)*(swell>0?.62:stuck?.8:1)*(a.stuffed?1-.3*Math.min(1,a.belly):1)*(1+.05*Math.min(2,appetite()))
+ const d=steer(),moving=d>.2;a.want=d>(target?16:.2)?[aimX,aimY]:null
+ const top=crew[pilot][5]*(perk('swift')?1.15:1)*(1-.48*suck)*(hiccup>0?.8:1)*(swell>0?.62:stuck?.8:a.grip?.4:1)*(a.stuffed?1-.3*Math.min(1,a.belly):1)*(1+.05*Math.min(2,appetite()))
  const mass=clamp((giant>0?90:a.r)/21,1,3)
  const speed=moving?(target?Math.min(top,d*40):top*Math.min(1,d)):0
  // Catch a change of heading quickly. Larger swimmers glide a little farther.
@@ -10535,7 +10805,7 @@ function swimStroke(a,dt){
  if(Math.hypot(a.vx,a.vy)<.12)a.vx=a.vy=0
  }
  swim=Math.hypot(a.vx,a.vy)/480
- if(Math.abs(a.vx)>6)a.dir=Math.sign(a.vx)
+ if(Math.abs(a.vx)>6&&a.grip!==2)a.dir=Math.sign(a.vx)
  bankFish(a,a.dir,dt,boost>0?49:25);trailBody(a,tilt,dt)
  a.effort=boost>0?1:clamp(swim*.5,0,1);a.swing=boost>0?1.35:.72+.36*Math.min(1,swim)+.08*heat
 }
@@ -10575,7 +10845,7 @@ function damage(why='Lunch has been promoted to dinner.',hard=false){
  beginDrop()
  return
  }
- releaseHunter();lostHearts++;hero.hp--;if(ageing)earnScar(hero);chain=giant=timer=0;flash=FLASH_TIME;splash(hero.x,hero.y,"−1 ♥")
+ releaseHunter();spillLunch();lostHearts++;hero.hp--;if(ageing)earnScar(hero);chain=giant=timer=0;flash=FLASH_TIME;splash(hero.x,hero.y,"−1 ♥")
  impact={x:hero.x,y:hero.y,r:hero.r,dir:hero.dir,life:FLASH_TIME}
  sinceHold=1;punch(.11,-hero.dir,.35,11);buzz(hero.hp>0?[70,40,90]:[90,40,160])
  if(!calm.matches)$('#hearts').animate([{transform:'none'},{transform:'translateX(-5px) scale(1.25)'},{transform:'translateX(5px) scale(1.15)'},{transform:'none'}],{duration:380})
@@ -10637,7 +10907,7 @@ function update(dt){
  if(spawnClock<=0&&fish.length<population()){spawn(false,fate()<.29);spawnClock=.24}
  jetUpdate(dt);updateBait(dt);swimSchool(dt,current)
  if(freeSwim())swimSpa(dt)
- litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);crumbsUpdate(dt,current)
+ litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);lunchUpdate(dt);crumbsUpdate(dt,current)
  if(drop||mode!=='play')return
  inhale(a,dt,sated(n));tasteLitter(a,dt)
  if(!chew(a,goal,n))finishStep(a,n,pressure,dt)
@@ -10659,7 +10929,7 @@ function chew(a,goal,n){
  }
  continue
  }
- if(stuck)continue
+ if(stuck||a.grip)continue
  let mx=dx+a.dir*r*.72*cos(tilt),my=dy+r*.72*sin(tilt)
  // A gulped fish goes all the way in, and the next one can follow at once.
  const sucked=suck>.3&&f.tug>.3
@@ -11520,6 +11790,7 @@ function drawBreath(a,r){
 }
 function feedingJaw(a,r){
  if(mealJaw(a)>.25)return mealJaw(a)
+ if(a.grip&&bite<=0)return .40+(a.grip===2&&!calm.matches?.06*sin(t*27):0)
  if(stuck)return .8+(calm.matches?0:.14*sin(stuck.held*26))
  if(swell>0&&bite<=0)return SWELL-swell<.2?.9:.04
  if(suck>.05)return suck*(bite>.08?.6:.98)
@@ -11540,7 +11811,7 @@ function feedingJaw(a,r){
 // Faces: [upper lid, lower lid, wide eyes, slant of the brow].
 let smile=0
 function heroFace(){
- if(stuck)return [.62,.5,.1,-.7]
+ if(stuck||hero.grip===2)return [.62,.5,.1,-.7]
  if(hero.stuffed&&swell<=0&&hiccup<=0&&!hunter)return [.42+.06*sin(t*3),.38,0,-.45]
  if(swell>0)return [0,0,.95,-.6]
  if(hiccup>0)return [0,0,.7+.3*hic(),-.55]
@@ -11669,6 +11940,7 @@ function render(){
  if(boss&&boss.wait<=0)mark(markBoss(),drawFish(boss.x,boss.y,105,boss.dir,5,0,0,0,boss.chew?clamp((boss.chew-.21)*7,0,1):clamp(1.3-Math.hypot(a.x-boss.x-boss.dir*84,a.y-boss.y)/175,0,1)))
  drawJets();if(rival)drawRival()
  // The task's rings, arrows and tokens stay out of a photo. Its fish may stay.
+ drawLunch()
  fishOnly=!!lens;drawTask();stageProps();fishOnly=false;if(freeSwim())drawSpa()
  eachSwimmer(()=>{
  const a=hero,r=shownSize(a)+(90-shownSize(a))*bulk
@@ -11699,7 +11971,7 @@ function render(){
  darkness();if(angling)drawAngler(lair)
  if(goal==='Fireflies')for(let f of fish)if(litFish(f))ring(f.x,f.y,f.r+9,'#70faff',2,.95)
  }
- markLair();markBed();markWeeds();drawMarks()
+ markLair();markBed();markWeeds();markLunch();drawMarks();drawTug()
  eachSwimmer(()=>{
  const a=hero,r=shownSize(a)+(90-shownSize(a))*bulk
  if(duo)drawBubbleDuo()
@@ -12486,7 +12758,7 @@ function updateDuo(dt){
  take(closest(bait?.school?bait:{x:W/2,y:H/2}))
  jetUpdate(dt);updateBait(dt);swimSchool(dt,current)
  take(puff?closest(puff):ahead);puffUpdate(dt)
- litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);crumbsUpdate(dt,current)
+ litterUpdate(dt,current);lairUpdate(dt);bedUpdate(dt,current);weedsUpdate(dt);lunchUpdate(dt);crumbsUpdate(dt,current)
  driftJellies(dt,intensity())
  for(const i of order){
   take(i)
@@ -14292,6 +14564,15 @@ learn('es',{
  'Flushed out!':'¡Fuera de ahí!',
  'Sneak attack!':'¡Ataque sorpresa!',
  '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>A plena vista</em> · Métete entre las algas tupidas y quédate quieto. Nadie te verá mientras te dure el aliento. Sal disparado hacia los peces pequeños para un ataque sorpresa. Pero antes busca un ojo: puede que un cazador también se esconda ahí.',
+ 'Lunch is sinking! Get there first!':'¡Cae el almuerzo! ¡Llega primero!',
+ 'Pull away! Dash when it gasps for air!':'¡Tira hacia atrás! Usa el turbo cuando le falte el aire.',
+ 'Pull! The stronger one gets lunch!':'¡Tira! ¡El más fuerte se queda el almuerzo!',
+ 'It got your lunch! Dash into it!':'¡Te quitó el almuerzo! ¡Embístelo con el turbo!',
+ 'All yours!':'¡Todo tuyo!',
+ 'Fair share!':'¡A medias!',
+ 'Dropped it!':'¡Lo soltó!',
+ 'Hey!':'¡Oye!',
+ '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>Pelea por el almuerzo</em> · A veces baja un pez grande y un rival también lo quiere. Muerde un extremo y come rápido. Si el rival agarra el otro, nada en dirección contraria para tirar y usa el turbo cuando le falte el aire. Si te roba el almuerzo, embístelo con el turbo.',
  'Something is buried here. Gulp or dash to dig it up!':'Aquí hay algo enterrado. ¡Sorbe o usa el turbo para sacarlo!',
  'Sand cloud! No one can see me in here.':'¡Nube de arena! Aquí dentro nadie me ve.',
  'It pinches! Dash into it to flip it over.':'¡Pellizca! Embístelo con el turbo para darle la vuelta.',
@@ -15826,6 +16107,15 @@ learn('fr',{
  'Flushed out!':'Délogé !',
  'Sneak attack!':'Attaque surprise !',
  '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>Caché sous leurs yeux</em> · Glisse-toi dans les algues épaisses et ne bouge plus. Personne ne te voit tant que tu as du souffle. Jaillis sur les petits poissons pour une attaque surprise. Mais cherche d’abord un œil : un chasseur s’y cache peut-être aussi.',
+ 'Lunch is sinking! Get there first!':'Le déjeuner coule ! Arrive en premier !',
+ 'Pull away! Dash when it gasps for air!':'Tire en arrière ! Turbo quand il cherche son souffle !',
+ 'Pull! The stronger one gets lunch!':'Tire ! Le plus fort gagne le déjeuner !',
+ 'It got your lunch! Dash into it!':'Il a pris ton déjeuner ! Fonce dessus au turbo !',
+ 'All yours!':'Tout pour toi !',
+ 'Fair share!':'Moitié-moitié !',
+ 'Dropped it!':'Il l’a lâché !',
+ 'Hey!':'Hé !',
+ '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>Bagarre au déjeuner</em> · Parfois, un gros poisson coule devant toi, et un rival le veut aussi. Mords un bout et mange vite. Si le rival attrape l’autre bout, nage dans l’autre sens pour tirer, et lance le turbo quand il cherche son souffle. S’il vole le déjeuner, fonce dessus au turbo.',
  'Something is buried here. Gulp or dash to dig it up!':'Quelque chose est enterré ici. Gobe ou turbo pour le déterrer !',
  'Sand cloud! No one can see me in here.':'Nuage de sable ! Personne ne me voit ici.',
  'It pinches! Dash into it to flip it over.':'Il pince ! Fonce dessus au turbo pour le retourner.',
@@ -17360,6 +17650,15 @@ learn('ar',{
  'Flushed out!':'أخرجته من مخبئه!',
  'Sneak attack!':'هجوم مباغت!',
  '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>الاختباء على مرأى الجميع</em> · ادخل بين الأعشاب الكثيفة واثبت مكانك. لن يراك أحد ما دام نَفَسك يكفيك. انقضّ منها على الأسماك الصغيرة في هجوم مباغت. لكن ابحث عن عين أولًا، فقد يكون صياد مختبئًا هناك أيضًا.',
+ 'Lunch is sinking! Get there first!':'الغداء يغرق! صِل إليه أولًا!',
+ 'Pull away! Dash when it gasps for air!':'اسحب بعيدًا! واندفع حين يلهث!',
+ 'Pull! The stronger one gets lunch!':'اسحب! الغداء للأقوى!',
+ 'It got your lunch! Dash into it!':'خطف غداءك! اندفع نحوه!',
+ 'All yours!':'كله لك!',
+ 'Fair share!':'مناصفة!',
+ 'Dropped it!':'أفلته!',
+ 'Hey!':'مهلًا!',
+ '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>معركة الغداء</em> · أحيانًا تغرق سمكة كبيرة أمامك، ويريدها منافس أيضًا. عضّ أحد طرفيها وكُل بسرعة. إن أمسك المنافس بالطرف الآخر فاسبح بعيدًا عنه لتسحب، واندفع حين يلهث. وإن خطف الغداء فاندفع نحوه.',
  'Something is buried here. Gulp or dash to dig it up!':'شيء ما مدفون هنا. اشفط أو اندفع لتُخرجه!',
  'Sand cloud! No one can see me in here.':'سحابة رمل! لا أحد يراني هنا.',
  'It pinches! Dash into it to flip it over.':'إنه يقرص! اندفع نحوه لتقلبه.',
@@ -18904,6 +19203,15 @@ learn('ckb',{
  'Flushed out!':'دەرپەڕێنرا!',
  'Sneak attack!':'هێرشی کتوپڕ!',
  '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>خۆشاردنەوە لەبەرچاوان</em> · بچۆ ناو گیای چڕ و مەجووڵێ. تا هەناسەت مابێت کەس نابینێت. لەوێوە کتوپڕ هێرش بکە سەر ماسییە بچووکەکان. بەڵام سەرەتا بۆ چاوێک بگەڕێ: لەوانەیە ڕاوچییەکیش لەوێ خۆی شاردبێتەوە.',
+ 'Lunch is sinking! Get there first!':'نانی نیوەڕۆ نوقم دەبێت! یەکەم کەس بە!',
+ 'Pull away! Dash when it gasps for air!':'ڕایبکێشە! کە هەناسەبڕکێی کرد هەڵمەت بدە!',
+ 'Pull! The stronger one gets lunch!':'ڕایبکێشە! بەهێزترەکە نانەکە دەبات!',
+ 'It got your lunch! Dash into it!':'نانەکەی بردیت! هەڵمەتی بۆ بدە!',
+ 'All yours!':'هەمووی بۆ تۆیە!',
+ 'Fair share!':'نیوە بە نیوە!',
+ 'Dropped it!':'بەری دا!',
+ 'Hey!':'هێی!',
+ '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>شەڕی نانی نیوەڕۆ</em> · هەندێک جار ماسییەکی گەورە نوقم دەبێت و ڕکابەرێکیش دەیەوێت. گاز لە سەرێکی بگرە و خێرا بیخۆ. ئەگەر ڕکابەرەکە سەرەکەی تری گرت، بۆ ڕاکێشان لێی دوور بکەوە و کە هەناسەبڕکێی کرد هەڵمەت بدە. ئەگەر نانەکەی دزی، هەڵمەتی بۆ بدە.',
  'Something is buried here. Gulp or dash to dig it up!':'شتێک لێرە نێژراوە. هەڵیبمژە یان هەڵمەت بدە تا دەری بهێنیت!',
  'Sand cloud! No one can see me in here.':'هەوری لم! لێرە کەس نامبینێت.',
  'It pinches! Dash into it to flip it over.':'نوقورچ دەگرێت! هەڵمەتی بۆ بدە تا هەڵیبگێڕیتەوە.',
@@ -20448,6 +20756,15 @@ learn('ku',{
  'Flushed out!':'Hat derxistin!',
  'Sneak attack!':'Êrîşa ji nişka ve!',
  '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>Veşartina li ber çavan</em> · Bikeve nav giyayê gur û nelive. Heta bêhna te hebe kes te nabîne. Ji wir ji nişka ve êrîşî masiyên biçûk bike. Lê pêşî li çavekî bigere: dibe ku nêçîrvanek jî li wir xwe veşartibe.',
+ 'Lunch is sinking! Get there first!':'Firavîn dadikeve! Pêşî tu bigihîjê!',
+ 'Pull away! Dash when it gasps for air!':'Bikişîne! Dema bêhna wî diçike baz bide!',
+ 'Pull! The stronger one gets lunch!':'Bikişîne! Firavîn ji yê bihêztir re ye!',
+ 'It got your lunch! Dash into it!':'Firavîna te bir! Bi bazekê lê bixe!',
+ 'All yours!':'Hemû ya te ye!',
+ 'Fair share!':'Nîvî bi nîvî!',
+ 'Dropped it!':'Ji dev berda!',
+ 'Hey!':'Hêy!',
+ '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>Şerê firavînê</em> · Carinan masiyekî mezin dadikeve û hevrikek jî wî dixwaze. Serekî wî gez bike û zû bixwe. Heke hevrik serê din bigire, ji bo kişandinê jê dûr bikeve û dema bêhna wî diçike baz bide. Heke firavînê bidize, bi bazekê lê bixe.',
  'Something is buried here. Gulp or dash to dig it up!':'Li vir tiştek veşartî ye. Hilmijîne an baz bide û derxe!',
  'Sand cloud! No one can see me in here.':'Ewrê qûmê! Li vir kes min nabîne.',
  'It pinches! Dash into it to flip it over.':'Ew diquncirîne! Bi bazekê lê bixe û wî bizivirîne.',
@@ -21982,6 +22299,15 @@ learn('tr',{
  'Flushed out!':'Dışarı fırladı!',
  'Sneak attack!':'Sinsi saldırı!',
  '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>Göz önünde saklan</em> · Sık yosunların arasına gir ve kıpırdama. Nefesin yettiği sürece kimse seni göremez. Sinsi saldırı için küçük balıkların üstüne oradan fırla. Ama önce bir göz ara: orada bir avcı da saklanıyor olabilir.',
+ 'Lunch is sinking! Get there first!':'Öğle yemeği batıyor! İlk sen yetiş!',
+ 'Pull away! Dash when it gasps for air!':'Geri çek! Nefesi kesilince atıl!',
+ 'Pull! The stronger one gets lunch!':'Çek! Yemek güçlü olanın!',
+ 'It got your lunch! Dash into it!':'Yemeğini kaptı! Üstüne atıl!',
+ 'All yours!':'Hepsi senin!',
+ 'Fair share!':'Yarı yarıya!',
+ 'Dropped it!':'Düşürdü!',
+ 'Hey!':'Hey!',
+ '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>Yemek kavgası</em> · Bazen büyük bir balık batarak geçer ve bir rakip de onu ister. Bir ucunu ısır ve hızlı ye. Rakip öbür ucu kaparsa çekmek için ondan uzağa yüz ve nefesi kesilince atıl. Yemeği çalarsa üstüne atıl.',
  'Something is buried here. Gulp or dash to dig it up!':'Burada bir şey gömülü. Çıkarmak için hüplet ya da atıl!',
  'Sand cloud! No one can see me in here.':'Kum bulutu! Burada beni kimse göremez.',
  'It pinches! Dash into it to flip it over.':'Çimdikliyor! Ters çevirmek için üstüne atıl.',
@@ -23516,6 +23842,15 @@ learn('fa',{
  'Flushed out!':'بیرونش کردی!',
  'Sneak attack!':'حملهٔ غافلگیرانه!',
  '<em>Hide in plain sight</em> · Slip into thick weed and keep still. No one can see you while your breath lasts. Dart out at small fish for a sneak attack. But look for an eye first: a hunter may be hiding in there too.':'<em>پنهان جلوی چشم همه</em> · برو لای علف‌های انبوه و تکان نخور. تا نفس داری کسی تو را نمی‌بیند. از آنجا برای حملهٔ غافلگیرانه به ماهی‌های کوچک بپر. اما اول دنبال یک چشم بگرد: شاید یک شکارچی هم آنجا قایم شده باشد.',
+ 'Lunch is sinking! Get there first!':'ناهار دارد پایین می‌رود! زودتر برس!',
+ 'Pull away! Dash when it gasps for air!':'عقب بکش! وقتی نفسش برید جهش بزن!',
+ 'Pull! The stronger one gets lunch!':'بکش! ناهار مال قوی‌تر است!',
+ 'It got your lunch! Dash into it!':'ناهارت را برد! با جهش بهش بزن!',
+ 'All yours!':'همه‌اش مال تو!',
+ 'Fair share!':'نصف‌نصف!',
+ 'Dropped it!':'ولش کرد!',
+ 'Hey!':'هی!',
+ '<em>Fight over lunch</em> · Sometimes a big fish sinks past, and a rival wants it too. Bite one end and eat fast. If the rival grabs the other end, swim away from it to pull, and dash when it gasps for air. If it steals lunch, dash into it.':'<em>دعوا سر ناهار</em> · گاهی یک ماهی بزرگ پایین می‌رود و یک رقیب هم آن را می‌خواهد. یک سرش را گاز بگیر و تند بخور. اگر رقیب سر دیگر را گرفت، برای کشیدن ازش دور شو و وقتی نفسش برید جهش بزن. اگر ناهار را دزدید، با جهش بهش بزن.',
  'Something is buried here. Gulp or dash to dig it up!':'یک چیزی اینجا زیر شن است. هورت بکش یا جهش بزن تا بیرون بیاید!',
  'Sand cloud! No one can see me in here.':'ابر شن! اینجا هیچ‌کس مرا نمی‌بیند.',
  'It pinches! Dash into it to flip it over.':'نیشگون می‌گیرد! با جهش بهش بزن تا چپه شود.',
