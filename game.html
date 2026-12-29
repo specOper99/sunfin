@@ -5884,6 +5884,7 @@ function flatWater(){
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n)
 function screen(state,style,html){
  clearToasts()
+ if(state!=='menu')$('#kept').hidden=true
  if(mode==='play')still=[t,tailTime,driftX,wakeX,wakeY,reefLook,reefLift]
  mode=state;heads.hidden=true;menu.hidden=false;pause.hidden=burst.hidden=burp.hidden=sip.hidden=true
  keys={};resetSteering();releaseGulp();volume()
@@ -6669,7 +6670,8 @@ function landing(){
  ${old?'<div class="row">'+(unlocked||openLog(dayNumber()).best?button('daily',tr('Daily Tide')+(openLog(dayNumber()).best?' ✓':''),'dailyLink'):'')+button('route','Chapter map')+button('more','More ways to play')+'</div>':button('more','More ways to play','textlink')}
  ${!saved||old?'<div class="note">'+(saved?tr('{n} / 135 stars',{n:starSum()})+' &nbsp;·&nbsp; '+tr('{n} / 9 swimmers',{n:zoneOf(unlocked)+1})+' &nbsp;·&nbsp; '+tr('{n} / {need} badges',{n:earned.length,need:badges.length}):tr('Progress is available for this session only'))+'</div>':''}
  ${newer?'<div class="gameLinks">'+button('update','↻ New version ready')+'</div>':''}`)
- sayKept()
+ // Not when the title is only passed on the way to something else.
+ setTimeout(sayKept)
 }
 const logo=()=>`<div><h1><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 596 203" role="img" aria-label="Sunfin">
  <defs>
