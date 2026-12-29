@@ -2385,7 +2385,7 @@ function planSight(){
  if(duo||tideSeed!==null||unlocked<4)return
  sightLog.gap=Math.min(99,sightLog.gap+1);saveSights()
  const fit=sightsFor().filter(k=>k!==sightLog.last)
- if(fit.length&&rand()<clamp((sightLog.gap-2)*(freeSwim()?.15:.5),0,1))sight={kind:fit[Math.floor(rand()*fit.length)],at:7+rand()*9,age:-1}
+ if(fit.length&&rand()<clamp((sightLog.gap-2)*(freeSwim()?.15:.65),0,1))sight={kind:fit[Math.floor(rand()*fit.length)],at:7+rand()*9,age:-1}
 }
 const sightOn=kind=>mode==='play'&&sight?.age>=0&&sight.kind===kind
 // Passing turtles and seals make way for the whale and the sardines.
@@ -3044,7 +3044,7 @@ const hazyWhale=document.createElement('canvas')
 
 // Dusk, night and dawn over the reef: first the light turns warm, then deep blue.
 function nightLevel(){
- if(!sightOn('night'))return skyLevel('night',3.2,2.4)
+ if(!sightOn('night'))return nightFall()
  const u=clamp(Math.min(sight.age/6,(sight.end-sight.age)/5.5),0,1)
  return u*u*(3-2*u)
 }
@@ -10381,6 +10381,7 @@ const skyLevel=(kind,rise,fall)=>{
  if(weather?.kind!==kind||mode!=='play'&&mode!=='photo')return 0
  const u=clamp(Math.min(weather.age/rise,(weather.end-weather.age)/fall),0,1);return u*u*(3-2*u)
 }
+const nightFall=()=>skyLevel('night',3.2,2.4)
 const stormLevel=()=>skyLevel('storm',2.6,2)
 // Waves push hardest at the surface. Down at the sand it is almost still.
 const surgeAt=y=>weather?.kind==='storm'?stormLevel()*128*sin(weather.age*1.3)*(1-clamp(y/H,0,1))**1.25:0
@@ -10400,7 +10401,7 @@ function weatherUpdate(dt){
    skyLast=kind;skyNext={kind,at:.8+d[2]*1.6,seed:d[3]*2**32}
   }
  }
- if(skyNext&&at>=skyNext.at&&!waiting()&&!(sight?.age>=0)){
+ if(skyNext&&at>=skyNext.at&&!waiting()){
   const {kind,seed}=skyNext;skyNext=null
   weather={kind,age:0,end:SKY_TIME-at-.15,luck:dice(seed),next:3.5,bolt:null,crackle:0,flash:0,roar:0,told:false}
  }
@@ -10452,12 +10453,13 @@ function forkBolt(x){
  }
  run(x,-14,boltDepth()-8,0,3);return all
 }
-// How far a hunter sees you, as a share of the usual distance.
-const nightSight=()=>nightLevel()<.5?1:hero.lit>0?1.45:.55
+// How far a hunter sees you, as a share of the usual distance. The rare night of
+// glowing water in other dives is only there to look at.
+const nightSight=()=>nightFall()<.5?1:hero.lit>0?1.45:.55
 // Most small fish doze through the night: they hang in the water, slow and unaware.
 function drowse(f,dt){
- if(!(f.doze>0)&&weather?.kind!=='night'&&!sightOn('night'))return 0
- const on=nightLevel()>.6&&f.r<(duo?duo.small:hero.r)&&!(f.fright>0||f.wary>0||f.stun>0||f.lock)&&f!==hunter&&f.x>50&&f.x<W-50&&Math.abs(sin(f.phase*41))>.38
+ if(!(f.doze>0)&&weather?.kind!=='night')return 0
+ const on=nightFall()>.6&&f.r<(duo?duo.small:hero.r)&&!(f.fright>0||f.wary>0||f.stun>0||f.lock)&&f!==hunter&&f.x>50&&f.x<W-50&&Math.abs(sin(f.phase*41))>.38
  return f.doze=clamp((f.doze||0)+(on?dt*1.1:-dt*3),0,1)
 }
 // Eyes shine back like a cat's. Only the ones to stay away from do.
